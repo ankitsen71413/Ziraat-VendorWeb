@@ -11,6 +11,7 @@ import {
   FlaskRoundIcon,
   LayoutDashboard,
   UserPlusIcon,
+  PackagePlus,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -142,6 +143,13 @@ const DropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
               className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition-colors"
             >
               <User size={16} /> <span>Profile</span>
+            </Link>
+            <Link
+              to="/add-products"
+              onClick={onClose}
+              className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition-colors"
+            >
+              <PackagePlus size={16} /> <span>Add product</span>
             </Link>
 
             <div

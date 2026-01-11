@@ -22,6 +22,7 @@ import Faq from "@/features/FAQ/Faq";
 import FarmingTechniques from "@/features/farming-techniques/FarmingTechniques";
 import CropProtectionPage from "@/features/Protection-info/pages/ProtectionInfo";
 
+
 const SupplierRegistration = lazy(
   () => import("@/features/supplier-registration/SupplierRegistration")
 );
@@ -31,6 +32,9 @@ const CompanyDetails = lazy(
 );
 const CropInformation = lazy(
   () => import("@/features/crop-information/pages/CropInformation")
+);
+const Products = lazy(
+  () => import("@/features/add-products/pages/Products")
 );
 const AgricultureHelpCenter = lazy(
   () => import("@/features/help-center/pages/HelpCenter")
@@ -112,6 +116,7 @@ export default [
 
       {/* <Route path="/about-us" element={<AboutUs />} /> */}
       <Route path="/about-us" element={<AboutUs />} />
+      <Route path="/add-products" element={<Products />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/sitemap" element={<Sitemap />} />
       <Route path="/terms" element={<Terms />} />
