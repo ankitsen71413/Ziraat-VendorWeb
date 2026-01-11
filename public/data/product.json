@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "title": "Organic Pesticide",
+    "description": "Eco-friendly pesticide safe for crops and soil."
+  },
+  {
+    "id": 2,
+    "title": "Fungal Control Spray",
+    "description": "Advanced protection against fungal diseases."
+  },
+  {
+    "id": 3,
+    "title": "Insect Repellent",
+    "description": "Long-lasting insect protection for crops."
+  }
+]
