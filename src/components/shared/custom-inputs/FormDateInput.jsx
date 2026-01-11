@@ -1,17 +1,25 @@
 import { TextField, InputAdornment } from "@mui/material";
 import RequiredLabel from "@/components/ui/RequiredLabel";
 import OptionalLabel from "@/components/ui/OptionalLabel";
+import { useFormContext } from "react-hook-form";
 
 export default function FormDateInput({
   name,
   label,
-  register,
   errors,
   optional = false,
   size = "small",
   icon = null,
   onClick,
-}) {
+}) 
+
+
+
+{
+
+  console.log(errors,"errorss......");
+  
+  const { register } = useFormContext();
   return (
     <TextField
       fullWidth
@@ -26,7 +34,7 @@ export default function FormDateInput({
       }
       variant="outlined"
       size={size}
-      helperText={errors?.message}
+      helperText={errors}
       InputLabelProps={{
         shrink: true, // important for date fields so the label stays above
       }}

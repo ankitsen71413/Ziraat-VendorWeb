@@ -1,5 +1,5 @@
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import { useCompanyDetailsData } from "@/hooks/companyDetailsQuery";
+import { useCompanyDetailsDataQuery } from "@/hooks/companyDetailsQuery";
 // import { socialIconMap } from "@/utils/socialIcons";
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
@@ -12,7 +12,7 @@ export const socialIconMap = {
 };
 
 function CompanyDetails() {
-  const { data } = useCompanyDetailsData();
+  const { data } = useCompanyDetailsDataQuery();
 
   if (!data) return <p>Loading...</p>;
 

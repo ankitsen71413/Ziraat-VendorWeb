@@ -1,5 +1,5 @@
-import React from "react";
 import { usePrivacyDataQuery } from "@/hooks/privacyQuery";
+import React from "react";
 
 function PrivacyPolicy() {
   const {data} = usePrivacyDataQuery();
