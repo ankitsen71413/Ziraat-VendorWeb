@@ -18,6 +18,7 @@ import FormStepper from "@/components/shared/FormStepper";
 import StepHeader from "../auth/components/StepHeader";
 import { SUPPLIER_STEPS } from "@/constants/stepperData";
 import { setItemsInLocalStorage } from "@/utils/localStorage";
+import BusinessSection from "./sections/BusinessSection";
 
 const stepSchemas = [businessInformationSchema, otpSchema];
 
@@ -94,7 +95,7 @@ export default function SupplierRegistration() {
                     descriptions={descriptions}
                   />
                   {step === 0 && (
-                    <BusinessInformationSection
+                    <BusinessSection
                       register={register}
                       errors={errors}
                       control={methods.control}
