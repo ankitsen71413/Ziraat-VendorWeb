@@ -21,6 +21,16 @@ import FarmerProfileCompletion from "@/features/farmers/pages/FarmerProfileCompl
 import Faq from "@/features/FAQ/Faq";
 import FarmingTechniques from "@/features/farming-techniques/FarmingTechniques";
 import CropProtectionPage from "@/features/Protection-info/pages/ProtectionInfo";
+import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
+import BusinessScreen from "@/features/supplier-registration/screens/BusinessScreen";
+import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
+import OperationsScreen from "@/features/supplier-registration/screens/OperationsScreen";
+import ProductCard from "@/features/orders/orderDetails/components/ProductCard";
+import { Support } from "@mui/icons-material";
+import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
+import LicenseScreen from "@/features/supplier-registration/screens/LicenseScreen";
+import ProductsScreen from "@/features/supplier-registration/screens/ProductsScreen";
+
 
 const SupplierRegistration = lazy(
   () => import("@/features/supplier-registration/SupplierRegistration")
@@ -31,6 +41,9 @@ const CompanyDetails = lazy(
 );
 const CropInformation = lazy(
   () => import("@/features/crop-information/pages/CropInformation")
+);
+const Products = lazy(
+  () => import("@/features/add-products/pages/Products")
 );
 const AgricultureHelpCenter = lazy(
   () => import("@/features/help-center/pages/HelpCenter")
@@ -112,6 +125,7 @@ export default [
 
       {/* <Route path="/about-us" element={<AboutUs />} /> */}
       <Route path="/about-us" element={<AboutUs />} />
+      <Route path="/add-products" element={<Products />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/sitemap" element={<Sitemap />} />
       <Route path="/terms" element={<Terms />} />
@@ -124,7 +138,22 @@ export default [
       <Route path="/wishlist" element={<Wishlist />} />
       <Route path="/talk-with-expert" element={<TalkWithExpert />} />
       <Route path="/cart" element={<CartPage />} />
-      <Route path="/supplier-profile" element={<SupplierProfilePage />} />
+      <Route path="/supplier-profile" element={<VendorProfileScreen />} />
+
+            <Route path="/bussiness-screen" element={<BusinessScreen />} />
+
+                        <Route path="/finance-screen" element={<FinancialScreen />} />
+
+            <Route path="/license-screen" element={<LicenseScreen />} />
+
+            <Route path="/operations-screen" element={<OperationsScreen />} />
+
+            <Route path="/product-screen" element={<ProductsScreen />} />
+
+            <Route path="/support-screen" element={<SupportScreen />} />
+
+
+
       <Route
         path="/supplier-profile-completion"
         element={<SupplierProfileCompletion />}
