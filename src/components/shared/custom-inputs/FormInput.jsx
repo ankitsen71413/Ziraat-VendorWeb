@@ -3,6 +3,7 @@ import { TextField, InputAdornment, IconButton } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import RequiredLabel from "@/components/ui/RequiredLabel";
 import OptionalLabel from "@/components/ui/OptionalLabel";
+import { useFormContext } from "react-hook-form";
 
 export default function FormInput({
   name,
@@ -10,7 +11,6 @@ export default function FormInput({
   type = "text",
   icon = null,
   size = "small",
-  register,
   readOnly = false,
   inputRef = null,
   value,
@@ -19,6 +19,8 @@ export default function FormInput({
   onClick,
 }) {
   const [showPassword, setShowPassword] = useState(false);
+    const { register } = useFormContext();
+console.log(errors,"errors");
 
   const getLabel = () => {
     if (required === true) return <RequiredLabel label={label} />;
@@ -69,7 +71,7 @@ export default function FormInput({
       label={getLabel()}
       variant="outlined"
       size={size}
-      helperText={errors?.message}
+      helperText={errors}
       slotProps={{
         formHelperText: {
           sx: { color: "var(--color-error)" },

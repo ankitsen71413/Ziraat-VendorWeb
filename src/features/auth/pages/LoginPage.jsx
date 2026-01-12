@@ -201,7 +201,7 @@ const LoginPage = () => {
         >
           Don’t have an account?{" "}
           <Link
-            to="/sign-up"
+            to="/supplier-register"
             style={{
               fontWeight: "500",
               textDecoration: "underline",
