@@ -2,9 +2,9 @@ import { PackagePlus } from "lucide-react";
 
 export default function EmptyState({ onAdd }) {
   return (
-    <div className="relative overflow-hidden  rounded-3xl p-10 sm:p-12 text-center lg:mt-16 ">
+    <div className="relative overflow-hidden   sm:mt-28 text-center lg:mt-48 ">
      
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[var(--color-primary)]/10 via-transparent to-transparent" />
+     
 
      
       <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center ">
