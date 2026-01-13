@@ -1,10 +1,12 @@
 export const setItemsInLocalStorage = (key, value) => {
+  console.log(key, value, "ddd");
+
   if (!key || !value) {
-    return console.error('Cannot store in LS');
+    return console.error("Cannot store in LS");
   }
 
   const valueToStore =
-    typeof value !== 'string' ? JSON.stringify(value) : value;
+    typeof value !== "string" ? JSON.stringify(value) : value;
   localStorage.setItem(key, valueToStore);
 };
 

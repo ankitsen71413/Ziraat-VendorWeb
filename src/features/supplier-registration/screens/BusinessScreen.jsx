@@ -33,13 +33,11 @@ export default function BusinessScreen() {
   
   const navigate = useNavigate();
   const {
-    register,
     setValue,
     handleSubmit,
     formState: { errors },
     control,
   } = form;
-  console.log(errors, "bus scheme");
 
   useEffect(() => {
     if (!data) return;
@@ -75,22 +73,25 @@ export default function BusinessScreen() {
   return (
    
 
-      <FormProvider {...form}>
-        <BusinessSection
-          errors={errors}
-          control={control}
-          data={data}
-          register={register}
-        />
+    <FormProvider {...form}>
+  <form onSubmit={handleSubmit(onSubmit)} >
 
-        <FormActions
-          cancelLabel="Cancel"
-          onCancel={() => navigate(-1)}
-          submitLabel={data ? "Update" : "Submit"}
-          onSubmit={handleSubmit(onSubmit)}
-          disabled={isSaving || isUpdating}
-          loading={isSaving || isUpdating}
-        />
-      </FormProvider>
+    <BusinessSection
+      errors={errors}
+      control={control}
+      data={data}
+    />
+
+    <FormActions
+      cancelLabel="Cancel"
+      onCancel={() => navigate(-1)}
+      submitLabel={data ? "Update" : "Submit"}
+      disabled={isSaving || isUpdating}
+      loading={isSaving || isUpdating}
+    />
+
+  </form>
+</FormProvider>
+
   );
 }
