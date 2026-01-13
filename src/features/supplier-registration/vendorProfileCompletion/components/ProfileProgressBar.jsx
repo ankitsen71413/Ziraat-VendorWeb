@@ -1,128 +1,59 @@
-import { colors } from "@mui/material";
-import { CheckCircle, XCircle } from "lucide-react";
+import { CheckCircle2, Circle, LayoutDashboard } from "lucide-react";
 import { useEffect, useState } from "react";
 
-
-export default function ProfileProgressBar({
-  progress,
-  missingSections,
-  completedSections = [],
-}) {
+export default function ProfileProgressBar({ progress, missingSections, completedSections }) {
   const [animatedProgress, setAnimatedProgress] = useState(0);
 
-  // Animate progress change
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      setAnimatedProgress(progress);
-    }, 50);
-
-    return () => clearTimeout(timeout);
+    const t = setTimeout(() => setAnimatedProgress(progress), 50);
+    return () => clearTimeout(t);
   }, [progress]);
 
-  // Sections in UI order
   const allSections = [...completedSections, ...missingSections];
 
   return (
-     <>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 12,
-        }}
-      >
-        <p
-          style={{
-            marginTop: 19,
-            fontSize: 22,
-            fontWeight: 700,
-            color: colors.dark,
-            letterSpacing: 0.4,
-          }}
-        >
-          Profile Completion
-        </p>
-
-        <p
-          style={{
-            fontWeight: 700,
-            fontSize: 16,
-            color: colors.primary,
-            marginTop: 19,
-          }}
-        >
-          {progress}%
-        </p>
+    <div className="w-full bg-white rounded-2xl border border-gray-100 p-8 shadow-sm h-full">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h3 className="text-lg font-bold text-gray-800">Setup Progress</h3>
+          <p className="text-sm text-gray-500">Complete your profile to unlock features</p>
+        </div>
+        <div className="text-right">
+          <span className="text-3xl font-black text-green-600">{progress}%</span>
+        </div>
       </div>
 
-      <div
-        style={{
-          height: 5,
-          borderRadius: 10,
-          backgroundColor: `${colors.neutral}33`,
-          overflow: "hidden",
-          marginBottom: 20,
-        }}
-      >
+      {/* Modern Progress Bar */}
+      <div className="h-2.5 w-full bg-gray-100 rounded-full overflow-hidden mb-8 shadow-inner">
         <div
-          style={{
-            height: "100%",
-            width: `${animatedProgress}%`,
-            backgroundColor: colors.primary,
-            borderRadius: 10,
-            transition: "width 0.6s ease",
-          }}
+          className="h-full bg-gradient-to-r from-green-400 to-emerald-600 transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(34,197,94,0.2)]"
+          style={{ width: `${animatedProgress}%` }}
         />
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          marginLeft: -8,
-          marginRight: -8,
-        }}
-      >
+      {/* Checklist Grid */}
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {allSections.map((section) => {
           const isCompleted = completedSections.includes(section);
-
           return (
-            <div
-              key={section}
-              style={{
-                width: "33.333%",
-                paddingLeft: 8,
-                paddingRight: 8,
-                marginBottom: 12,
-              }}
+            <div 
+              key={section} 
+              className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${
+                isCompleted 
+                ? "bg-green-50/50 border-green-100 text-green-700" 
+                : "bg-white border-gray-100 text-gray-400 opacity-75"
+              }`}
             >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 8,
-                }}
-              >
-                {isCompleted ? (
-                  <CheckCircle size={18} color={colors.primary} />
-                ) : (
-                  <XCircle size={18} color="#d9534f" />
-                )}
-
-                <p
-                  style={{
-                    fontSize: 14,
-                    color: isCompleted ? colors.dark : "#d9534f",
-                    fontWeight: isCompleted ? 600 : 500,
-                  }}
-                >
-                  {section.charAt(0).toUpperCase() + section.slice(1)}
-                </p>
-              </div>
+              {isCompleted ? (
+                <CheckCircle2 size={18} className="text-green-600" />
+              ) : (
+                <Circle size={18} className="text-gray-200" />
+              )}
+              <span className="text-xs font-bold uppercase tracking-wide">{section}</span>
             </div>
           );
         })}
       </div>
-     </>
+    </div>
   );
 }

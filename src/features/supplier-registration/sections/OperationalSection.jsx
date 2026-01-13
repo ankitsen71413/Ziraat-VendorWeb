@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 
-import FormInput from "@/components/shared/form/inputs/FormInput";
 import ChipInput from "@/components/shared/form/inputs/ChipInput";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
+import FormInput from "@/components/shared/custom-inputs/FormInput";
 
 export default function OperationalSection({ control, errors }) {
   const { setValue } = useFormContext();

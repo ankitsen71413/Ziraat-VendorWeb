@@ -140,7 +140,7 @@ export default [
       <Route path="/cart" element={<CartPage />} />
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
 
-            <Route path="/bussiness-screen" element={<BusinessScreen />} />
+            {/* <Route path="/bussiness-screen" element={<BusinessScreen />} /> */}
 
                         <Route path="/finance-screen" element={<FinancialScreen />} />
 
