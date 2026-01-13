@@ -4,20 +4,67 @@ import ProductTable from "../components/ProductTable";
 import ProductsFormModal from "../components/ProductsFormModal";
 import ProductForm from "../components/ProductForm";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { useUpdateProductMutation ,useDeleteProductMutation} from "@/hooks/useProductsQuery";
+
+
 
 export default function Products() {
   const [items, setItems] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [editingIndex, setEditingIndex] = useState(null);
 
- 
+  const updateProductMutation = useUpdateProductMutation();
+  const deleteProductMutation = useDeleteProductMutation();
+
   const productIds = items
     .filter((_, i) => i !== editingIndex)
     .map((p) => p.productId);
 
+ 
+  const handleSubmit = (data) => {
+  
+    if (editingIndex !== null) {
+      const productId = items[editingIndex].productId;
+
+      updateProductMutation.mutate(
+        { id: productId, payload: data },
+        {
+          onSuccess: (updatedProduct) => {
+            setItems((prev) => {
+              const copy = [...prev];
+              copy[editingIndex] = updatedProduct;
+              return copy;
+            });
+
+            setShowModal(false);
+            setEditingIndex(null);
+          },
+        }
+      );
+      return;
+    }
+
+    // ➕ ADD
+    setItems((prev) => [...prev, data]);
+    setShowModal(false);
+  };
+
+  /* ---------------- DELETE ---------------- */
+  const handleDelete = (index) => {
+    const productId = items[index].productId;
+
+    deleteProductMutation.mutate(productId, {
+      onSuccess: () => {
+        setItems((prev) =>
+          prev.filter((_, i) => i !== index)
+        );
+      },
+    });
+  };
+
   return (
     <ContentWrapper>
-      <div className="min-h-screen lg:mt-32">
+      <div className="min-h-screen sm:mt-28 lg:mt-32 ">
         <div className="max-w-7xl mx-auto">
           {items.length === 0 ? (
             <EmptyState onAdd={() => setShowModal(true)} />
@@ -28,9 +75,7 @@ export default function Products() {
                 setEditingIndex(i);
                 setShowModal(true);
               }}
-              onDelete={(i) =>
-                setItems(items.filter((_, x) => x !== i))
-              }
+              onDelete={handleDelete}
               onAdd={() => {
                 setEditingIndex(null);
                 setShowModal(true);
@@ -48,19 +93,7 @@ export default function Products() {
                   : null
               }
               existingProductIds={productIds}
-              onSubmit={(data) => {
-                setItems((prev) => {
-                  if (editingIndex !== null) {
-                    const updated = [...prev];
-                    updated[editingIndex] = data;
-                    return updated;
-                  }
-                  return [...prev, data];
-                });
-
-                setShowModal(false);   
-                setEditingIndex(null); 
-              }}
+              onSubmit={handleSubmit}
             />
           </ProductsFormModal>
         )}
