@@ -12,7 +12,9 @@ export default [
     <Route element={<PublicLayout />} key="auth-layout">
       <Route index element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/sign-up" element={<SignUpPage />} />
+      {/* <Route path="/sign-up" element={<SignUpPage />} /> */}
+            <Route path="/bussiness-screen" element={<BusinessScreen />} />
+
     </Route>
   </Route>,
 ];
