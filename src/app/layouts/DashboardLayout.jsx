@@ -10,9 +10,7 @@ export default function DashboardLayout() {
         <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
       </div>
 
-      <main
-        className={`flex-1 space-y-6 overflow-y-auto`}
-      >
+      <main className={`flex-1 space-y-6 overflow-y-auto`}>
         <Outlet />
       </main>
     </div>

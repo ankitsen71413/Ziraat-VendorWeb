@@ -2,9 +2,9 @@ import CarousalSection from "@/components/shared/CarousalSection";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 // import products from "@/data/products.json";
 import { useProductsQuery } from "@/hooks/useProductsQuery";
-import PlaceCardSkeletonUi from "./places/components/PlaceCardSkeletonUi";
+import PlaceCardSkeletonUi from "../places/components/PlaceCardSkeletonUi";
 
-const IndexPage = () => {
+const UserHome = () => {
   const requestBody = {
     pagination: {
       start: 0,
@@ -60,4 +60,4 @@ const IndexPage = () => {
   );
 };
 
-export default IndexPage;
+export default UserHome;
