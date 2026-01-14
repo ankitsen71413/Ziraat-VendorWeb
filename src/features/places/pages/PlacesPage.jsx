@@ -1,7 +1,7 @@
 // PlacesPage.jsx
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { dummyData } from "@/data/dummyData.ts";
+// import { dummyData } from "@/data/dummyData.ts";
 import AccountNav from "@/components/ui/AccountNav";
 import InfoCard from "@/components/shared/InfoCard";
 import Spinner from "@/components/ui/Spinner";
@@ -23,7 +23,7 @@ const PlacesPage = () => {
 
   return (
     <div>
-      <AccountNav />
+      {/* <AccountNav />
       <div className="text-center ">
         <Link
           className="inline-flex gap-1 rounded-full bg-primary px-6 py-2 text-[var(--color-white)]"
@@ -49,7 +49,7 @@ const PlacesPage = () => {
       <div className="mx-4 mt-4">
         {places.length > 0 &&
           places.map((place) => <InfoCard place={place} key={place._id} />)}
-      </div>
+      </div> */}
     </div>
   );
 };

@@ -30,21 +30,19 @@ import { Support } from "@mui/icons-material";
 import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
 import LicenseScreen from "@/features/supplier-registration/screens/LicenseScreen";
 import ProductsScreen from "@/features/supplier-registration/screens/ProductsScreen";
-
+import Layout from "@/app/layouts";
 
 const SupplierRegistration = lazy(
   () => import("@/features/supplier-registration/SupplierRegistration")
 );
-const IndexPage = lazy(() => import("@/features/IndexPage"));
+const IndexPage = lazy(() => import("@/features/home/IndexPage"));
 const CompanyDetails = lazy(
   () => import("@/features/privacy-policies/pages/CompanyDetails")
 );
 const CropInformation = lazy(
   () => import("@/features/crop-information/pages/CropInformation")
 );
-const Products = lazy(
-  () => import("@/features/add-products/pages/Products")
-);
+const Products = lazy(() => import("@/features/add-products/pages/Products"));
 const AgricultureHelpCenter = lazy(
   () => import("@/features/help-center/pages/HelpCenter")
 );
@@ -140,19 +138,17 @@ export default [
       <Route path="/cart" element={<CartPage />} />
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
 
-            {/* <Route path="/bussiness-screen" element={<BusinessScreen />} /> */}
+      {/* <Route path="/bussiness-screen" element={<BusinessScreen />} /> */}
 
-                        <Route path="/finance-screen" element={<FinancialScreen />} />
+      <Route path="/finance-screen" element={<FinancialScreen />} />
 
-            <Route path="/license-screen" element={<LicenseScreen />} />
+      <Route path="/license-screen" element={<LicenseScreen />} />
 
-            <Route path="/operations-screen" element={<OperationsScreen />} />
+      <Route path="/operations-screen" element={<OperationsScreen />} />
 
-            <Route path="/product-screen" element={<ProductsScreen />} />
+      <Route path="/product-screen" element={<ProductsScreen />} />
 
-            <Route path="/support-screen" element={<SupportScreen />} />
-
-
+      <Route path="/support-screen" element={<SupportScreen />} />
 
       <Route
         path="/supplier-profile-completion"
@@ -167,7 +163,7 @@ export default [
       <Route path="/order-details/:id" element={<OrderDetailsPage />} />
     </Route>
   </Route>,
-  <Route path="/dashboard" element={<DashboardLayout />}>
+  <Route path="/dashboard" element={<Layout />}>
     {/* <Route path="overview" element={<FarmerOverview />} /> */}
     <Route path="orchard" element={<OrchardPanel />} />
     <Route path="weather" element={<WeatherPanel />} />
