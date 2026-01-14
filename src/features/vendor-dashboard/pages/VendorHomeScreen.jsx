@@ -8,18 +8,13 @@ export default function VendorHomeScreen() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[var(--color-white)] lg:mt-32">
-     
+    <div className="min-h-screen flex bg-[var(--color-white)]">
       <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
-     
       <div className="flex-1 flex flex-col">
-       
         <TopHeader onMenuClick={() => setSidebarOpen(true)} />
 
-        
         <main className="p-4 sm:p-6 space-y-6">
-        
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             {/* Title */}
             <div>
@@ -57,23 +52,20 @@ export default function VendorHomeScreen() {
             </div>
           </div>
 
-       
           <DataTable />
         </main>
       </div>
 
-     
-     <button
-  className="sm:hidden fixed bottom-20 right-6 z-50
+      <button
+        className="sm:hidden fixed bottom-20 right-6 z-50
   w-14 h-14 rounded-full
   bg-[var(--color-primary)] text-[var(--color-white)]
   flex items-center justify-center
   shadow-lg hover:scale-105 active:scale-95 transition"
-  aria-label="Add Customer"
->
-  <UserPlus size={22} />
-</button>
-
+        aria-label="Add Customer"
+      >
+        <UserPlus size={22} />
+      </button>
     </div>
   );
 }

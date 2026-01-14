@@ -6,6 +6,7 @@ import {
   HelpCircle,
   X,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Sidebar({ open, setOpen }) {
   return (
@@ -23,7 +24,7 @@ export default function Sidebar({ open, setOpen }) {
         className={`fixed lg:static top-0 left-0 z-50 h-full w-56
         bg-[var(--color-white)] border-r border-[var(--color-gray)]
         transform transition-transform duration-300
-        ${open ? "translate-x-0" : "-translate-x-full" }
+        ${open ? "translate-x-0" : "-translate-x-full"}
         lg:translate-x-0`}
       >
         {/* Header */}
@@ -59,13 +60,14 @@ export default function Sidebar({ open, setOpen }) {
           </div>
 
           {/* Products */}
-          <div
+          <Link
+            to={"/vendor-products"}
             className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer
             text-[var(--color-black)] hover:bg-[var(--color-primary)]/10 transition"
           >
             <Package size={18} className="text-[var(--color-primary)]" />
             <span className="text-sm font-medium">Products</span>
-          </div>
+          </Link>
 
           {/* Settings */}
           <div
