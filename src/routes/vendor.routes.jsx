@@ -7,14 +7,17 @@ import LoginPage from "@/features/auth/pages/LoginPage";
 import SupplierRegistration from "@/features/supplier-registration/SupplierRegistration";
 import PublicRoute from "@/components/shared/PublicRoute";
 import PublicLayout from "@/app/layouts/PublicLayout";
+import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
+import Products from "@/features/add-products/pages/Products";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="vendor-protected">
     <Route path="/" element={<PublicLayout />}>
-      <Route path="/home" element={<VendorHome />} />
+      <Route path="/" element={<VendorHomeScreen />} />
       <Route path="*" element={<NotFoundPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SupplierRegistration />} />
+      <Route path="/vendor-products" element={<Products />} />
     </Route>
   </Route>,
 ];
