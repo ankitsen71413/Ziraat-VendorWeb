@@ -4,6 +4,7 @@ import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useFormContext } from "react-hook-form";
 
 export default function FormInput({
+  // register,
   name,
   label,
   type = "text",
@@ -13,6 +14,9 @@ export default function FormInput({
   ...props
 }) {
   const [showPassword, setShowPassword] = useState(false);
+    // const { register } = useFormContext();
+    // console.log(useFormContext(),"context");
+
 
   // Try to get RHF context
   const methods = useFormContext();

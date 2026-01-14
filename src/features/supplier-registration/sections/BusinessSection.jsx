@@ -21,7 +21,6 @@ export default function BusinessSection({ control, errors, data, register }) {
   }, [data, setSelectedState, setSelectedDistrict]);
 
   return (
-    <ContentWrapper topSpacing>
       <div
         className="
           bg-[var(--color-white)]
@@ -150,6 +149,5 @@ export default function BusinessSection({ control, errors, data, register }) {
           </div>
         </section>
       </div>
-    </ContentWrapper>
   );
 }
