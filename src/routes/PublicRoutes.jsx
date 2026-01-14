@@ -12,7 +12,6 @@ export default [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />} key="auth-layout">
       <Route index element={<Navigate to="/login" replace />} />
-     
     </Route>
   </Route>,
 ];

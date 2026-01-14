@@ -13,7 +13,7 @@ const VendorRoutes = [
     <Route path="/" element={<PublicLayout />}>
       <Route path="/home" element={<VendorHome />} />
       <Route path="*" element={<NotFoundPage />} />
-       <Route path="/login" element={<LoginPage />} />
+      <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SupplierRegistration />} />
     </Route>
   </Route>,
