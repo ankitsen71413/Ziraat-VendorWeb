@@ -32,9 +32,9 @@ import LicenseScreen from "@/features/supplier-registration/screens/LicenseScree
 import ProductsScreen from "@/features/supplier-registration/screens/ProductsScreen";
 
 
-const SupplierRegistration = lazy(
-  () => import("@/features/supplier-registration/SupplierRegistration")
-);
+// const SupplierRegistration = lazy(
+//   () => import("@/features/supplier-registration/SupplierRegistration")
+// );
 const IndexPage = lazy(() => import("@/features/IndexPage"));
 const CompanyDetails = lazy(
   () => import("@/features/privacy-policies/pages/CompanyDetails")
@@ -98,7 +98,7 @@ const OrderHistoryPage = lazy(
 export default [
   <Route element={<ProtectedRoute />} key="protected">
     <Route path="/" element={<ProtectedLayout />}>
-      <Route path="/supplier-register" element={<SupplierRegistration />} />
+      {/* <Route path="/supplier-register" element={<SupplierRegistration />} /> */}
       <Route path="/FAQ" element={<Faq />} />
       <Route
         path="/resources/farming-techniques"

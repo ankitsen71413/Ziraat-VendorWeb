@@ -21,7 +21,6 @@ export default function BusinessSection({ control, errors, data, register }) {
   }, [data, setSelectedState, setSelectedDistrict]);
 
   return (
-    <ContentWrapper topSpacing>
     <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-6 sm:p-8 space-y-10">
       {/* ---------------- Business Info ---------------- */}
       <section>
@@ -133,14 +132,14 @@ export default function BusinessSection({ control, errors, data, register }) {
           />
 
           <FormInput
-            control={control}
+          register={register}
             name="village"
             label="Shop Address"
             errors={errors?.village?.message}
           />
 
           <FormInput
-            control={control}
+          register={register}
             name="pincode"
             label="Pincode"
             type="phone"
@@ -149,6 +148,5 @@ export default function BusinessSection({ control, errors, data, register }) {
         </div>
       </section>
     </div>
-    </ContentWrapper>
   );
 }

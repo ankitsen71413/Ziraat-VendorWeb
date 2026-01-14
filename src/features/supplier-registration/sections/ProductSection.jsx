@@ -1,8 +1,8 @@
 // ProductSection.jsx
-import FormInput from "@/components/shared/form/inputs/FormInput";
 import MultiSelectInput from "@/components/shared/custom-inputs/MultiSelectInput";
 import { useFieldArray, useWatch } from "react-hook-form";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import FormInput from "@/components/shared/custom-inputs/FormInput";
 
 export default function ProductSection({ register, errors, control }) {
   // Static fallback options

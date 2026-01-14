@@ -6,6 +6,7 @@ import OptionalLabel from "@/components/ui/OptionalLabel";
 import { useFormContext } from "react-hook-form";
 
 export default function FormInput({
+  register,
   name,
   label,
   type = "text",
@@ -19,8 +20,9 @@ export default function FormInput({
   onClick,
 }) {
   const [showPassword, setShowPassword] = useState(false);
-    const { register } = useFormContext();
-console.log(errors,"errors");
+    // const { register } = useFormContext();
+    // console.log(useFormContext(),"context");
+
 
   const getLabel = () => {
     if (required === true) return <RequiredLabel label={label} />;
