@@ -1,14 +1,22 @@
-import {
-  LayoutDashboard,
-  Users,
-  Package,
-  Settings,
-  HelpCircle,
-  X,
-} from "lucide-react";
-import { Link } from "react-router-dom";
+
+import { useState } from "react";
+import { Users, Package, Settings, HelpCircle, X } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 export default function Sidebar({ open, setOpen }) {
+  const [hovered, setHovered] = useState(null);
+
+  const linkClass = (tab) => ({ isActive }) => {
+    const disableActive = hovered && hovered !== tab;
+
+    return `group flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition
+    ${
+      isActive && !disableActive
+        ? "bg-[var(--color-primary)] text-[var(--color-white)]"
+        : "text-[var(--color-black)] hover:bg-[var(--color-primary)] hover:text-[var(--color-white)]"
+    }`;
+  };
+
   return (
     <>
       {/* Overlay (mobile only) */}
@@ -21,17 +29,15 @@ export default function Sidebar({ open, setOpen }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:static top-0 left-0 z-50 h-full w-56
+        className={`fixed top-0 left-0 z-50 h-screen w-56
         bg-[var(--color-white)] border-r border-[var(--color-gray)]
-        transform transition-transform duration-300
+        transition-transform duration-300
         ${open ? "translate-x-0" : "-translate-x-full"}
         lg:translate-x-0`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-6">
-          <p className="text-lg uppercase font-semibold text-[var(--color-primary)]">
-            Vendor Home
-          </p>
+        <div className="flex items-center justify-between px-5 py-6 border-b border-[var(--color-gray)]">
+          <img className="h-14" src="/assets/images/ziraat.jpeg" alt="Logo" />
 
           <button className="lg:hidden" onClick={() => setOpen(false)}>
             <X size={20} />
@@ -39,53 +45,50 @@ export default function Sidebar({ open, setOpen }) {
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 px-3 py-6 space-y-6">
-          {/* Dashboard (Active) */}
-          <div
-            className="relative flex items-center gap-3 px-4 py-3 rounded-xl
-            bg-[var(--color-primary)] text-[var(--color-white)] shadow-sm cursor-pointer"
+        <nav className="px-3 py-6 space-y-2">
+          <NavLink
+            to="/VendorHomeScreen"
+            className={linkClass("customers")}
+            onMouseEnter={() => setHovered("customers")}
+            onMouseLeave={() => setHovered(null)}
+            onClick={() => setOpen(false)}
           >
-            <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[var(--color-secondary)]" />
-            <LayoutDashboard size={18} />
-            <span className="text-sm font-medium">Dashboard</span>
-          </div>
-
-          {/* Customers */}
-          <div
-            className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer
-            text-[var(--color-black)] hover:bg-[var(--color-primary)]/10 transition"
-          >
-            <Users size={18} className="text-[var(--color-primary)]" />
+            <Users size={18} className="text-current" />
             <span className="text-sm font-medium">Customers</span>
-          </div>
+          </NavLink>
 
-          {/* Products */}
-          <Link
-            to={"/vendor-products"}
-            className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer
-            text-[var(--color-black)] hover:bg-[var(--color-primary)]/10 transition"
+          <NavLink
+            to="/vendor-products"
+            className={linkClass("products")}
+            onMouseEnter={() => setHovered("products")}
+            onMouseLeave={() => setHovered(null)}
+            onClick={() => setOpen(false)}
           >
-            <Package size={18} className="text-[var(--color-primary)]" />
+            <Package size={18} className="text-current" />
             <span className="text-sm font-medium">Products</span>
-          </Link>
+          </NavLink>
 
-          {/* Settings */}
-          <div
-            className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer
-            text-[var(--color-black)] hover:bg-[var(--color-primary)]/10 transition"
+          <NavLink
+            to="/vendorSettings"
+            className={linkClass("settings")}
+            onMouseEnter={() => setHovered("settings")}
+            onMouseLeave={() => setHovered(null)}
+            onClick={() => setOpen(false)}
           >
-            <Settings size={18} className="text-[var(--color-primary)]" />
-            <span className="text-sm font-medium">Settings</span>
-          </div>
+            <Settings size={18} className="text-current" />
+            <span className="text-sm font-medium">Settings & Support</span>
+          </NavLink>
 
-          {/* Help Centre */}
-          <div
-            className="flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer
-            text-[var(--color-black)] hover:bg-[var(--color-primary)]/10 transition"
+          <NavLink
+            to="/help"
+            className={linkClass("help")}
+            onMouseEnter={() => setHovered("help")}
+            onMouseLeave={() => setHovered(null)}
+            onClick={() => setOpen(false)}
           >
-            <HelpCircle size={18} className="text-[var(--color-primary)]" />
+            <HelpCircle size={18} className="text-current" />
             <span className="text-sm font-medium">Help Centre</span>
-          </div>
+          </NavLink>
         </nav>
       </aside>
     </>

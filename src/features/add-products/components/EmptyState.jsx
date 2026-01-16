@@ -2,6 +2,7 @@ import { PackagePlus } from "lucide-react";
 
 export default function EmptyState({ onAdd }) {
   return (
+    
     <div className="relative overflow-hidden   sm:mt-28 text-center lg:mt-48 ">
      
      

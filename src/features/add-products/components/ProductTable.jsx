@@ -23,9 +23,8 @@ export default function ProductTable({
   );
 
   const handleView = (item) => {
-    navigate(`/place/${item.productId}`);
-  };
-
+  navigate(`/vendor-products/${item.productId}`);
+};
   return (
     <div className="space-y-6 lg:mt-10">
       {/* HEADER */}
