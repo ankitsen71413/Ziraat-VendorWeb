@@ -1,17 +1,18 @@
 
 import { useState, useEffect } from "react";
 import TopHeader from "../components/DashboardHeader";
-import Sidebar from "../components/Sidebar";
+
 
 import SecurityTab from "../components/SecurityTab";
 import NotificationsTab from "../components/NotificationsTab";
 import SupportTab from "../components/SupportTab";
+import BackButton from "@/components/shared/BackButton";
 
 export default function VendorSettings() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   const [unsaved, setUnsaved] = useState(false);
 
-  /* Unsaved changes warning */
+
   useEffect(() => {
     const handler = (e) => {
       if (!unsaved) return;
@@ -24,19 +25,16 @@ export default function VendorSettings() {
 
   return (
     <div className="min-h-screen flex bg-[var(--color-white)]">
-      {/* Sidebar */}
-      <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
-
-      {/* Content */}
+    
       <div className="flex-1 flex flex-col">
         {/* Header */}
         <TopHeader onMenuClick={() => setSidebarOpen(true)} />
 
        {/* Main Content */}
-<main className="flex-1 ml-0  overflow-y-auto">
-  <div className="max-w-5xl mx-auto py-2 space-y-12">
-    
-    {/* ===== PAGE HEADER ===== */}
+<main className="flex-1 lg:mt-10 overflow-y-auto">
+     <BackButton />
+  <div className=" p-4 sm:p-6 lg:p-8 space-y-6">
+  
     <div className="flex flex-col gap-2 pb-6 border-b border-[var(--color-gray)] mt-6">
       <h1 className="text-3xl font-bold text-[var(--color-black)] tracking-tight">
         Settings

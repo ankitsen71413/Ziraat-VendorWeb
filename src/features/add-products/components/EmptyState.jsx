@@ -5,10 +5,7 @@ export default function EmptyState({ onAdd }) {
     
     <div className="relative overflow-hidden   sm:mt-28 text-center lg:mt-48 ">
      
-     
-
-     
-      <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center ">
+     <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center ">
         <PackagePlus
           size={50}
           className="text-[var(--color-primary)]"

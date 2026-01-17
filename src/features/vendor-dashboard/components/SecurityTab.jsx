@@ -56,7 +56,7 @@ export default function SecurityTab({ setUnsaved }) {
         <button
           onClick={() => setUnsaved(false)}
           className="px-6 py-3 rounded-xl text-sm font-semibold
-          bg-[var(--color-primary)] text-white
+          bg-[var(--color-primary)] text-[var(--color-white)]
           hover:bg-[var(--color-primary-hover)] transition"
         >
           Save Changes

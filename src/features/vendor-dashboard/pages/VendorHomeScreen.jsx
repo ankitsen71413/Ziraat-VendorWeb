@@ -1,71 +1,141 @@
-import { useState } from "react";
 import TopHeader from "../components/DashboardHeader";
-import DataTable from "../components/DataTable";
-import Sidebar from "../components/Sidebar";
-import { UserPlus } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Package, Users, Settings, HelpCircle, ArrowUpRight } from "lucide-react";
 
 export default function VendorHomeScreen() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const cards = [
+    {
+      title: "All Products",
+      desc: "Browse all available products and add to your store",
+      icon: <Package size={22} />,
+      path: "/AllProductList",
+    },
+    {
+      title: "My Products",
+      desc: "View, edit and manage your added products",
+      icon: <Package size={22} />,
+      path: "/AddedProducts",
+    },
+    {
+      title: "Customers",
+      desc: "View your customer list and manage orders",
+      icon: <Users size={22} />,
+      path: "/VendorCustomerList",
+    },
+    {
+      title: "Settings & Support",
+      desc: "Update profile settings and get help",
+      icon: <Settings size={22} />,
+      path: "/vendorSettings",
+    },
+    {
+      title: "Help Centre",
+      desc: "Get assistance and contact support",
+      icon: <HelpCircle size={22} />,
+      path: "/help",
+    },
+  ];
 
   return (
-    <div className="min-h-screen flex bg-[var(--color-white)] ">
-      <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
+    <div className="min-h-screen flex flex-col bg-[var(--color-black-hover)]/25">
+      {/* Header */}
+      <TopHeader />
 
-      <div className="flex-1 flex flex-col">
-        <TopHeader onMenuClick={() => setSidebarOpen(true)} />
+      {/* Page Content */}
+      <main className="flex-1 px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
+        <div className="max-w-7xl mx-auto space-y-6">
+         
+          <div className="relative overflow-hidden  bg-[var(--color-white)]  ">
+            {/* Decorative Background */}
+           
 
-        <main className="flex-1 ml-0 lg:ml-56 lg:mt-10 overflow-y-auto">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            {/* Title */}
-            <div className="mt-6">
-              <h1 className="text-xl sm:text-2xl font-semibold text-[var(--color-black)]">
-                Customers’ List
-              </h1>
-              <p className="text-xs sm:text-sm text-[var(--color-black)]">
-                Dashboard / Customers List
-              </p>
-            </div>
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h1 className="text-lg sm:text-2xl lg:text-3xl font-bold text-[var(--color-primary)]">
+                  Vendor Dashboard
+                </h1>
+                <p className="text-sm sm:text-base text-[var(--color-black)]/60 mt-2">
+                  Select an option to continue managing your store.
+                </p>
+              </div>
 
-            {/* Desktop Actions */}
-            <div className="hidden sm:flex gap-3">
-              <button
-                className="px-4 py-2 rounded-xl border border-[var(--color-primary)]
-                text-[var(--color-white)] bg-[var(--color-primary)] transition"
-              >
-                + New Customer
-              </button>
-
-              <input
-                placeholder="Search..."
-                className="px-4 py-2 rounded-xl border border-[var(--color-primary)]
-                outline-none w-64"
-              />
-            </div>
-
-            {/* Mobile Search */}
-            <div className="sm:hidden">
-              <input
-                placeholder="Search..."
-                className="px-4 py-2 rounded-xl border border-[var(--color-primary)]
-                outline-none w-full"
-              />
+             
             </div>
           </div>
 
-          <DataTable />
-        </main>
-      </div>
+          {/* ================== CARDS GRID ================== */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {cards.map((card, index) => (
+              <button
+                key={index}
+                onClick={() => navigate(card.path)}
+                className="
+                  group w-full text-left
+                  rounded-3xl border border-[var(--color-gray)]
+                  bg-[var(--color-white)]
+                  p-5 sm:p-6
+                  shadow-sm
+                  hover:shadow-xl
+                  hover:-translate-y-1
+                  transition-all duration-300
+                  active:scale-[0.98]
+                "
+              >
+                {/* Icon Row */}
+                <div className="flex items-start justify-between gap-4">
+                  <div
+                    className="
+                      h-12 w-12 sm:h-14 sm:w-14
+                      rounded-2xl
+                      bg-[var(--color-primary)]/10
+                      flex items-center justify-center
+                      text-[var(--color-primary)]
+                      group-hover:bg-[var(--color-primary)]
+                      group-hover:text-[var(--color-white)]
+                      transition
+                    "
+                  >
+                    {card.icon}
+                  </div>
 
-      <button
-        className="sm:hidden fixed bottom-20 right-6 z-50
-  w-14 h-14 rounded-full
-  bg-[var(--color-primary)] text-[var(--color-white)]
-  flex items-center justify-center
-  shadow-lg hover:scale-105 active:scale-95 transition"
-        aria-label="Add Customer"
-      >
-        <UserPlus size={22} />
-      </button>
+                  <div
+                    className="
+                      w-10 h-10 rounded-full
+                      flex items-center justify-center
+                      border border-[var(--color-gray)]
+                      text-[var(--color-black)]/60
+                      group-hover:bg-[var(--color-primary)]/10
+                      group-hover:text-[var(--color-primary)]
+                      transition
+                    "
+                  >
+                    <ArrowUpRight size={18} />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="mt-4">
+                  <h2 className="text-base sm:text-lg font-bold text-[var(--color-black)]">
+                    {card.title}
+                  </h2>
+                  <p className="text-sm text-[var(--color-black)]/60 mt-1 leading-relaxed">
+                    {card.desc}
+                  </p>
+
+                  
+                </div>
+              </button>
+            ))}
+          </div>
+
+         
+          <p className="text-center text-xs sm:text-sm text-[var(--color-black)]/50 pt-2">
+            © {new Date().getFullYear()} Ziraat Vendor Panel. All rights reserved.
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

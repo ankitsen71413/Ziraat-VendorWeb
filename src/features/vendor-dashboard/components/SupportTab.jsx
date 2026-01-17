@@ -34,7 +34,7 @@ export default function SupportTab() {
 
       <div className="rounded-xl bg-[var(--color-black-hover)] border border-[var(--color-gray)] p-4">
         <p className="text-sm text-[var(--color-black)]">
-          💡 Tip: For faster support, include screenshots and your product ID or
+          Tip: For faster support, include screenshots and your product ID or
           order ID (if available).
         </p>
       </div>
