@@ -1,0 +1,41 @@
+{
+    "heading": "Vendor Help Center FAQs",
+    "faqs": [
+        {
+            "question": "How do I register as a vendor?",
+            "answer": "To register as a vendor, start by signing up with your official business email address. After registration, complete your vendor profile by providing business details such as company name, address, tax information, and bank account details. You will also need to upload required documents for verification. Once submitted, our team will review your application and notify you about approval status via email."
+        },
+        {
+            "question": "How long does vendor approval take?",
+            "answer": "Vendor approval typically takes between 24 to 48 business hours after all required documents are successfully submitted. In some cases, approval may take longer if additional verification is needed or if documents are incomplete. You can track the approval status directly from your vendor dashboard."
+        },
+        {
+            "question": "When will I receive my payouts?",
+            "answer": "Vendor payouts are processed on a weekly basis. Once processed, the payout amount is transferred to your registered bank account. Please note that bank processing times may vary depending on your financial institution. You can view payout history, upcoming payouts, and detailed transaction breakdowns from the Payments section of your dashboard."
+        },
+        {
+            "question": "Can I edit products after publishing?",
+            "answer": "Yes, you can edit your products even after they are published. Changes such as price updates, inventory adjustments, or description edits can be made at any time. However, certain changes—especially those affecting product compliance or categories—may require re-approval before they go live. During this time, your product will remain visible unless otherwise specified."
+        },
+        {
+            "question": "Who do I contact for vendor support?",
+            "answer": "If you need assistance, you can reach our vendor support team directly through the Help Center or by raising a support ticket from your dashboard. Our support team is available 24/7 to help resolve issues related to onboarding, payments, product management, or technical problems. You will receive updates on your ticket via email and dashboard notifications."
+        },
+        {
+            "question": "What documents are required for vendor verification?",
+            "answer": "Vendor verification requires valid business registration documents, government-issued identification, tax identification details, and bank account information. Depending on your business type or region, additional documents may be requested. All documents must be clear, valid, and up to date to ensure smooth verification."
+        },
+        {
+            "question": "How do refunds and cancellations work?",
+            "answer": "Refunds and cancellations are handled according to our platform’s refund policy. If a customer cancels an order or requests a refund, the amount will be deducted from your next payout. You can review refund requests, approval status, and refund history from the Orders section of your dashboard."
+        },
+        {
+            "question": "How can I increase my product visibility?",
+            "answer": "You can improve product visibility by maintaining accurate product information, using high-quality images, setting competitive pricing, and keeping inventory updated. Participating in platform promotions, maintaining good seller ratings, and responding promptly to customer inquiries also helps boost visibility."
+        },
+        {
+            "question": "What happens if my product violates platform guidelines?",
+            "answer": "If a product violates platform guidelines, it may be temporarily hidden or removed. You will receive a notification explaining the reason for the action and steps required to resolve the issue. Once the issue is fixed and reviewed, the product can be reinstated."
+        }
+    ]
+}

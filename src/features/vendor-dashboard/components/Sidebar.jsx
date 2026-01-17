@@ -10,24 +10,20 @@ export default function Sidebar({ open, setOpen }) {
     const disableActive = hovered && hovered !== tab;
 
     return `group flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition
-    ${
-      isActive && !disableActive
+    ${isActive && !disableActive
         ? "bg-[var(--color-primary)] text-[var(--color-white)]"
         : "text-[var(--color-black)] hover:bg-[var(--color-primary)] hover:text-[var(--color-white)]"
-    }`;
+      }`;
   };
 
   return (
     <>
-      {/* Overlay (mobile only) */}
       {open && (
         <div
           onClick={() => setOpen(false)}
           className="fixed inset-0 bg-black/40 z-40 lg:hidden"
         />
       )}
-
-      {/* Sidebar */}
       <aside
         className={`fixed top-0 left-0 z-50 h-screen w-56
         bg-[var(--color-white)] border-r border-[var(--color-gray)]
@@ -80,7 +76,7 @@ export default function Sidebar({ open, setOpen }) {
           </NavLink>
 
           <NavLink
-            to="/help"
+            to="/VendorHelpCenter"
             className={linkClass("help")}
             onMouseEnter={() => setHovered("help")}
             onMouseLeave={() => setHovered(null)}

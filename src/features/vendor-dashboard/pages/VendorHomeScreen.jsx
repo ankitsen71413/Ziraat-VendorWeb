@@ -16,7 +16,7 @@ export default function VendorHomeScreen() {
 
         <main className="flex-1 ml-0 lg:ml-56 lg:mt-10 overflow-y-auto">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            {/* Title */}
+
             <div className="mt-6">
               <h1 className="text-xl sm:text-2xl font-semibold text-[var(--color-black)]">
                 Customers’ List
@@ -26,7 +26,7 @@ export default function VendorHomeScreen() {
               </p>
             </div>
 
-            {/* Desktop Actions */}
+
             <div className="hidden sm:flex gap-3">
               <button
                 className="px-4 py-2 rounded-xl border border-[var(--color-primary)]
@@ -42,7 +42,7 @@ export default function VendorHomeScreen() {
               />
             </div>
 
-            {/* Mobile Search */}
+
             <div className="sm:hidden">
               <input
                 placeholder="Search..."

@@ -10,6 +10,7 @@ import PublicLayout from "@/app/layouts/PublicLayout";
 import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
 import Products from "@/features/add-products/pages/Products";
 import VendorSettings from "@/features/vendor-dashboard/pages/VendorSettings";
+import VendorHelpCenter from "@/features/vendor-dashboard/pages/VendorHelpCenter";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="vendor-protected">
@@ -19,8 +20,11 @@ const VendorRoutes = [
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SupplierRegistration />} />
       <Route path="/vendor-products" element={<Products />} />
-       <Route path="/vendorSettings" element={<VendorSettings />} />
-         <Route path="/vendorHomeScreen" element={<VendorHomeScreen />} />
+      <Route path="/vendorSettings" element={<VendorSettings />} />
+      <Route path="/vendorHomeScreen" element={<VendorHomeScreen />} />
+      <Route path="/vendorHelpCenter" element={<VendorHelpCenter />} />
+
+
     </Route>
   </Route>,
 ];
