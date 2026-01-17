@@ -1,14 +1,13 @@
-
 import React from "react";
 import { Bell, Mail, Menu } from "lucide-react";
 
 export default function TopHeader({ onMenuClick }) {
   return (
     <header
-      className="h-14 sm:h-16 bg-[var(--color-gray)]
-      border-b border-[var(--color-gray)]
+      className="h-14 sm:h-16 
+      border-b border-[var(--color-primary)]
       flex items-center justify-between px-3 sm:px-6
-      sticky top-0 z-30"
+      sticky top-0 z-30 bg-[var(--color-white)]"
     >
       {/* Left: Hamburger (mobile only) */}
       <button

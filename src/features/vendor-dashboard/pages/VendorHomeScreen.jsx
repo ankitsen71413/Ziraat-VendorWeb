@@ -8,16 +8,16 @@ export default function VendorHomeScreen() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex bg-[var(--color-white)]">
+    <div className="min-h-screen flex bg-[var(--color-white)] ">
       <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
       <div className="flex-1 flex flex-col">
         <TopHeader onMenuClick={() => setSidebarOpen(true)} />
 
-        <main className="p-4 sm:p-6 space-y-6">
+        <main className="flex-1 ml-0 lg:ml-56 lg:mt-10 overflow-y-auto">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            {/* Title */}
-            <div>
+
+            <div className="mt-6">
               <h1 className="text-xl sm:text-2xl font-semibold text-[var(--color-black)]">
                 Customers’ List
               </h1>
@@ -26,7 +26,7 @@ export default function VendorHomeScreen() {
               </p>
             </div>
 
-            {/* Desktop Actions */}
+
             <div className="hidden sm:flex gap-3">
               <button
                 className="px-4 py-2 rounded-xl border border-[var(--color-primary)]
@@ -42,7 +42,7 @@ export default function VendorHomeScreen() {
               />
             </div>
 
-            {/* Mobile Search */}
+
             <div className="sm:hidden">
               <input
                 placeholder="Search..."

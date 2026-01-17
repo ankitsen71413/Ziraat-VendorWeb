@@ -17,7 +17,7 @@ export default function FAQItem({ question, answer }) {
             </button>
 
             {open && (
-                <div className="px-4 pb-4 text-gray-600 text-sm">
+                <div className="px-4 pb-4 text-[var(--color-black)] text-sm">
                     {answer}
                 </div>
             )}
