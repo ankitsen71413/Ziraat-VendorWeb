@@ -1,0 +1,58 @@
+{
+  "deliveryMetrics": [
+    {
+      "id": "pending",
+      "label": "Pending Orders",
+      "value": 18,
+      "icon": "Clock"
+    },
+    {
+      "id": "out_for_delivery",
+      "label": "Out for Delivery",
+      "value": 12,
+      "icon": "Truck"
+    },
+    {
+      "id": "delivered",
+      "label": "Delivered Orders",
+      "value": 96,
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "failed",
+      "label": "Failed / Returned",
+      "value": 4,
+      "icon": "XCircle"
+    },
+    {
+      "id": "proof_photo",
+      "label": "Delivery Proof (Photo)",
+      "value": "Enabled",
+      "icon": "Camera"
+    },
+    {
+      "id": "signature",
+      "label": "Customer Signature",
+      "value": "Enabled",
+      "icon": "PenTool"
+    }
+  ],
+
+  "deliveryRoute": {
+    "title": "Delivery Route View",
+    "description": "Map showing delivery locations with reorderable sequence",
+    "locations": [
+      { "orderId": "ORD-101", "lat": 28.6139, "lng": 77.209 },
+      { "orderId": "ORD-102", "lat": 28.5355, "lng": 77.391 },
+      { "orderId": "ORD-103", "lat": 28.4595, "lng": 77.0266 }
+    ]
+  },
+
+  "deliveryTrend": [
+    { "day": "Mon", "delivered": 20 },
+    { "day": "Tue", "delivered": 18 },
+    { "day": "Wed", "delivered": 22 },
+    { "day": "Thu", "delivered": 25 },
+    { "day": "Fri", "delivered": 30 }
+  ]
+}

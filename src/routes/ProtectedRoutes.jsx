@@ -5,22 +5,27 @@ import UserOrderPage from "@/features/orders/userOrders/pages/UserOrdersPage";
 import OrderDetailsPage from "@/features/orders/orderDetails/pages/OrderDetailsPage";
 import DashboardLayout from "@/app/layouts/DashboardLayout";
 import ProtectedLayout from "@/app/layouts/ProtectedLayout";
-import SoilPanel from "@/features/dashboard/farmer-dashboard/pages/SoilWaterNutrientPanel";
-import PestPanel from "@/features/dashboard/farmer-dashboard/pages/PestPanel";
-import FinancialPanel from "@/features/dashboard/farmer-dashboard/pages/FinancialPanel";
-import KnowledgePanel from "@/features/dashboard/farmer-dashboard/pages/KnowledgePanel";
-import AlertPanel from "@/features/dashboard/farmer-dashboard/pages/AlertPanel";
-import WeatherPanel from "@/features/dashboard/farmer-dashboard/pages/WeatherPanel";
-import FarmerOverview from "@/features/dashboard/farmer-dashboard/pages/FarmerOverview";
-import ResourcesPanel from "@/features/dashboard/farmer-dashboard/pages/ResourcesPanel";
+
+
 import OrchardRegistration from "@/features/orchard-registration/OrchardRegistration";
-import SoilWaterNutrientPanel from "@/features/dashboard/farmer-dashboard/pages/SoilWaterNutrientPanel";
-import OrchardPanel from "@/features/dashboard/farmer-dashboard/pages/OrchardPanel";
+
+
 import SupplierProfileCompletion from "@/features/suppliers/pages/SupplierProfileCompletion";
 import FarmerProfileCompletion from "@/features/farmers/pages/FarmerProfileCompletion";
 import Faq from "@/features/FAQ/Faq";
 import FarmingTechniques from "@/features/farming-techniques/FarmingTechniques";
 import CropProtectionPage from "@/features/Protection-info/pages/ProtectionInfo";
+import VenderOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
+import ProductMangement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
+import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
+import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
+import FeeManagement from "@/features/dashboard/farmer-dashboard/pages/FeeManagement";
+import LogisticManagement from "@/features/dashboard/farmer-dashboard/pages/LogisticManagement";
+import Notifications from "@/features/dashboard/farmer-dashboard/pages/Notifications";
+import ReportAnalystic from "@/features/dashboard/farmer-dashboard/pages/ReportAnalystic";
+import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersPromotion";
+import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
+import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
 
 const SupplierRegistration = lazy(
   () => import("@/features/supplier-registration/SupplierRegistration")
@@ -139,14 +144,18 @@ export default [
     </Route>
   </Route>,
   <Route path="/dashboard" element={<DashboardLayout />}>
-    {/* <Route path="overview" element={<FarmerOverview />} /> */}
-    <Route path="orchard" element={<OrchardPanel />} />
-    <Route path="weather" element={<WeatherPanel />} />
-    <Route path="soil" element={<SoilWaterNutrientPanel />} />
-    <Route path="pest" element={<PestPanel />} />
-    <Route path="resources" element={<ResourcesPanel />} />
-    <Route path="financial" element={<FinancialPanel />} />
-    <Route path="knowledge" element={<KnowledgePanel />} />
-    <Route path="alerts" element={<AlertPanel />} />
+    
+    <Route path="orchard" element={<VenderOnboarding />} />
+    <Route path="weather" element={<ProductMangement/>} />
+    <Route path="soil" element={<SalesManagement/>} />
+    <Route path="pest" element={<CreditManagement/>} />
+    <Route path="resources" element={<FeeManagement/>} />
+    <Route path="financial" element={<LogisticManagement />} />
+    <Route path="knowledge" element={<Notifications />} />
+    <Route path="alerts" element={<ReportAnalystic />} />
+    <Route path="offers" element={<OffersPromotion />} />
+    <Route path="vendor-financialdashboard" element={<FinancialDashboard />} />
+ 
+    <Route path="user-management" element={<UserManagementPanel />} />  
   </Route>,
 ];

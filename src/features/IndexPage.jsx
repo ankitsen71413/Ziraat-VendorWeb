@@ -1,7 +1,7 @@
 import CarousalSection from "@/components/shared/CarousalSection";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-// import products from "@/data/products.json";
-import { useProductsQuery } from "@/hooks/useProductsQuery";
+import products from "@/data/products.json";
+// import { useProductsQuery } from "@/hooks/useProductsQuery";
 import PlaceCardSkeletonUi from "./places/components/PlaceCardSkeletonUi";
 
 const IndexPage = () => {
@@ -24,13 +24,13 @@ const IndexPage = () => {
       reverse: false,
     },
   };
-  const { data, isLoading } = useProductsQuery();
+  // const { data, isLoading } = useProductsQuery();
 
-  const products1 = data?.slice(0, 8) || [];
-  const products2 = data?.slice(8, 15) || [];
-  const products3 = data?.slice(15, 22) || [];
-  const products4 = data?.slice(22, 29) || [];
-
+  const products1 = products?.slice(0, 8) || [];
+  const products2 = products?.slice(8, 15) || [];
+  const products3 = products?.slice(15, 22) || [];
+  const products4 = products?.slice(22, 29) || [];
+const isLoading=false;
   return (
     <ContentWrapper>
       <div className="responsive-padding flex flex-col gap-8 ">
