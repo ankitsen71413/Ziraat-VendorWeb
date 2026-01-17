@@ -10,4 +10,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+   server: {
+    host: true,      // 👈 expose to network
+    port: 5173,
+    https: false,
+  },
 });

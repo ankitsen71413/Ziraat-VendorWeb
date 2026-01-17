@@ -1,0 +1,59 @@
+{
+  "feeRates": {
+    "cash": {
+      "label": "Cash Sale Fee Rate",
+      "rate": "2%"
+    },
+    "credit": {
+      "label": "Credit Sale Fee Rate",
+      "rate": "3.5%"
+    }
+  },
+  "summary": {
+    "totalFeeAccumulated": "₹18,450",
+    "weeklyFeeSettled": "₹6,200"
+  },
+  "orders": [
+    {
+      "orderId": "#ORD-1021",
+      "paymentType": "Cash",
+      "orderAmount": 12000,
+      "feeRate": "2%",
+      "feeCharged": 240
+    },
+    {
+      "orderId": "#ORD-1022",
+      "paymentType": "Credit",
+      "orderAmount": 18000,
+      "feeRate": "3.5%",
+      "feeCharged": 630
+    },
+    {
+      "orderId": "#ORD-1023",
+      "paymentType": "Cash",
+      "orderAmount": 9500,
+      "feeRate": "2%",
+      "feeCharged": 190
+    }
+  ],
+  "weeklyStatements": [
+    {
+      "week": "01 Jan – 07 Jan",
+      "totalOrders": 42,
+      "totalFee": "₹6,200",
+      "settled": true
+    },
+    {
+      "week": "08 Jan – 14 Jan",
+      "totalOrders": 38,
+      "totalFee": "₹5,400",
+      "settled": true
+    },
+    {
+      "week": "15 Jan – 21 Jan",
+      "totalOrders": 47,
+      "totalFee": "₹6,850",
+      "settled": false
+    }
+  ]
+}

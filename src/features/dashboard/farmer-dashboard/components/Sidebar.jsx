@@ -1,178 +1,195 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import {
-  BarChart,
-  WbSunny,
-  BugReport,
-  MenuBook,
-  Notifications,
-  Landscape,
-  Build,
-  Spa,
-  Money,
+  Storefront,
+  Inventory2,
+  PointOfSale,
+  CreditScore,
+  Percent,
+  LocalShipping,
+  NotificationsActive,
+  Analytics,
+  LocalOffer,
+  ManageAccounts,
 } from "@mui/icons-material";
-import MenuIcon from "@mui/icons-material/Menu";
-import logo from "/assets/images/ziraat.jpeg";
-import { X } from "lucide-react";
+import logo from "/assets/images/ziraatleaf.png";
 
 export default function Sidebar({ collapsed, setCollapsed }) {
   const navigate = useNavigate();
   const sidebarRef = useRef(null);
 
+  const SIDEBAR_COLLAPSED = 72;
+  const SIDEBAR_EXPANDED = 280;
+  const CONTENT_GAP = 16;
+
+  const [isDesktop, setIsDesktop] = useState(
+    window.matchMedia("(min-width: 1024px)").matches
+  );
+  const [isMobile, setIsMobile] = useState(
+    window.matchMedia("(max-width: 767px)").matches
+  );
+  const [tooltip, setTooltip] = useState(null);
+
+  /* 🔁 Screen resize */
+  useEffect(() => {
+    const desktopMq = window.matchMedia("(min-width: 1024px)");
+    const mobileMq = window.matchMedia("(max-width: 767px)");
+
+    const handler = () => {
+      setIsDesktop(desktopMq.matches);
+      setIsMobile(mobileMq.matches);
+    };
+
+    handler();
+    desktopMq.addEventListener("change", handler);
+    mobileMq.addEventListener("change", handler);
+
+    return () => {
+      desktopMq.removeEventListener("change", handler);
+      mobileMq.removeEventListener("change", handler);
+    };
+  }, []);
+
+  const isSidebarLayout = !isMobile; // desktop + tablet
+
   const navItems = [
-    // { label: "Overview", icon: <BarChart />, to: "/dashboard/overview" },
-    {
-      label: "Orchard Profile & Productivity",
-      icon: <Landscape />,
-      to: "/dashboard/orchard",
-    },
-    { label: "Weather & Climate", icon: <WbSunny />, to: "/dashboard/weather" },
-    {
-      label: "Soil & Nutrient Management",
-      icon: <Spa />,
-      to: "/dashboard/soil",
-    },
-    {
-      label: "Pest & Disease Management",
-      icon: <BugReport />,
-      to: "/dashboard/pest",
-    },
-    {
-      label: "Input & Resource Usage",
-      icon: <Build />,
-      to: "/dashboard/resources",
-    },
-    {
-      label: "Financial & Yield Performance",
-      icon: <Money />,
-      to: "/dashboard/financial",
-    },
-    {
-      label: "Knowledge & Advisory",
-      icon: <MenuBook />,
-      to: "/dashboard/knowledge",
-    },
-    {
-      label: "Alerts & Notifications",
-      icon: <Notifications />,
-      to: "/dashboard/alerts",
-    },
+    { label: "Vendor Onboarding", icon: <Storefront />, to: "/dashboard/orchard" },
+    { label: "Product Management", icon: <Inventory2 />, to: "/dashboard/weather" },
+    { label: "Sales Management", icon: <PointOfSale />, to: "/dashboard/soil" },
+    { label: "Credit Management", icon: <CreditScore />, to: "/dashboard/pest" },
+    { label: "Platform Fees", icon: <Percent />, to: "/dashboard/resources" },
+    { label: "Logistics", icon: <LocalShipping />, to: "/dashboard/financial" },
+    { label: "Notifications", icon: <NotificationsActive />, to: "/dashboard/knowledge" },
+    { label: "Analytics", icon: <Analytics />, to: "/dashboard/alerts" },
+    { label: "Offers", icon: <LocalOffer />, to: "/dashboard/offers" },
+    { label: "Users & Roles", icon: <ManageAccounts />, to: "/dashboard/user-management" },
   ];
 
+  /* 🧱 Layout padding */
   useEffect(() => {
-    if (collapsed) return;
+    const root = document.getElementById("root");
+    if (!root) return;
 
-    const handleMouseDown = (e) => {
-      if (sidebarRef.current && !sidebarRef.current.contains(e.target)) {
-        setCollapsed(true);
-      }
-    };
-    document.addEventListener("mousedown", handleMouseDown);
-    return () => {
-      document.removeEventListener("mousedown", handleMouseDown);
-    };
-  }, [collapsed, setCollapsed]);
+    root.style.transition = "padding-left 0.3s ease";
 
-  useEffect(() => {
-    if (!collapsed) {
-      document.body.style.overflow = "hidden";
+    if (isSidebarLayout) {
+      const width = collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED;
+      root.style.paddingLeft = `${width + CONTENT_GAP}px`;
+      root.style.paddingBottom = "0px";
     } else {
-      document.body.style.overflow = "auto";
+      root.style.paddingLeft = "0px";
+      root.style.paddingBottom = "px";
     }
 
     return () => {
-      document.body.style.overflow = "auto";
+      root.style.paddingLeft = "0px";
+      root.style.paddingBottom = "0px";
     };
-  }, [collapsed]);
+  }, [collapsed, isSidebarLayout]);
 
-  return (
+  /* 🏷 Tooltip */
+  const showTooltip = (e, label) => {
+    if (!collapsed || !isSidebarLayout) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    setTooltip({
+      label,
+      top: rect.top + rect.height / 2,
+      left: rect.right + 12,
+    });
+  };
+
+  const hideTooltip = () => setTooltip(null);
+
+  return createPortal(
     <>
-      {/* Portal for Sidebar Panel and Overlay */}
-      {createPortal(
-        <>
-          {/* Menu Button (show only when sidebar is closed) */}
-          {collapsed && (
-            <button
-              onClick={() => setCollapsed(false)}
-              className="fixed top-4 left-4 z-[9999] flex items-center justify-center p-2 rounded-full shadow-md transition-all duration-200 hover:scale-105"
-              style={{
-                backgroundColor: "var(--color-white)",
-                color: "var(--color-black)",
-              }}
-            >
-              <MenuIcon />
-            </button>
-          )}
-
-          {/* Overlay */}
-          {!collapsed && (
-            <div
-              id="sidebar-overlay"
-              className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[9998] transition-opacity duration-300"
+      <aside
+        ref={sidebarRef}
+        className={`fixed bg-white z-[10001] transition-all duration-300 ease-out
+          ${
+            isSidebarLayout
+              ? "top-0 left-0 h-full"
+              : "bottom-0 left-0 w-full px-2"
+          }
+        `}
+        style={
+          isSidebarLayout
+            ? { width: collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED }
+            : { height: "60px" }
+        }
+      >
+        {/* 🟢 Logo → Desktop + Tablet */}
+        {isSidebarLayout && (
+          <div className="flex items-center justify-center py-5 px-3">
+            <img
+              src={logo}
+              alt="Logo"
+              className="h-8 cursor-pointer"
+              onClick={() => navigate("/home")}
             />
-          )}
-          {/* Sidebar Drawer */}
-          <aside
-            ref={sidebarRef}
-            id="sidebar-panel"
-            className={`fixed top-0 left-0 h-full w-72 z-[9999] transform transition-transform duration-300 ease-in-out ${
-              collapsed ? "-translate-x-full" : "translate-x-0"
-            }`}
+          </div>
+        )}
+
+        {/* 📜 Navigation */}
+        <nav
+          className={`no-scrollbar ${
+            isSidebarLayout
+              ? "flex flex-col gap-1 mt-2 px-2 overflow-y-auto"
+              : "flex items-center gap-3 px-2 py-1 overflow-x-auto"
+          }`}
+          style={
+            isSidebarLayout
+              ? { maxHeight: "calc(100vh - 72px)" }
+              : { height: "100%" }
+          }
+        >
+          {navItems.map((item, index) => (
+            <NavLink
+              key={index}
+              to={item.to}
+              onMouseEnter={(e) => showTooltip(e, item.label)}
+              onMouseLeave={hideTooltip}
+              className={({ isActive }) =>
+                isSidebarLayout
+                  ? `flex items-center ${
+                      collapsed ? "justify-center" : "justify-start"
+                    } px-3 py-2 rounded-full transition-colors
+                    ${isActive ? "bg-black/10" : "hover:bg-black/5"}`
+                  : `flex flex-col items-center justify-center min-w-[52px]
+                    px-2 py-1 rounded-xl transition-colors
+                    ${isActive ? "bg-black/10" : "hover:bg-black/5"}`
+              }
+            >
+              <span className="text-xl">{item.icon}</span>
+
+              {isSidebarLayout && !collapsed && (
+                <span className="ml-4 text-sm font-medium whitespace-nowrap">
+                  {item.label}
+                </span>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+
+      {/* 🏷 Tooltip */}
+      {tooltip &&
+        createPortal(
+          <div
+            className="fixed px-3 py-1 text-sm bg-black text-white
+                       rounded-md shadow-lg whitespace-nowrap
+                       pointer-events-none z-[10002]"
             style={{
-              backgroundColor: "var(--color-white)",
-              color: "var(--color-black)",
+              top: tooltip.top,
+              left: tooltip.left,
+              transform: "translateY(-50%)",
             }}
           >
-            {/* Header */}
-            <div
-              className="flex items-center justify-between border-b py-4 cursor-pointer"
-              style={{ borderColor: "var(--color-gray)" }}
-            >
-              <div>
-                <img
-                  src={logo}
-                  alt="Logo"
-                  className="w-24 h-12 object-contain rounded"
-                  onClick={() => {
-                    navigate("/home");
-                    setCollapsed(true);
-                  }}
-                />
-              </div>
-              <div className="pr-5 cursor-pointer " onClick={() => setCollapsed(true)}>
-                <X size={20} strokeWidth={2.5} stroke="var(--color-black)"/>
-              </div>
-            </div>
-            {/* Nav Items */}
-            <nav className="flex-1 flex flex-col gap-1 mt-4">
-              {navItems.map((item, index) => (
-                <NavLink
-                  key={index}
-                  to={item.to}
-                  onClick={() => setCollapsed(true)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 p-3 mx-3 rounded-lg transition-colors duration-200 ${
-                      isActive
-                        ? "bg-[var(--color-black-hover)] text-[var(--color-black)]"
-                        : "text-[var(--color-black)] hover:bg-[var(--color-black-hover)]"
-                    }`
-                  }
-                >
-                  <div
-                    className="text-lg flex-shrink-0"
-                    style={{ color: "var(--color-secondary)" }}
-                  >
-                    {item.icon}
-                  </div>
-                  <span className="text-sm">{item.label}</span>
-                </NavLink>
-              ))}
-            </nav>
-          </aside>
-        </>,
-        document.getElementById("sidebar-root")
-      )}
-    </>
+            {tooltip.label}
+          </div>,
+          document.body
+        )}
+    </>,
+    document.getElementById("sidebar-root")
   );
 }

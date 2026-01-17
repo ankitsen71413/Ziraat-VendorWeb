@@ -146,7 +146,7 @@ const PlacePage = () => {
   const [place, setPlace] = useState(null);
   const [loading, setLoading] = useState(false);
   const [sharePopUp, setSharePopUp] = useState(false);
-  const { data: products, isLoading: productsLoading } = useProductsQuery();
+  // const { data: products, isLoading: productsLoading } = useProductsQuery();
 
   useEffect(() => {
     if (!id || !products) return; // ✅ Prevents .find() on undefined

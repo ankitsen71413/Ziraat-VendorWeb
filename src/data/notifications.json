@@ -1,0 +1,51 @@
+{
+  "title": "Notifications & Alerts",
+  "description": "System-generated alerts to keep operations, payments, and inventory on track.",
+
+  "alerts": [
+    {
+      "id": "order",
+      "title": "Order Notifications",
+      "description": "Updates on new orders, dispatch, and delivery status.",
+      "status": "active"
+    },
+    {
+      "id": "payment",
+      "title": "Payment Received Notifications",
+      "description": "Instant alerts when customer payments are received.",
+      "status": "active"
+    },
+    {
+      "id": "credit",
+      "title": "Credit Overdue Alerts",
+      "description": "Notifications for overdue customer credit payments.",
+      "status": "critical"
+    },
+    {
+      "id": "stock",
+      "title": "Low Stock Alerts",
+      "description": "Alerts when inventory levels fall below threshold.",
+      "status": "warning"
+    },
+    {
+      "id": "settlement",
+      "title": "Weekly Settlement Readiness",
+      "description": "Indicates readiness for weekly financial settlement.",
+      "status": "ready"
+    },
+    {
+      "id": "announcement",
+      "title": "Platform Announcements",
+      "description": "Important platform updates and announcements.",
+      "status": "info"
+    }
+  ],
+
+  "recentNotifications": [
+    "Order #ORD-312 marked as Delivered",
+    "Payment received for Order #ORD-298",
+    "Credit overdue alert for Customer #C-104",
+    "Low stock warning: Pesticides",
+    "Weekly settlement is ready for review"
+  ]
+}
