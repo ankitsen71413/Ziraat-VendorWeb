@@ -79,28 +79,28 @@ export default function VendorSettings() {
           onClick={() => setUnsaved(false)}
           className="px-6 py-3 rounded-xl bg-[var(--color-primary)] text-[var(--color-white)] font-medium
           hover:bg-[var(--color-primary-hover)] transition"
-        >
-          Save Changes
-        </button>
-      </div>
-    )}
-      {/* ===== SUPPORT SECTION ===== */}
-<section className="space-y-4">
-  <div className="flex items-center gap-3">
-    <span className="h-6 w-1 rounded-full bg-[var(--color-primary)]" />
-    <h2 className="text-xl font-semibold text-[var(--color-primary)]">
-      Support
-    </h2>
-  </div>
+                >
+                  Save Changes
+                </button>
+              </div>
+            )}
+            {/* ===== SUPPORT SECTION ===== */}
+            <section className="space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="h-6 w-1 rounded-full bg-[var(--color-primary)]" />
+                <h2 className="text-xl font-semibold text-[var(--color-primary)]">
+                  Support
+                </h2>
+              </div>
 
-  <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] p-6">
-    <SupportTab />
-  </div>
-</section>
-  </div>
+              <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] p-6">
+                <SupportTab />
+              </div>
+            </section>
+          </div>
 
 
-</main>
+        </main>
 
       </div>
     </div>

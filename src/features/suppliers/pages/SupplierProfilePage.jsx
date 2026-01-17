@@ -1,13 +1,7 @@
-import React from "react";
-import {
-  MapPin,
-  Settings,
-  BadgeCheck,
-  Boxes,
-  FileText,
-  HelpCircle,
-  BadgeCheckIcon,
-} from "lucide-react";
+import React, { useMemo } from "react";
+import { MapPin, Settings, BadgeCheck, Boxes, FileText, HelpCircle, BadgeCheckIcon } from "lucide-react";
+import { Link } from "react-router-dom";
+
 import ProfileSidebar from "@/components/shared/profileComponents/ProfileSidebar";
 import AddressDetails from "@/components/shared/profileComponents/AddressCard";
 import ProfessionDetails from "@/components/shared/profileComponents/ProfessionalDetailsCard";
@@ -61,9 +55,15 @@ const SupplierProfilePage = () => {
               </div>
             </div>
           </div>
+          <div className="mt-4">
+            <SupplierProgressBar percent={percent} />
+          </div>
         </div>
 
+        {/* Main Layout */}
         <div className="grid md:grid-cols-[280px_1fr]">
+
+          {/* Sidebar */}
           <div className="flex flex-col mt-0 lg:mt-8 md:mt-2">
             <ImageBanner
               imageSrc={supplierInfo?.image}
@@ -74,9 +74,23 @@ const SupplierProfilePage = () => {
             <ProfileSidebar userData={supplierInfo} icon={BadgeCheckIcon} />
           </div>
 
+          {/* Right Content */}
           <div className="p-2 lg:p-8 space-y-10">
             <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8">
+
+              {/* Left Column */}
               <div className="space-y-8">
+<<<<<<< HEAD
+                <AddressDetails title="Address Details" icon={MapPin} addressData={supplierAddress} />
+                <AddressDetails title="Licence Details" icon={BadgeCheck} addressData={farmerLicenceDetails} />
+                <EducationDetailsCard icon={Boxes} title="Product Portfolio" educationData={productPortfolio} />
+              </div>
+
+              {/* Right Column */}
+              <div className="space-y-8">
+                <ProfessionDetails icon={FileText} title="Operational Details" professionData={operationalDetails} />
+                <ProfessionDetails icon={HelpCircle} title="Support & Services" professionData={supportAndServices} />
+=======
                 <AddressDetails
                   title="Address Details"
                   addressData={supplierAddress}
@@ -104,10 +118,14 @@ const SupplierProfilePage = () => {
                   title="Support & Services"
                   professionData={supportAndServices}
                 />
+>>>>>>> 1c03fcc19c812d3b7dd12442f562f930159f24c8
               </div>
+
             </div>
           </div>
+
         </div>
+
       </div>
     </div>
   );

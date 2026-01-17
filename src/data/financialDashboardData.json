@@ -1,0 +1,24 @@
+{
+  "vendorFinancials": {
+    "totalSales": "₹0.00",
+    "payableToVendor": "₹0.00",
+    "platformFees": "₹0.00",
+    "discountsProvided": "₹0.00",
+    "outstandingCreditReceivables": "₹0.00",
+    "settlementHistoryNote": "View past settlements and payout details."
+  },
+  "weeklySettlements": {
+    "description": "Auto-generated weekly settlement statement including payouts and deductions.",
+    "cashSalePayout": "₹0.00",
+    "creditSalePayout": "₹0.00",
+    "platformFeeDeductions": "₹0.00",
+    "settlementDiscountAdjustments": "₹0.00"
+  },
+  "bankAndSettlementLogs": {
+    "features": [
+      "Add or update bank account details",
+      "Check settlement dates",
+      "View settlement status and logs"
+    ]
+  }
+}

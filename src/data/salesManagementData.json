@@ -1,0 +1,73 @@
+{
+  "kpis": [
+    {
+      "label": "Cash Sales (This Month)",
+      "value": "₹1.5L",
+      "icon": "Wallet"
+    },
+    {
+      "label": "Cash Discount Applied",
+      "value": "₹8,500",
+      "icon": "IndianRupee"
+    },
+    {
+      "label": "Credit Sales (This Month)",
+      "value": "₹2.1L",
+      "icon": "CreditCard"
+    },
+    {
+      "label": "Outstanding Credit",
+      "value": "₹5.1L",
+      "icon": "AlertTriangle"
+    },
+    {
+      "label": "Invoices Generated",
+      "value": 124,
+      "icon": "FileText"
+    }
+  ],
+
+  "cashSalesTrend": [
+    { "month": "Jan", "value": 120000 },
+    { "month": "Feb", "value": 135000 },
+    { "month": "Mar", "value": 128000 },
+    { "month": "Apr", "value": 150000 }
+  ],
+
+  "creditSalesTrend": [
+    { "month": "Jan", "value": 180000 },
+    { "month": "Feb", "value": 165000 },
+    { "month": "Mar", "value": 190000 },
+    { "month": "Apr", "value": 210000 }
+  ],
+
+  "creditClientStatus": [
+    { "name": "Within Limit", "value": 18 },
+    { "name": "Near Limit", "value": 6 },
+    { "name": "Over Limit", "value": 3 }
+  ],
+
+  "creditClients": [
+    {
+      "client": "Green Growers",
+      "limit": 200000,
+      "outstanding": 145000,
+      "overdue": 20000,
+      "reminders": 2
+    },
+    {
+      "client": "AgroMart",
+      "limit": 150000,
+      "outstanding": 90000,
+      "overdue": 0,
+      "reminders": 0
+    },
+    {
+      "client": "FarmFresh Ltd",
+      "limit": 300000,
+      "outstanding": 275000,
+      "overdue": 45000,
+      "reminders": 3
+    }
+  ]
+}

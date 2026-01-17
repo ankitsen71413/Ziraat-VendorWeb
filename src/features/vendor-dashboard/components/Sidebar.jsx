@@ -13,7 +13,7 @@ export default function Sidebar({ open, setOpen }) {
       isActive && !disableActive
         ? "bg-[var(--color-primary)] text-[var(--color-white)] shadow-md"
         : "text-[var(--color-black)] hover:bg-[var(--color-primary)] hover:text-[var(--color-white)]"
-    }`;
+      }`;
   };
 
   const activeBar = (tab) => ({ isActive }) => {
@@ -36,8 +36,6 @@ export default function Sidebar({ open, setOpen }) {
           className="fixed inset-0 bg-black/40 z-40 lg:hidden"
         />
       )}
-
-      {/* Sidebar */}
       <aside
         className={`fixed top-0 left-0 z-50 h-screen w-60
         bg-[var(--color-white)] border-r border-[var(--color-gray)]
@@ -123,7 +121,7 @@ export default function Sidebar({ open, setOpen }) {
 
           {/* Help */}
           <NavLink
-            to="/help"
+            to="/VendorHelpCenter"
             className={linkClass("help")}
             onMouseEnter={() => setHovered("help")}
             onMouseLeave={() => setHovered(null)}

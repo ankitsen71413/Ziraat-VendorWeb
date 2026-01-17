@@ -31,7 +31,7 @@ const UserHome = () => {
   const products2 = data?.slice(8, 15) || [];
   const products3 = data?.slice(15, 22) || [];
   const products4 = data?.slice(22, 29) || [];
-
+// const isLoading=false;
   return (
     <ContentWrapper>
       <div className="responsive-padding flex flex-col gap-8 ">
