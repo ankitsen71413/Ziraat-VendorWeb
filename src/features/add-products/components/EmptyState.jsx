@@ -1,0 +1,43 @@
+import { PackagePlus } from "lucide-react";
+
+export default function EmptyState({ onAdd }) {
+  return (
+    
+    <div className="relative overflow-hidden   sm:mt-28 text-center lg:mt-48 ">
+     
+     
+
+     
+      <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center ">
+        <PackagePlus
+          size={50}
+          className="text-[var(--color-primary)]"
+        />
+      </div>
+
+     
+      <h3 className="text-2xl font-semibold text-[var(--color-black)]">
+        No products added yet
+      </h3>
+
+      
+      <p className="mt-3 max-w-md mx-auto text-sm sm:text-base text-[var(--color-black)] ">
+        Your product list is empty. Start building your catalog by
+        adding your first product — pricing, perks, and all.
+      </p>
+
+      
+      <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button
+          onClick={onAdd}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-7 py-3 font-semibold text-[var(--color-white)] shadow-md transition hover:scale-[1.02] hover:shadow-lg active:scale-100"
+        >
+          <PackagePlus size={18} />
+          Add Product
+        </button>
+
+       
+      </div>
+    </div>
+  );
+}

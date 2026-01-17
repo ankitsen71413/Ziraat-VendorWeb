@@ -3,9 +3,9 @@ import ContentWrapper from "./ContentWrapper";
 
 export default function AuthPageWrapper({ children }) {
   return (
-    <ContentWrapper>
-      <div className="min-h-screen flex flex-col lg:px-60 md:px-40">
-        <NavLink to="/" className="flex items-center gap-2 pt-6">
+    <ContentWrapper compactScreen>
+      <div className=" flex flex-col ">
+        <NavLink to="/" className="flex items-center gap-2 ">
           <img
             src="assets/images/ziraat.jpeg"
             alt="ziraat"

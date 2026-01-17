@@ -39,25 +39,41 @@ const LoginPage = () => {
   } = useForm({ resolver: zodResolver(schema) });
 
   const onSubmit = (data) => {
-    const payload =
-      tab === 0
-        ? { phone: data.phone, password: data.password }
-        : { email: data.email, password: data.password };
-    loginMutate(payload, {
-      onSuccess: (res) => {
-        console.log(res, "res from login");
-        setItemsInLocalStorage("token", res.token);
-        setItemsInLocalStorage("userID", res.user);
-        setUserId(res.user);
-        toast.success("Login successful!");
-        setRedirect(true);
-      },
-      onError: (err) => {
-        toast.error(
-          err?.response?.data?.error || "Network error. Please try again later."
-        );
-      },
-    });
+    // const isEmailLogin = tab === 1;
+    // const { email, phone, password } = data;
+    // const isValid =
+    //   (isEmailLogin &&
+    //     email === userCredentials.email &&
+    //     password === userCredentials.password) ||
+    //   (!isEmailLogin &&
+    //     phone === userCredentials.phone &&
+    //     password === userCredentials.password);
+
+    // if (!isValid) {
+    //   toast.error("Invalid Credentials.");
+    //   return;
+    // }
+    setItemsInLocalStorage("token", "demo-token-12345");
+
+    setRedirect(true);
+    // const payload =
+    //   tab === 0
+    //     ? { phone: data.phone, password: data.password }
+    //     : { email: data.email, password: data.password };
+
+    // loginMutate(payload, {
+    //   onSuccess: (res) => {
+    //     console.log(res, "res from login");
+    //     setItemsInLocalStorage("userLoginToken", res.token);
+    //     toast.success("Login successful!");
+    //     setRedirect(true);
+    //   },
+    //   onError: (err) => {
+    //     toast.error(
+    //       err?.response?.data?.error || "Network error. Please try again later."
+    //     );
+    //   },
+    // });
   };
 
   const handleGoogleLogin = async (credential) => {

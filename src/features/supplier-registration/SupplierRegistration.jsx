@@ -5,19 +5,19 @@ import { Box } from "@mui/material";
 import SectionTitle from "@/components/shared/SectionTitle";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-import BusinessInformationSection from "./sections/BusinessInformationSection";
 import OtpVerificationSection from "../farmer-registration/sections/OtpVerificationSection";
 import FormNavigation from "../orchard-registration/components/FormNavigation";
 import { BUSINESS_INFORMATION_FIELDS } from "@/constants/supplierFormSteps";
 import { OTP_FIELDS } from "@/constants/profileFields";
-import { businessInformationSchema } from "./schemas/businessInformationSchemas";
-import { otpSchema } from "../farmer-registration/schemas/otpSchema";
 import { useSupplier } from "@/providers/SupplierProvider";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import FormStepper from "@/components/shared/FormStepper";
 import StepHeader from "../auth/components/StepHeader";
 import { SUPPLIER_STEPS } from "@/constants/stepperData";
 import { setItemsInLocalStorage } from "@/utils/localStorage";
+import BusinessSection from "./sections/BusinessSection";
+import { businessInformationSchema } from "./schemas/business.schema";
+import { otpSchema } from "../farmer-registration/schemas/otpSchema";
 
 const stepSchemas = [businessInformationSchema, otpSchema];
 
@@ -59,7 +59,7 @@ export default function SupplierRegistration() {
 
     setBusinessComplete();
     setOtpComplete();
-    setItemsInLocalStorage("SRT", "fakeSupplierToken");
+    setItemsInLocalStorage("token", "fakeSupplierToken");
 
     toast.success("Business and OTP completed!");
     navigate("/supplier-profile");
@@ -67,7 +67,7 @@ export default function SupplierRegistration() {
 
   return (
     <ContentWrapper compactScreen>
-      <div className="mt-10 lg:mt-36 md:mt-20 flex items-center justify-center">
+      <div className="mt-10 lg:mt-36 md:mt-20">
         <div className="flex flex-col lg:flex-row w-full overflow-hidden ">
           <div className="w-full flex flex-col justify-center ">
             <div className="flex justify-center space-x-4 mb-6 sm:mb-8">
@@ -94,7 +94,7 @@ export default function SupplierRegistration() {
                     descriptions={descriptions}
                   />
                   {step === 0 && (
-                    <BusinessInformationSection
+                    <BusinessSection
                       register={register}
                       errors={errors}
                       control={methods.control}
