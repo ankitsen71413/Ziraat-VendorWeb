@@ -15,9 +15,8 @@ import FarmerProfileCompletion from "@/features/farmers/pages/FarmerProfileCompl
 import Faq from "@/features/FAQ/Faq";
 import FarmingTechniques from "@/features/farming-techniques/FarmingTechniques";
 import CropProtectionPage from "@/features/Protection-info/pages/ProtectionInfo";
-<<<<<<< HEAD
 import VenderOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
-import ProductMangement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
+import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
 import FeeManagement from "@/features/dashboard/farmer-dashboard/pages/FeeManagement";
@@ -27,18 +26,7 @@ import ReportAnalystic from "@/features/dashboard/farmer-dashboard/pages/ReportA
 import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersPromotion";
 import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
 import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
-=======
-import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
-import BusinessScreen from "@/features/supplier-registration/screens/BusinessScreen";
-import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
-import OperationsScreen from "@/features/supplier-registration/screens/OperationsScreen";
-import ProductCard from "@/features/orders/orderDetails/components/ProductCard";
-import { Support } from "@mui/icons-material";
-import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
-import LicenseScreen from "@/features/supplier-registration/screens/LicenseScreen";
-import ProductsScreen from "@/features/supplier-registration/screens/ProductsScreen";
-import Layout from "@/app/layouts";
->>>>>>> 1c03fcc19c812d3b7dd12442f562f930159f24c8
+import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 
 // const SupplierRegistration = lazy(
 //   () => import("@/features/supplier-registration/SupplierRegistration")
@@ -174,7 +162,7 @@ export default [
   <Route path="/dashboard" element={<DashboardLayout />}>
     
     <Route path="orchard" element={<VenderOnboarding />} />
-    <Route path="weather" element={<ProductMangement/>} />
+    <Route path="weather" element={<ProductManagement/>} />
     <Route path="soil" element={<SalesManagement/>} />
     <Route path="pest" element={<CreditManagement/>} />
     <Route path="resources" element={<FeeManagement/>} />

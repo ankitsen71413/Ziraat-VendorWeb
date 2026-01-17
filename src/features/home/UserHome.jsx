@@ -24,9 +24,6 @@ const UserHome = () => {
       reverse: false,
     },
   };
-<<<<<<< HEAD:src/features/IndexPage.jsx
-  // const { data, isLoading } = useProductsQuery();
-=======
   const { data, isLoading } = useProductsQuery();
   console.log(data, "prodyuctdata");
 
@@ -34,13 +31,7 @@ const UserHome = () => {
   const products2 = data?.slice(8, 15) || [];
   const products3 = data?.slice(15, 22) || [];
   const products4 = data?.slice(22, 29) || [];
->>>>>>> 1c03fcc19c812d3b7dd12442f562f930159f24c8:src/features/home/UserHome.jsx
-
-  const products1 = products?.slice(0, 8) || [];
-  const products2 = products?.slice(8, 15) || [];
-  const products3 = products?.slice(15, 22) || [];
-  const products4 = products?.slice(22, 29) || [];
-const isLoading=false;
+// const isLoading=false;
   return (
     <ContentWrapper>
       <div className="responsive-padding flex flex-col gap-8 ">

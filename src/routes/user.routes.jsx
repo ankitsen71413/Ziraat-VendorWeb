@@ -66,30 +66,39 @@ const OrderDetailsPage = lazy(
 );
 
 /* ===== Dashboard ===== */
-const OrchardPanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/OrchardPanel")
+const VenderOnboarding = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/VenderOnboarding")
 );
-const WeatherPanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/WeatherPanel")
+const ProductManagement = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/ProductManagement")
 );
-const SoilWaterNutrientPanel = lazy(
+const SalesManagement = lazy(
   () =>
-    import("@/features/dashboard/farmer-dashboard/pages/SoilWaterNutrientPanel")
+    import("@/features/dashboard/farmer-dashboard/pages/SalesManagement")
 );
-const PestPanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/PestPanel")
+const CreditManagement = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/CreditManagement")
 );
-const ResourcesPanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/ResourcesPanel")
+const FeeManagement = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/FeeManagement")
 );
-const FinancialPanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/FinancialPanel")
+const LogisticManagement = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/LogisticManagement")
 );
-const KnowledgePanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/KnowledgePanel")
+const Notifications = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/Notifications")
 );
-const AlertPanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/AlertPanel")
+const ReportAnalystic = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/ReportAnalystic")
+);
+const UserManagementPanel = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/UserManagementPanel")
+);
+const OffersPromotion = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/OffersPromotion")
+);
+const FinancialDashboard = lazy(
+  () => import("@/features/dashboard/farmer-dashboard/pages/FinancialDashboard")
 );
 
 /* ===== USER ROUTES ===== */
@@ -151,14 +160,17 @@ const UserRoutes = [
 
   /* ===== USER DASHBOARD ===== */
   <Route path="/dashboard" element={<Layout />} key="user-dashboard">
-    <Route path="orchard" element={<OrchardPanel />} />
-    <Route path="weather" element={<WeatherPanel />} />
-    <Route path="soil" element={<SoilWaterNutrientPanel />} />
-    <Route path="pest" element={<PestPanel />} />
-    <Route path="resources" element={<ResourcesPanel />} />
-    <Route path="financial" element={<FinancialPanel />} />
-    <Route path="knowledge" element={<KnowledgePanel />} />
-    <Route path="alerts" element={<AlertPanel />} />
+    <Route path="orchard" element={<VenderOnboarding />} />
+    <Route path="weather" element={<ProductManagement />} />
+    <Route path="soil" element={<SalesManagement />} />
+    <Route path="pest" element={<CreditManagement />} />
+    <Route path="resources" element={<FeeManagement />} />
+    <Route path="financial" element={<LogisticManagement />} />
+    <Route path="knowledge" element={<Notifications />} />
+    <Route path="alerts" element={<ReportAnalystic/>} />
+    <Route path="offers" element={<OffersPromotion />} />
+        <Route path="vendor-financialdashboard" element={<FinancialDashboard />} />
+     <Route path="user-management" element={<UserManagementPanel />} />
   </Route>,
 ];
 
