@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -26,12 +24,12 @@ export default function ProductTable({
   navigate(`/vendor-products/${item.productId}`);
 };
   return (
-    <div className="space-y-6 lg:mt-10">
+    <div className="space-y-6 ">
       {/* HEADER */}
       <div className="flex justify-between items-center">
-        <h2 className="text-lg font-semibold text-[var(--color-black)]">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--color-black)]">
           Added Products
-        </h2>
+        </h1>
 
         {/* Desktop Add Button */}
         <button
@@ -42,6 +40,8 @@ export default function ProductTable({
         </button>
       </div>
 
+      
+
       {/* INFO */}
       <div className="text-sm text-[var(--color-overlay)]">
         Showing {(page - 1) * rowsPerPage + 1}–
@@ -49,9 +49,7 @@ export default function ProductTable({
         {items.length}
       </div>
 
-      {/* ===================== */}
-      {/* DESKTOP TABLE */}
-      {/* ===================== */}
+      
       <div className="hidden md:block rounded-3xl shadow-xl overflow-hidden bg-[var(--color-white)]">
         <table className="w-full text-sm table-fixed">
           <thead className="bg-[var(--color-gray)]">
@@ -203,9 +201,7 @@ export default function ProductTable({
         </div>
       )}
 
-      {/* ===================== */}
-      {/* MOBILE CARDS */}
-      {/* ===================== */}
+    
       <div className="md:hidden space-y-4">
         {displayItems.map((item, i) => {
           const imageSrc = item.image || "/placeholder.png";
