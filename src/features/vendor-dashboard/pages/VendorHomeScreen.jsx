@@ -1,6 +1,12 @@
 import TopHeader from "../components/DashboardHeader";
 import { useNavigate } from "react-router-dom";
-import { Package, Users, Settings, HelpCircle, ArrowUpRight } from "lucide-react";
+import {
+  Package,
+  Users,
+  Settings,
+  HelpCircle,
+  ArrowUpRight,
+} from "lucide-react";
 
 export default function VendorHomeScreen() {
   const navigate = useNavigate();
@@ -44,12 +50,10 @@ export default function VendorHomeScreen() {
       <TopHeader />
 
       {/* Page Content */}
-      <main className="flex-1 px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
-        <div className="max-w-7xl mx-auto space-y-6">
-         
+      <main className="flex-1 lg:px-10 py-6 sm:py-8">
+        <div className="space-y-6">
           <div className="relative overflow-hidden  bg-[var(--color-white)]  ">
             {/* Decorative Background */}
-           
 
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
@@ -60,8 +64,6 @@ export default function VendorHomeScreen() {
                   Select an option to continue managing your store.
                 </p>
               </div>
-
-             
             </div>
           </div>
 
@@ -123,16 +125,14 @@ export default function VendorHomeScreen() {
                   <p className="text-sm text-[var(--color-black)]/60 mt-1 leading-relaxed">
                     {card.desc}
                   </p>
-
-                  
                 </div>
               </button>
             ))}
           </div>
 
-         
           <p className="text-center text-xs sm:text-sm text-[var(--color-black)]/50 pt-2">
-            © {new Date().getFullYear()} Ziraat Vendor Panel. All rights reserved.
+            © {new Date().getFullYear()} Ziraat Vendor Panel. All rights
+            reserved.
           </p>
         </div>
       </main>

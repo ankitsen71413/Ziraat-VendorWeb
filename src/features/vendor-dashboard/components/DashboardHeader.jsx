@@ -1,7 +1,9 @@
 import React from "react";
 import { Bell, Mail, Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export default function TopHeader() {
+  const navigate = useNavigate();
   return (
     <header
       className="w-full sticky top-0 z-30
@@ -10,13 +12,15 @@ export default function TopHeader() {
     >
       <div
         className="h-16 sm:h-20
-        px-3 sm:px-6 lg:px-10
         flex items-center justify-between gap-3 sm:gap-4"
       >
         {/* ================= LEFT: LOGO + BRAND ================= */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Logo */}
-          <div className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center shrink-0">
+          <div
+            className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center shrink-0"
+            onClick={() => navigate("/")}
+          >
             <img
               src="/assets/images/ziraat.png"
               alt="Ziraat Logo"
@@ -37,7 +41,7 @@ export default function TopHeader() {
 
         {/* ================= CENTER: SEARCH ================= */}
         {/* Hidden on very small screens, visible on md+ */}
-        <div className="hidden md:flex flex-1 justify-center px-2">
+        {/* <div className="hidden md:flex flex-1 justify-center px-2">
           <div
             className="w-full max-w-xl
             flex items-center gap-2
@@ -53,7 +57,7 @@ export default function TopHeader() {
               className="w-full outline-none bg-transparent text-sm"
             />
           </div>
-        </div>
+        </div> */}
 
         {/* ================= RIGHT: ICONS + PROFILE ================= */}
         <div className="flex items-center gap-1 sm:gap-2 lg:gap-3 shrink-0">
@@ -102,7 +106,7 @@ export default function TopHeader() {
       </div>
 
       {/* ================= MOBILE SEARCH (shows under header) ================= */}
-      <div className="md:hidden px-3 sm:px-6 pb-3">
+      {/* <div className="md:hidden px-3 sm:px-6 pb-3">
         <div
           className="w-full flex items-center gap-2
           px-4 py-2 rounded-2xl border border-[var(--color-gray)]
@@ -115,7 +119,7 @@ export default function TopHeader() {
             className="w-full outline-none bg-transparent text-sm"
           />
         </div>
-      </div>
+      </div> */}
     </header>
   );
 }

@@ -18,19 +18,18 @@ import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="vendor-protected">
     <Route path="/" element={<PublicLayout />}>
-      <Route path="/" element={<VendorHome/>} />
+      {/* <Route path="/" element={<VendorHome />} /> */}
       <Route path="*" element={<NotFoundPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SupplierRegistration />} />
       <Route path="/vendor-products" element={<Products />} />
-       <Route path="/vendorSettings" element={<VendorSettings />} />
-          <Route path="/VendorHomeScreen" element={<VendorHomeScreen />} />
-         <Route path="/vendorCustomerList" element={<VendorCustomerList/>} />
-           <Route path="/AllProductList" element={<AllProductList />} />
-              <Route path="/AddedProducts" element={<AddedProducts />} />
+      <Route path="/vendorSettings" element={<VendorSettings />} />
+      <Route path="/" element={<VendorHomeScreen />} />
+      <Route path="/vendorCustomerList" element={<VendorCustomerList />} />
+      <Route path="/AllProductList" element={<AllProductList />} />
+      <Route path="/AddedProducts" element={<AddedProducts />} />
     </Route>
   </Route>,
 ];
 
 export default VendorRoutes;
-

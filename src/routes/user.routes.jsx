@@ -73,8 +73,7 @@ const ProductManagement = lazy(
   () => import("@/features/dashboard/farmer-dashboard/pages/ProductManagement")
 );
 const SalesManagement = lazy(
-  () =>
-    import("@/features/dashboard/farmer-dashboard/pages/SalesManagement")
+  () => import("@/features/dashboard/farmer-dashboard/pages/SalesManagement")
 );
 const CreditManagement = lazy(
   () => import("@/features/dashboard/farmer-dashboard/pages/CreditManagement")
@@ -92,7 +91,8 @@ const ReportAnalystic = lazy(
   () => import("@/features/dashboard/farmer-dashboard/pages/ReportAnalystic")
 );
 const UserManagementPanel = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/UserManagementPanel")
+  () =>
+    import("@/features/dashboard/farmer-dashboard/pages/UserManagementPanel")
 );
 const OffersPromotion = lazy(
   () => import("@/features/dashboard/farmer-dashboard/pages/OffersPromotion")
@@ -167,10 +167,10 @@ const UserRoutes = [
     <Route path="resources" element={<FeeManagement />} />
     <Route path="financial" element={<LogisticManagement />} />
     <Route path="knowledge" element={<Notifications />} />
-    <Route path="alerts" element={<ReportAnalystic/>} />
+    <Route path="alerts" element={<ReportAnalystic />} />
     <Route path="offers" element={<OffersPromotion />} />
-        <Route path="vendor-financialdashboard" element={<FinancialDashboard />} />
-     <Route path="user-management" element={<UserManagementPanel />} />
+    <Route path="vendor-financialdashboard" element={<FinancialDashboard />} />
+    <Route path="user-management" element={<UserManagementPanel />} />
   </Route>,
 ];
 

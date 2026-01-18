@@ -8,10 +8,7 @@ import ProductForm from "@/features/add-products/components/ProductForm";
 import BackButton from "@/components/shared/BackButton";
 
 export default function AddedProducts() {
-
-
   const [items, setItems] = useState([]);
-
 
   const [openModal, setOpenModal] = useState(false);
   const [editIndex, setEditIndex] = useState(null);
@@ -19,17 +16,14 @@ export default function AddedProducts() {
 
   const navigate = useNavigate();
 
- 
   useEffect(() => {
     const saved = JSON.parse(localStorage.getItem("addedProducts")) || [];
     setItems(saved);
   }, []);
 
-  
   const updateLocalStorage = (updatedItems) => {
     localStorage.setItem("addedProducts", JSON.stringify(updatedItems));
   };
-
 
   const handleDelete = (index) => {
     const confirmDelete = window.confirm("Are you sure you want to delete?");
@@ -42,7 +36,6 @@ export default function AddedProducts() {
     updateLocalStorage(updated);
   };
 
- 
   const handleEdit = (index) => {
     const product = items[index];
 
@@ -51,13 +44,12 @@ export default function AddedProducts() {
     setOpenModal(true);
   };
 
-  
   const handleUpdateProduct = (updatedData) => {
     const updated = [...items];
 
     updated[editIndex] = {
       ...updated[editIndex],
-      ...updatedData, 
+      ...updatedData,
     };
 
     setItems(updated);
@@ -70,23 +62,19 @@ export default function AddedProducts() {
     setEditProduct(null);
   };
 
- 
   const handleAdd = () => {
-    navigate("/all-products"); 
+    navigate("/all-products");
   };
 
   return (
     <div className="min-h-screen flex bg-[var(--color-white)]">
-     
-
       {/* Content */}
       <div className="flex-1 flex flex-col">
-       
         <TopHeader onMenuClick={() => setSidebarOpen(true)} />
 
         {/* Main Content */}
         <main className="flex-1 lg:mt-10 overflow-y-auto">
-             <BackButton />
+          {/* <BackButton /> */}
           <div className="p-4 sm:p-6 lg:p-8 space-y-6">
             <ProductTable
               items={items}

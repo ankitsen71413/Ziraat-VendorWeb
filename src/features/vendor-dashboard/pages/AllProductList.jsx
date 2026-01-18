@@ -1,10 +1,8 @@
-
 import { useEffect, useMemo, useState } from "react";
 import TopHeader from "../components/DashboardHeader";
 import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
 import Modal from "@/components/shared/Modal";
 import ProductForm from "@/features/add-products/components/ProductForm";
-import BackButton from "@/components/shared/BackButton";
 
 export default function AllProductList() {
   const [products, setProducts] = useState([]);
@@ -18,12 +16,11 @@ export default function AllProductList() {
   const [openModal, setOpenModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
- 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
-        const res = await fetch("/products.json");
+        const res = await fetch("/data/product.json");
         const data = await res.json();
         setProducts(data);
       } catch (err) {
@@ -105,12 +102,12 @@ export default function AllProductList() {
         <TopHeader />
 
         {/* Page Content */}
-        <main className="flex-1 w-full px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
+        <main className="flex-1 w-full py-6 sm:py-8">
           <div className="max-w-7xl mx-auto space-y-6">
             {/* Back Button */}
-            <div className="flex items-center justify-between">
+            {/* <div className="flex items-center justify-between">
               <BackButton />
-            </div>
+            </div> */}
 
             {/* ================== TOP HEADER CARD ================== */}
             <div className="relative overflow-hidden  bg-[var(--color-white)] ">
@@ -137,7 +134,10 @@ export default function AllProductList() {
                     focus-within:border-[var(--color-primary)]
                     transition"
                   >
-                    <Search size={18} className="text-[var(--color-black)]/50" />
+                    <Search
+                      size={18}
+                      className="text-[var(--color-black)]/50"
+                    />
                     <input
                       value={search}
                       onChange={(e) => handleSearch(e.target.value)}
@@ -149,7 +149,6 @@ export default function AllProductList() {
               </div>
             </div>
 
-       
             {loading && (
               <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
                 <p className="text-lg font-semibold text-[var(--color-black)]">
@@ -158,7 +157,6 @@ export default function AllProductList() {
               </div>
             )}
 
-          
             {!loading && filteredProducts.length === 0 && (
               <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
                 <p className="text-lg font-semibold text-[var(--color-black)]">
@@ -170,7 +168,6 @@ export default function AllProductList() {
               </div>
             )}
 
-           
             {!loading && filteredProducts.length > 0 && (
               <div className="hidden lg:block rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm overflow-hidden">
                 <div className="overflow-x-auto">
@@ -341,7 +338,6 @@ export default function AllProductList() {
               </div>
             )}
 
-           
             {!loading && filteredProducts.length > 0 && totalPages > 1 && (
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 px-5 py-4] bg-[var(--color-white)] ">
                 <p className="text-sm text-[var(--color-gray-dark)]">
@@ -379,7 +375,9 @@ export default function AllProductList() {
                   </p>
 
                   <button
-                    onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+                    onClick={() =>
+                      setPage((prev) => Math.min(prev + 1, totalPages))
+                    }
                     disabled={page === totalPages}
                     className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
                       page === totalPages
