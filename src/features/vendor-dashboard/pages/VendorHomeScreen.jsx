@@ -18,24 +18,28 @@ export default function VendorHomeScreen() {
       icon: <Package size={22} />,
       path: "/AllProductList",
     },
+
     {
       title: "My Products",
       desc: "View, edit and manage your added products",
       icon: <Package size={22} />,
       path: "/AddedProducts",
     },
+
     {
       title: "Customers",
       desc: "View your customer list and manage orders",
       icon: <Users size={22} />,
       path: "/VendorCustomerList",
     },
+
     {
       title: "Settings & Support",
       desc: "Update profile settings and get help",
       icon: <Settings size={22} />,
       path: "/vendorSettings",
     },
+    
     {
       title: "Help Centre",
       desc: "Get assistance and contact support",
