@@ -14,7 +14,7 @@ export default function TopHeader() {
         className="h-16 sm:h-20
         flex items-center justify-between gap-3 sm:gap-4"
       >
-        
+        {/* ================= LEFT: LOGO + BRAND ================= */}
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           {/* Logo */}
           <div
@@ -31,7 +31,7 @@ export default function TopHeader() {
           {/* Brand Text */}
           <div className="leading-tight min-w-0">
             <h1 className="text-sm sm:text-base lg:text-lg font-bold text-[var(--color-primary)] truncate">
-              Vendor Panel
+              Ziraat Vendor Panel
             </h1>
             <p className="text-[11px] sm:text-xs lg:text-sm text-[var(--color-black)]/60 truncate">
               Manage your store easily
@@ -39,9 +39,27 @@ export default function TopHeader() {
           </div>
         </div>
 
+        {/* ================= CENTER: SEARCH ================= */}
+        {/* Hidden on very small screens, visible on md+ */}
+        {/* <div className="hidden md:flex flex-1 justify-center px-2">
+          <div
+            className="w-full max-w-xl
+            flex items-center gap-2
+            px-4 py-2 rounded-2xl
+            border border-[var(--color-gray)]
+            bg-[var(--color-white)]
+            focus-within:border-[var(--color-primary)]
+            transition"
+          >
+            <Search size={18} className="text-[var(--color-black)]/50" />
+            <input
+              placeholder="Search customers, products..."
+              className="w-full outline-none bg-transparent text-sm"
+            />
+          </div>
+        </div> */}
 
-
-        
+        {/* ================= RIGHT: ICONS + PROFILE ================= */}
         <div className="flex items-center gap-1 sm:gap-2 lg:gap-3 shrink-0">
           {/* Notification */}
           <button
@@ -54,7 +72,7 @@ export default function TopHeader() {
             <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[var(--color-secondary)]" />
           </button>
 
-          
+          {/* Messages */}
           <button
             className="w-9 h-9 sm:w-10 sm:h-10
             flex items-center justify-center rounded-full

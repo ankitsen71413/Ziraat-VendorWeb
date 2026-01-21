@@ -14,8 +14,6 @@ import AllProductList from "@/features/vendor-dashboard/pages/AllProductList";
 import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
 import VendorCustomerList from "@/features/vendor-dashboard/pages/VendorCustomerList";
 import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
-import VendorMenuScreen from "@/features/vendor-dashboard/components/VendorMenuScreen";
-import VendorHelpCenter from "@/features/vendor-dashboard/pages/VendorHelpCenter";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="vendor-protected">
@@ -30,8 +28,6 @@ const VendorRoutes = [
       <Route path="/vendorCustomerList" element={<VendorCustomerList />} />
       <Route path="/AllProductList" element={<AllProductList />} />
       <Route path="/AddedProducts" element={<AddedProducts />} />
-          <Route path="/HelpCenter" element={<VendorHelpCenter/>} />
-<Route path="/vendorMenu" element={<VendorMenuScreen />} />
     </Route>
   </Route>,
 ];

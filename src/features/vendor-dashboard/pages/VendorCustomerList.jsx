@@ -4,13 +4,11 @@ import DataTable from "../components/DataTable";
 
 import { Search, UserPlus } from "lucide-react";
 import BackButton from "@/components/shared/BackButton";
-import MobileVendorTabs from "../components/MobileVendorTabs";
-import PageWrapper from "@/components/shared/VendorWrapper";
+
 export default function VendorCustomerList() {
   const [search, setSearch] = useState("");
 
   return (
-     <PageWrapper>
     <div className="min-h-screen flex bg-[var(--color-black-hover)]/30">
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
@@ -18,18 +16,18 @@ export default function VendorCustomerList() {
         <TopHeader onMenuClick={() => setSidebarOpen(true)} />
 
         {/* Page */}
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 lg:mt-10 overflow-y-auto">
           {/* <BackButton /> */}
-          <div className="  space-y-6">
+          <div className=" p-4 sm:p-6 lg:p-8 space-y-6">
             {/* Top Section */}
-            <div className="bg-[var(--color-white)] mt-10">
+            <div className="bg-[var(--color-white)] ">
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                 {/* Title */}
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-bold text-[var(--color-black)]">
                     Customers’ List
                   </h1>
-                  <p className="text-sm text-[var(--color-black)] mt-1">
+                  <p className="text-sm text-[var(--color-black)]/70 mt-1">
                     List of all your customers in one place
                   </p>
                 </div>
@@ -39,7 +37,7 @@ export default function VendorCustomerList() {
                   <div className="flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--color-gray)] bg-[var(--color-white)] focus-within:border-[var(--color-primary)] transition">
                     <Search
                       size={18}
-                      className="text-[var(--color-black)]"
+                      className="text-[var(--color-black)]/60"
                     />
                     <input
                       value={search}
@@ -67,14 +65,12 @@ export default function VendorCustomerList() {
           w-14 h-14 rounded-full
           bg-[var(--color-primary)] text-[var(--color-white)]
           flex items-center justify-center
-          shadow-lg hover:scale-105 active:scale-95 transition mb-16 "
+          shadow-lg hover:scale-105 active:scale-95 transition"
           aria-label="Add Customer"
         >
           <UserPlus size={22} />
         </button>
       </div>
-       <MobileVendorTabs />
     </div>
-     </PageWrapper>
   );
 }
