@@ -1,15 +1,6 @@
-
+// this is mobile vendor tabs component
 import { useLocation, useNavigate } from "react-router-dom";
-import {
-  Home,
-  Package,
-  Package2Icon,
-  Users,
-  Menu,
- 
-} from "lucide-react";
-
-
+import { Home, Package, Package2Icon, Users, Menu } from "lucide-react";
 
 export default function MobileVendorTabs() {
   const navigate = useNavigate();
