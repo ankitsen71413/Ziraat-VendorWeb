@@ -85,33 +85,7 @@ export default function SecurityTab({ setUnsaved }) {
         />
       </div>
 
-     {/* ===== DANGER ZONE ===== */}
-<div className="rounded-2xl border border-[var(--color-error)]/40 bg-[var(--color-gray)] p-6">
-  {/* Header */}
-  
-
-  {/* Action */}
-  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl   p-4">
-    <div>
-      <p className="text-sm font-medium text-[var(--color-error)]">
-        Log out from all devices
-      </p>
-      <p className="text-xs text-[var(--color-privacy)] mt-1 max-w-sm">
-        This will immediately sign you out from all active sessions including
-        mobile and desktop.
-      </p>
-    </div>
-
-    <button
-      type="button"
-      className="px-4 py-2 rounded-xl text-sm font-semibold
-      text-[var(--color-white)] border border-[var(--color-error)]
-     bg-[var(--color-error)]"
-    >
-      Log out
-    </button>
-  </div>
-</div>
+ 
 
     </div>
   );
