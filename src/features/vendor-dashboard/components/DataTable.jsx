@@ -129,8 +129,8 @@ export default function DataTable() {
     <div className="bg-[var(--color-white)] rounded-2xl overflow-hidden">
       {/* ================= DESKTOP TABLE ================= */}
       <div className="hidden md:block">
-        <table className="w-full text-sm ">
-          <thead className="bg-[var(--color-gray)]">
+        <table className="w-full text-sm">
+          <thead className="bg-[var(--color-black-hover)]">
             <tr>
               <th className="px-4 py-3 text-left text-xs font-semibold uppercase">
                 ID

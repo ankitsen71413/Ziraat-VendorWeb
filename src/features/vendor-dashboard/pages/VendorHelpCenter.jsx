@@ -2,14 +2,13 @@ import { useState } from "react";
 import { Rocket, CreditCard, Settings, Headphones } from "lucide-react";
 
 import TopHeader from "../components/DashboardHeader";
-
+import Sidebar from "../components/Sidebar";
 import HelpCategoryCard from "../components/HelpCategoryCard";
 import HelpArticleCard from "../components/HelpArticleCard";
 import SecondarySearchBar from "@/components/shared/SecondarySearchBar";
 import VendorFaq from "../components/VendorFaq";
 import HelpArticleModal from "../components/HelpArticleModal";
 import CsCard from "@/components/shared/CsCard";
-import PageWrapper from "@/components/shared/VendorWrapper";
 
 export default function VendorHelpCenter() {
     const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -59,9 +58,8 @@ export default function VendorHelpCenter() {
     };
 
     return (
-         <PageWrapper>
         <div className="min-h-screen flex bg-[var(--color-white)]">
-           
+            <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
             <div className="flex-1 flex flex-col w-full">
                 <TopHeader onMenuClick={() => setSidebarOpen(true)} />
@@ -69,7 +67,11 @@ export default function VendorHelpCenter() {
 
                 <main
                     className="
-            flex-1 w-full overflow-y-auto "
+            flex-1 w-full overflow-y-auto
+            px-4 sm:px-6 lg:px-10
+            py-5 sm:py-8
+            lg:ml-56
+          "
                 >
 
                     <section className="rounded-xl overflow-hidden text-[var(--color-black)]">
@@ -240,6 +242,5 @@ export default function VendorHelpCenter() {
                 </main>
             </div>
         </div>
-         </PageWrapper>
     );
 }
