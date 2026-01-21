@@ -1,4 +1,5 @@
-import { PencilLine, Plus, Trash2 } from "lucide-react";
+import { PencilLine, Trash2, Plus } from "lucide-react";
+import CsCard from "@/components/shared/CsCard";
 
 export default function DetailsCard({
   heading,
@@ -11,74 +12,82 @@ export default function DetailsCard({
   const isEmpty = items.length === 0;
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-base font-semibold text-gray-900">
+    <CsCard
+      paddingVertical={1.25}
+      paddingHorizontal={1.25}
+      marginVertical={15}
+      borderWidth={0.5}
+      borderColor="var(--color-gray)"
+      backgroundColor="var(--color-white)"
+    >
+      {/* MAIN HEADER */}
+      <div className="flex items-center justify-between mb-5">
+        <h3 className="text-base font-semibold text-[var(--color-black)]">
           {heading}
         </h3>
 
-        {!isEmpty && (
-          <div className="flex items-center gap-2">
-            {onEdit && (
-              <button
-                type="button"
-                onClick={onEdit}
-                className="p-2 rounded-lg hover:bg-gray-100 text-primary transition"
-              >
-                <PencilLine size={18} />
-              </button>
-            )}
+        <div className="flex gap-2">
+          {onEdit && (
+            <button
+              onClick={onEdit}
+              className="p-2 rounded-lg text-[var(--color-secondary)] hover:bg-[var(--color-gray)] transition"
+            >
+              <PencilLine className="h-4 w-4" />
+            </button>
+          )}
 
-            {onDelete && (
-              <button
-                type="button"
-                onClick={onDelete}
-                className="p-2 rounded-lg hover:bg-red-50 text-red-600 transition"
-              >
-                <Trash2 size={18} />
-              </button>
-            )}
-          </div>
-        )}
+          {onDelete && (
+            <button
+              onClick={onDelete}
+              className="p-2 rounded-lg text-[var(--color-error)] hover:bg-[var(--color-error)]/10 transition"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Empty State */}
+      {/* EMPTY STATE */}
       {isEmpty ? (
         <button
-          type="button"
           onClick={onAdd}
-          className="flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          className="flex items-center gap-2 text-sm font-medium text-[var(--color-primary)] hover:underline"
         >
-          <Plus size={16} />
+          <Plus className="h-4 w-4" />
           {emptyActionLabel}
         </button>
       ) : (
-        /* Content Rows */
-        <div className="flex flex-col divide-y divide-gray-100">
+        /* SUB CARDS GRID */
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {items.map((item) => (
-            <div
-              key={item.title}
-              className="flex items-start gap-4 py-4"
-            >
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                {item.icon}
-              </div>
+            // <CsCard
+            //   key={item.title}
+            //   paddingVertical={1}
+            //   paddingHorizontal={1}
+            //   borderWidth={0.25}
+            //   borderColor="var(--color-gray)"
+            //   backgroundColor="var(--color-white)"
+            // >
+              <div className="flex items-start gap-3 pb-8">
+                {/* Icon */}
+                <div className="w-10 h-10 rounded-xl bg-[var(--color-secondary)] flex items-center justify-center shrink-0">
+                  {item.icon}
+                </div>
 
-              {/* Text */}
-              <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900">
-                  {item.title}
-                </p>
-                <p className="text-sm text-gray-600 break-words">
-                  {item.value ?? "—"}
-                </p>
+                {/* Text */}
+                <div className="flex-1 min-w-0">
+                  <p className="text-xs font-medium text-[var(--color-black)]/60 uppercase tracking-wide">
+                    {item.title}
+                  </p>
+                  <p className="text-sm font-semibold text-[var(--color-black)] break-words">
+                    {item.value ?? "—"}
+                  </p>
+                </div>
               </div>
-            </div>
+            // </CsCard>
           ))}
         </div>
       )}
-    </div>
+    </CsCard>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function ProductTable({
@@ -21,24 +21,26 @@ export default function ProductTable({
   );
 
   const handleView = (item) => {
-    navigate(`/place/${item.productId}`);
-  };
-
+  navigate(`/vendor-products/${item.productId}`);
+};
   return (
-    <div className="space-y-6 lg:mt-10">
+    <div className="space-y-6 ">
       {/* HEADER */}
       <div className="flex justify-between items-center">
-        <h2 className="text-lg font-semibold text-[var(--color-black)]">
+        <h1 className="text-2xl sm:text-3xl font-bold text-[var(--color-black)]">
           Added Products
-        </h2>
+        </h1>
 
+        {/* Desktop Add Button */}
         <button
           onClick={onAdd}
-          className="bg-[var(--color-primary)] text-[var(--color-white)] px-4 py-2 rounded-xl font-semibold"
+          className="hidden md:block bg-[var(--color-primary)] text-[var(--color-white)] px-4 py-2 rounded-xl font-semibold"
         >
           + Add Product
         </button>
       </div>
+
+      
 
       {/* INFO */}
       <div className="text-sm text-[var(--color-overlay)]">
@@ -47,9 +49,7 @@ export default function ProductTable({
         {items.length}
       </div>
 
-      {/* ===================== */}
-      {/* DESKTOP TABLE */}
-      {/* ===================== */}
+      
       <div className="hidden md:block rounded-3xl shadow-xl overflow-hidden bg-[var(--color-white)]">
         <table className="w-full text-sm table-fixed">
           <thead className="bg-[var(--color-gray)]">
@@ -74,14 +74,11 @@ export default function ProductTable({
 
           <tbody>
             {displayItems.map((item, i) => {
-              const visiblePerks =
-                item.perks?.slice(0, 3) || [];
+              const visiblePerks = item.perks?.slice(0, 3) || [];
               const extraCount =
-                (item.perks?.length || 0) -
-                visiblePerks.length;
+                (item.perks?.length || 0) - visiblePerks.length;
 
-              const imageSrc =
-                item.image || "/placeholder.png";
+              const imageSrc = item.image || "/placeholder.png";
 
               return (
                 <tr key={i} className="border-t">
@@ -204,11 +201,10 @@ export default function ProductTable({
         </div>
       )}
 
-     
+    
       <div className="md:hidden space-y-4">
         {displayItems.map((item, i) => {
-          const imageSrc =
-            item.image || "/placeholder.png";
+          const imageSrc = item.image || "/placeholder.png";
 
           return (
             <div
@@ -223,9 +219,8 @@ export default function ProductTable({
                 />
 
                 <div className="flex-1">
-                  {/* TITLE + EDIT/DELETE */}
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-semibold text-[var(--color-black)] leading-snug">
+                    <h3 className="font-semibold text-[var(--color-black)]">
                       {item.title}
                     </h3>
 
@@ -252,35 +247,25 @@ export default function ProductTable({
                 </div>
               </div>
 
-              {/* META */}
               <div className="grid grid-cols-3 text-sm text-center">
                 <div>
-                  <p className="text-xs text-[var(--color-overlay)]">
-                    Price
-                  </p>
-                  <p className="font-medium text-[var(--color-black)]">
-                    ₹{item.price}
-                  </p>
+                  <p className="text-xs text-[var(--color-overlay)]">Price</p>
+                  <p className="font-medium">₹{item.price}</p>
                 </div>
                 <div>
                   <p className="text-xs text-[var(--color-overlay)]">
                     Discount
                   </p>
-                  <p className="font-medium text-[var(--color-black)]">
+                  <p className="font-medium">
                     ₹{item.discountPrice || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[var(--color-overlay)]">
-                    Qty
-                  </p>
-                  <p className="font-medium text-[var(--color-black)]">
-                    {item.quantity}
-                  </p>
+                  <p className="text-xs text-[var(--color-overlay)]">Qty</p>
+                  <p className="font-medium">{item.quantity}</p>
                 </div>
               </div>
 
-              
               <div className="flex justify-end pt-2">
                 <button
                   onClick={() => handleView(item)}
@@ -293,6 +278,20 @@ export default function ProductTable({
           );
         })}
       </div>
+
+   
+      <button
+        onClick={onAdd}
+        className="fixed bottom-20 right-6 z-50 md:hidden
+                   bg-[var(--color-primary)]
+                   text-[var(--color-white)]
+                   w-14 h-14 rounded-full
+                   flex items-center justify-center
+                   shadow-2xl active:scale-95 transition"
+        aria-label="Add Product"
+      >
+        <Plus size={26} />
+      </button>
     </div>
   );
 }

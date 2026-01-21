@@ -7,6 +7,7 @@ import { FarmerProvider } from "./FarmerProvider";
 import { SupplierProvider } from "./SupplierProvider";
 import AppQueryClientProvider from "./QueryClientProvider";
 import { AuthProvider } from "./AuthContext";
+import { RoleProvider } from "@/providers/RoleContext";
 
 function AppProvider({ children }) {
   return (
@@ -17,8 +18,9 @@ function AppProvider({ children }) {
             {/* <PlaceProvider> */}
             <CartListProvider>
               <AuthProvider>
-                              <WishListProvider>{children}</WishListProvider>
-
+                <RoleProvider>
+                  <WishListProvider>{children}</WishListProvider>
+                </RoleProvider>
               </AuthProvider>
             </CartListProvider>
             {/* </PlaceProvider> */}

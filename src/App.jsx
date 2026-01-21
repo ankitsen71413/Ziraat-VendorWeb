@@ -9,9 +9,12 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getItemFromLocalStorage } from "./utils/localStorage";
 import ScrollToTop from "./components/shared/ScrollToTop";
 import Spinner from "./components/ui/Spinner";
-import publicRoutes from "./routes/PublicRoutes";
-import protectedRoutes from "./routes/ProtectedRoutes";
 import axiosInstance from "./api/client/axiosInstance";
+import { useRoleContext } from "./providers/RoleContext";
+import UserRoutes from "./routes/user.routes";
+import VendorRoutes from "./routes/vendor.routes";
+
+
 
 function App() {
   useEffect(() => {
@@ -19,13 +22,16 @@ function App() {
       `Bearer ${getItemFromLocalStorage("userLoginToken")}`;
   }, []);
 
+  const { user } = useRoleContext();
+  console.log(user, "user in app.jsx");
+
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
       <ScrollToTop />
       <Suspense fallback={<Spinner />}>
         <Routes>
-          {publicRoutes}
-          {protectedRoutes}
+          {user.role === "user" && UserRoutes}
+          {user.role === "vendor" && VendorRoutes}
         </Routes>
       </Suspense>
       <ToastContainer autoClose={2000} transition={Slide} />

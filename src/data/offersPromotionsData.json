@@ -1,0 +1,51 @@
+{
+  "pageTitle": "Offers & Promotions",
+  "pageDescription": "Create vendor-specific offers and participate in Ziraat platform-wide promotional campaigns.",
+
+  "vendorOffers": {
+    "title": "Vendor-Specific Offers",
+    "description": "Design and manage your own promotional offers to attract and retain customers.",
+    "actionButton": "Create New Offer",
+    "offers": [
+      {
+        "id": 1,
+        "title": "Seasonal Discounts",
+        "description": "Offer limited-time discounts during festivals or seasonal demand peaks."
+      },
+      {
+        "id": 2,
+        "title": "Volume-Based Schemes",
+        "description": "Encourage bulk purchases with quantity-based pricing benefits."
+      },
+      {
+        "id": 3,
+        "title": "Cash-Only Sales Offers",
+        "description": "Provide special pricing for customers paying with cash."
+      },
+      {
+        "id": 4,
+        "title": "Loyalty Offers",
+        "description": "Reward repeat customers with exclusive discounts and benefits."
+      }
+    ]
+  },
+
+  "ziraatOffers": {
+    "title": "Ziraat Platform Offers",
+    "description": "Participate in platform-wide promotions powered by Ziraat.",
+    "features": [
+      "View and track ongoing Ziraat-wide promotional campaigns.",
+      "Participate in co-funded offers to increase visibility and sales."
+    ],
+    "actions": [
+      {
+        "label": "View Promotions",
+        "type": "primary"
+      },
+      {
+        "label": "Join Co-funded Offer",
+        "type": "outline"
+      }
+    ]
+  }
+}
