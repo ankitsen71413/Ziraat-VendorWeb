@@ -45,7 +45,7 @@ export default function DataTable() {
       email: "tansha@gmail.com",
       contact: "0333-7778889",
     },
-     {
+    {
       id: 6,
       name: "Alyvia Kelley",
       status: "Approved",
@@ -80,7 +80,7 @@ export default function DataTable() {
       email: "tansha@gmail.com",
       contact: "0333-7778889",
     },
-     {
+    {
       id: 11,
       name: "Alyvia Kelley",
       status: "Approved",
@@ -193,7 +193,7 @@ export default function DataTable() {
       </div>
 
       {/* ================= MOBILE CARDS ================= */}
-      <div className="md:hidden p-3 space-y-4">
+      <div className="md:hidden p-y space-y-4">
         {paginatedRows.map((row) => (
           <div
             key={row.id}

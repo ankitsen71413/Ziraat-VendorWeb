@@ -1,53 +1,38 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Home, Package, Package2Icon, Users, Menu } from "lucide-react";
+import { Package, Package2Icon, Users, Menu } from "lucide-react";
 
 export default function MobileVendorTabs() {
   const navigate = useNavigate();
   const location = useLocation();
 
   const tabs = [
-    { label: "Home", icon: <Home size={20} />, path: "/" },
-    { label: "All", icon: <Package size={20} />, path: "/AllProductList" },
-    { label: "My", icon: <Package2Icon size={20} />, path: "/AddedProducts" },
-    { label: "Users", icon: <Users size={20} />, path: "/VendorCustomerList" },
+    { label: "Products", icon: Package, path: "/" },
+    { label: "My Items", icon: Package2Icon, path: "/AddedProducts" },
+    { label: "Customers", icon: Users, path: "/VendorCustomerList" },
+    { label: "Menu", icon: Menu, path: "/menu" },
   ];
 
   const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--color-white)] border-t border-[var(--color-gray)] md:hidden">
-      <div className="grid grid-cols-5 items-center px-2 py-2">
-        {tabs.map((tab) => (
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 md:hidden">
+      <div className="flex items-center justify-around h-16">
+        {tabs.map(({ label, icon: Icon, path }) => (
           <button
-            key={tab.path}
-            onClick={() => navigate(tab.path)}
-            className={`flex flex-col items-center justify-center gap-1 py-2 rounded-xl transition
+            key={path}
+            onClick={() => navigate(path)}
+            className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition
               ${
-                isActive(tab.path)
-                  ? "text-[var(--color-primary)]"
-                  : "text-[var(--color-black)]/60"
+                isActive(path) ? "text-[var(--color-primary)]" : "text-black/60"
               }
             `}
           >
-            {tab.icon}
-            <span className="text-[11px] font-semibold">{tab.label}</span>
+            <Icon size={22} />
+            <span className="text-[11px] font-semibold leading-none">
+              {label}
+            </span>
           </button>
         ))}
-
-        {/* ✅ MENU SCREEN OPEN */}
-        <button
-          onClick={() => navigate("/vendorMenu")}
-          className={`flex flex-col items-center justify-center gap-1 py-2 rounded-xl transition
-            ${
-              isActive("/vendorMenu")
-                ? "text-[var(--color-primary)]"
-                : "text-[var(--color-black)]/60"
-            }
-          `}
-        >
-          <Menu size={20} />
-          <span className="text-[11px] font-semibold">Menu</span>
-        </button>
       </div>
     </div>
   );

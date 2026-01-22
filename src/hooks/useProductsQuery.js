@@ -1,27 +1,32 @@
 import {
   getProductById,
   updateProduct,
- 
   getAllProducts,
   deleteProduct,
   addVendorProduct,
- 
+  quickSearchProducts,
 } from "@/services/product.service";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 
+export const useQuickSearchProducts = (name) => {
+  console.log(name, "quick search name");
 
-
-
+  return useQuery({
+    queryKey: ["QuickSearch", name],
+    queryFn: () => quickSearchProducts(name),
+    enabled: !!name, // Only run if name is not empty
+    keepPreviousData: true,
+  });
+};
 
 export const useAllProductsQuery = (payload) => {
   return useQuery({
     queryKey: ["AllProducts", payload],
     queryFn: () => getAllProducts(payload),
-    enabled: payload !== undefined,
+    // enabled: payload !== undefined,
     keepPreviousData: true,
   });
 };
-
 
 export const useProductsQuery = () => {
   return useAllProductsQuery();
@@ -54,7 +59,7 @@ export const useAddVendorProductMutation = () => {
       queryClient.invalidateQueries({ queryKey: ["AllProducts"] });
     },
   });
-}
+};
 export const useDeleteProductMutation = () => {
   const queryClient = useQueryClient();
 
