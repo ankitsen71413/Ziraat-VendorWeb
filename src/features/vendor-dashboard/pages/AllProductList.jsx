@@ -1,8 +1,8 @@
+// pages/AllProductList.tsx
 import TopHeader from "../components/DashboardHeader";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import SearchBar from "@/components/shared/SearchBar";
 import Modal from "@/components/shared/Modal";
 import ProductForm from "@/features/add-products/components/ProductForm";
 
@@ -10,31 +10,45 @@ import { useAllProducts } from "../products/hooks/useAllProducts";
 import ProductTable from "../products/components/ProductTable";
 import ProductMobileList from "../products/components/ProductMobileList";
 import Spinner from "@/components/ui/Spinner";
-import StateBox from "../products/components/NoProductState";
 import NoProductsState from "../products/components/NoProductState";
 import useScrollToTop from "@/hooks/useScrollToTop";
+import ProductFilters from "../products/components/ProductFilters";
 
 export default function AllProductList() {
   useScrollToTop();
+
   const {
     products,
     page,
     totalPages,
     totalItems,
     isLoading,
+    isFetching,
     isError,
     isPending,
     openModal,
     selectedProduct,
+
+    search,
+    sortBy,
+    reverse,
+
     setPage,
     setSearch,
+    setSortBy,
+    setReverse,
+
     openAddModal,
     closeModal,
     saveProduct,
   } = useAllProducts();
 
-  if (isError || !products || isLoading) {
-    return <Spinner />;
+  // if (isLoading && !products.length) {
+  //   return <Spinner />;
+  // }
+
+  if (isError) {
+    return <div className="p-6">Failed to load products</div>;
   }
 
   return (
@@ -43,45 +57,54 @@ export default function AllProductList() {
 
       <ContentWrapper>
         <main className="py-6 space-y-6">
+          {/* Header */}
           <div className="bg-white py-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              {/* Left */}
-              <div className="space-y-0.5">
-                <h1 className="text-lg font-semibold text-gray-900">
-                  Products
-                </h1>
+              <div>
+                <h1 className="text-lg font-semibold">Products</h1>
                 <p className="text-sm text-gray-500">{totalItems} products</p>
               </div>
 
-              {/* Right */}
-              <div className="w-full md:w-[320px]">
-                <SearchBar
-                  placeholder="Search products"
-                  onSearch={(value) => {
-                    setPage(1);
-                    setSearch(value);
-                  }}
-                />
-              </div>
+              <ProductFilters
+                search={search}
+                sortBy={sortBy}
+                reverse={reverse}
+                isFetching={isFetching}
+                onSearch={(v) => {
+                  setPage(1);
+                  setSearch(v);
+                }}
+                onSortChange={(v) => {
+                  setPage(1);
+                  setSortBy(v);
+                }}
+                onReverseToggle={() => {
+                  setPage(1);
+                  setReverse((r) => !r);
+                }}
+              />
             </div>
           </div>
 
-          {products.length === 0 && (
+          {/* Empty state */}
+          {!isFetching && products.length === 0 && (
             <NoProductsState text="No matching products found" />
           )}
 
-          {!isLoading && products.length > 0 && (
+          {/* Table */}
+          {products.length > 0 && (
             <>
               <ProductTable
                 products={products}
                 onAdd={openAddModal}
                 isPending={isPending}
               />
-
               <ProductMobileList products={products} onAdd={openAddModal} />
             </>
           )}
-          {!isLoading && products.length > 0 && totalPages > 1 && (
+
+          {/* Pagination */}
+          {products.length > 0 && totalPages > 1 && (
             <div className="bg-white border rounded-2xl p-4 flex justify-between items-center">
               <span className="text-sm text-gray-500">
                 Page {page} of {totalPages}
@@ -107,6 +130,7 @@ export default function AllProductList() {
             </div>
           )}
 
+          {/* Modal */}
           <Modal
             open={openModal}
             onClose={closeModal}

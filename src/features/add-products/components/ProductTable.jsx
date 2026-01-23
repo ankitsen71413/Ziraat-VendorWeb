@@ -2,27 +2,22 @@ import { useState } from "react";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-export default function ProductTable({
-  items,
-  onEdit,
-  onDelete,
-  onAdd,
-}) {
+export default function ProductTable({ items, onEdit, onDelete, onAdd }) {
   const navigate = useNavigate();
 
   const [page, setPage] = useState(1);
   const rowsPerPage = 5;
 
-  const totalPages = Math.ceil(items.length / rowsPerPage);
+  const totalPages = Math.ceil(items?.length / rowsPerPage);
 
-  const displayItems = items.slice(
+  const displayItems = items?.slice(
     (page - 1) * rowsPerPage,
-    page * rowsPerPage
+    page * rowsPerPage,
   );
 
   const handleView = (item) => {
-  navigate(`/vendor-products/${item.productId}`);
-};
+    navigate(`/vendor-products/${item.productId}`);
+  };
   return (
     <div className="space-y-6 ">
       {/* HEADER */}
@@ -40,16 +35,12 @@ export default function ProductTable({
         </button>
       </div>
 
-      
-
       {/* INFO */}
       <div className="text-sm text-[var(--color-overlay)]">
         Showing {(page - 1) * rowsPerPage + 1}–
-        {Math.min(page * rowsPerPage, items.length)} of{" "}
-        {items.length}
+        {Math.min(page * rowsPerPage, items?.length)} of {items?.length}
       </div>
 
-      
       <div className="hidden md:block rounded-3xl shadow-xl overflow-hidden bg-[var(--color-white)]">
         <table className="w-full text-sm table-fixed">
           <thead className="bg-[var(--color-gray)]">
@@ -73,7 +64,7 @@ export default function ProductTable({
           </thead>
 
           <tbody>
-            {displayItems.map((item, i) => {
+            {displayItems?.map((item, i) => {
               const visiblePerks = item.perks?.slice(0, 3) || [];
               const extraCount =
                 (item.perks?.length || 0) - visiblePerks.length;
@@ -126,9 +117,7 @@ export default function ProductTable({
                     ₹{item.discountPrice || "—"}
                   </td>
 
-                  <td className="px-6 py-4 text-center">
-                    {item.quantity}
-                  </td>
+                  <td className="px-6 py-4 text-center">{item.quantity}</td>
 
                   <td className="px-6 py-4 text-right">
                     <div className="flex flex-col items-end gap-1">
@@ -201,9 +190,8 @@ export default function ProductTable({
         </div>
       )}
 
-    
       <div className="md:hidden space-y-4">
-        {displayItems.map((item, i) => {
+        {displayItems?.map((item, i) => {
           const imageSrc = item.image || "/placeholder.png";
 
           return (
@@ -256,9 +244,7 @@ export default function ProductTable({
                   <p className="text-xs text-[var(--color-overlay)]">
                     Discount
                   </p>
-                  <p className="font-medium">
-                    ₹{item.discountPrice || "—"}
-                  </p>
+                  <p className="font-medium">₹{item.discountPrice || "—"}</p>
                 </div>
                 <div>
                   <p className="text-xs text-[var(--color-overlay)]">Qty</p>
@@ -279,7 +265,6 @@ export default function ProductTable({
         })}
       </div>
 
-   
       <button
         onClick={onAdd}
         className="fixed bottom-20 right-6 z-50 md:hidden

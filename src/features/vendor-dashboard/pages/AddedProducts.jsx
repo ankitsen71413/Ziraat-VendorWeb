@@ -1,184 +1,121 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import TopHeader from "../components/DashboardHeader";
-import ProductTable from "@/features/add-products/components/ProductTable";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 import Modal from "@/components/shared/Modal";
 import ProductForm from "@/features/add-products/components/ProductForm";
-import { useNavigate } from "react-router-dom";
-import { useQuickSearchProducts } from "@/hooks/useProductsQuery";
-import {
-  useAddVendorProductMutation,
-  useDeleteProductMutation,
-} from "@/hooks/useProductsQuery";
+import Spinner from "@/components/ui/Spinner";
+import { useAllProducts } from "../products/hooks/useAllProducts";
+import { Plus } from "lucide-react";
 
 export default function AddedProducts() {
-  const [items, setItems] = useState([]);
   const [openModal, setOpenModal] = useState(false);
-  const [editProduct, setEditProduct] = useState(null);
-  const [searchTitle, setSearchTitle] = useState("");
-  const [searchName, setSearchName] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
-  const navigate = useNavigate();
+  const { products, isLoading, isFetching, isError, saveProduct } =
+    useAllProducts();
 
-  // Delete + Add mutations
-  const { mutateAsync: deleteProductApi, isPending: deleting } =
-    useDeleteProductMutation();
-  const { mutate: addProductApi, isPending: adding } =
-    useAddVendorProductMutation();
-
-  // Quick search query
-  const { data: searchResults, isLoading: searching } =
-    useQuickSearchProducts(searchName);
-
-  // Load saved products
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("addedProducts")) || [];
-    setItems(saved);
-  }, []);
-
-  const updateLocalStorage = (updatedItems) => {
-    localStorage.setItem("addedProducts", JSON.stringify(updatedItems));
-  };
-
-  const handleDelete = async (productId) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete?");
-    if (!confirmDelete || !productId) return;
-
-    try {
-      await deleteProductApi(productId);
-      const updated = items.filter((item) => item.productId !== productId);
-      setItems(updated);
-      updateLocalStorage(updated);
-      alert("Product deleted successfully ✅");
-    } catch (error) {
-      console.log("Delete error:", error);
-      alert("Delete failed ❌");
-    }
-  };
-
-  const handleAddClick = () => {
-    // Open modal to enter title
-    setSearchTitle("");
-    setEditProduct(null);
+  const handleOpenModal = () => {
     setOpenModal(true);
-    setSearchName(""); // reset search
+    setSearchTerm("");
+    setSelectedProduct(null);
   };
 
-  // Debounce search
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      setSearchName(searchTitle); // triggers query
-    }, 300); // 300ms debounce
-
-    return () => clearTimeout(handler);
-  }, [searchTitle]);
+  const handleCloseModal = () => {
+    setOpenModal(false);
+    setSearchTerm("");
+    setSelectedProduct(null);
+  };
 
   const handleSelectProduct = (product) => {
-    // Pre-fill modal
-    setEditProduct({
-      productId: product._id,
-      title: product.title,
-      description: product.description,
-      image: product?.photos?.[0] || "",
-      perks: product.perks || [],
-      extraInfo: product.extraInfo || "",
+    setSelectedProduct({
+      productId: product.id,
+      title: product.name,
       price: "",
       discountPrice: "",
       quantity: "",
     });
   };
 
-  const handleSaveProduct = (formData) => {
-    const payload = {
-      productId: formData.productId,
-      price: formData.price,
-      discountPrice: formData.discountPrice,
-      quantity: formData.quantity,
-    };
+  const filteredProducts =
+    searchTerm.length > 0
+      ? products.filter((p) =>
+          p.name.toLowerCase().includes(searchTerm.toLowerCase()),
+        )
+      : [];
 
-    addProductApi(payload, {
-      onSuccess: () => {
-        alert("Product added successfully ✅");
-        setOpenModal(false);
-
-        const updated = [...items, formData];
-        setItems(updated);
-        updateLocalStorage(updated);
-      },
-      onError: (err) => {
-        console.log("Add product error:", err);
-        alert("Failed to add product ❌");
-      },
-    });
-  };
+  if (isLoading) return <Spinner />;
+  if (isError) return <div className="p-6">Failed to load products</div>;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-white)]">
+    <div className="min-h-screen flex flex-col bg-white">
       <TopHeader />
 
-      <main className="flex-1 overflow-y-auto p-6 lg:p-8">
-        <ProductTable
-          items={items}
-          onEdit={(index) => {
-            setEditProduct(items[index]);
-            setOpenModal(true);
-          }}
-          onDelete={(index) => {
-            const product = items[index];
-            handleDelete(product?.productId || product?._id);
-          }}
-          onAdd={handleAddClick}
-          deleting={deleting}
-        />
+      <ContentWrapper>
+        <main className="relative py-6">
+          {/* Floating + button at top-right */}
+          <div className="flex justify-end">
+            <button
+              onClick={handleOpenModal}
+              className="fixed bottom-28 right-6 flex items-center justify-center w-14 h-14 bg-[var(--color-primary)] text-white rounded-full shadow-lg hover:bg-[var(--color-primary-dark)] transition"
+              title="Add Product"
+            >
+              <Plus size={28} />
+            </button>
+          </div>
 
-        {/* Modal */}
-        <Modal
-          open={openModal}
-          onClose={() => {
-            setOpenModal(false);
-            setEditProduct(null);
-          }}
-          title={editProduct ? "Edit Product" : "Add Product"}
-        >
-          {!editProduct && (
-            <div className="space-y-4">
-              <input
-                type="text"
-                value={searchTitle}
-                onChange={(e) => setSearchTitle(e.target.value)}
-                placeholder="Enter product title"
-                className="w-full border p-2 rounded-lg"
+          {/* Modal */}
+          <Modal
+            open={openModal}
+            onClose={handleCloseModal}
+            title="Add Product"
+          >
+            {/* Search view */}
+            {!selectedProduct && (
+              <div className="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Search product..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="w-full border p-2 rounded-lg"
+                />
+
+                {isFetching && <p>Searching...</p>}
+
+                {filteredProducts.length === 0 && searchTerm && !isFetching && (
+                  <p className="text-gray-500">No products found</p>
+                )}
+
+                {filteredProducts.length > 0 && (
+                  <ul className="max-h-60 overflow-y-auto mt-2 space-y-2 border rounded">
+                    {filteredProducts.map((p) => (
+                      <li
+                        key={p.id}
+                        className="p-2 cursor-pointer hover:bg-gray-100"
+                        onClick={() => handleSelectProduct(p)}
+                      >
+                        {p.name}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {/* Product Form view */}
+            {selectedProduct && (
+              <ProductForm
+                initialData={selectedProduct}
+                onSubmit={(formData) => {
+                  saveProduct(formData);
+                  handleCloseModal();
+                }}
               />
-
-              {searching && <p>Searching...</p>}
-
-              {searchResults?.length > 0 && (
-                <ul className="max-h-60 overflow-y-auto mt-2 space-y-2">
-                  {searchResults.map((p) => (
-                    <li
-                      key={p._id}
-                      className="p-2 border rounded cursor-pointer hover:bg-[var(--color-overlay)]"
-                      onClick={() => handleSelectProduct(p)}
-                    >
-                      {p.title}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              {searchResults?.length === 0 && searchName && !searching && (
-                <p>No products found with this title</p>
-              )}
-            </div>
-          )}
-
-          {editProduct && (
-            <ProductForm
-              initialData={editProduct}
-              onSubmit={handleSaveProduct}
-            />
-          )}
-        </Modal>
-      </main>
+            )}
+          </Modal>
+        </main>
+      </ContentWrapper>
     </div>
   );
 }
