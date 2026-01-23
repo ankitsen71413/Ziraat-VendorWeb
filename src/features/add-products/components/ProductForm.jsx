@@ -151,7 +151,7 @@ export default function ProductForm({ onSubmit, initialData }) {
         "
       >
         <PackagePlus size={18} />
-        Save Product
+        Add to Profile
       </button>
     </form>
   );
