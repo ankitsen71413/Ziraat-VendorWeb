@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
 import {
   Storefront,
@@ -7,63 +6,48 @@ import {
   PointOfSale,
   CreditScore,
   Percent,
-  LocalShipping,
-  NotificationsActive,
   Analytics,
   LocalOffer,
   ManageAccounts,
 } from "@mui/icons-material";
 import logo from "/assets/images/ziraatleaf.png";
 
-export default function Sidebar({ collapsed, setCollapsed }) {
-  const navigate = useNavigate();
+export default function Sidebar({
+  collapsed,
+  setCollapsed,
+  activeView,
+  setActiveView,
+}) {
   const sidebarRef = useRef(null);
 
   const SIDEBAR_COLLAPSED = 72;
   const SIDEBAR_EXPANDED = 280;
   const CONTENT_GAP = 16;
 
-  const [isDesktop, setIsDesktop] = useState(
-    window.matchMedia("(min-width: 1024px)").matches
-  );
   const [isMobile, setIsMobile] = useState(
-    window.matchMedia("(max-width: 767px)").matches
+    window.matchMedia("(max-width: 767px)").matches,
   );
   const [tooltip, setTooltip] = useState(null);
 
   /* 🔁 Screen resize */
   useEffect(() => {
-    const desktopMq = window.matchMedia("(min-width: 1024px)");
-    const mobileMq = window.matchMedia("(max-width: 767px)");
-
-    const handler = () => {
-      setIsDesktop(desktopMq.matches);
-      setIsMobile(mobileMq.matches);
-    };
-
-    handler();
-    desktopMq.addEventListener("change", handler);
-    mobileMq.addEventListener("change", handler);
-
-    return () => {
-      desktopMq.removeEventListener("change", handler);
-      mobileMq.removeEventListener("change", handler);
-    };
+    const mq = window.matchMedia("(max-width: 767px)");
+    const handler = () => setIsMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
   }, []);
 
-  const isSidebarLayout = !isMobile; // desktop + tablet
+  const isSidebarLayout = !isMobile;
 
   const navItems = [
-    { label: "Vendor Onboarding", icon: <Storefront />, to: "/dashboard/orchard" },
-    { label: "Product Management", icon: <Inventory2 />, to: "/dashboard/weather" },
-    { label: "Sales Management", icon: <PointOfSale />, to: "/dashboard/soil" },
-    { label: "Credit Management", icon: <CreditScore />, to: "/dashboard/pest" },
-    { label: "Platform Fees", icon: <Percent />, to: "/dashboard/resources" },
-    { label: "Logistics", icon: <LocalShipping />, to: "/dashboard/financial" },
-    { label: "Notifications", icon: <NotificationsActive />, to: "/dashboard/knowledge" },
-    { label: "Analytics", icon: <Analytics />, to: "/dashboard/alerts" },
-    { label: "Offers", icon: <LocalOffer />, to: "/dashboard/offers" },
-    { label: "Users & Roles", icon: <ManageAccounts />, to: "/dashboard/user-management" },
+    { key: "vendor", label: "Vendor Onboarding", icon: <Storefront /> },
+    { key: "product", label: "Product Management", icon: <Inventory2 /> },
+    { key: "sales", label: "Sales Management", icon: <PointOfSale /> },
+    { key: "credit", label: "Credit Management", icon: <CreditScore /> },
+    { key: "fees", label: "Platform Fees", icon: <Percent /> },
+    { key: "analytics", label: "Analytics", icon: <Analytics /> },
+    { key: "offers", label: "Offers", icon: <LocalOffer /> },
+    { key: "users", label: "Users & Roles", icon: <ManageAccounts /> },
   ];
 
   /* 🧱 Layout padding */
@@ -79,7 +63,7 @@ export default function Sidebar({ collapsed, setCollapsed }) {
       root.style.paddingBottom = "0px";
     } else {
       root.style.paddingLeft = "0px";
-      root.style.paddingBottom = "px";
+      root.style.paddingBottom = "60px";
     }
 
     return () => {
@@ -110,22 +94,21 @@ export default function Sidebar({ collapsed, setCollapsed }) {
             isSidebarLayout
               ? "top-0 left-0 h-full"
               : "bottom-0 left-0 w-full px-2"
-          }
-        `}
+          }`}
         style={
           isSidebarLayout
             ? { width: collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED }
             : { height: "60px" }
         }
       >
-        {/* 🟢 Logo → Desktop + Tablet */}
+        {/* 🟢 Logo (Desktop only) */}
         {isSidebarLayout && (
           <div className="flex items-center justify-center py-5 px-3">
             <img
               src={logo}
               alt="Logo"
               className="h-8 cursor-pointer"
-              onClick={() => navigate("/home")}
+              onClick={() => setCollapsed(!collapsed)}
             />
           </div>
         )}
@@ -143,21 +126,29 @@ export default function Sidebar({ collapsed, setCollapsed }) {
               : { height: "100%" }
           }
         >
-          {navItems.map((item, index) => (
-            <NavLink
-              key={index}
-              to={item.to}
+          {navItems.map((item) => (
+            <button
+              key={item.key}
+              onClick={() => setActiveView(item.key)}
               onMouseEnter={(e) => showTooltip(e, item.label)}
               onMouseLeave={hideTooltip}
-              className={({ isActive }) =>
+              className={
                 isSidebarLayout
                   ? `flex items-center ${
                       collapsed ? "justify-center" : "justify-start"
                     } px-3 py-2 rounded-full transition-colors
-                    ${isActive ? "bg-black/10" : "hover:bg-black/5"}`
+                    ${
+                      activeView === item.key
+                        ? "bg-black/10"
+                        : "hover:bg-black/5"
+                    }`
                   : `flex flex-col items-center justify-center min-w-[52px]
                     px-2 py-1 rounded-xl transition-colors
-                    ${isActive ? "bg-black/10" : "hover:bg-black/5"}`
+                    ${
+                      activeView === item.key
+                        ? "bg-black/10"
+                        : "hover:bg-black/5"
+                    }`
               }
             >
               <span className="text-xl">{item.icon}</span>
@@ -167,7 +158,7 @@ export default function Sidebar({ collapsed, setCollapsed }) {
                   {item.label}
                 </span>
               )}
-            </NavLink>
+            </button>
           ))}
         </nav>
       </aside>
@@ -187,9 +178,9 @@ export default function Sidebar({ collapsed, setCollapsed }) {
           >
             {tooltip.label}
           </div>,
-          document.body
+          document.body,
         )}
     </>,
-    document.getElementById("sidebar-root")
+    document.getElementById("sidebar-root"),
   );
 }

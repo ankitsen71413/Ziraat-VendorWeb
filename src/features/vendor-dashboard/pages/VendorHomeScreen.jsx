@@ -13,18 +13,18 @@ export default function VendorHomeScreen() {
   const navigate = useNavigate();
 
   const cards = [
-    {
-      title: "All Products",
-      desc: "Browse all available products and add to your store",
-      icon: <Package size={22} />,
-      path: "/AllProductList",
-    },
+    // {
+    //   title: "All Products",
+    //   desc: "Browse all available products and add to your store",
+    //   icon: <Package size={22} />,
+    //   path: "/AllProductList",
+    // },
 
     {
       title: "My Products",
       desc: "View, edit and manage your added products",
       icon: <Package size={22} />,
-      path: "/AddedProducts",
+      path: "/products",
     },
 
     {
@@ -45,7 +45,7 @@ export default function VendorHomeScreen() {
       title: "Help Centre",
       desc: "Get assistance and contact support",
       icon: <HelpCircle size={22} />,
-      path: "/help",
+      path: "vendor/help",
     },
   ];
 

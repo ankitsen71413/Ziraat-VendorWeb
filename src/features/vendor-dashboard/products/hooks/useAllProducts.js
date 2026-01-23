@@ -40,7 +40,7 @@ export function useAllProducts() {
         },
       },
       sort: {
-        predicate: "",
+        predicate: sortBy,
         reverse: reverse,
       },
     };
@@ -51,6 +51,15 @@ export function useAllProducts() {
   const { mutate, isPending } = useAddVendorProductMutation();
 
   const openAddModal = (product) => {
+    if (!product) {
+      setSelectedProduct(null); // STEP 1
+      setSearch("");
+      setPage(1);
+      setOpenModal(true);
+      return;
+    }
+
+    // STEP 2
     setSelectedProduct({
       productId: product.id,
       title: product.name,
@@ -58,7 +67,6 @@ export function useAllProducts() {
       discountPrice: "",
       quantity: "",
     });
-    setOpenModal(true);
   };
 
   const closeModal = () => {

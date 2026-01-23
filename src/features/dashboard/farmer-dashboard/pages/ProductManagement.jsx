@@ -24,9 +24,7 @@ export default function ProductManagement() {
 
   const togglePublish = (id) => {
     setProducts((prev) =>
-      prev.map((p) =>
-        p.id === id ? { ...p, published: !p.published } : p
-      )
+      prev.map((p) => (p.id === id ? { ...p, published: !p.published } : p)),
     );
   };
 
@@ -37,11 +35,9 @@ export default function ProductManagement() {
         return {
           ...p,
           quantity:
-            type === "inc"
-              ? p.quantity + 1
-              : Math.max(0, p.quantity - 1),
+            type === "inc" ? p.quantity + 1 : Math.max(0, p.quantity - 1),
         };
-      })
+      }),
     );
   };
 
@@ -54,31 +50,28 @@ export default function ProductManagement() {
   const stats = useMemo(
     () => ({
       totalProducts: products.length,
-      lowStock: products.filter(
-        (p) => p.quantity > 0 && p.quantity <= 10
-      ).length,
+      lowStock: products.filter((p) => p.quantity > 0 && p.quantity <= 10)
+        .length,
       stockOut: products.filter((p) => p.quantity === 0).length,
       expiringSoon: products.filter(
         (p) =>
           new Date(p.expiryDate) <
-          new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+          new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
       ).length,
     }),
-    [products]
+    [products],
   );
 
   return (
-    <div className="p-3 sm:p-4 lg:p-6 space-y-6 sm:space-y-8">
+    <div className="py-3 sm:p-4 lg:p-6 space-y-6 sm:space-y-8">
+      <VendorDashboardHeader
+        title="Product Management Inventory"
+        description=" Manage your product listings, stock levels, and availability with ease."
+      />
 
-     <VendorDashboardHeader title="Product Management Inventory" description=" Manage your product listings, stock levels, and availability with ease."/>
-     
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {productStats.cards.map((card) => (
-          <StatCard
-            key={card.key}
-            title={card.title}
-            value={stats[card.key]}
-          />
+          <StatCard key={card.key} title={card.title} value={stats[card.key]} />
         ))}
       </div>
 
@@ -122,8 +115,8 @@ export default function ProductManagement() {
                   p.quantity === 0
                     ? "text-[var(--color-error)]"
                     : p.quantity <= 10
-                    ? "text-[var(--color-secondary)]"
-                    : "text-[var(--color-primary)]";
+                      ? "text-[var(--color-secondary)]"
+                      : "text-[var(--color-primary)]";
 
                 return (
                   <tr

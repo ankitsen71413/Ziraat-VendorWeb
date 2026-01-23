@@ -13,7 +13,6 @@ import AllProductList from "@/features/vendor-dashboard/pages/AllProductList";
 import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
 import VendorCustomerList from "@/features/vendor-dashboard/pages/VendorCustomerList";
 import VendorLayout from "@/app/layouts/VendorLayout";
-import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
 import VendorHome from "@/features/vendor-dashboard/pages";
 import DashboardLayout from "@/app/layouts/DashboardLayout";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
@@ -24,6 +23,7 @@ import ReportAnalystic from "@/features/dashboard/farmer-dashboard/pages/ReportA
 import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersPromotion";
 import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
 import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
+import VendorHelpCenter from "@/features/vendor-dashboard/pages/VendorHelpCenter";
 
 const VendorRoutes = [
   <Route element={<VendorLayout />}>
@@ -37,8 +37,9 @@ const VendorRoutes = [
         <Route path="/" element={<VendorHome />} />
         <Route path="/vendorCustomerList" element={<VendorCustomerList />} />
         <Route path="/AllProductList" element={<AllProductList />} />
-        {/* <Route path="/AddedProducts" element={<AddedProducts />} /> */}
-        <Route path="/menu" element={<VendorMenu />} />
+        <Route path="/products" element={<AddedProducts />} />
+        <Route path="/settings" element={<VendorSettings />} />
+        <Route path="/vendor/help" element={<VendorHelpCenter />} />
       </Route>
       <Route path="/dashboard" element={<DashboardLayout />}>
         {/* <Route path="orchard" element={<VenderOnboarding />} /> */}

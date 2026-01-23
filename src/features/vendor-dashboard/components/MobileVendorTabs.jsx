@@ -6,18 +6,20 @@ import {
   Menu,
   UserCog,
   Home,
+  ShoppingBag,
+  Settings,
+  Package,
+  User,
 } from "lucide-react";
 
 export default function MobileVendorTabs() {
   const navigate = useNavigate();
   const location = useLocation();
-
   const tabs = [
-    { label: "Home", icon: Home, path: "/dashboard" },
-    { label: "My Products", icon: Package2Icon, path: "/" },
-    // { label: "Customers", icon: Users, path: "/VendorCustomerList" },
-    { label: "Profile", icon: UserCog, path: "/profile-settings" },
-    { label: "Menu", icon: Menu, path: "/menu" },
+    { label: "Products", icon: Package2Icon, path: "/" },
+    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+    { label: "Profile", icon: User, path: "/profile-settings" },
+    { label: "Settings", icon: Settings, path: "/settings" },
   ];
 
   const isActive = (path) => location.pathname === path;
