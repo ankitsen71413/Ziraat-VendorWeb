@@ -1,15 +1,25 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Package, Package2Icon, Users, Menu } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package2Icon,
+  Users,
+  Menu,
+  UserCog,
+  Home,
+  ShoppingBag,
+  Settings,
+  Package,
+  User,
+} from "lucide-react";
 
 export default function MobileVendorTabs() {
   const navigate = useNavigate();
   const location = useLocation();
-
   const tabs = [
-    { label: "Products", icon: Package, path: "/" },
-    { label: "My Items", icon: Package2Icon, path: "/AddedProducts" },
-    { label: "Customers", icon: Users, path: "/VendorCustomerList" },
-    { label: "Menu", icon: Menu, path: "/menu" },
+    { label: "Products", icon: Package2Icon, path: "/" },
+    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+    { label: "Profile", icon: User, path: "/profile-settings" },
+    { label: "Settings", icon: Settings, path: "/settings" },
   ];
 
   const isActive = (path) => location.pathname === path;
@@ -21,11 +31,9 @@ export default function MobileVendorTabs() {
           <button
             key={path}
             onClick={() => navigate(path)}
-            className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition
-              ${
-                isActive(path) ? "text-[var(--color-primary)]" : "text-black/60"
-              }
-            `}
+            className={`flex flex-col items-center justify-center flex-1 h-full gap-1 transition ${
+              isActive(path) ? "text-[var(--color-primary)]" : "text-black/60"
+            }`}
           >
             <Icon size={22} />
             <span className="text-[11px] font-semibold leading-none">

@@ -1,100 +1,105 @@
-import { useState, useEffect } from "react";
-import TopHeader from "../components/DashboardHeader";
+import React from "react";
+import {
+  User,
+  Store,
+  Package,
+  CreditCard,
+  FileText,
+  ShieldCheck,
+  Bell,
+  HelpCircle,
+  LogOut,
+} from "lucide-react";
 
-import SecurityTab from "../components/SecurityTab";
-import NotificationsTab from "../components/NotificationsTab";
-import SupportTab from "../components/SupportTab";
-import BackButton from "@/components/shared/BackButton";
+import MenuItem from "../components/MenuItem";
+import ContentWrapper from "@/components/shared/ContentWrapper";
+import VendorMenuHeader from "../components/VendorMenuHeader";
 
 export default function VendorSettings() {
-  const [unsaved, setUnsaved] = useState(false);
-
-  useEffect(() => {
-    const handler = (e) => {
-      if (!unsaved) return;
-      e.preventDefault();
-      e.returnValue = "";
-    };
-    window.addEventListener("beforeunload", handler);
-    return () => window.removeEventListener("beforeunload", handler);
-  }, [unsaved]);
-
   return (
-    <div className="min-h-screen flex bg-[var(--color-white)]">
-      <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <TopHeader onMenuClick={() => setSidebarOpen(true)} />
+    <ContentWrapper>
+      <div className="min-h-screen bg-[var(--color-white)] py-4 space-y-6">
+        <VendorMenuHeader title="Settings" />
 
-        {/* Main Content */}
-        <main className="flex-1 lg:mt-10 overflow-y-auto">
-          {/* <BackButton /> */}
-          <div className=" p-4 sm:p-6 lg:p-8 space-y-6">
-            <div className="flex flex-col gap-2 pb-6 border-b border-[var(--color-gray)] mt-6">
-              <h1 className="text-3xl font-bold text-[var(--color-black)] tracking-tight">
-                Settings
-              </h1>
-              <p className="text-sm text-[var(--color-black)] max-w-xl">
-                Manage your account security, password, and notification
-                preferences in one place.
-              </p>
-            </div>
-
-            {/* ===== SECURITY SECTION ===== */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-6 w-1 rounded-full bg-[var(--color-primary)]" />
-                <h2 className="text-xl font-semibold text-[var(--color-primary)]">
-                  Security
-                </h2>
-              </div>
-
-              <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] p-6">
-                <SecurityTab setUnsaved={setUnsaved} />
-              </div>
-            </section>
-
-            {/* ===== NOTIFICATIONS SECTION ===== */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-6 w-1 rounded-full bg-[var(--color-primary)]" />
-                <h2 className="text-xl font-semibold text-[var(--color-primary)]">
-                  Notifications
-                </h2>
-              </div>
-
-              <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] p-6">
-                <NotificationsTab setUnsaved={setUnsaved} />
-              </div>
-            </section>
-
-            {/* ===== SAVE BAR ===== */}
-            {unsaved && (
-              <div className="flex justify-end pt-4">
-                <button
-                  onClick={() => setUnsaved(false)}
-                  className="px-6 py-3 rounded-xl bg-[var(--color-primary)] text-[var(--color-white)] font-medium
-          hover:bg-[var(--color-primary-hover)] transition"
-                >
-                  Save Changes
-                </button>
-              </div>
-            )}
-            {/* ===== SUPPORT SECTION ===== */}
-            <section className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="h-6 w-1 rounded-full bg-[var(--color-primary)]" />
-                <h2 className="text-xl font-semibold text-[var(--color-primary)]">
-                  Support
-                </h2>
-              </div>
-
-              <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] p-6">
-                <SupportTab />
-              </div>
-            </section>
+        {/* ================= ACCOUNT ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Account
+          </p>
+          <div className="space-y-1">
+            <MenuItem
+              icon={User}
+              label="Profile Information"
+              path="/vendor/profile"
+            />
+            <MenuItem
+              icon={ShieldCheck}
+              label="Security & Password"
+              path="/vendor/security"
+            />
           </div>
-        </main>
+        </section>
+
+        {/* ================= STORE ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Store
+          </p>
+          <div className="space-y-1">
+            <MenuItem icon={Store} label="Store Details" path="/vendor/store" />
+            <MenuItem
+              icon={Package}
+              label="Product Management"
+              path="/vendor/products"
+            />
+            <MenuItem
+              icon={Bell}
+              label="Store Notifications"
+              path="/vendor/notifications"
+            />
+          </div>
+        </section>
+
+        {/* ================= PAYMENTS ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Payments
+          </p>
+          <div className="space-y-1">
+            <MenuItem
+              icon={CreditCard}
+              label="Bank & Payouts"
+              path="/vendor/payouts"
+            />
+            <MenuItem
+              icon={FileText}
+              label="Invoices & Reports"
+              path="/vendor/reports"
+            />
+          </div>
+        </section>
+
+        {/* ================= SUPPORT ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Support
+          </p>
+          <div className="space-y-1">
+            <MenuItem
+              icon={HelpCircle}
+              label="Help & Support"
+              path="/vendor/help"
+            />
+          </div>
+        </section>
+
+        {/* ================= LOGOUT ================= */}
+        <section>
+          <div className="space-y-1">
+            <MenuItem icon={LogOut} label="Log Out" path="/logout" danger />
+          </div>
+        </section>
       </div>
-    </div>
+    </ContentWrapper>
   );
 }

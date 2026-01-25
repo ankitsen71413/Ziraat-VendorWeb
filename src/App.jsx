@@ -7,16 +7,15 @@ import "slick-carousel/slick/slick-theme.css";
 import "leaflet/dist/leaflet.css";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { getItemFromLocalStorage } from "./utils/localStorage";
-import ScrollToTop from "./components/shared/ScrollToTop";
 import Spinner from "./components/ui/Spinner";
 import axiosInstance from "./api/client/axiosInstance";
 import { useRoleContext } from "./providers/RoleContext";
 import UserRoutes from "./routes/user.routes";
 import VendorRoutes from "./routes/vendor.routes";
-
-
+import useScrollToTop from "./hooks/useScrollToTop";
 
 function App() {
+  useScrollToTop();
   useEffect(() => {
     axiosInstance.defaults.headers.common["Authorization"] =
       `Bearer ${getItemFromLocalStorage("userLoginToken")}`;
@@ -27,7 +26,7 @@ function App() {
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <ScrollToTop />
+      {/* <ScrollToTop /> */}
       <Suspense fallback={<Spinner />}>
         <Routes>
           {user.role === "user" && UserRoutes}

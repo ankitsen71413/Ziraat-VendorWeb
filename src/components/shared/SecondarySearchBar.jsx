@@ -43,6 +43,3 @@ function SecondarySearchBar({
 }
 
 export default SecondarySearchBar;
-
-
-

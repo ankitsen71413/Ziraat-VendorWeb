@@ -14,12 +14,12 @@ export default function VendorMenuHeader() {
           Vendor Menu
         </h2>
         <p className="text-xs text-[var(--color-black)]/60 mt-0.5">
-          Quick access to dashboard and settings
+          Quick access to support and settings
         </p>
       </div>
 
       {/* Dashboard Button */}
-      <button
+      {/* <button
         onClick={() => navigate("/dashboard/weather")}
         className="flex items-center gap-2 px-4 py-2 rounded-xl
           bg-[var(--color-primary)] text-[var(--color-white)]
@@ -27,7 +27,7 @@ export default function VendorMenuHeader() {
       >
         <Dashboard size={18} />
         <span className="text-sm font-semibold">Dashboard</span>
-      </button>
+      </button> */}
     </div>
   );
 }
