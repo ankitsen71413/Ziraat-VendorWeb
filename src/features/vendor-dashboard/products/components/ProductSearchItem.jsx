@@ -1,23 +1,37 @@
 import Spinner from "@/components/ui/Spinner";
+import clsx from "clsx";
 
-const ProductSearchItem = ({ product, onSelect, isFetching }) => {
+const ProductSearchItem = ({ product, onSelect, disabled, isFetching }) => {
   if (isFetching) return <Spinner />;
+
   return (
     <div
-      className="p-3 border rounded-lg flex justify-between items-center cursor-pointer hover:bg-gray-50 transition"
-      onClick={() => onSelect(product)}
+      onClick={() => {
+        if (!disabled) onSelect(product);
+      }}
+      className={clsx(
+        "p-3 border rounded-lg flex justify-between items-center transition",
+        {
+          "cursor-pointer hover:bg-gray-50": !disabled,
+          "cursor-not-allowed bg-gray-100 opacity-60": disabled,
+        },
+      )}
     >
       <div className="flex flex-col">
         <span className="font-semibold text-gray-900">{product.name}</span>
+
         <span className="text-sm text-gray-500">
-          Price: {product.price ? `$${product.price}` : "N/A"} | Stock:{" "}
-          {product.quantity || "-"}
+          Stock: {product.stockQuantity ?? "-"}
         </span>
-        <span className="text-xs text-gray-400">
-          Category: {product.category || "-"}
-        </span>
+
+        {disabled && (
+          <span className="text-xs text-red-500 mt-1">
+            Already added to your products
+          </span>
+        )}
       </div>
-      <span className="text-gray-400">➔</span>
+
+      {!disabled && <span className="text-gray-400">➔</span>}
     </div>
   );
 };

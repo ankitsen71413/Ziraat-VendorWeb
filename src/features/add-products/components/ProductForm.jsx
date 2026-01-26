@@ -1,19 +1,21 @@
 import { useEffect, useState } from "react";
 import { PackagePlus } from "lucide-react";
 
-export default function ProductForm({ onSubmit, initialData }) {
+export default function ProductForm({ onSubmit, initialData, type }) {
   const [error, setError] = useState("");
+  console.log(initialData, "initial data..");
 
   const [form, setForm] = useState({
     productId: "",
+    name: "",
     title: "",
     description: "",
     image: "",
     perks: [],
     extraInfo: "",
-    price: "",
+    assignedPrice: "",
     discountPrice: "",
-    quantity: "",
+    stockQuantity: "",
   });
 
   useEffect(() => {
@@ -25,9 +27,9 @@ export default function ProductForm({ onSubmit, initialData }) {
         image: initialData.image || "",
         perks: initialData.perks || [],
         extraInfo: initialData.extraInfo || "",
-        price: initialData.price || "",
+        assignedPrice: initialData.assignedPrice || "",
         discountPrice: initialData.discountPrice || "",
-        quantity: initialData.quantity || "",
+        stockQuantity: initialData.stockQuantity || "",
       });
     }
   }, [initialData]);
@@ -38,16 +40,28 @@ export default function ProductForm({ onSubmit, initialData }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!form.productId) return setError("Product missing!");
-    if (!form.price) return setError("Price is required");
-    if (!form.quantity) return setError("Quantity is required");
+    // if (!form.productId) return setError("Product missing!");
+    if (!form.assignedPrice) return setError("Price is required");
+    if (!form.stockQuantity) return setError("Quantity is required");
 
-    if (form.discountPrice && Number(form.discountPrice) > Number(form.price)) {
+    if (
+      form.discountPrice &&
+      Number(form.discountPrice) > Number(form.assignedPrice)
+    ) {
       return setError("Discount cannot exceed price");
     }
 
     setError("");
-    onSubmit(form);
+
+    const payload = {
+      productId: Number(form.productId),
+      assignedPrice: Number(form.assignedPrice),
+      stockQuantity: Number(form.stockQuantity),
+      discountPrice: form.discountPrice ? Number(form.discountPrice) : 0,
+      isActive: true,
+    };
+
+    onSubmit(payload);
   };
 
   return (
@@ -63,7 +77,7 @@ export default function ProductForm({ onSubmit, initialData }) {
       </div>
 
       {/* PRODUCT PREVIEW */}
-      {form.productId && (
+      {
         <div className="rounded-2xl border border-[var(--color-gray)] p-4 bg-[">
           <div className="flex flex-col sm:flex-row gap-4">
             {form.image && (
@@ -75,12 +89,8 @@ export default function ProductForm({ onSubmit, initialData }) {
             )}
 
             <div className="flex-1 space-y-2">
-              <p className="text-base font-semibold text-[var(--color-black)]">
-                {form.title}
-              </p>
-
               <p className="text-sm text-[var(--color-overlay)] leading-relaxed line-clamp-2">
-                {form.description}
+                {initialData.name || initialData.productName}
               </p>
 
               {form.perks.length > 0 && (
@@ -98,14 +108,14 @@ export default function ProductForm({ onSubmit, initialData }) {
             </div>
           </div>
         </div>
-      )}
+      }
 
       {/* PRICE */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <input
-          name="price"
+          name="assignedPrice"
           type="number"
-          value={form.price}
+          value={form.assignedPrice}
           onChange={handleChange}
           placeholder="Original Price"
           className="px-4 py-3 rounded-2xl border border-[var(--color-gray)] text-sm outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30"
@@ -123,9 +133,9 @@ export default function ProductForm({ onSubmit, initialData }) {
 
       {/* QUANTITY */}
       <input
-        name="quantity"
+        name="stockQuantity"
         type="number"
-        value={form.quantity}
+        value={form.stockQuantity}
         onChange={handleChange}
         placeholder="Quantity"
         className="w-full px-4 py-3 rounded-2xl border border-[var(--color-gray)] text-sm outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30"
