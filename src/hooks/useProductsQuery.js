@@ -1,22 +1,72 @@
-import { getProductById, getProducts, updateProduct, deleteProduct, } from "@/services/product.service";
-import { useQuery, useQueryClient,useMutation,  } from "@tanstack/react-query";
+import {
+  getProductById,
+  updateProduct,
+  getAllProducts,
+  deleteProduct,
+  addVendorProduct,
+  quickSearchProducts,
+  getAllVendorProducts,
+} from "@/services/product.service";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 
-export const useProductsQuery = () => {
+/* ================= QUICK SEARCH ================= */
+
+export const useQuickSearchProducts = (name) => {
   return useQuery({
-    queryKey: ["products"],
-    queryFn: getProducts,
+    queryKey: ["QuickSearch", name],
+    queryFn: () => quickSearchProducts(name),
+    enabled: !!name,
+    keepPreviousData: true,
   });
 };
 
-export const useProductQuery = (id) => {
+/* ================= ALL PRODUCTS (CATALOG) ================= */
+
+export const useAllProductsQuery = (payload) => {
   return useQuery({
-    queryKey: ["products", id],
+    queryKey: ["AllProducts", payload],
+    queryFn: () => getAllProducts(payload),
+    keepPreviousData: true,
+    retry: false,
+  });
+};
+
+/* ================= VENDOR PRODUCTS ================= */
+
+export const useAllVendorProductsQuery = (payload) => {
+  return useQuery({
+    queryKey: ["AllVendorProducts", payload],
+    queryFn: () => getAllVendorProducts(payload),
+    keepPreviousData: true,
+  });
+};
+
+/* ================= PRODUCT BY ID ================= */
+
+export const useProductByIdQuery = (id) => {
+  return useQuery({
+    queryKey: ["ProductById", id],
     queryFn: () => getProductById(id),
     enabled: !!id,
   });
 };
 
-/* ---------------- UPDATE ---------------- */
+/* ================= ADD VENDOR PRODUCT ================= */
+
+export const useAddVendorProductMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: addVendorProduct,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["AllVendorProducts"],
+      });
+    },
+  });
+};
+
+/* ================= UPDATE PRODUCT ================= */
 
 export const useUpdateProductMutation = () => {
   const queryClient = useQueryClient();
@@ -24,13 +74,14 @@ export const useUpdateProductMutation = () => {
   return useMutation({
     mutationFn: updateProduct,
     onSuccess: () => {
-      queryClient.invalidateQueries(["products"]);
+      queryClient.invalidateQueries({
+        queryKey: ["AllVendorProducts"],
+      });
     },
   });
 };
 
-
-/* ---------------- DELETE ---------------- */
+/* ================= DELETE PRODUCT ================= */
 
 export const useDeleteProductMutation = () => {
   const queryClient = useQueryClient();
@@ -38,7 +89,9 @@ export const useDeleteProductMutation = () => {
   return useMutation({
     mutationFn: deleteProduct,
     onSuccess: () => {
-      queryClient.invalidateQueries(["products"]);
+      queryClient.invalidateQueries({
+        queryKey: ["AllVendorProducts"],
+      });
     },
   });
 };

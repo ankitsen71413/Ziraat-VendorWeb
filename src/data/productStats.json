@@ -1,0 +1,21 @@
+{
+  "cards": [
+    {
+      "key": "totalProducts",
+      "title": "Total Products",
+      "color": "text-gray-800"
+    },
+    {
+      "key": "lowStock",
+      "title": "Low Stock"
+    },
+    {
+      "key": "stockOut",
+      "title": "Stock Out"
+    },
+    {
+      "key": "expiringSoon",
+      "title": "Expiring Soon (30 Days)"
+    }
+  ]
+}
