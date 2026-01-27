@@ -27,6 +27,7 @@ export const useAllProductsQuery = (payload) => {
     queryKey: ["AllProducts", payload],
     queryFn: () => getAllProducts(payload),
     keepPreviousData: true,
+    retry: false,
   });
 };
 
