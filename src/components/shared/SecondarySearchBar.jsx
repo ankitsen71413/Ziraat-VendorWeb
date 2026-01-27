@@ -1,43 +1,82 @@
 import { Search } from "lucide-react";
 import React, { useState } from "react";
+import CsCard from "./CsCard"
+
 
 function SecondarySearchBar({
   className = "",
-  placeholder = "Search...",
-  onSearch, // callback function prop
+  placeholder = "Search…",
+  onSearch,
   defaultValue = "",
 }) {
   const [query, setQuery] = useState(defaultValue);
 
+  const canSearch = query.trim().length > 0;
+
   const handleSearch = () => {
-    if (onSearch && query.trim()) {
+    if (onSearch && canSearch) {
       onSearch(query.trim());
     }
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === "Enter") handleSearch();
   };
 
   return (
-    <div className={`w-full flex justify-center ${className}`}>
-      <div className="flex items-center bg-[var(--color-white)] backdrop-blur-md border border-[var(--color-gray)] rounded-full  overflow-hidden w-96 max-w-md sm:max-w-lg transition-all duration-300">
-        <input
-          type="text"
-          placeholder={placeholder}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          onKeyDown={handleKeyPress}
-          className="flex-1 px-4 py-2.5 sm:py-3 text-sm sm:text-base outline-none bg-transparent text-[var(--color-black)] placeholder-gray"
-        />
-        <button
-          onClick={handleSearch}
-          className="bg-[var(--color-secondary)] text-[var(--color-white)] p-2 sm:p-2.5 hover:bg-[var(--color-secondary-hover)] mr-1 transition-all duration-300 rounded-full flex items-center justify-center"
-          aria-label="search"
+    <div className={`w-full ${className}`}>
+      <CsCard
+        paddingHorizontal={1}
+        paddingVertical={0.75}
+        borderWidth={1}
+        borderRadius={999}
+        className="transition-shadow duration-200 hover:shadow-md"
+      >
+        <div
+          className="flex items-center gap-2 rounded-full
+          focus-within:ring-2 focus-within:ring-[var(--color-secondary)]
+          transition"
         >
-          <Search size={18} className="sm:w-5 sm:h-5" />
-        </button>
-      </div>
+          {/* INPUT */}
+          <label htmlFor="secondary-search" className="sr-only">
+            Search
+          </label>
+
+          <input
+            id="secondary-search"
+            type="text"
+            placeholder={placeholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={handleKeyDown}
+            className="flex-1 bg-transparent px-3 py-2.5 text-sm sm:text-base
+            text-[var(--color-black)]
+            placeholder:text-[var(--color-black)]/40
+            focus:outline-none"
+          />
+
+          {/* BUTTON */}
+          <button
+            onClick={handleSearch}
+            disabled={!canSearch}
+            aria-label="Search"
+            className="
+              h-9 w-9 sm:h-10 sm:w-10
+              flex items-center justify-center
+              rounded-full
+              bg-[var(--color-secondary)]
+              text-[var(--color-white)]
+              shadow-sm
+              transition-all
+              hover:bg-[var(--color-secondary-hover)]
+              disabled:opacity-40
+              disabled:cursor-not-allowed
+            "
+          >
+            <Search className="h-4 w-4 sm:h-5 sm:w-5" />
+          </button>
+        </div>
+      </CsCard>
     </div>
   );
 }
