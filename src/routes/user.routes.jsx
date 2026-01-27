@@ -4,105 +4,116 @@ import ProtectedRoute from "@/components/shared/ProtectedRoute";
 import ProtectedLayout from "@/app/layouts/ProtectedLayout";
 import Layout from "@/app/layouts";
 import UserHome from "@/features/home/UserHome";
+import PublicRoute from "@/components/shared/PublicRoute";
+import PublicLayout from "@/app/layouts/PublicLayout";
+import LoginPage from "@/features/auth/pages/LoginPage";
+import SupplierRegistration from "@/features/supplier-registration/SupplierRegistration";
 
 /* ===== Lazy Pages ===== */
 const CompanyDetails = lazy(
-  () => import("@/features/privacy-policies/pages/CompanyDetails")
+  () => import("@/features/privacy-policies/pages/CompanyDetails"),
 );
 const CropInformation = lazy(
-  () => import("@/features/crop-information/pages/CropInformation")
+  () => import("@/features/crop-information/pages/CropInformation"),
 );
 const AgricultureHelpCenter = lazy(
-  () => import("@/features/help-center/pages/HelpCenter")
+  () => import("@/features/help-center/pages/HelpCenter"),
 );
 const AboutUs = lazy(() => import("@/features/about-us/pages/AboutUs"));
 const Privacy = lazy(() => import("@/features/privacy-policies/pages/Privacy"));
 const Sitemap = lazy(() => import("@/features/privacy-policies/pages/Sitemap"));
 const Terms = lazy(() => import("@/features/privacy-policies/pages/Terms"));
 const WeatherPage = lazy(
-  () => import("@/features/weather-info/pages/WeatherPage")
+  () => import("@/features/weather-info/pages/WeatherPage"),
 );
 const PlacesPage = lazy(() => import("@/features/places/pages/PlacesPage"));
 const PlacesFormPage = lazy(
-  () => import("@/features/places/pages/PlacesFormPage")
+  () => import("@/features/places/pages/PlacesFormPage"),
 );
 const PlacePage = lazy(() => import("@/features/places/pages/PlacePage"));
 const BookingsPage = lazy(
-  () => import("@/features/bookings/pages/BookingsPage")
+  () => import("@/features/bookings/pages/BookingsPage"),
 );
 const Wishlist = lazy(() => import("@/features/wishlist/pages/WishListPage"));
 const TalkWithExpert = lazy(
-  () => import("@/features/talk-with-expert/pages/TalkWithExpert")
+  () => import("@/features/talk-with-expert/pages/TalkWithExpert"),
 );
 const CartPage = lazy(() => import("@/features/cart/pages/CartPage"));
 const SingleBookedPlace = lazy(
-  () => import("@/features/bookings/pages/SingleBookedPlace")
+  () => import("@/features/bookings/pages/SingleBookedPlace"),
 );
 const NotFoundPage = lazy(() => import("@/features/errors/NotFoundPage"));
 const FarmerProfilePage = lazy(
-  () => import("@/features/farmers/pages/FarmerProfilePage")
+  () => import("@/features/farmers/pages/FarmerProfilePage"),
 );
 const FarmerProfileCompletion = lazy(
-  () => import("@/features/farmers/pages/FarmerProfileCompletion")
+  () => import("@/features/farmers/pages/FarmerProfileCompletion"),
 );
 const OrchardsPage = lazy(
-  () => import("@/features/orchards/pages/OrchardsPage")
+  () => import("@/features/orchards/pages/OrchardsPage"),
 );
 const SingleOrchardDetails = lazy(
-  () => import("@/features/orchards/pages/SingleOrchardDetails")
+  () => import("@/features/orchards/pages/SingleOrchardDetails"),
 );
 const SprayPage = lazy(() => import("@/features/spray/pages/SprayPage"));
 const Harvest = lazy(() => import("@/features/Harvest/Pages/Harvest"));
 
 /* ===== Orders ===== */
 const OrderHistoryPage = lazy(
-  () => import("@/features/orders/orderHistory/pages/orderHistoryPage")
+  () => import("@/features/orders/orderHistory/pages/orderHistoryPage"),
 );
 const UserOrderPage = lazy(
-  () => import("@/features/orders/userOrders/pages/UserOrdersPage")
+  () => import("@/features/orders/userOrders/pages/UserOrdersPage"),
 );
 const OrderDetailsPage = lazy(
-  () => import("@/features/orders/orderDetails/pages/OrderDetailsPage")
+  () => import("@/features/orders/orderDetails/pages/OrderDetailsPage"),
 );
 
 /* ===== Dashboard ===== */
 const VenderOnboarding = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/VenderOnboarding")
+  () => import("@/features/dashboard/farmer-dashboard/pages/VenderOnboarding"),
 );
 const ProductManagement = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/ProductManagement")
+  () => import("@/features/dashboard/farmer-dashboard/pages/ProductManagement"),
 );
 const SalesManagement = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/SalesManagement")
+  () => import("@/features/dashboard/farmer-dashboard/pages/SalesManagement"),
 );
 const CreditManagement = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/CreditManagement")
+  () => import("@/features/dashboard/farmer-dashboard/pages/CreditManagement"),
 );
 const FeeManagement = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/FeeManagement")
+  () => import("@/features/dashboard/farmer-dashboard/pages/FeeManagement"),
 );
 const LogisticManagement = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/LogisticManagement")
+  () =>
+    import("@/features/dashboard/farmer-dashboard/pages/LogisticManagement"),
 );
 const Notifications = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/Notifications")
+  () => import("@/features/dashboard/farmer-dashboard/pages/Notifications"),
 );
 const ReportAnalystic = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/ReportAnalystic")
+  () => import("@/features/dashboard/farmer-dashboard/pages/ReportAnalystic"),
 );
 const UserManagementPanel = lazy(
   () =>
-    import("@/features/dashboard/farmer-dashboard/pages/UserManagementPanel")
+    import("@/features/dashboard/farmer-dashboard/pages/UserManagementPanel"),
 );
 const OffersPromotion = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/OffersPromotion")
+  () => import("@/features/dashboard/farmer-dashboard/pages/OffersPromotion"),
 );
 const FinancialDashboard = lazy(
-  () => import("@/features/dashboard/farmer-dashboard/pages/FinancialDashboard")
+  () =>
+    import("@/features/dashboard/farmer-dashboard/pages/FinancialDashboard"),
 );
 
-/* ===== USER ROUTES ===== */
 const UserRoutes = [
+  <Route element={<PublicRoute />} key="public">
+    <Route element={<PublicLayout />}>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/sign-up" element={<SupplierRegistration />} />
+    </Route>
+  </Route>,
   <Route element={<ProtectedRoute />} key="user-protected">
     <Route path="/" element={<ProtectedLayout />}>
       <Route path="/home" element={<UserHome />} />
@@ -114,7 +125,6 @@ const UserRoutes = [
         element={<FarmerProfileCompletion />}
       />
 
-      {/* Static Pages */}
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/company-details" element={<CompanyDetails />} />
       <Route path="/privacy" element={<Privacy />} />
@@ -158,7 +168,6 @@ const UserRoutes = [
     </Route>
   </Route>,
 
-  /* ===== USER DASHBOARD ===== */
   <Route path="/dashboard" element={<Layout />} key="user-dashboard">
     <Route path="orchard" element={<VenderOnboarding />} />
     <Route path="weather" element={<ProductManagement />} />
