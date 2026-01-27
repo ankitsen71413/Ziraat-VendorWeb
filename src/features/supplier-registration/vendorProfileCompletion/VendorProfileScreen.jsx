@@ -105,7 +105,7 @@ export default function VendorProfileScreen() {
 
   const { data: userProfileData } = useProfileQuery(userId);
 
-  console.log(userProfileData,"profile data in vendor screen");
+  // console.log(userProfileData,"profile data in vendor screen");
 
     const { mutateAsync: updateUserProfile, isPending } =
       useUpdateProfileMutation();
@@ -146,9 +146,9 @@ const handleProfilePicUploaded = async (fileUrl) => {
 
   const { data: operationsData } = useVendorOperationsQuery(userId);
 
-  // const { data: financialData } = useVendorFinancialQuery(userId);
+  const { data: financialData } = useVendorFinancialQuery(userId);
   
-    // console.log(financialData, "financialData in vendor profile screen");
+    console.log(financialData, "financialData in vendor profile screen");
 
 
 
@@ -238,36 +238,36 @@ useEffect(() => {
   console.log("Selling via Ziraat:", sellingViaZiraat);
 }, [sellingViaZiraat]);
  
-const financialData = {
-  upiAvailable: true,
-  creditFacility: false,
-  bankDetails: [
-    {
-      accountHolderName: "John Doe",
-      accountNumber: "123456789012",
-      bankName: "State Bank of India",
-      branchName: "Srinagar Main",
-      ifscCode: "SBIN0001234",
-      isActive: true,
-    },
-    {
-      accountHolderName: "Jane Smith",
-      accountNumber: "0123040100005678",
-      bankName: "J&K Bank",
-      branchName: "Residency Road",
-      ifscCode: "JAKA0RESIRO",
-      isActive: false,
-    },
-    {
-      accountHolderName: "Abdul Rashid",
-      accountNumber: "50100123456789",
-      bankName: "HDFC Bank",
-      branchName: "Karan Nagar",
-      ifscCode: "HDFC0001234",
-      isActive: false,
-    },
-  ],
-};
+// const financialData = {
+//   upiAvailable: true,
+//   creditFacility: false,
+//   bankDetails: [
+//     {
+//       accountHolderName: "John Doe",
+//       accountNumber: "123456789012",
+//       bankName: "State Bank of India",
+//       branchName: "Srinagar Main",
+//       ifscCode: "SBIN0001234",
+//       isActive: true,
+//     },
+//     {
+//       accountHolderName: "Jane Smith",
+//       accountNumber: "0123040100005678",
+//       bankName: "J&K Bank",
+//       branchName: "Residency Road",
+//       ifscCode: "JAKA0RESIRO",
+//       isActive: false,
+//     },
+//     {
+//       accountHolderName: "Abdul Rashid",
+//       accountNumber: "50100123456789",
+//       bankName: "HDFC Bank",
+//       branchName: "Karan Nagar",
+//       ifscCode: "HDFC0001234",
+//       isActive: false,
+//     },
+//   ],
+// };
 
  const handleToggleChange = (activeIndex, newValue) => {
     // If the user turned a toggle ON:

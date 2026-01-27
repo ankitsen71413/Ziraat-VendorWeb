@@ -46,7 +46,7 @@ export default function FinancialScreen() {
     control,
   } = form;
 
-  // console.log(errors,"erros in finance screen");
+  console.log(errors,"erros in finance screen");
   
 
   useEffect(() => {
@@ -69,12 +69,14 @@ export default function FinancialScreen() {
   }, [data, setValue]);
 
   const onSubmit = async (values) => {
+    console.log("clciked ");
+    
     try {
      const payload = {
   supplierProfileId: userId,
   upiAvailable: values.upiAvailable === "yes",
   creditFacility: values.creditFacility === "yes",
-  sellingViaZiraat: values.sellingViaZiraat,
+  sellingViaZiraat: values.sellingViaZiraat?values.sellingViaZiraat:false,
   bankDetails: values.sellingViaZiraat ? values.bankDetails : null,
 };
 

@@ -29,6 +29,7 @@ import { setItemsInLocalStorage } from "@/utils/localStorage";
 import FormActions from "./vendorProfileCompletion/components/FormActions";
 import { useAuth } from "@/providers/AuthContext";
 import { otpSchema } from "./schemas/otp.schema";
+import { useFileUploadMutation } from "./hooks/useFileUpload";
 
 export default function SupplierRegistration({data,isSaving,isUpdating}) {
 
@@ -63,6 +64,10 @@ export default function SupplierRegistration({data,isSaving,isUpdating}) {
 
   const { mutateAsync: sendOtpMutate, isPending: isSendingOtp } =
     useSendOtpMutation();
+
+     
+      
+    
 
   const { labels, descriptions } = SUPPLIER_STEPS || {};
 

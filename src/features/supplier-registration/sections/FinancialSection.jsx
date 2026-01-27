@@ -69,9 +69,6 @@ return (
             error={errors?.creditFacility?.message}
           />
         </div>
-
-        {/* Note: The Ziraat Marketplace section was commented out in your original code, 
-            so I have excluded it from the UI return block as requested. */}
       
       </div>
     </div>

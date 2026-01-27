@@ -26,6 +26,7 @@ import { useSendOtpMutation } from "@/features/supplier-registration/hooks/useOt
 import { useAuth } from "@/providers/AuthContext";
 import { useCheckUserExists, useLoginMutation } from "../supplier-registration/hooks/vendorQueryHooks";
 import { otpSchema } from "./schemas/otpSchema";
+import { useFileUploadMutation } from "../supplier-registration/hooks/useFileUpload";
 
 const stepSchemas = [profileSchema, otpSchema];
 const stepLabels = ["Profile", "OTP Verification"];
@@ -56,8 +57,47 @@ export default function SignUpPage({errors, control}) {
 
   const nextStep = () => setStep((s) => s + 1);
   const prevStep = () => setStep((s) => s - 1);
+
   const { mutateAsync: sendOtpMutate, isPending: isSendingOtp } =
     useSendOtpMutation();
+
+     const { mutateAsync: uploadFileAsync } = useFileUploadMutation();
+    
+          // SignUpPage.jsx
+
+const handleProfilePicChange = async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  // ... (validation checks) ...
+
+  try {
+    // 1. Upload the file
+    const uploadRes = await uploadFileAsync({
+      file,
+      UserType: "supplier",
+      UserId: "temp-id",
+      FileCategory: "profile",
+    });
+
+    const fileUrl = uploadRes?.data?.fileUrl;
+
+    if (fileUrl) {
+      console.log("Saving URL to form:", fileUrl);
+      
+      // 2. Set the value for the BACKEND field "profilePic"
+      // This is the field your backend reads. It will now be a String.
+      setValue("profilePic", fileUrl, { 
+        shouldValidate: true, 
+        shouldDirty: true 
+      });
+
+      toast.success("Image uploaded successfully");
+    }
+  } catch (err) {
+    // ... handle error
+  }
+};
 
   // const onSubmit = async (data) => {
   //   if (step === 0) {
@@ -293,6 +333,7 @@ export default function SignUpPage({errors, control}) {
                 // register={register}
                 errors={errors}
                 control={control}
+                onProfilePicChange={handleProfilePicChange}
               />
             )}
             {step === 1 && (
