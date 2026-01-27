@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  User,
   Store,
   Package,
   CreditCard,
@@ -9,16 +8,18 @@ import {
   Bell,
   HelpCircle,
   LogOut,
+  Info,
+  Trash2,
 } from "lucide-react";
 
 import MenuItem from "../components/MenuItem";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import VendorMenuHeader from "../components/VendorMenuHeader";
 
-export default function VendorSettings() {
+export default function VendorMenu() {
   return (
     <ContentWrapper>
-      <div className="min-h-screen bg-[var(--color-white)] py-4 space-y-6">
+      <div className="min-h-screen bg-[var(--color-white)] py-4 space-y-6 mb-20">
         <VendorMenuHeader title="Settings" />
 
         {/* ================= ACCOUNT ================= */}
@@ -28,14 +29,9 @@ export default function VendorSettings() {
           </p>
           <div className="space-y-1">
             <MenuItem
-              icon={User}
-              label="Profile Information"
-              path="/vendor/profile"
-            />
-            <MenuItem
               icon={ShieldCheck}
-              label="Security & Password"
-              path="/vendor/security"
+              label="Change Password"
+              path="/vendor/change-password"
             />
           </div>
         </section>
@@ -93,9 +89,44 @@ export default function VendorSettings() {
           </div>
         </section>
 
+        {/* ================= ABOUT & MORE ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            About & More
+          </p>
+          <div className="space-y-1">
+            <MenuItem icon={Info} label="About Us" path="/about-us" />
+            <MenuItem
+              icon={FileText}
+              label="Terms & Conditions"
+              path="/terms"
+            />
+            <MenuItem
+              icon={ShieldCheck}
+              label="Privacy Policy"
+              path="/privacy"
+            />
+          </div>
+        </section>
+
+        {/* ================= DANGER ZONE ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-red-600 uppercase">
+            Danger Zone
+          </p>
+          <div className="space-y-0">
+            <MenuItem
+              icon={Trash2}
+              label="Delete Account"
+              path="/vendor/delete-account"
+              danger
+            />
+          </div>
+        </section>
+
         {/* ================= LOGOUT ================= */}
         <section>
-          <div className="space-y-1">
+          <div className="space-y-0">
             <MenuItem icon={LogOut} label="Log Out" path="/logout" danger />
           </div>
         </section>

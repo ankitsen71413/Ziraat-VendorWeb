@@ -20,7 +20,7 @@ export default function ProductFilters({
   const [open, setOpen] = useState(false);
 
   const sortOptions = [
-    { key: "name", label: "Search", icon: List },
+    { key: "Name", label: "Search", icon: List },
     { key: "createdOn", label: "Date", icon: Calendar },
     { key: "stockQuantity", label: "Stock", icon: Box },
   ];

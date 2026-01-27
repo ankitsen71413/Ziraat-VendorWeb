@@ -18,8 +18,8 @@ export default function MobileVendorTabs() {
   const tabs = [
     { label: "Products", icon: Package2Icon, path: "/" },
     { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Profile", icon: User, path: "/profile-settings" },
-    { label: "Settings", icon: Settings, path: "/settings" },
+    { label: "Profile", icon: User, path: "/supplier-profile" },
+    { label: "Menu", icon: Menu, path: "/menu" },
   ];
 
   const isActive = (path) => location.pathname === path;

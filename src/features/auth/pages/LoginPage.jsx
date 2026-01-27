@@ -10,7 +10,7 @@ import {
   Box,
   CircularProgress,
 } from "@mui/material";
-import { FormProvider,  } from "react-hook-form";
+import { FormProvider } from "react-hook-form";
 import {
   phoneLoginSchema,
   emailLoginSchema,
@@ -24,65 +24,53 @@ import { useAuth } from "@/providers/AuthContext";
 const LoginPage = () => {
   const navigate = useNavigate();
 
- const {setUserToken,setUserId, }= useAuth()
+  const { setUserToken, setUserId } = useAuth();
 
   const [redirect, setRedirect] = useState(false);
   const [tab, setTab] = useState(0);
 
   const { mutateAsync: loginMutate, isPending } = useLoginMutation();
 
-
   const schema = tab === 0 ? phoneLoginSchema : emailLoginSchema;
 
- const methods = useZodForm(schema);
- 
- 
- const {
-     handleSubmit,
-     formState: { errors },
-   } = methods;
+  const methods = useZodForm(schema);
 
+  const {
+    handleSubmit,
+    formState: { errors },
+  } = methods;
 
- const onSubmit = async (data) => {
-  console.log(data,"data");
-  
+  const onSubmit = async (data) => {
+    console.log(data, "data");
 
-  try {
-    const loginRes = await loginMutate({
-      email: data.email,
-      mobileNumber: data.phone,
-      password: data.password,
-    });
+    try {
+      const loginRes = await loginMutate({
+        email: data.email,
+        mobileNumber: data.phone,
+        password: data.password,
+      });
 
-    console.log(loginRes,"res");
-    
+      console.log(loginRes, "res");
 
-   if (!loginRes?.success || !loginRes?.token) {
-      toast.error(loginRes?.message || "Login failed");
-      return;
+      if (!loginRes?.success || !loginRes?.token) {
+        toast.error(loginRes?.message || "Login failed");
+        return;
+      }
+
+      await setUserToken(loginRes.token);
+      await setUserId(loginRes.user);
+
+      toast.success("Logged in Successfully");
+      navigate("/home");
+    } catch (error) {
+      const backendError =
+        error?.response?.data?.[0]?.description ||
+        error?.response?.data?.message ||
+        "Something went wrong";
+
+      toast.error(backendError);
     }
-
-
-
-    await setUserToken(loginRes.token);
-    await setUserId(loginRes.user);
-
-
-
-
-
-    toast.success("Logged in Successfully");
-    navigate("/home");
-  } catch (error) {
-    const backendError =
-      error?.response?.data?.[0]?.description ||
-      error?.response?.data?.message ||
-      "Something went wrong";
-
-    toast.error(backendError);
-  }
-};
- 
+  };
 
   const handleGoogleLogin = async (credential) => {
     const response = { success: true, message: "Google login successful!" };
@@ -121,64 +109,64 @@ const LoginPage = () => {
 
         <Box className="mt-6">
           <FormProvider {...methods}>
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
-          >
-            {tab === 0 ? (
-              <>
-                <FormInput
-                  name="phone"
-                  label="Phone number"
-                  type="tel"
-                  errors={errors.phone?.message}
-                />
-                <FormInput
-                  name="password"
-                  label="Password"
-                  type="password"
-                  errors={errors.password?.message}
-                />
-              </>
-            ) : (
-              <>
-                <FormInput
-                  name="email"
-                  label="Email"
-                  type="email"
-                  errors={errors.email?.message}
-                />
-                <FormInput
-                  name="password"
-                  label="Password"
-                  type="password"
-                  errors={errors.password?.message}
-                />
-              </>
-            )}
-
-            <Button
-              fullWidth
-              type="submit"
-              variant="contained"
-              disabled={isPending}
-              sx={{
-                backgroundColor: "var(--color-primary)",
-                "&:hover": { backgroundColor: "var(--color-primary-hover)" },
-                textTransform: "none",
-                fontWeight: "600",
-                borderRadius: "12px",
-                py: 1.5,
-                color: "var(--color-white)",
-              }}
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="flex flex-col gap-4"
             >
-              {isPending ? (
-                <CircularProgress size={24} sx={{ color: "white" }} />
+              {tab === 0 ? (
+                <>
+                  <FormInput
+                    name="phone"
+                    label="Phone number"
+                    type="tel"
+                    errors={errors.phone?.message}
+                  />
+                  <FormInput
+                    name="password"
+                    label="Password"
+                    type="password"
+                    errors={errors.password?.message}
+                  />
+                </>
               ) : (
-                "Continue"
+                <>
+                  <FormInput
+                    name="email"
+                    label="Email"
+                    type="email"
+                    errors={errors.email?.message}
+                  />
+                  <FormInput
+                    name="password"
+                    label="Password"
+                    type="password"
+                    errors={errors.password?.message}
+                  />
+                </>
               )}
-            </Button>
-          </form>
+
+              <Button
+                fullWidth
+                type="submit"
+                variant="contained"
+                disabled={isPending}
+                sx={{
+                  backgroundColor: "var(--color-primary)",
+                  "&:hover": { backgroundColor: "var(--color-primary-hover)" },
+                  textTransform: "none",
+                  fontWeight: "600",
+                  borderRadius: "12px",
+                  py: 1.5,
+                  color: "var(--color-white)",
+                }}
+              >
+                {isPending ? (
+                  <CircularProgress size={24} sx={{ color: "white" }} />
+                ) : (
+                  "Continue"
+                )}
+              </Button>
+            </form>
           </FormProvider>
         </Box>
 

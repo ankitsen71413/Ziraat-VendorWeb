@@ -21,7 +21,10 @@ import {
   useLoginMutation,
   useProfileMutation,
 } from "./hooks/vendorQueryHooks";
-import { useOtpVerifyMutation, useSendOtpMutation } from "@/features/supplier-registration/hooks/useOtpQuery";
+import {
+  useOtpVerifyMutation,
+  useSendOtpMutation,
+} from "@/features/supplier-registration/hooks/useOtpQuery";
 import { useZodForm } from "./hooks/useZodForm";
 import SignUpPage from "../farmer-registration/SignUpPage";
 import { profileSchema } from "./schemas/profileSchema";
@@ -30,12 +33,10 @@ import FormActions from "./vendorProfileCompletion/components/FormActions";
 import { useAuth } from "@/providers/AuthContext";
 import { otpSchema } from "./schemas/otp.schema";
 
-export default function SupplierRegistration({data,isSaving,isUpdating}) {
-
+export default function SupplierRegistration({ data, isSaving, isUpdating }) {
   const [step, setStep] = useState(0);
-    const [profileData, setProfileData] = useState(null);
-   const {setUserToken, setUserId} =useAuth()
-  
+  const [profileData, setProfileData] = useState(null);
+  const { setUserToken, setUserId } = useAuth();
 
   const stepSchemas = [profileSchema, otpSchema];
 
@@ -60,7 +61,6 @@ export default function SupplierRegistration({data,isSaving,isUpdating}) {
   const { mutateAsync: verifyUserExists, isPending: isUserExistsPending } =
     useCheckUserExists();
 
-
   const { mutateAsync: sendOtpMutate, isPending: isSendingOtp } =
     useSendOtpMutation();
 
@@ -74,36 +74,33 @@ export default function SupplierRegistration({data,isSaving,isUpdating}) {
   const prevStep = () => setStep((s) => s - 1);
 
   const onSubmit = async (data) => {
-
     console.log("🔥 onSubmit CALLED");
-  console.log("📦 Form Data:", data);
+    console.log("📦 Form Data:", data);
 
-   if (step === 0) {
-  try {
-    const existsRes = await verifyUserExists({
-      phone: data.phone,
-      email: data.email,
-    });
+    if (step === 0) {
+      try {
+        const existsRes = await verifyUserExists({
+          phone: data.phone,
+          email: data.email,
+        });
 
-    if (!existsRes?.success) {
-      toast.error(existsRes.message);
-      return;
+        if (!existsRes?.success) {
+          toast.error(existsRes.message);
+          return;
+        }
+
+        const otpRes = await sendOtpMutate(data.phone);
+        if (!otpRes?.success) {
+          toast.error(otpRes?.message || "Failed to send OTP");
+          return;
+        }
+
+        setProfileData(data); // save AFTER success
+        nextStep(); // move to OTP
+      } catch (error) {
+        toast.error("Something went wrong");
+      }
     }
-
-    const otpRes = await sendOtpMutate(data.phone);
-    if (!otpRes?.success) {
-      toast.error(otpRes?.message || "Failed to send OTP");
-      return;
-    }
-
-    setProfileData(data);   // save AFTER success
-    nextStep();            // move to OTP
-
-  } catch (error) {
-    toast.error("Something went wrong");
-  }
-}
-
 
     if (step === 1) {
       try {
@@ -132,18 +129,15 @@ export default function SupplierRegistration({data,isSaving,isUpdating}) {
         });
 
         if (!loginRes?.success || !loginRes?.token) {
-             toast.error(loginRes?.message || "Login failed");
-             return;
-           }
-       
-       
-       
-           await setUserToken(loginRes.token);
-           await setUserId(loginRes.user);
+          toast.error(loginRes?.message || "Login failed");
+          return;
+        }
+
+        await setUserToken(loginRes.token);
+        await setUserId(loginRes.user);
 
         navigate("/home");
         toast.success("Logged in Successfully");
-
       } catch (error) {
         const backendError =
           error?.response?.data?.[0]?.description ||
@@ -156,7 +150,7 @@ export default function SupplierRegistration({data,isSaving,isUpdating}) {
 
   // const onSubmit = async (data) => {
   //   console.log(data,"mera data");
-    
+
   //   if (step < stepSchemas.length - 1) {
   //     nextStep();
   //     return;
@@ -186,32 +180,26 @@ export default function SupplierRegistration({data,isSaving,isUpdating}) {
             <Box className="rounded-2xl">
               <FormProvider {...methods}>
                 {/* <form onSubmit={methods.handleSubmit(onSubmit)}> */}
-                  {step === 0 && (
-                    <SignUpPage errors={errors} />
-                  )}
+                {step === 0 && <SignUpPage errors={errors} />}
 
-                  {step === 1 && (
-                    <OtpVerificationSection errors={errors}  />
-                  )}
+                {step === 1 && <OtpVerificationSection errors={errors} />}
 
+                <FormProvider {...methods}>
+                  {/* <form onSubmit={handleSubmit(onSubmit)} > */}
 
-                   <FormProvider {...methods}>
-                    {/* <form onSubmit={handleSubmit(onSubmit)} > */}
-                  
-                     
-                      <FormActions
-                        cancelLabel="Cancel"
-                        onCancel={() => navigate(-1)}
-                        submitLabel={data ? "Update" : "Submit"}
-                        disabled={isSaving || isUpdating}
-                        loading={isSaving || isUpdating}
-                        onSubmit={handleSubmit(onSubmit)}
-                      />
-                  
-                    {/* </form> */}
-                  </FormProvider>
+                  <FormActions
+                    cancelLabel="Cancel"
+                    onCancel={() => navigate(-1)}
+                    submitLabel={data ? "Update" : "Submit"}
+                    disabled={isSaving || isUpdating}
+                    loading={isSaving || isUpdating}
+                    onSubmit={handleSubmit(onSubmit)}
+                  />
 
-                  {/* <FormNavigation
+                  {/* </form> */}
+                </FormProvider>
+
+                {/* <FormNavigation
                   nextStep={handleSubmit(onSubmit)}
                     step={step}
                     totalSteps={stepSchemas.length}
