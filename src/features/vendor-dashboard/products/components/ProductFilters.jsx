@@ -17,7 +17,7 @@ export default function ProductFilters({
 }) {
   const [inputValue, setInputValue] = useState(search || "");
   const [stockFilter, setStockFilter] = useState("");
-  const [open, setOpen] = useState(false); // toggle advanced filters
+  const [open, setOpen] = useState(false);
 
   const sortOptions = [
     { key: "name", label: "Search", icon: List },
@@ -28,12 +28,12 @@ export default function ProductFilters({
   // Handle input change
   const handleInputChange = (e) => {
     setInputValue(e.target.value);
-    if (sortBy === "name") onSearch(e.target.value);
+    if (sortBy === "Name") onSearch(e.target.value);
   };
 
   // Render dynamic input based on sortBy
   const renderInput = () => {
-    if (sortBy === "name") {
+    if (sortBy === "Name") {
       return (
         <input
           type="text"
