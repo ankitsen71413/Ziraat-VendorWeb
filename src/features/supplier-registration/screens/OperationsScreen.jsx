@@ -22,9 +22,12 @@ import { useNavigate } from "react-router-dom";
 export default function OperationsScreen() {
       const navigate = useNavigate();
 
-  const { vendorProfileId } = useAuth();
+  const { userId } = useAuth();
 
-  const { data } = useVendorOperationsQuery(vendorProfileId);
+  const { data } = useVendorOperationsQuery(userId);
+
+  console.log(data, "data in operational screen");
+  
 
   const { mutateAsync: save, isPending: isSaving } =
     useVendorOperationsMutation();
@@ -58,7 +61,7 @@ export default function OperationsScreen() {
 
   const onSubmit = async (val) => {
     const payload = {
-      supplierProfileId: vendorProfileId,
+      supplierProfileId: userId,
       yearsInBusiness: +val.yearsInBusiness,
       deliveryServiceAvailable: val.deliveryServiceAvailable === "yes",
       serviceArea: val.deliveryServiceAvailable ? val.serviceArea : [],
@@ -75,7 +78,7 @@ export default function OperationsScreen() {
         toast.success("Changes saved");
       }
 
-      // router.replace(ROUTES.AUTH.VENDOR_PROFILE);
+      navigate("/supplier-profile"); 
     } catch (error) {
       toast.error(
         "Error saving operations",
@@ -84,20 +87,42 @@ export default function OperationsScreen() {
     }
   };
 
-  return (
-   
+return (
+    <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">
+      <div className="max-w-6xl mx-auto space-y-8">
+        
+        {/* Page Header */}
+        <div>
+          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+            Operations Details
+          </h1>
+          <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
+            Manage your business experience, logistics, and market reach.
+          </p>
+        </div>
 
-      <FormProvider {...form}>
-        <OperationalSection control={control} errors={errors} />
+        <FormProvider {...form}>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+            
+            <OperationalSection control={control} errors={errors} />
 
-        <FormActions
-          cancelLabel="Cancel"
-          onCancel={() => navigate(-1)}
-          submitLabel={data ? "Update" : "Save"}
-          onSubmit={handleSubmit(onSubmit)}
-          disabled={isSaving || isUpdating}
-          loading={isSaving || isUpdating}
-        />
-      </FormProvider>
+            {/* Actions - Right Aligned (End) */}
+            <div className="flex justify-end w-full">
+              <div className="w-full sm:w-auto">
+                <FormActions
+                  cancelLabel="Cancel"
+                  onCancel={() => navigate(-1)}
+                  submitLabel={data ? "Update Operations" : "Save Details"}
+                  onSubmit={handleSubmit(onSubmit)}
+                  disabled={isSaving || isUpdating}
+                  loading={isSaving || isUpdating}
+                />
+              </div>
+            </div>
+
+          </form>
+        </FormProvider>
+      </div>
+    </div>
   );
 }

@@ -25,7 +25,7 @@ import {
 
 import { PROFILE_COMPLETION_STEPS } from "@/constants/stepperData";
 
-import { profileSchema } from "@/features/farmer-registration/schemas/profileSchema";
+import { profileSchema } from "@/features/supplier-registration/schemas/profileSchema";
 import { addressSchema } from "@/features/farmer-registration/schemas/addressSchema";
 import { educationSchema } from "@/features/farmer-registration/schemas/educationSchema";
 import { professionSchema } from "@/features/farmer-registration/schemas/professionSchema";

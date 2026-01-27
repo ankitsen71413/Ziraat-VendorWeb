@@ -26,6 +26,7 @@ export default function BusinessScreen() {
   const { data } = useVendorProfileQuery(userId);
   const { mutateAsync: save, isPending: isSaving } =
     useVendorProfileMutation();
+    
   const { mutateAsync: update, isPending: isUpdating } =
     useVendorProfileUpdateMutation();
 
@@ -62,36 +63,55 @@ export default function BusinessScreen() {
         setVendorProfileId(res.id);
         toast.success("Supplier registration successful");
       }
-
-      // router.replace(ROUTES.AUTH.VENDOR_PROFILE);
+      navigate("/supplier-profile");
     } catch (err) {
       toast.error("Something went wrong");
       console.error(err);
     }
   };
 
-  return (
-   
+ return (
+    <div className="min-h-screen  p-4 sm:p-6 lg:p-8">
+      <div className="max-w-5xl mx-auto space-y-6">
+        
+        {/* Page Title (Optional) */}
+        <div className="mb-8">
+          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+            Business Profile
+          </h1>
+          <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
+            Manage your shop details and location information.
+          </p>
+        </div>
 
-    <FormProvider {...form}>
-  <form onSubmit={handleSubmit(onSubmit)} >
+        <FormProvider {...form}>
+          {/* <form onSubmit={handleSubmit(onSubmit)} className="space-y-8"> */}
+            
+            {/* Main Form Section */}
+            <BusinessSection
+              errors={errors}
+              control={control}
+              data={data}
+            />
 
-    <BusinessSection
-      errors={errors}
-      control={control}
-      data={data}
-    />
-
-    <FormActions
-      cancelLabel="Cancel"
-      onCancel={() => navigate(-1)}
-      submitLabel={data ? "Update" : "Submit"}
-      disabled={isSaving || isUpdating}
-      loading={isSaving || isUpdating}
-    />
-
-  </form>
-</FormProvider>
-
+            {/* Actions - Left Aligned */}
+            <div className="flex justify-end">
+              <div className="w-full sm:w-auto">
+                <FormActions
+                  cancelLabel="Cancel"
+                  onCancel={() => navigate(-1)}
+                  submitLabel={data ? "Update Profile" : "Save & Continue"}
+                  disabled={isSaving || isUpdating}
+                  loading={isSaving || isUpdating}
+                  onSubmit={handleSubmit(onSubmit)}
+                />
+              </div>
+            </div>
+            
+          {/* </form> */}
+        </FormProvider>
+      </div>
+    </div>
   );
+
 }

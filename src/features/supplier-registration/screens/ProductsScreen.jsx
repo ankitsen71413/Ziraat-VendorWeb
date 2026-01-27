@@ -18,10 +18,10 @@ import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useNavigate } from "react-router-dom";
 
 export default function ProductsScreen() {
-  const { vendorProfileId } = useAuth();
+  const { userId } = useAuth();
 
   // Fetch existing vendor products
-  const { data } = useVendorProductsQuery(vendorProfileId);
+  const { data } = useVendorProductsQuery(userId);
 
   const { mutateAsync: save, isPending: isSaving } =
     useVendorProductsMutation();
@@ -76,37 +76,63 @@ export default function ProductsScreen() {
         await update({
           ...payload,
           id: data.id,
-          supplierProfileId: vendorProfileId,
+          supplierProfileId: userId,
         });
         toast.success("Products Updated");
       } else {
         await save({
           ...payload,
-          supplierProfileId: vendorProfileId,
+          supplierProfileId: userId,
         });
         toast.success("Products Added");
       }
 
-      // router.replace(ROUTES.AUTH.VENDOR_PROFILE);
+      navigate("/supplier-profile"); 
     } catch (error) {
       toast.error("Error saving products", error?.message || "Unknown error");
     }
   };
 
-  return (
-  
+ return (
+    <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">
+      <div className="max-w-6xl mx-auto space-y-8">
+        
+        {/* Page Header */}
+        <div>
+          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+            Products & Inventory
+          </h1>
+          <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
+            Manage your agricultural inputs, brands, and stock details.
+          </p>
+        </div>
 
-      <FormProvider {...form}>
-        <ProductSection errors={errors} control={control} register={register}/>
+        <FormProvider {...form}>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+            
+            <ProductSection 
+              errors={errors} 
+              control={control} 
+              register={register} 
+            />
 
-        <FormActions
-          cancelLabel="Cancel"
-          submitLabel={data ? "Update" : "Add"}
-          onSubmit={handleSubmit(onSubmit)}
-          onCancel={() => navigate(-1)}
-          disabled={isSaving || isUpdating}
-          loading={isSaving || isUpdating}
-        />
-      </FormProvider>
+            {/* Actions - Right Aligned (End) */}
+            <div className="flex justify-end w-full">
+              <div className="w-full sm:w-auto">
+                <FormActions
+                  cancelLabel="Cancel"
+                  submitLabel={data ? "Update Inventory" : "Save Inventory"}
+                  onSubmit={handleSubmit(onSubmit)}
+                  onCancel={() => navigate(-1)}
+                  disabled={isSaving || isUpdating}
+                  loading={isSaving || isUpdating}
+                />
+              </div>
+            </div>
+
+          </form>
+        </FormProvider>
+      </div>
+    </div>
   );
 }
