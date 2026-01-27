@@ -3,7 +3,7 @@ import { getItemFromLocalStorage } from "@/utils/localStorage";
 import { Navigate, Outlet } from "react-router-dom";
 
 const ProtectedRoute = () => {
-  const token = getItemFromLocalStorage("token");
+  const token = getItemFromLocalStorage("user_token");
   useAuthSync();
 
   if (!token) {

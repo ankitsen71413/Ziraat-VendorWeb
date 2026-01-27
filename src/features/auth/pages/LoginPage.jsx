@@ -10,71 +10,79 @@ import {
   Box,
   CircularProgress,
 } from "@mui/material";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { FormProvider,  } from "react-hook-form";
 import {
   phoneLoginSchema,
   emailLoginSchema,
 } from "@/features/farmer-registration/schemas/authSchemas";
 import FormInput from "../../../components/shared/custom-inputs/FormInput";
-import { useLoginMutation } from "@/hooks/useFarmerProfileMutations";
-import { setItemsInLocalStorage } from "@/utils/localStorage";
-import userCredentials from "../../../data/userCredentials.json";
-import { useUser } from "@/providers/UserProvider";
+
+import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
+import { useLoginMutation } from "@/features/supplier-registration/hooks/vendorQueryHooks";
+import { useAuth } from "@/providers/AuthContext";
 
 const LoginPage = () => {
   const navigate = useNavigate();
+
+ const {setUserToken,setUserId, }= useAuth()
+
   const [redirect, setRedirect] = useState(false);
   const [tab, setTab] = useState(0);
 
-  const { mutate: loginMutate, isPending } = useLoginMutation();
-  const { setUserId } = useUser();
+  const { mutateAsync: loginMutate, isPending } = useLoginMutation();
+
 
   const schema = tab === 0 ? phoneLoginSchema : emailLoginSchema;
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({ resolver: zodResolver(schema) });
+ const methods = useZodForm(schema);
+ 
+ 
+ const {
+     handleSubmit,
+     formState: { errors },
+   } = methods;
 
-  const onSubmit = (data) => {
-    // const isEmailLogin = tab === 1;
-    // const { email, phone, password } = data;
-    // const isValid =
-    //   (isEmailLogin &&
-    //     email === userCredentials.email &&
-    //     password === userCredentials.password) ||
-    //   (!isEmailLogin &&
-    //     phone === userCredentials.phone &&
-    //     password === userCredentials.password);
 
-    // if (!isValid) {
-    //   toast.error("Invalid Credentials.");
-    //   return;
-    // }
-    setItemsInLocalStorage("token", "demo-token-12345");
+ const onSubmit = async (data) => {
+  console.log(data,"data");
+  
 
-    setRedirect(true);
-    // const payload =
-    //   tab === 0
-    //     ? { phone: data.phone, password: data.password }
-    //     : { email: data.email, password: data.password };
+  try {
+    const loginRes = await loginMutate({
+      email: data.email,
+      mobileNumber: data.phone,
+      password: data.password,
+    });
 
-    // loginMutate(payload, {
-    //   onSuccess: (res) => {
-    //     console.log(res, "res from login");
-    //     setItemsInLocalStorage("userLoginToken", res.token);
-    //     toast.success("Login successful!");
-    //     setRedirect(true);
-    //   },
-    //   onError: (err) => {
-    //     toast.error(
-    //       err?.response?.data?.error || "Network error. Please try again later."
-    //     );
-    //   },
-    // });
-  };
+    console.log(loginRes,"res");
+    
+
+   if (!loginRes?.success || !loginRes?.token) {
+      toast.error(loginRes?.message || "Login failed");
+      return;
+    }
+
+
+
+    await setUserToken(loginRes.token);
+    await setUserId(loginRes.user);
+
+
+
+
+
+    toast.success("Logged in Successfully");
+    navigate("/home");
+  } catch (error) {
+    const backendError =
+      error?.response?.data?.[0]?.description ||
+      error?.response?.data?.message ||
+      "Something went wrong";
+
+    toast.error(backendError);
+  }
+};
+ 
 
   const handleGoogleLogin = async (credential) => {
     const response = { success: true, message: "Google login successful!" };
@@ -112,6 +120,7 @@ const LoginPage = () => {
         </Tabs>
 
         <Box className="mt-6">
+          <FormProvider {...methods}>
           <form
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col gap-4"
@@ -122,15 +131,13 @@ const LoginPage = () => {
                   name="phone"
                   label="Phone number"
                   type="tel"
-                  register={register}
-                  errors={errors.phone}
+                  errors={errors.phone?.message}
                 />
                 <FormInput
                   name="password"
                   label="Password"
                   type="password"
-                  register={register}
-                  errors={errors.password}
+                  errors={errors.password?.message}
                 />
               </>
             ) : (
@@ -139,15 +146,13 @@ const LoginPage = () => {
                   name="email"
                   label="Email"
                   type="email"
-                  register={register}
-                  errors={errors.email}
+                  errors={errors.email?.message}
                 />
                 <FormInput
                   name="password"
                   label="Password"
                   type="password"
-                  register={register}
-                  errors={errors.password}
+                  errors={errors.password?.message}
                 />
               </>
             )}
@@ -174,6 +179,7 @@ const LoginPage = () => {
               )}
             </Button>
           </form>
+          </FormProvider>
         </Box>
 
         <Divider

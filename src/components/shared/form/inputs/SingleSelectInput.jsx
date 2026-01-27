@@ -1,9 +1,9 @@
 import { RefreshCcw, Search, XCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Controller } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 
 export default function SingleSelectInput({
-  control,
+  // control,
   name,
   label,
   options,
@@ -18,6 +18,8 @@ export default function SingleSelectInput({
   const [visible, setVisible] = useState(false);
   const [selectedLabel, setSelectedLabel] = useState("");
   const [searchText, setSearchText] = useState("");
+  const {control} = useFormContext();
+
 
   const filteredOptions = useMemo(() => {
     if (!searchable || !searchText) return options;

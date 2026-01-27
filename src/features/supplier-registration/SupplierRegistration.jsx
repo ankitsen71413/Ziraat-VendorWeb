@@ -14,56 +14,164 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 import FormStepper from "@/components/shared/FormStepper";
 import StepHeader from "../auth/components/StepHeader";
 import { SUPPLIER_STEPS } from "@/constants/stepperData";
-import { setItemsInLocalStorage } from "@/utils/localStorage";
 import BusinessSection from "./sections/BusinessSection";
 import { businessInformationSchema } from "./schemas/business.schema";
-import { otpSchema } from "../farmer-registration/schemas/otpSchema";
+import {
+  useCheckUserExists,
+  useLoginMutation,
+  useProfileMutation,
+} from "./hooks/vendorQueryHooks";
+import { useOtpVerifyMutation, useSendOtpMutation } from "@/features/supplier-registration/hooks/useOtpQuery";
+import { useZodForm } from "./hooks/useZodForm";
+import SignUpPage from "../farmer-registration/SignUpPage";
+import { profileSchema } from "./schemas/profileSchema";
+import { setItemsInLocalStorage } from "@/utils/localStorage";
+import FormActions from "./vendorProfileCompletion/components/FormActions";
+import { useAuth } from "@/providers/AuthContext";
+import { otpSchema } from "./schemas/otp.schema";
 
-const stepSchemas = [businessInformationSchema, otpSchema];
-
-export default function SupplierRegistration() {
-  const { labels, descriptions } = SUPPLIER_STEPS || {};
+export default function SupplierRegistration({data,isSaving,isUpdating}) {
 
   const [step, setStep] = useState(0);
-  const navigate = useNavigate();
-  const { setBusinessComplete, setOtpComplete } = useSupplier();
+    const [profileData, setProfileData] = useState(null);
+   const {setUserToken, setUserId} =useAuth()
+  
 
-  const methods = useForm({
-    resolver: zodResolver(stepSchemas[step]),
-    mode: "onChange",
-  });
+  const stepSchemas = [profileSchema, otpSchema];
+
+  const methods = useZodForm(stepSchemas[step]);
 
   const {
     handleSubmit,
-    trigger,
-    register,
+
     formState: { errors },
   } = methods;
 
-  const nextStep = async () => {
-    const stepFields = step === 0 ? BUSINESS_INFORMATION_FIELDS : OTP_FIELDS;
-    const valid = await trigger(stepFields);
-    if (valid) setStep((s) => Math.min(stepSchemas.length - 1, s + 1));
-  };
+  console.log(errors, "errors in sp");
 
-  const prevStep = () => setStep((s) => Math.max(0, s - 1));
+  const { mutateAsync: signupMutate, isPending: isSignupPending } =
+    useProfileMutation();
 
-  const handleSubmitClick = async () => {
-    if (step < stepSchemas.length - 1) {
-      nextStep();
+  const { mutateAsync: verifyOtpMutate, isPending: isOtpPending } =
+    useOtpVerifyMutation();
+
+  const { mutateAsync: loginMutate } = useLoginMutation();
+
+  const { mutateAsync: verifyUserExists, isPending: isUserExistsPending } =
+    useCheckUserExists();
+
+
+  const { mutateAsync: sendOtpMutate, isPending: isSendingOtp } =
+    useSendOtpMutation();
+
+  const { labels, descriptions } = SUPPLIER_STEPS || {};
+
+  const navigate = useNavigate();
+
+  const { setBusinessComplete, setOtpComplete } = useSupplier();
+
+  const nextStep = () => setStep((s) => s + 1);
+  const prevStep = () => setStep((s) => s - 1);
+
+  const onSubmit = async (data) => {
+
+    console.log("🔥 onSubmit CALLED");
+  console.log("📦 Form Data:", data);
+
+   if (step === 0) {
+  try {
+    const existsRes = await verifyUserExists({
+      phone: data.phone,
+      email: data.email,
+    });
+
+    if (!existsRes?.success) {
+      toast.error(existsRes.message);
       return;
     }
 
-    const valid = await trigger();
-    if (!valid) return;
+    const otpRes = await sendOtpMutate(data.phone);
+    if (!otpRes?.success) {
+      toast.error(otpRes?.message || "Failed to send OTP");
+      return;
+    }
 
-    setBusinessComplete();
-    setOtpComplete();
-    setItemsInLocalStorage("token", "fakeSupplierToken");
+    setProfileData(data);   // save AFTER success
+    nextStep();            // move to OTP
 
-    toast.success("Business and OTP completed!");
-    navigate("/supplier-profile");
+  } catch (error) {
+    toast.error("Something went wrong");
+  }
+}
+
+
+    if (step === 1) {
+      try {
+        const otpRes = await verifyOtpMutate({
+          phoneNumber: profileData.phone,
+          otp: data.otp,
+        });
+
+        if (
+          !otpRes?.success &&
+          otpRes?.message !== "OTP verified successfully."
+        ) {
+          toast.error(otpRes?.message || "Invalid OTP");
+          return;
+        }
+
+        const signupRes = await signupMutate(profileData);
+        if (!signupRes?.success) {
+          toast.error(signupRes?.message || "Signup failed");
+          return;
+        }
+
+        const loginRes = await loginMutate({
+          mobileNumber: profileData.phone,
+          password: profileData.password,
+        });
+
+        if (!loginRes?.success || !loginRes?.token) {
+             toast.error(loginRes?.message || "Login failed");
+             return;
+           }
+       
+       
+       
+           await setUserToken(loginRes.token);
+           await setUserId(loginRes.user);
+
+        navigate("/home");
+        toast.success("Logged in Successfully");
+
+      } catch (error) {
+        const backendError =
+          error?.response?.data?.[0]?.description ||
+          error?.response?.data?.message ||
+          "Something went wrong";
+        toast.error(backendError);
+      }
+    }
   };
+
+  // const onSubmit = async (data) => {
+  //   console.log(data,"mera data");
+    
+  //   if (step < stepSchemas.length - 1) {
+  //     nextStep();
+  //     return;
+  //   }
+
+  //   // const valid = await trigger();
+  //   // if (!valid) return;
+
+  //   setBusinessComplete();
+  //   setOtpComplete();
+  //   setItemsInLocalStorage("token", "fakeSupplierToken");
+
+  //   toast.success("Business and OTP completed!");
+  //   navigate("/");
+  // };
 
   return (
     <ContentWrapper compactScreen>
@@ -77,46 +185,39 @@ export default function SupplierRegistration() {
 
             <Box className="rounded-2xl">
               <FormProvider {...methods}>
-                <form
-                  onSubmit={handleSubmit(handleSubmitClick)}
-                  className="space-y-6"
-                >
-                  <SectionTitle
-                    title="Supplier Registration"
-                    className="lg:text-4xl text-2xl font-bold text-center mb-6 text-[var(--color-black)]"
-                    centered
-                  />
-                  <FormStepper activeStep={step} steps={labels} />
-
-                  <StepHeader
-                    activeStep={step}
-                    labels={labels}
-                    descriptions={descriptions}
-                  />
+                {/* <form onSubmit={methods.handleSubmit(onSubmit)}> */}
                   {step === 0 && (
-                    <BusinessSection
-                      register={register}
-                      errors={errors}
-                      control={methods.control}
-                    />
+                    <SignUpPage errors={errors} />
                   )}
 
                   {step === 1 && (
-                    <OtpVerificationSection
-                      register={register}
-                      errors={errors}
-                      control={methods.control}
-                    />
+                    <OtpVerificationSection errors={errors}  />
                   )}
 
-                  <FormNavigation
+
+                   <FormProvider {...methods}>
+                    {/* <form onSubmit={handleSubmit(onSubmit)} > */}
+                  
+                     
+                      <FormActions
+                        cancelLabel="Cancel"
+                        onCancel={() => navigate(-1)}
+                        submitLabel={data ? "Update" : "Submit"}
+                        disabled={isSaving || isUpdating}
+                        loading={isSaving || isUpdating}
+                        onSubmit={handleSubmit(onSubmit)}
+                      />
+                  
+                    {/* </form> */}
+                  </FormProvider>
+
+                  {/* <FormNavigation
+                  nextStep={handleSubmit(onSubmit)}
                     step={step}
                     totalSteps={stepSchemas.length}
-                    nextStep={nextStep}
                     prevStep={prevStep}
-                    handleSubmit={handleSubmitClick}
-                  />
-                </form>
+                  /> */}
+                {/* </form> */}
               </FormProvider>
             </Box>
           </div>

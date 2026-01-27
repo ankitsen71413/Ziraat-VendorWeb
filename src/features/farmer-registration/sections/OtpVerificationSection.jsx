@@ -2,7 +2,7 @@ import { ShieldCheck, Timer } from "lucide-react";
 import CustomButton from "@/components/ui/CustomButton";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 
-export default function OtpVerificationSection({ register, errors, onResend }) {
+export default function OtpVerificationSection({  errors, onResend }) {
   return (
     <div className="flex flex-col items-center justify-center py-8 animate-in zoom-in-95 duration-300">
       <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-6">
@@ -23,7 +23,7 @@ export default function OtpVerificationSection({ register, errors, onResend }) {
           type="text"
           placeholder="000000"
           className="text-center text-2xl tracking-widest"
-          register={register}
+          // register={register}
           errors={errors.otp?.message}
         />
 

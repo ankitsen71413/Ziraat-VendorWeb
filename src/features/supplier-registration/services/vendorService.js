@@ -1,9 +1,45 @@
 // ----------------------------------------------------
 //  VENDOR PROFILE (Business Info)
 
+import axiosInstance from "@/api/client/axiosInstance";
 import { safeGet } from "@/helpers/safeGet";
 
+// -----------------profile section-----------------------------------
+export const getProfileSection = async (userId) =>
+  safeGet(
+    axiosInstance.get(
+      `/api/core/userProfile/GetProfileByUserId?userId=${userId}`
+    )
+  );
 
+ 
+  export const updateProfileSection = async ({  ...payload }) => {
+    
+  const res = await axiosInstance.put(
+    `/api/core/userProfile/${payload.id}`,
+    payload
+  );
+  return res.data;
+};
+//----------------------------
+  
+export const login = async (credentials) => {
+  const { data } = await axiosInstance.post(
+    "/api/core/account/login",
+    credentials,
+    { headers: { "Content-Type": "application/json" } }
+  );
+  return data;
+};
+// ----------------------------------------------------
+
+export const saveProfileSection = async (data) => {
+  const response = await axiosInstance.post("/api/core/userProfile", data);
+  return response.data;
+};
+
+
+//  VENDOR PROFILE (Business Info)
 // ----------------------------------------------------
 export const saveVendorProfile = async (data) =>
   (await axiosInstance.post("/api/core/BusinessInformation", data)).data;
@@ -15,7 +51,6 @@ export const updateVendorProfile = async (data) =>
 export const deleteVendorProfile = async (vendorId) =>
   (await axiosInstance.delete(`/api/core/vendor/profile/${vendorId}`)).data;
 
-// ⬅️ SAFE GET
 export const getVendorProfile = async (vendorId) =>
   safeGet(
     axiosInstance.get(
@@ -109,25 +144,62 @@ export const getVendorOperations = async (vendorId) =>
   safeGet(axiosInstance.get(`/api/core/OperationalDetails/${vendorId}`));
 
 // ----------------------------------------------------
-//  FINANCIAL SECTION
-// ----------------------------------------------------
-export const saveVendorFinancial = async (data) =>
-  (await axiosInstance.post("/api/core/FinancialPayment/save", data)).data;
 
-export const updateVendorFinancial = async (data) =>
+//--------------------Bank Details Section ----------------------
+
+// export const saveBankDetails = async ({ vendorId, payload }) => {
+//   const { data } = await axiosInstance.post(
+//     `/api/core/FinancialPayment/${vendorId}/bank-details`,
+//     payload
+//   );
+//   return data;
+// };
+
+
+
+export const updateBankDetails = async (data) => 
   (
     await axiosInstance.put(
-      `/api/core/FinancialPayment/${data.supplierProfileId}`,
+    `/api/core/FinancialPayment/${data.supplierProfileId}/bank-details`,
       data
     )
   ).data;
 
-export const deleteVendorFinancial = async (vendorId) =>
-  (await axiosInstance.delete(`/api/core/FinancialPayment/${vendorId}`)).data;
+// export const deleteVendorFinancial = async (vendorId) =>
+//   (await axiosInstance.delete(`/api/core/FinancialPayment/${vendorId}`)).data;
+
+// // ⬅️ SAFE GET
+// export const getVendorFinancial = async (vendorId) =>
+//   safeGet(axiosInstance.get(`/api/core/FinancialPayment/${vendorId}`));
+// ----------------------------------------------------
+
+
+
+
+
+
+
+
+//  ------------------------FINANCIAL SECTION------------------
+export const saveVendorFinancial = async (data) =>
+  (await axiosInstance.post("/api/core/FinancialPayment/save", data)).data;
 
 // ⬅️ SAFE GET
 export const getVendorFinancial = async (vendorId) =>
   safeGet(axiosInstance.get(`/api/core/FinancialPayment/${vendorId}`));
+
+
+export const updateVendorFinancial = async (data) =>
+  (
+    await axiosInstance.put(
+      `/api/core/FinancialPayment/${data.supplierProfileId}`, data)
+  ).data;
+
+
+export const deleteVendorFinancial = async (vendorId) =>
+  (await axiosInstance.delete(`/api/core/FinancialPayment/${vendorId}`)).data;
+
+
 
 // ----------------------------------------------------
 //  SUPPORT SERVICES
@@ -156,3 +228,12 @@ export const getVendorSupport = async (vendorId) =>
 // ----------------------------------------------------
 export const getVendorVerification = async (vendorId) =>
   safeGet(axiosInstance.get(`/api/core/vendor/verification/${vendorId}`));
+
+
+export const userExists = async (user) => {
+  const { data } = await axiosInstance.post(
+    `/api/core/userProfile/CheckExistingEmailandPhoneNumber/`,
+    user
+  );
+  return data;
+};
