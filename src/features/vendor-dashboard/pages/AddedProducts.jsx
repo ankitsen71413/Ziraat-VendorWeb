@@ -134,14 +134,12 @@ export default function AddedProducts() {
     <div className="min-h-screen flex flex-col bg-white">
       <TopHeader />
 
-      {/* DESKTOP TABLE */}
       <ProductTable
         products={vendorProducts}
         onEdit={openUpdateForm}
         onRemove={openDeleteModal}
       />
 
-      {/* MOBILE LIST */}
       <ProductMobileList
         products={vendorProducts}
         onEdit={openUpdateForm}

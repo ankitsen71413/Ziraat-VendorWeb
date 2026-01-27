@@ -1,15 +1,15 @@
-
 import { useState } from "react";
 import EmptyState from "../components/EmptyState";
-import ProductTable from "../components/ProductTable";
 import ProductsFormModal from "../components/ProductsFormModal";
 import ProductForm from "../components/ProductForm";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import { useUpdateProductMutation, useDeleteProductMutation } from "@/hooks/useProductsQuery";
+import {
+  useUpdateProductMutation,
+  useDeleteProductMutation,
+} from "@/hooks/useProductsQuery";
 import Sidebar from "@/features/vendor-dashboard/components/Sidebar";
 import TopHeader from "@/features/vendor-dashboard/components/DashboardHeader";
-
-
+import ProductTable from "@/features/vendor-dashboard/products/components/ProductTable";
 
 export default function Products() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -42,7 +42,7 @@ export default function Products() {
             setShowModal(false);
             setEditingIndex(null);
           },
-        }
+        },
       );
       return;
     }
@@ -98,7 +98,9 @@ export default function Products() {
               {showModal && (
                 <ProductsFormModal onClose={() => setShowModal(false)}>
                   <ProductForm
-                    initialData={editingIndex !== null ? items[editingIndex] : null}
+                    initialData={
+                      editingIndex !== null ? items[editingIndex] : null
+                    }
                     existingProductIds={productIds}
                     onSubmit={handleSubmit}
                   />
