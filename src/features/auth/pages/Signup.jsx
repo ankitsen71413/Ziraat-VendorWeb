@@ -64,7 +64,7 @@ export default function SignUp() {
   const onSubmit = async (data) => {
     const normalizedData = {
       ...data,
-      email: data.email?.trim() || DEFAULT_EMAIL,
+      email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
     };
 
     if (step === 0) {
