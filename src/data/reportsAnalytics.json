@@ -1,0 +1,82 @@
+{
+  "salesReport": {
+    "filters": {
+      "dateRange": "2025-01-01 to 2025-01-31",
+      "product": "All",
+      "client": "All",
+      "region": "All"
+    },
+    "summary": {
+      "totalSales": 1250000,
+      "totalOrders": 320,
+      "regionsCovered": 5
+    }
+  },
+
+  "creditAgeingReport": [
+    {
+      "range": "0-30 Days",
+      "outstandingAmount": 320000
+    },
+    {
+      "range": "31-60 Days",
+      "outstandingAmount": 180000
+    },
+    {
+      "range": "61-90 Days",
+      "outstandingAmount": 95000
+    }
+  ],
+
+  "taxReport": {
+    "taxableAmount": 980000,
+    "gstSummary": {
+      "cgst": 88200,
+      "sgst": 88200,
+      "igst": 0,
+      "totalGst": 176400
+    }
+  },
+
+  "productPerformance": [
+    {
+      "productId": "P001",
+      "productName": "Product A",
+      "unitsSold": 420,
+      "revenue": 350000
+    },
+    {
+      "productId": "P002",
+      "productName": "Product B",
+      "unitsSold": 310,
+      "revenue": 240000
+    },
+    {
+      "productId": "P003",
+      "productName": "Product C",
+      "unitsSold": 260,
+      "revenue": 190000
+    }
+  ],
+
+  "deliveryPerformance": {
+    "totalDeliveries": 500,
+    "onTimeDeliveries": 410,
+    "delayedDeliveries": 90,
+    "averageDeliveryTimeDays": 3.2,
+    "delayReasons": [
+      {
+        "reason": "Logistics Delay",
+        "count": 45
+      },
+      {
+        "reason": "Weather Conditions",
+        "count": 25
+      },
+      {
+        "reason": "Customer Unavailable",
+        "count": 20
+      }
+    ]
+  }
+}

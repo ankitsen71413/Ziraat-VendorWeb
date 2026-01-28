@@ -1,12 +1,15 @@
 import { Route } from "react-router-dom";
 import ProtectedRoute from "@/components/shared/ProtectedRoute";
-import ProtectedLayout from "@/app/layouts/ProtectedLayout";
-import VendorHome from "@/features/home/VendorHome";
+import PublicRoute from "@/components/shared/PublicRoute";
+
+import PublicLayout from "@/app/layouts/PublicLayout";
+import VendorLayout from "@/app/layouts/VendorLayout";
+import DashboardLayout from "@/app/layouts/DashboardLayout";
+
 import NotFoundPage from "@/features/errors/NotFoundPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import SupplierRegistration from "@/features/supplier-registration/SupplierRegistration";
-import PublicRoute from "@/components/shared/PublicRoute";
-import PublicLayout from "@/app/layouts/PublicLayout";
+
 import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
 import BusinessScreen from "@/features/supplier-registration/screens/BusinessScreen";
 import LicenseScreen from "@/features/supplier-registration/screens/LicenseScreen";
@@ -17,33 +20,72 @@ import SupportScreen from "@/features/supplier-registration/screens/SupportScree
 import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
 
+import Products from "@/features/add-products/pages/Products";
+import VendorSettings from "@/features/vendor-dashboard/pages/VendorMenu";
+import AllProductList from "@/features/vendor-dashboard/pages/AllProductList";
+import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
+import VendorCustomerList from "@/features/vendor-dashboard/pages/VendorCustomerList";
+import VendorHome from "@/features/vendor-dashboard/pages";
+import VendorHelpCenter from "@/features/vendor-dashboard/pages/VendorHelpCenter";
+
+import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
+import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
+import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
+import FeeManagement from "@/features/dashboard/farmer-dashboard/pages/FeeManagement";
+import ReportAnalystic from "@/features/dashboard/farmer-dashboard/pages/ReportAnalystic";
+import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersPromotion";
+import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
+import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
+import AboutUs from "@/features/about-us/pages/AboutUs";
+import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
+
 const VendorRoutes = [
-  <Route element={<PublicRoute />} key="vendor-protected">
-    <Route path="/" element={<PublicLayout />}>
-      <Route path="/home" element={<VendorProfileScreen />} />
-      <Route path="*" element={<NotFoundPage />} />
-       <Route path="/login" element={<VendorProfileScreen />} />
+  <Route element={<PublicRoute />} key="public">
+    <Route element={<PublicLayout />}>
+      <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SupplierRegistration />} />
-            <Route path="/supplier-profile" element={<VendorProfileScreen />} />
-            <Route path="/bussiness-screen" element={<BusinessScreen />} />
-                  <Route path="/license-screen" element={<LicenseScreen />} />
-
-                  <Route path="/profile-screen" element={<EditProfileScreen />} />
-                        <Route path="/product-screen" element={<ProductsScreen />} />
-                              <Route path="/operations-screen" element={<OperationsScreen />} />
-                                    <Route path="/support-screen" element={<SupportScreen />} />
-                                          <Route path="/finance-screen" element={<FinancialScreen />} />
-                                          <Route path="/BankAccount-screen" element={<BankAccountScreen />} />
-
-
-                              
-
-
-                  
-            
-      
     </Route>
   </Route>,
+
+  <Route element={<ProtectedRoute />} key="vendor">
+    <Route element={<VendorLayout />}>
+      <Route index element={<VendorHome />} />
+      <Route path="vendor-products" element={<Products />} />
+      <Route path="products" element={<AddedProducts />} />
+      <Route path="all-product-list" element={<AllProductList />} />
+      <Route path="vendor-customer-list" element={<VendorCustomerList />} />
+      <Route path="/menu" element={<VendorMenu />} />
+      <Route path="/about-us" element={<AboutUs />} />
+      <Route path="vendor/help" element={<VendorHelpCenter />} />
+
+      {/* 📊 Dashboard */}
+      <Route path="dashboard" element={<DashboardLayout />}>
+        <Route path="weather" element={<ProductManagement />} />
+        <Route path="soil" element={<SalesManagement />} />
+        <Route path="pest" element={<CreditManagement />} />
+        <Route path="resources" element={<FeeManagement />} />
+        <Route path="alerts" element={<ReportAnalystic />} />
+        <Route path="offers" element={<OffersPromotion />} />
+        <Route
+          path="vendor-financialdashboard"
+          element={<FinancialDashboard />}
+        />
+        <Route path="user-management" element={<UserManagementPanel />} />
+      </Route>
+      <Route path="/supplier-profile" element={<VendorProfileScreen />} />
+      <Route path="/bussiness-screen" element={<BusinessScreen />} />
+      <Route path="/license-screen" element={<LicenseScreen />} />
+      <Route path="/profile-screen" element={<EditProfileScreen />} />
+      <Route path="/product-screen" element={<ProductsScreen />} />
+      <Route path="/operations-screen" element={<OperationsScreen />} />
+      <Route path="/support-screen" element={<SupportScreen />} />
+      <Route path="/finance-screen" element={<FinancialScreen />} />
+      <Route path="/bankaccount-screen" element={<BankAccountScreen />} />
+    </Route>
+  </Route>,
+
+  // ❌ Not Found
+  <Route path="*" element={<NotFoundPage />} key="not-found" />,
 ];
 
 export default VendorRoutes;

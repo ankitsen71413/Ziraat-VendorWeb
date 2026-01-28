@@ -19,6 +19,7 @@ import {
   getVendorSupport,
   getVendorVerification,
   login,
+  saveBankDetails,
   saveProfileSection,
   saveVendorFinancial,
   saveVendorLicense,
@@ -26,7 +27,6 @@ import {
   saveVendorProducts,
   saveVendorProfile,
   saveVendorSupport,
-  updateBankDetails,
   updateProfileSection,
   updateVendorFinancial,
   updateVendorLicense,
@@ -179,26 +179,26 @@ export const useVendorOperationsDeleteMutation = () =>
   useMutation({ mutationFn: deleteVendorOperations });
 
 
-//Bank Details Section 
+//-------------------Bank Details Section---------------- 
 
 
 
-// export const useSaveBankDetailsMutation = () => {
-//   const queryClient = useQueryClient();
+export const useSaveBankDetailsMutation = () => {
+  const queryClient = useQueryClient();
 
-//   return useMutation({
-//     mutationFn: saveBankDetails,
-//     onSuccess: (_, variables) => {
-//       queryClient.invalidateQueries([
-//         "bankDetails",
-//         variables.vendorId,
-//       ]);
-//     },
-//   });
-// };
+  return useMutation({
+    mutationFn: saveBankDetails,
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries([
+        "bankDetails",
+        variables.vendorId,
+      ]);
+    },
+  });
+};
 
-export const updateBankDetailsMutation = () =>
-  useMutation({ mutationFn: updateBankDetails });
+// export const updateBankDetailsMutation = () =>
+//   useMutation({ mutationFn: updateBankDetails });
 
 // export const useVendorFinancialUpdateMutation = () =>
 //   useMutation({ mutationFn: updateVendorFinancial });

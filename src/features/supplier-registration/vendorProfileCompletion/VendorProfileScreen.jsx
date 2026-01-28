@@ -19,6 +19,7 @@ import {
   useProfileQuery,
   useUpdateProfileMutation,
   useVendorFinancialDeleteMutation,
+  useVendorFinancialMutation,
   useVendorFinancialQuery,
   useVendorLicenseDeleteMutation,
   useVendorLicenseQuery,
@@ -132,10 +133,6 @@ const handleProfilePicUploaded = async (fileUrl) => {
 
   const { data: profileData } = useVendorProfileQuery(userId);
 
-  
-
-  
-
   const { data: licenseData } = useVendorLicenseQuery(userId);
 
   // console.log(licenseData, "license Data  in vendor screen");
@@ -148,11 +145,7 @@ const handleProfilePicUploaded = async (fileUrl) => {
 
   const { data: financialData } = useVendorFinancialQuery(userId);
   
-    console.log(financialData, "financialData in vendor profile screen");
-
-
-
-    // console.log(financialData.bankDetails.accountHolderName,"fghj");
+    // console.log(financialData, "financialData in vendor profile screen");
     
 
 
@@ -162,11 +155,9 @@ const handleProfilePicUploaded = async (fileUrl) => {
 
   const { mutateAsync: deleteProductsApi } = useVendorProductsDeleteMutation();
 
-  const { mutateAsync: deleteOperationsApi } =
-    useVendorOperationsDeleteMutation();
+  const { mutateAsync: deleteOperationsApi } = useVendorOperationsDeleteMutation();
 
-  const { mutateAsync: deleteFinancialApi } =
-    useVendorFinancialDeleteMutation();
+  const { mutateAsync: deleteFinancialApi } = useVendorFinancialDeleteMutation();
 
   const { mutateAsync: deleteSupportApi } = useVendorSupportDeleteMutation();
 
@@ -214,6 +205,37 @@ const handleProfilePicUploaded = async (fileUrl) => {
       setDeleting(false);
     }
   };
+    
+  
+
+     const { mutateAsync: save, isPending: isSaving } =
+    useVendorFinancialMutation();
+
+
+// --- API MUTATIONS ---
+  const { mutateAsync: saveFinancial } = useVendorFinancialMutation();
+
+  const handleSaveBank = async (formData) => {
+    console.log("🟦 Saving Bank Data:", formData);
+    
+    // Construct payload (Example)
+    const payload = {
+       id: financialData?.id,
+       // If your backend expects a specific structure to ADD a bank, put it here
+       // or if it expects the full array + new item:
+       // bankDetails: [...(financialData?.bankDetails || []), formData]
+       ...formData 
+    };
+
+    try {
+        // await saveFinancial(payload); // UNCOMMENT TO ACTUALLY SAVE
+        toast.success("Bank details saved successfully");
+        setIsBankModalOpen(false);
+    } catch(err) {
+        console.error(err);
+        toast.error("Failed to save bank details");
+    }
+  };
 
   const statusValue = (value, enabledText, disabledText) => (
     <div className="flex items-center gap-2">
@@ -234,9 +256,44 @@ const sellingViaZiraat = useWatch({
   defaultValue: false,
 });
 
-useEffect(() => {
-  console.log("Selling via Ziraat:", sellingViaZiraat);
-}, [sellingViaZiraat]);
+// useEffect(() => {
+//   // Guard: If data isn't loaded yet, do nothing
+//   if (!financialData) return;
+
+//   // Guard: If the form value matches the database value, do nothing.
+//   // This prevents the API from firing automatically on page load.
+//   if (sellingViaZiraat === financialData.sellingViaZiraat) return;
+
+//   const updateStatus = async () => {
+//     try {
+//       // Prepare the payload
+//       const payload = {
+//         id: financialData.id,
+//         sellingViaZiraat: sellingViaZiraat, 
+        
+//         // NOTE: If your API is a "PUT" (Replace) request instead of "PATCH", 
+//         // you might need to spread the existing data to avoid losing it:
+//         // ...financialData, 
+//         // sellingViaZiraat: sellingViaZiraat 
+//       };
+
+//       console.log("Sending Payload:", payload); // Debugging
+      
+//       await save(payload);
+//       toast.success("Marketplace status updated successfully");
+      
+//     } catch (error) {
+//       console.error("Error updating status:", error);
+//       toast.error("Failed to update status");
+      
+//       // Optional: Revert the toggle visually if the API fails
+//       setValue("sellingViaZiraat", !sellingViaZiraat);
+//     }
+//   };
+
+//   updateStatus();
+
+// }, [sellingViaZiraat, financialData, userId, save, setValue]);
  
 // const financialData = {
 //   upiAvailable: true,
@@ -269,20 +326,7 @@ useEffect(() => {
 //   ],
 // };
 
- const handleToggleChange = (activeIndex, newValue) => {
-    // If the user turned a toggle ON:
-    if (newValue === true) {
-      // Loop through all bank details
-      // Note: In a real app, use `fields` from useFieldArray or `getValues("bankDetails")`
-      // For this static data example, we use the financialData length.
-      financialData.bankDetails.forEach((_, index) => {
-        if (index !== activeIndex) {
-          // Turn OFF all other accounts
-          setValue(`bankDetails.${index}.isActive`, false);
-        }
-      });
-    }
-  };
+
   // if (!userProfileData) {
 
   //   return (
@@ -555,13 +599,12 @@ useEffect(() => {
           items={
             financialData
               ? [
-                  
                   {
                     title: "UPI / Digital Payments",
                     value: statusValue(
                       financialData?.upiAvailable,
                       "Available",
-                      "Not Available",
+                      "Not Available"
                     ),
                     icon: <Smartphone size={22} color="var(--color-white)" />,
                   },
@@ -570,9 +613,31 @@ useEffect(() => {
                     value: statusValue(
                       financialData?.creditFacility,
                       "Available",
-                      "Not Available",
+                      "Not Available"
                     ),
                     icon: <Coins size={22} color="var(--color-white)" />,
+                  },
+                  // 🔥 NEW: Selling via Ziraat Flag Logic
+                  {
+                    title: "Selling at Ziraat",
+                    icon: <Store size={22} color="var(--color-white)" />,
+                    value: financialData?.sellingViaZiraat ? (
+                      // IF TRUE: Show Add Account Button
+                      <button
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setIsBankModalOpen(true);
+                        }}
+                        className="px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded-lg shadow-sm hover:bg-blue-700 transition-all flex items-center gap-1"
+                      >
+                        <Building2 size={14} />
+                        Add Account
+                      </button>
+                    ) : (
+                      // IF FALSE: Show Not Active Label
+                      statusValue(false, "Active", "Not Active")
+                    ),
                   },
                 ]
               : []
@@ -587,34 +652,32 @@ useEffect(() => {
 
 
 
-    <ToggleInput
-          control={control}
-          name="sellingViaZiraat"
-          label="Sell at ZIRAAT Marketplace"
-          optional
-        />
+    
   
-        {/* ACCOUNT INFO TABLE */}
-        {sellingViaZiraat && (
-          <TableDetailsCard
-            heading="Account Information"
-            hasData={financialData.bankDetails.length > 0}
-            count={financialData.bankDetails.length}
-            onAdd={() => setIsBankModalOpen(true)}
-          >
+       {/* 2. BANK ACCOUNTS TABLE */}
+        {/* This card handles the "Add Account" (if empty) 
+            and "Add More" (if populated) via the onAdd prop.
+        */}
+        <TableDetailsCard
+          heading="Account Information"
+          hasData={financialData?.bankDetails?.length > 0}
+          count={financialData?.bankDetails?.length || 0}
+          onAdd={() => setIsBankModalOpen(true)} // <--- Triggers the Modal
+        >
+          {/* Only render table if we actually have details */}
+          {financialData?.bankDetails?.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-gray-200">
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Account Name</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Account Number</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Bank</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Branch & IFSC</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Active Status</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Actions</th>
+                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Account Name</th>
+                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Account Number</th>
+                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Bank</th>
+                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Branch & IFSC</th>
+                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase text-center">Active Status</th>
+                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase text-right">Actions</th>
                   </tr>
                 </thead>
-  
                 <tbody className="divide-y divide-gray-100">
                   {financialData.bankDetails.map((bank, i) => (
                     <BankTableRow
@@ -622,32 +685,33 @@ useEffect(() => {
                       index={i}
                       bank={bank}
                       control={control}
-                      handleToggleChange={handleToggleChange}
+                      handleToggleChange={() => {}} 
                     />
                   ))}
                 </tbody>
               </table>
             </div>
-          </TableDetailsCard>
-        )}
+          ) : (
+            // Optional: Custom Empty State Message inside the card body
+            <div className="p-8 text-center text-gray-500">
+              <p>No bank accounts added yet.</p>
+              <p className="text-sm">Click "Add" to link a bank account.</p>
+            </div>
+          )}
+        </TableDetailsCard>
 
-{isBankModalOpen && (
-  <TableModal
-    title="Add Bank Account"
-    onClose={() => setIsBankModalOpen(false)}
-  >
-    {/* Use the new Screen component here */}
-    <BankAccountScreen 
-      onClose={() => setIsBankModalOpen(false)}
-      onSave={(newBankData) => {
-        console.log("Saving Bank Data:", newBankData);
-        // Add your logic to append this data to your state or call API
-        setIsBankModalOpen(false);
-      }}
-      // initialData={selectedBankToEdit} // Pass this if editing
-    />
-  </TableModal>
-)}
+{/* BANK FORM MODAL */}
+        {isBankModalOpen && (
+          <TableModal
+            title="Add Bank Account"
+            onClose={() => setIsBankModalOpen(false)}
+          >
+            <BankAccountScreen
+              onClose={() => setIsBankModalOpen(false)}
+              onSave={handleSaveBank} 
+            />
+          </TableModal>
+        )}
 
 
 

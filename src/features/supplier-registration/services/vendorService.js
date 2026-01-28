@@ -145,25 +145,29 @@ export const getVendorOperations = async (vendorId) =>
 
 // ----------------------------------------------------
 
+
+
 //--------------------Bank Details Section ----------------------
 
-// export const saveBankDetails = async ({ vendorId, payload }) => {
-//   const { data } = await axiosInstance.post(
-//     `/api/core/FinancialPayment/${vendorId}/bank-details`,
-//     payload
-//   );
-//   return data;
-// };
+export const saveBankDetails = async (  payload ) => {
+  // ✅ ID is now explicitly destructured to build the correct URL
+  const { data } = await axiosInstance.post(
+    `/api/core/FinancialPayment/${payload.id}/bank-details`,
+    payload
+  );
+  return data;
+};
 
 
 
-export const updateBankDetails = async (data) => 
-  (
-    await axiosInstance.put(
-    `/api/core/FinancialPayment/${data.supplierProfileId}/bank-details`,
-      data
-    )
-  ).data;
+
+// export const updateBankDetails = async (data) => 
+//   (
+//     await axiosInstance.put(
+//     `/api/core/FinancialPayment/${data.id}/bank-details/${bankDetailsId}`,
+//       data
+//     )
+//   ).data;
 
 // export const deleteVendorFinancial = async (vendorId) =>
 //   (await axiosInstance.delete(`/api/core/FinancialPayment/${vendorId}`)).data;
@@ -191,8 +195,8 @@ export const getVendorFinancial = async (vendorId) =>
 
 export const updateVendorFinancial = async (data) =>
   (
-    await axiosInstance.put(
-      `/api/core/FinancialPayment/${data.supplierProfileId}`, data)
+    await axiosInstance.post(
+      `/api/core/FinancialPayment/save`, data)
   ).data;
 
 
