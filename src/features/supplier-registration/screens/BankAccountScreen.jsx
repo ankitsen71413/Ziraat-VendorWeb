@@ -6,10 +6,21 @@ import BankAccountSection from "../sections/BankAccountSection";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useZodForm } from "../hooks/useZodForm";
 import { bankAccountSchema } from "../schemas/bankAccount.schema";
+import {  useSaveBankDetailsMutation, useVendorFinancialQuery } from "../hooks/vendorQueryHooks";
+import { useAuth } from "@/providers/AuthContext";
+import { Navigate } from "react-router-dom";
 
 export default function BankAccountScreen({ onClose, onSave, initialData }) {
   
-  // ✅ FIX: Flattened default values to match the Schema & UI
+
+
+ const { mutateAsync: save, isPending: isSaving } =
+    useSaveBankDetailsMutation();
+
+// const { mutateAsync: update, isPending } =
+//     updateBankDetailsMutation();
+    
+  
   const form = useZodForm(bankAccountSchema, {
     accountHolderName: "",
     accountNumber: "",
@@ -41,20 +52,51 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
     }
   }, [initialData, setValue]);
 
-  const onSubmit = async (data) => {
-    try {
-      await onSave(data); 
-      onClose();
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to save bank account");
+    const {  userId } = useAuth();
+  
+
+  const { data } = useVendorFinancialQuery(userId);
+
+  console.log(data, "data in account screen");
+  
+
+
+ const onSubmit = async (values) => {
+  try {
+    // 1. ✅ Map Zod Form keys to Backend Schema keys
+    const apiBody = {
+      accountHolder: values.accountHolderName, // Backend: accountHolder, Form: accountHolderName
+      accountNumber: values.accountNumber,
+      ifsc: values.ifscCode,                   // Backend: ifsc, Form: ifscCode
+      bankName: values.bankName,
+      branchName: values.branchName,
+      isActive: values.isActive ?? true,       // Backend: IsActive (check casing in backend)
+    };
+
+    console.log("Sending to API:", apiBody);
+
+    if (data?.id) {
+      // 2. ✅ Pass 'id' and 'payload' separately
+      await save({ 
+        id: data.id, 
+        payload: apiBody 
+      });
+      
+      toast.success("Bank Account Saved");
+      navigate("/supplier-profile"); // ✅ Use navigate() function
+    } else {
+      toast.error("Financial Profile ID missing");
     }
-  };
+
+  } catch (error) {
+    console.error("Error saving financial info:", error);
+    toast.error(error?.response?.data?.message || "Something went wrong.");
+  }
+};
 
   return (
     <div className="w-full">
       <FormProvider {...form}>
-        <form onSubmit={handleSubmit(onSubmit)}>
           
           <BankAccountSection 
             control={control} 
@@ -74,7 +116,6 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
             </div>
           </div>
 
-        </form>
       </FormProvider>
     </div>
   );

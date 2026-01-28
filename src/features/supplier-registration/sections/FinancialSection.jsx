@@ -1,29 +1,15 @@
-import { useEffect } from "react";
-import { Controller, useFormContext, useWatch } from "react-hook-form";
-
+import { useWatch } from "react-hook-form";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import ToggleInput from "@/components/shared/form/inputs/ToggleInput";
 import { Wallet } from "lucide-react";
 
 export default function FinancialPaymentSection({ control, errors }) {
-  const sellingViaZiraat = useWatch({
-    control,
-    name: "sellingViaZiraat",
-    defaultValue: false,
-  });
+  
+  // Note: We don't need useWatch or useEffect here anymore 
+  // because this screen is now strictly for settings flags.
 
-  const { setValue } = useFormContext();
-
-  // ✅ KEEP RESET / UPDATE LOGIC
-  useEffect(() => {
-    if (!sellingViaZiraat) {
-      setValue("bankDetails", undefined, { shouldValidate: true });
-    }
-  }, [sellingViaZiraat, setValue]);
-
-return (
+  return (
     <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] shadow-sm overflow-hidden">
-      
       <div className="p-6 sm:p-8">
         
         {/* Section Header */}
@@ -42,7 +28,7 @@ return (
         </div>
 
         {/* Inputs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6 mb-6">
           <SingleSelectInput
             control={control}
             name="upiAvailable"
@@ -68,11 +54,25 @@ return (
             ]}
             error={errors?.creditFacility?.message}
           />
+             <SingleSelectInput
+            control={control}
+            name="sellingViaZiraat"
+            modalLabel="sellingViaZiraat"
+            label="Selling Via Ziraat"
+            placeholder="Select Option"
+            options={[
+              { value: "yes", label: "Yes " },
+              { value: "no", label: "No" },
+            ]}
+            error={errors?.sellingViaZiraat?.message}
+          />
         </div>
 
-        {/* Note: The Ziraat Marketplace section was commented out in your original code, 
-            so I have excluded it from the UI return block as requested. */}
-      
+        {/* Toggle Input */}
+       
+    
+
+
       </div>
     </div>
   );

@@ -73,7 +73,7 @@ const VendorRoutes = [
         <Route path="user-management" element={<UserManagementPanel />} />
       </Route>
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
-      <Route path="/business-screen" element={<BusinessScreen />} />
+      <Route path="/bussiness-screen" element={<BusinessScreen />} />
       <Route path="/license-screen" element={<LicenseScreen />} />
       <Route path="/profile-screen" element={<EditProfileScreen />} />
       <Route path="/product-screen" element={<ProductsScreen />} />

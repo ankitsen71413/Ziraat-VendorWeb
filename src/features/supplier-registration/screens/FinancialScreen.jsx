@@ -1,44 +1,39 @@
-// FinancialScreen.jsx
 import { useEffect } from "react";
 import { FormProvider } from "react-hook-form";
-// import { router } from "expo-router";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { Wallet } from "lucide-react";
 
-// import FormActions from "@/src/components/shared/FormActions";
+// Components
+import FormActions from "../vendorProfileCompletion/components/FormActions";
+import FinancialPaymentSection from "../sections/FinancialSection";
 
+// Hooks & Context
 import {
   useVendorFinancialMutation,
   useVendorFinancialQuery,
   useVendorFinancialUpdateMutation,
 } from "../hooks/vendorQueryHooks";
-
-import FinancialPaymentSection from "../sections/FinancialSection";
 import { useAuth } from "@/providers/AuthContext";
 import { useZodForm } from "../hooks/useZodForm";
 import { financialPaymentSchema } from "../schemas/finance.schema";
-import { toast } from "react-toastify";
-import FormActions from "../vendorProfileCompletion/components/FormActions";
-import { useNavigate } from "react-router-dom";
 
 export default function FinancialScreen() {
-  const { vendorProfileId, userId } = useAuth();
+  const { userId } = useAuth();
+  const navigate = useNavigate();
 
-  
-
+  // 1. Fetch Existing Data
   const { data } = useVendorFinancialQuery(userId);
 
+  console.log(data.id,"dataID");
+  
 
-// console.log(data.bankDetails[0].accountHolderName,"data in finicial screen");
+  // 2. Mutations
+  const { mutateAsync: save, isPending: isSaving } = useVendorFinancialMutation();
+  const { mutateAsync: update, isPending: isUpdating } = useVendorFinancialUpdateMutation();
 
-
-  const { mutateAsync: save, isPending: isSaving } =
-    useVendorFinancialMutation();
-    
-  const { mutateAsync: update, isPending: isUpdating } =
-    useVendorFinancialUpdateMutation();
-
+  // 3. Form Setup
   const form = useZodForm(financialPaymentSchema);
-
-  const navigate = useNavigate();
   const {
     setValue,
     handleSubmit,
@@ -46,55 +41,53 @@ export default function FinancialScreen() {
     control,
   } = form;
 
-  // console.log(errors,"erros in finance screen");
-  
-
+  // 4. Populate Form on Load
   useEffect(() => {
     if (!data) return;
 
+    // Convert Booleans to "yes"/"no" for Select Inputs
     setValue("upiAvailable", data.upiAvailable ? "yes" : "no");
     setValue("creditFacility", data.creditFacility ? "yes" : "no");
-
-    if (data.bankDetails) {
-      setValue("bankDetails", {
-        accountHolder: data.bankDetails.accountHolderName || "",
-        accountNumber: data.bankDetails.accountNumber || "",
-        ifsc: data.bankDetails.ifscCode || "",
-        bankName: data.bankDetails.bankName || "",
-        branchName: data.bankDetails.branchName || "",
-      });
-    }
-
-    setValue("sellingViaZiraat", data.sellingViaZiraat || false);
+    
+    // Direct Boolean for Toggle
+    setValue("sellingViaZiraat", data.sellingViaZiraat? "yes" : "no");
   }, [data, setValue]);
 
   const onSubmit = async (values) => {
-    try {
-     const payload = {
-  supplierProfileId: userId,
-  upiAvailable: values.upiAvailable === "yes",
-  creditFacility: values.creditFacility === "yes",
-  sellingViaZiraat: values.sellingViaZiraat,
-  bankDetails: values.sellingViaZiraat ? values.bankDetails : null,
-};
+    console.log("Submitting Financial Settings...");
 
-      if (data) {
+    console.log(values,"fghjk");
+    
+
+    try {
+      // Construct Payload for ONLY the 3 requested values
+      const payload = {
+        id:data?.id,
+        supplierProfileId: userId,
+        upiAvailable: values.upiAvailable === "yes",
+        creditFacility: values.creditFacility === "yes",
+        sellingViaZiraat: values.sellingViaZiraat === "yes"? true : false,
+      
+      };
+
+      console.log("Payload:", payload);
+
+      if (data?.id) {
         await update(payload);
-        toast.success("Financial Info Updated");
+        toast.success("Financial Settings Updated");
       } else {
-        
         await save(payload);
-        toast.success("Financial Info Added");
+        toast.success("Financial Settings Saved");
       }
 
-      // router.replace(ROUTES.AUTH.VENDOR_PROFILE);
+      navigate(-1); // Go back to profile
     } catch (error) {
       console.error("Error saving financial info:", error);
-      toast.error(error?.message || "Something went wrong. Please try again.");
+      toast.error(error?.message || "Something went wrong.");
     }
   };
 
- return (
+  return (
     <div className="min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto space-y-6">
         
@@ -109,25 +102,25 @@ export default function FinancialScreen() {
         </div>
 
         <FormProvider {...form}>
-            
-            <FinancialPaymentSection
-              errors={errors}
-              control={control}
-            />
+          {/* Section Inputs */}
+          <FinancialPaymentSection
+            errors={errors}
+            control={control}
+          />
 
-            {/* Actions - Left Aligned */}
-            <div className="flex justify-end">
-              <div className="w-full sm:w-auto">
-                <FormActions
-                  cancelLabel="Cancel"
-                  submitLabel={data ? "Update Details" : "Save Details"}
-                  onCancel={() => navigate(-1)}
-                  onSubmit={handleSubmit(onSubmit)}
-                  disabled={isSaving || isUpdating}
-                  loading={isSaving || isUpdating}
-                />
-              </div>
+          {/* Actions - Right Aligned for standard web forms, or maintain your design */}
+          <div className="flex justify-end pt-4">
+            <div className="w-full sm:w-auto">
+              <FormActions
+                cancelLabel="Cancel"
+                submitLabel={data ? "Update Details" : "Save Details"}
+                onCancel={() => navigate(-1)}
+                onSubmit={handleSubmit(onSubmit)}
+                disabled={isSaving || isUpdating}
+                loading={isSaving || isUpdating}
+              />
             </div>
+          </div>
         </FormProvider>
       </div>
     </div>
