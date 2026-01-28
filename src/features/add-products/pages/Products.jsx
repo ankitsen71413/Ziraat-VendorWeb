@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import EmptyState from "../components/EmptyState";
-import ProductTable from "../components/ProductTable";
+// import ProductTable from "../components/ProductTable";
 import ProductsFormModal from "../components/ProductsFormModal";
 import ProductForm from "../components/ProductForm";
 import ContentWrapper from "@/components/shared/ContentWrapper";

@@ -63,7 +63,7 @@ export default function VendorHomeScreen() {
 
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <h1 className="text-lg sm:text-2xl lg:text-3xl font-bold text-[var(--color-primary)]">
+                  <h1 className="text-lg sm:text-2xl lg:text-3xl font-bold">
                     Vendor Dashboard
                   </h1>
                   <p className="text-sm sm:text-base text-[var(--color-black)]/60 mt-2">
@@ -74,7 +74,7 @@ export default function VendorHomeScreen() {
             </div>
 
             {/* ================== CARDS GRID ================== */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {cards.map((card, index) => (
                 <button
                   key={index}
