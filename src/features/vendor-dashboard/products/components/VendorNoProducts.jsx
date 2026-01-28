@@ -39,7 +39,7 @@ const VendorNoProducts = ({ onAddProduct }) => {
         whileHover={{ scale: 1.04 }}
         whileTap={{ scale: 0.97 }}
         onClick={onAddProduct}
-        className="mt-8 inline-flex items-center gap-3 px-7 py-3.5 bg-[var(--color-primary)] text-white text-sm font-medium rounded-2xl shadow-lg hover:bg-[var(--color-primary-dark)] transition"
+        className="mt-8 inline-flex items-center gap-3 px-7 py-3.5 bg-[var(--color-primary)] text-white text-sm font-medium rounded-2xl shadow-lg hover:bg-[var(--color-primary)] transition"
       >
         <PackagePlus size={18} />
         Add your first product

@@ -1,11 +1,5 @@
 import React, { useState } from "react";
-import {
-  ArrowUpDown,
-  Calendar,
-  List,
-  Box,
-  SlidersHorizontal,
-} from "lucide-react";
+import { ArrowUpDown } from "lucide-react";
 
 export default function ProductFilters({
   search,
@@ -14,118 +8,63 @@ export default function ProductFilters({
   onSortChange,
   reverse,
   onReverseToggle,
+  onStockChange,
+  onDateChange,
 }) {
   const [inputValue, setInputValue] = useState(search || "");
-  const [stockFilter, setStockFilter] = useState("");
-  const [open, setOpen] = useState(false);
 
-  const sortOptions = [
-    { key: "Name", label: "Search", icon: List },
-    { key: "createdOn", label: "Date", icon: Calendar },
-    { key: "stockQuantity", label: "Stock", icon: Box },
-  ];
-
-  // Handle input change
-  const handleInputChange = (e) => {
-    setInputValue(e.target.value);
-    if (sortBy === "Name") onSearch(e.target.value);
-  };
-
-  // Render dynamic input based on sortBy
-  const renderInput = () => {
-    if (sortBy === "Name") {
-      return (
+  return (
+    <div className="w-full border-b pb-3 mb-4">
+      <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr_auto] gap-2 items-center">
+        {/* Search */}
         <input
           type="text"
           value={inputValue}
-          onChange={handleInputChange}
-          placeholder="Search product..."
-          className="w-full border rounded px-3 py-2 text-sm outline-none"
+          onChange={(e) => {
+            setInputValue(e.target.value);
+            onSearch(e.target.value);
+          }}
+          placeholder="Search products"
+          className="w-full px-3 py-2 text-sm border rounded-md outline-none focus:border-[var(--color-primary)]"
         />
-      );
-    }
 
-    if (sortBy === "createdOn") {
-      return (
+        {/* Sort By */}
+        <select
+          value={sortBy}
+          onChange={(e) => onSortChange(e.target.value)}
+          className="w-full px-3 py-2 text-sm border rounded-md bg-white"
+        >
+          <option value="Name">Sort: Name</option>
+          <option value="createdOn">Sort: Date</option>
+          <option value="stockQuantity">Sort: Stock</option>
+        </select>
+
+        {/* Stock */}
+        <select
+          onChange={(e) => onStockChange?.(e.target.value)}
+          className="w-full px-3 py-2 text-sm border rounded-md bg-white"
+        >
+          <option value="">Stock: All</option>
+          <option value="in">In stock</option>
+          <option value="out">Out of stock</option>
+        </select>
+
+        {/* Date */}
         <input
           type="date"
-          className="w-full border rounded px-3 py-2 text-sm"
+          onChange={(e) => onDateChange?.(e.target.value)}
+          className="w-full px-3 py-2 text-sm border rounded-md"
         />
-      );
-    }
 
-    if (sortBy === "stockQuantity") {
-      return (
-        <select
-          value={stockFilter}
-          onChange={(e) => setStockFilter(e.target.value)}
-          className="w-full border rounded px-3 py-2 text-sm"
-        >
-          <option value="">All Stock</option>
-          <option value="in">In Stock</option>
-          <option value="out">Out of Stock</option>
-        </select>
-      );
-    }
-
-    return null;
-  };
-
-  return (
-    <div className="w-full md:w-64 space-y-3">
-      {/* 🔍 Input + Filter Icon */}
-      <div className="flex items-center gap-2">
-        <div className="flex-1">{renderInput()}</div>
-
+        {/* Order */}
         <button
-          onClick={() => setOpen((prev) => !prev)}
-          className={`p-2 rounded-lg border transition flex-shrink-0 ${
-            open
-              ? "bg-[var(--color-primary)] text-white border-[var(--color-primary)]"
-              : "bg-white hover:bg-gray-100"
-          }`}
-          title="Filters"
+          onClick={onReverseToggle}
+          className="px-3 py-2 border rounded-md hover:bg-[var(--color-black-hover)] transition"
+          title="Toggle order"
         >
-          <SlidersHorizontal size={18} />
+          <ArrowUpDown size={16} />
         </button>
       </div>
-
-      {/* 🎛 Advanced Filters Panel */}
-      {open && (
-        <div className="bg-white p-4 rounded-lg border space-y-3">
-          {sortOptions.map((option) => {
-            const Icon = option.icon;
-            const isActive = sortBy === option.key;
-
-            return (
-              <button
-                key={option.key}
-                onClick={() => {
-                  onSortChange(option.key); // switch input type
-                  setOpen(false); // close panel after selection
-                }}
-                className={`flex items-center gap-2 px-3 py-2 rounded text-sm font-medium border w-full ${
-                  isActive
-                    ? "bg-[var(--color-primary)] text-white"
-                    : "bg-white hover:bg-gray-100"
-                }`}
-              >
-                <Icon size={16} />
-                {option.label}
-              </button>
-            );
-          })}
-
-          {/* Sort Order */}
-          <button
-            onClick={onReverseToggle}
-            className="flex items-center gap-2 px-3 py-2 border rounded text-sm w-full"
-          >
-            <ArrowUpDown size={16} />
-            {reverse ? "Descending" : "Ascending"}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

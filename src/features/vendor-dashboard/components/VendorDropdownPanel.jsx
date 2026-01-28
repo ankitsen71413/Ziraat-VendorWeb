@@ -19,8 +19,7 @@ import { toast } from "react-toastify";
 
 const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
   const navigate = useNavigate();
-  const isLoggedIn = !!localStorage.getItem("token");
-  const isMobile = useIsMobile(1100);
+  const isLoggedIn = !!localStorage.getItem("user_token");
 
   const handleLogout = () => {
     removeItemFromLocalStorage("token");
@@ -31,11 +30,6 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
   };
 
   const vendorLinks = [
-    {
-      label: "Home",
-      path: "/",
-      icon: <Home size={16} />,
-    },
     {
       label: "Products",
       path: "/products",
@@ -117,51 +111,6 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
           <span>My Orders</span>
         </Link>
 
-        {/* MOBILE / SUPPLIER */}
-        {isMobile && (
-          <>
-            {isSupplierLoggedIn ? (
-              <>
-                <Link
-                  to="/dashboard/orchard"
-                  onClick={onClose}
-                  className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
-                >
-                  <LayoutDashboard size={16} />
-                  <span>Supplier Dashboard</span>
-                </Link>
-
-                <Link
-                  to="/supplier-profile"
-                  onClick={onClose}
-                  className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
-                >
-                  <User size={16} />
-                  <span>Supplier Profile</span>
-                </Link>
-              </>
-            ) : (
-              <Link
-                to="/supplier-register"
-                onClick={onClose}
-                className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
-              >
-                <HandshakeOutlined fontSize="small" />
-                <span>Become a Supplier</span>
-              </Link>
-            )}
-
-            <Link
-              to="/fertilizers"
-              onClick={onClose}
-              className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
-            >
-              <FlaskRoundIcon size={16} />
-              <span>Fertilizers</span>
-            </Link>
-          </>
-        )}
-
         <hr className="my-1 border-[var(--color-black-hover)]" />
 
         {/* ACCOUNT */}
@@ -174,15 +123,6 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
             >
               <User size={16} />
               <span>Profile</span>
-            </Link>
-
-            <Link
-              to="/add-products"
-              onClick={onClose}
-              className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
-            >
-              <PackagePlus size={16} />
-              <span>Add Product</span>
             </Link>
 
             <div

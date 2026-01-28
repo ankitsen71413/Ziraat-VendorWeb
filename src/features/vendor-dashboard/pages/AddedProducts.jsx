@@ -208,18 +208,18 @@ export default function AddedProducts() {
                 onEdit={openUpdateForm}
                 onRemove={openDeleteModal}
               />
+              <button
+                onClick={() => setFiltersOpen(true)}
+                className="fixed bottom-28 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg z-50"
+                aria-label="Add product"
+              >
+                <Plus size={28} />
+              </button>
             </>
           );
         })()}
 
       {/* ================= FLOATING ADD BUTTON ================= */}
-      <button
-        onClick={() => setFiltersOpen(true)}
-        className="fixed bottom-28 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg z-50"
-        aria-label="Add product"
-      >
-        <Plus size={28} />
-      </button>
 
       {/* ================= ADMIN PRODUCT MODAL ================= */}
       <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
