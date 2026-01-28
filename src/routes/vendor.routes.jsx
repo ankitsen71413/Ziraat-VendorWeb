@@ -21,7 +21,6 @@ import FinancialScreen from "@/features/supplier-registration/screens/FinancialS
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
 
 import Products from "@/features/add-products/pages/Products";
-import VendorSettings from "@/features/vendor-dashboard/pages/VendorMenu";
 import AllProductList from "@/features/vendor-dashboard/pages/AllProductList";
 import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
 import VendorCustomerList from "@/features/vendor-dashboard/pages/VendorCustomerList";
@@ -38,6 +37,7 @@ import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/Fina
 import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
 import AboutUs from "@/features/about-us/pages/AboutUs";
 import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
+import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -49,14 +49,14 @@ const VendorRoutes = [
 
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
-      <Route index element={<VendorHome />} />
+      <Route index element={<VendorHomeScreen />} />
       <Route path="vendor-products" element={<Products />} />
-      <Route path="products" element={<AddedProducts />} />
+      <Route path="/products" element={<AddedProducts />} />
       <Route path="all-product-list" element={<AllProductList />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
-      <Route path="vendor/help" element={<VendorHelpCenter />} />
+      <Route path="/vendor/help" element={<VendorHelpCenter />} />
 
       {/* 📊 Dashboard */}
       <Route path="dashboard" element={<DashboardLayout />}>

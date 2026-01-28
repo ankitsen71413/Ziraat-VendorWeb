@@ -132,7 +132,7 @@ export default function AddedProducts() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <TopHeader />
+      {/* <TopHeader /> */}
 
       <ProductTable
         products={vendorProducts}

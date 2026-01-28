@@ -16,8 +16,9 @@ export default function MobileVendorTabs() {
   const navigate = useNavigate();
   const location = useLocation();
   const tabs = [
-    { label: "Products", icon: Package2Icon, path: "/" },
-    { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+    { label: "Home", icon: Home, path: "/" },
+    { label: "Products", icon: Package2Icon, path: "/products" },
+    // { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
     { label: "Profile", icon: User, path: "/supplier-profile" },
     { label: "Menu", icon: Menu, path: "/menu" },
   ];
