@@ -1,60 +1,79 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { Package, Settings, HelpCircle, Bell, Menu, Home } from "lucide-react";
-import { Dashboard } from "@mui/icons-material";
-import { useState } from "react";
+import {
+  Package,
+  HelpCircle,
+  Bell,
+  Menu,
+  Home,
+  Users,
+  Info,
+} from "lucide-react";
+import { Dashboard, InfoOutline } from "@mui/icons-material";
+import { useEffect, useRef, useState } from "react";
 import VendorDropdownPanel from "./VendorDropdownPanel";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-
 export default function VendorTopHeader() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+
+    if (open) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [open]);
 
   const vendorLinks = [
-    { name: "Home", path: "/", icon: <Home size={18} /> },
-    { name: "Products", path: "/products", icon: <Package size={18} /> },
+    { name: "Home", path: "/", icon: <Home size={16} /> },
+    { name: "Products", path: "/products", icon: <Package size={16} /> },
     {
-      name: "Dashboard",
+      name: "Analytics",
       path: "/dashboard",
       icon: <Dashboard fontSize="small" />,
     },
-    { name: "Aboutus", path: "/about-us", icon: <HelpCircle size={18} /> },
+    { name: "About", path: "/about-us", icon: <Info size={16} /> },
   ];
 
   const userName = "Vendor";
   const userInitial = userName.charAt(0).toUpperCase();
-  const navigate = useNavigate();
-  return (
-    <div className="mt-2">
-      <ContentWrapper>
-        <header
-          className="hidden md:flex items-center justify-between h-16 "
-          style={{
-            backgroundColor: "var(--color-white)",
-            borderColor: "var(--color-gray)",
-          }}
-        >
-          <div
-            className="w-180 h-full rounded-xl overflow-hidden"
-            onClick={() => navigate("/")}
-          >
-            <img
-              src="/assets/images/ziraat.jpeg" // 👈 update path if needed
-              alt="Vendor Logo"
-              className="w-full h-full object-contain"
-            />
-          </div>
 
-          {/* CENTER: Navigation */}
-          <nav className="hidden lg:flex items-center gap-2">
+  return (
+    <header className="sticky top-0 z-50 bg-[var(--color-white)] border-b py-2">
+      <ContentWrapper>
+        <div className="flex items-center justify-between h-16">
+          {/* LEFT — Logo */}
+          <NavLink to="/" className="flex items-center gap-2 ">
+            <img
+              src="assets/images/ziraat.jpeg"
+              alt="ziraat"
+              width={80}
+              height={80}
+            />
+          </NavLink>
+
+          {/* CENTER — Navigation */}
+          <nav className="hidden md:flex items-center gap-1">
             {vendorLinks.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
-                className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition"
+                className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition"
                 style={({ isActive }) => ({
                   backgroundColor: isActive
-                    ? "var(--color-primary)"
+                    ? "var(--color-black-hover)"
                     : "transparent",
-                  color: isActive ? "var(--color-white)" : "var(--color-black)",
+                  color: "var(--color-black)",
                 })}
               >
                 {link.icon}
@@ -63,33 +82,29 @@ export default function VendorTopHeader() {
             ))}
           </nav>
 
-          {/* RIGHT: Actions */}
+          {/* RIGHT — Actions */}
           <div className="flex items-center gap-3">
-            {/* Notifications */}
-            <button
-              className="relative p-2 rounded-lg"
-              style={{ backgroundColor: "var(--color-black-hover)" }}
-            >
+            {/* Notification */}
+            <button className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition">
               <Bell size={18} />
               <span
-                className="absolute -top-1 -right-1 w-4 h-4 text-xs flex items-center justify-center rounded-full text-white"
+                className="absolute -top-1 -right-1 w-4 h-4 text-[10px] flex items-center justify-center rounded-full text-white"
                 style={{ backgroundColor: "var(--color-secondary)" }}
               >
                 3
               </span>
             </button>
 
-            {/* MENU + DROPDOWN */}
-            <div className="relative">
+            {/* Profile Menu */}
+            <div ref={dropdownRef} className="relative">
               <button
-                onClick={() => setOpen((prev) => !prev)}
-                className="border rounded-2xl px-3 py-1.5 flex items-center gap-2 bg-[var(--color-black-hover)]"
+                onClick={() => setOpen((p) => !p)}
+                className="flex items-center gap-2 border rounded-full px-3 py-1.5 hover:shadow-sm transition"
               >
-                <Menu size={18} />
+                <Menu size={16} />
 
-                {/* User Initial */}
                 <div
-                  className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold"
+                  className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold"
                   style={{
                     backgroundColor: "var(--color-secondary)",
                     color: "var(--color-white)",
@@ -99,8 +114,7 @@ export default function VendorTopHeader() {
                 </div>
               </button>
 
-              {/* Dropdown */}
-              <div className="absolute right-0 top-full mt-2 z-50">
+              <div className="absolute right-0 mt-2">
                 <VendorDropdownPanel
                   open={open}
                   onClose={() => setOpen(false)}
@@ -108,8 +122,8 @@ export default function VendorTopHeader() {
               </div>
             </div>
           </div>
-        </header>
+        </div>
       </ContentWrapper>
-    </div>
+    </header>
   );
 }
