@@ -44,7 +44,7 @@ export default function Products() {
             setShowModal(false);
             setEditingIndex(null);
           },
-        }
+        },
       );
       return;
     }
@@ -73,7 +73,7 @@ export default function Products() {
         {/* Right content */}
         <div className="flex-1 flex flex-col">
           {/* Header */}
-          <TopHeader onMenuClick={() => setSidebarOpen(true)} />
+          {/* <TopHeader onMenuClick={() => setSidebarOpen(true)} /> */}
 
           {/* Main */}
           <main className="flex-1 ml-0 lg:ml-60 overflow-y-auto">
