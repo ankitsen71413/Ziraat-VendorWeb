@@ -1,5 +1,5 @@
-import { Remove } from "@mui/icons-material";
-import { Trash2, Pencil, Slash } from "lucide-react";
+import { Remove, RemoveCircle } from "@mui/icons-material";
+import { Trash2, Pencil, Slash, Cross } from "lucide-react";
 
 const FALLBACK_IMAGE = "/assets/images/no-image.png";
 
@@ -69,7 +69,7 @@ export default function ProductTable({ products = [], onRemove, onEdit }) {
                     className="p-2 border border-red-500 text-red-600 rounded-lg hover:bg-red-50"
                     title="Remove"
                   >
-                    <Slash size={16} />
+                    <RemoveCircle size={16} />
                   </button>
                 </div>
               </td>

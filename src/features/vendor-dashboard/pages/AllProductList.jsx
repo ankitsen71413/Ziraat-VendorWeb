@@ -6,13 +6,13 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 import Modal from "@/components/shared/Modal";
 import ProductForm from "@/features/add-products/components/ProductForm";
 
-import { useAllProducts } from "../products/hooks/useAllProducts";
 import ProductTable from "../products/components/ProductTable";
 import ProductMobileList from "../products/components/ProductMobileList";
 import Spinner from "@/components/ui/Spinner";
 import NoProductsState from "../products/components/NoProductState";
 import useScrollToTop from "@/hooks/useScrollToTop";
 import ProductFilters from "../products/components/ProductFilters";
+import { useAdminProducts } from "../products/hooks/useAdminProducts";
 
 export default function AllProductList() {
   useScrollToTop();
@@ -41,7 +41,7 @@ export default function AllProductList() {
     openAddModal,
     closeModal,
     saveProduct,
-  } = useAllProducts();
+  } = useAdminProducts();
 
   // if (isLoading && !products.length) {
   //   return <Spinner />;

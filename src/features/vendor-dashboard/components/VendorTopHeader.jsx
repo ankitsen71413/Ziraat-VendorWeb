@@ -12,7 +12,7 @@ export default function VendorTopHeader() {
     { name: "Home", path: "/", icon: <Home size={18} /> },
     { name: "Products", path: "/products", icon: <Package size={18} /> },
     {
-      name: "Dashboard",
+      name: "Analytics",
       path: "/dashboard",
       icon: <Dashboard fontSize="small" />,
     },

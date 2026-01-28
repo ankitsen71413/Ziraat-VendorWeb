@@ -38,7 +38,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
     },
     {
       label: "Products",
-      path: "/",
+      path: "/products",
       icon: <Package size={16} />,
     },
     // {
