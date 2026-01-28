@@ -2,6 +2,7 @@ import React from "react";
 import { Bell } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import SecondarySearchBar from "@/components/shared/SecondarySearchBar";
 
 export default function TopHeader() {
   const navigate = useNavigate();
@@ -11,6 +12,7 @@ export default function TopHeader() {
       <ContentWrapper>
         <div className="h-16 sm:h-18 flex items-center justify-between">
           {/* Logo and title */}
+
           <div
             className="flex items-center gap-3 min-w-0 cursor-pointer"
             onClick={() => navigate("/")}
@@ -20,12 +22,28 @@ export default function TopHeader() {
               alt="Ziraat"
               className="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0"
             />
-            <div className="leading-tight min-w-0">
-              <h1 className="text-sm sm:text-base font-bold text-[var(--color-primary)] truncate">
-                Vendor Dashboard
-              </h1>
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              {/* Title */}
+              <div className="leading-tight min-w-0">
+                <h1 className="text-sm sm:text-base font-bold text-[var(--color-primary)] truncate">
+                  Vendor Dashboard
+                </h1>
+              </div>
+
+
             </div>
           </div>
+          <div className="w-full sm:w-auto">
+            <SecondarySearchBar
+              placeholder="Search products, customers..."
+              onSearch={(value) => {
+                console.log("Search value:", value);
+                // 🔹 call API / filter logic here
+              }}
+            />
+          </div>
+
+
 
           {/* Notifications */}
           <button
