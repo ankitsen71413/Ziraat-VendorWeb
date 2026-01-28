@@ -87,8 +87,8 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div className="flex justify-center min-h-screen">
-      <div className="w-full max-w-md bg-var(--color-white) rounded-xl mt-20 lg:mt10 p-6">
+    <div className="flex justify-center">
+      <div className="w-full max-w-md bg-var(--color-white) rounded-xl p-6">
         <h1
           className="text-2xl font-semibold mb-6 text-center"
           style={{ color: "var(--color-black)" }}

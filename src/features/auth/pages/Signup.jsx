@@ -1,0 +1,164 @@
+import FormStepper from "@/components/shared/FormStepper";
+import SectionTitle from "@/components/shared/SectionTitle";
+import { PROFILE_STEPS } from "@/constants/stepperData";
+import { otpSchema } from "@/features/farmer-registration/schemas/otpSchema";
+import OtpVerificationSection from "@/features/farmer-registration/sections/OtpVerificationSection";
+import ProfileSection from "@/features/farmer-registration/sections/ProfileSection";
+import {
+  useOtpVerifyMutation,
+  useSendOtpMutation,
+} from "@/features/supplier-registration/hooks/useOtpQuery";
+import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
+import {
+  useCheckUserExists,
+  useLoginMutation,
+  useProfileMutation,
+} from "@/features/supplier-registration/hooks/vendorQueryHooks";
+import { profileSchema } from "@/features/supplier-registration/schemas/profileSchema";
+import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
+import { useAuth } from "@/providers/AuthContext";
+import { Box } from "@mui/material";
+import { useState } from "react";
+import { FormProvider } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import StepHeader from "../components/StepHeader";
+import { DEFAULT_EMAIL } from "@/constants/constants";
+
+export default function SignUp() {
+  const [step, setStep] = useState(0);
+  const [profileData, setProfileData] = useState(null);
+
+  const navigate = useNavigate();
+  const { setUserToken, setUserId } = useAuth();
+
+  const stepSchemas = [profileSchema, otpSchema];
+  const methods = useZodForm(stepSchemas[step]);
+
+  const {
+    handleSubmit,
+    formState: { errors },
+  } = methods;
+
+  const { labels, descriptions } = PROFILE_STEPS;
+
+  const { mutateAsync: verifyUserExists, isPending: isCheckingUser } =
+    useCheckUserExists();
+
+  const { mutateAsync: sendOtp, isPending: isSendingOtp } =
+    useSendOtpMutation();
+
+  const { mutateAsync: verifyOtp, isPending: isVerifyingOtp } =
+    useOtpVerifyMutation();
+
+  const { mutateAsync: signup, isPending: isSigningUp } = useProfileMutation();
+
+  const { mutateAsync: login, isPending: isLoggingIn } = useLoginMutation();
+  const isLoading =
+    isCheckingUser ||
+    isSendingOtp ||
+    isVerifyingOtp ||
+    isSigningUp ||
+    isLoggingIn;
+
+  const onSubmit = async (data) => {
+    const normalizedData = {
+      ...data,
+      email: data.email?.trim() || DEFAULT_EMAIL,
+    };
+
+    if (step === 0) {
+      try {
+        const existsRes = await verifyUserExists({
+          phone: normalizedData.phone,
+          email: normalizedData.email,
+        });
+
+        if (!existsRes?.success) {
+          toast.error(existsRes.message);
+          return;
+        }
+
+        const otpRes = await sendOtp(normalizedData.phone);
+        if (!otpRes?.success) {
+          toast.error("Failed to send OTP");
+          return;
+        }
+
+        setProfileData(normalizedData);
+        setStep(1);
+      } catch {
+        toast.error("Something went wrong");
+      }
+    }
+
+    /** STEP 1 — OTP */
+    if (step === 1) {
+      try {
+        const otpRes = await verifyOtp({
+          phoneNumber: profileData.phone,
+          otp: data.otp,
+        });
+
+        if (!otpRes?.success) {
+          toast.error("Invalid OTP");
+          return;
+        }
+
+        const signupRes = await signup(profileData);
+        if (!signupRes?.success) {
+          toast.error("Signup failed");
+          return;
+        }
+
+        const loginRes = await login({
+          mobileNumber: profileData.phone,
+          password: profileData.password,
+        });
+
+        await setUserToken(loginRes.token);
+        await setUserId(loginRes.user);
+
+        navigate("/bussiness-screen");
+        toast.success("Registered successfully");
+      } catch {
+        toast.error("Something went wrong");
+      }
+    }
+  };
+
+  return (
+    <div className="py-10">
+      <FormProvider {...methods}>
+        <Box component="form" onSubmit={handleSubmit(onSubmit)}>
+          <SectionTitle
+            title="Create your account"
+            centered
+            className="text-xl"
+          />
+
+          {/* <FormStepper activeStep={step} steps={labels} /> */}
+          <div className="pt-6 pb-4">
+            <StepHeader
+              activeStep={step}
+              labels={labels}
+              descriptions={descriptions}
+            />
+          </div>
+
+          {step === 0 && <ProfileSection errors={errors} />}
+          {step === 1 && <OtpVerificationSection errors={errors} />}
+
+          <FormActions
+            submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
+            cancelLabel="Cancel"
+            onCancel={() => navigate(-1)}
+            onSubmit={handleSubmit(onSubmit)}
+            loading={isLoading}
+            disabled={isLoading}
+          />
+        </Box>
+      </FormProvider>
+    </div>
+  );
+}

@@ -13,25 +13,25 @@ export default function FormActions({
   const isDisabled = disabled || loading;
 
   return (
-    <div className={`
-      w-full mt-6 flex gap-3 
-      ${showCancel ? "flex-col-reverse sm:flex-row" : "flex-col sm:flex-row sm:justify-start"}
-    `}>
-      
+    <div className="w-full mt-6 flex gap-3">
       {/* Cancel Button */}
       {showCancel && (
         <button
           type="button"
           onClick={onCancel}
           disabled={isDisabled}
-          className={`
-            flex-1 sm:flex-none sm:min-w-[120px]
-            px-4 py-2 text-sm font-medium rounded-lg border transition-all duration-200
-            ${isDisabled 
-              ? "opacity-50 cursor-not-allowed bg-transparent border-[var(--color-gray)] text-[var(--color-gray)]" 
-              : "bg-transparent border-[var(--color-gray)] text-[var(--color-black)] hover:bg-[var(--color-black-hover)] hover:border-[var(--color-black)]"
-            }
-          `}
+          className="
+            flex-1
+            px-4 py-3
+            text-sm font-medium
+            rounded-md
+            border
+            border-gray-300
+            text-gray-700
+            bg-white
+            disabled:opacity-50
+            disabled:cursor-not-allowed
+          "
         >
           {cancelLabel}
         </button>
@@ -42,21 +42,21 @@ export default function FormActions({
         type="button"
         onClick={onSubmit}
         disabled={isDisabled}
-        className={`
+        className="
+          flex-1
+          px-4 py-3
+          text-sm font-medium
+          rounded-md
+          bg-[var(--color-primary)]
+          text-white
+          disabled:opacity-50
+          disabled:cursor-not-allowed
           flex items-center justify-center gap-2
-          px-5 py-2 text-sm font-medium rounded-lg shadow-sm transition-all duration-200
-          ${showCancel ? "flex-1 sm:flex-none" : "w-full sm:w-auto"}
-          sm:min-w-[140px]
-          ${isDisabled
-            ? "opacity-70 cursor-not-allowed bg-[var(--color-primary)] text-[var(--color-white)]"
-            : "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)] hover:shadow-md active:scale-[0.98]"
-          }
-        `}
+        "
       >
-        {loading && <Loader2 size={14} className="animate-spin" />}
+        {loading && <Loader2 size={16} className="animate-spin" />}
         {loading ? "Processing..." : submitLabel}
       </button>
-      
     </div>
   );
 }

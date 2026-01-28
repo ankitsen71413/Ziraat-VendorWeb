@@ -65,10 +65,6 @@ export default function SupplierRegistration({ data, isSaving, isUpdating }) {
   const { mutateAsync: sendOtpMutate, isPending: isSendingOtp } =
     useSendOtpMutation();
 
-     
-      
-    
-
   const { labels, descriptions } = SUPPLIER_STEPS || {};
 
   const navigate = useNavigate();
@@ -153,25 +149,6 @@ export default function SupplierRegistration({ data, isSaving, isUpdating }) {
     }
   };
 
-  // const onSubmit = async (data) => {
-  //   console.log(data,"mera data");
-
-  //   if (step < stepSchemas.length - 1) {
-  //     nextStep();
-  //     return;
-  //   }
-
-  //   // const valid = await trigger();
-  //   // if (!valid) return;
-
-  //   setBusinessComplete();
-  //   setOtpComplete();
-  //   setItemsInLocalStorage("token", "fakeSupplierToken");
-
-  //   toast.success("Business and OTP completed!");
-  //   navigate("/");
-  // };
-
   return (
     <ContentWrapper compactScreen>
       <div className="mt-10 lg:mt-36 md:mt-20">
@@ -184,14 +161,11 @@ export default function SupplierRegistration({ data, isSaving, isUpdating }) {
 
             <Box className="rounded-2xl">
               <FormProvider {...methods}>
-                {/* <form onSubmit={methods.handleSubmit(onSubmit)}> */}
                 {step === 0 && <SignUpPage errors={errors} />}
 
                 {step === 1 && <OtpVerificationSection errors={errors} />}
 
                 <FormProvider {...methods}>
-                  {/* <form onSubmit={handleSubmit(onSubmit)} > */}
-
                   <FormActions
                     cancelLabel="Cancel"
                     onCancel={() => navigate(-1)}

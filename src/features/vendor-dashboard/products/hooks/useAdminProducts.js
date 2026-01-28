@@ -27,7 +27,7 @@ export function useAdminProducts(enabled = true) {
         },
       },
       sort: {
-        predicate: "",
+        predicate: sortBy || "",
         reverse,
       },
     }),
