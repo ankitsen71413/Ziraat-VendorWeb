@@ -21,6 +21,7 @@ import { useAdminProducts } from "../products/hooks/useAdminProducts";
 import { useVendorProducts } from "../products/hooks/useVendorProducts";
 import VendorNoProducts from "../products/components/VendorNoProducts";
 import { useAuth } from "@/providers/AuthContext";
+import Pagination from "../products/components/Pagination";
 
 export default function AddedProducts() {
   /* ---------------- MODAL STATE ---------------- */
@@ -40,7 +41,6 @@ export default function AddedProducts() {
 
   const {
     products,
-    assignedProductIds,
     search: adminSearch,
     sortBy: adminSortBy,
     reverse: adminReverse,
@@ -52,6 +52,7 @@ export default function AddedProducts() {
 
   const {
     vendorProducts,
+    assignedProductIds,
     search: vendorSearch,
     sortBy: vendorSortBy,
     reverse: vendorReverse,
@@ -59,7 +60,11 @@ export default function AddedProducts() {
     setSortBy: setVendorSortBy,
     setReverse: setVendorReverse,
     isFetching: isVendorFetching,
+    page,
+    setPage,
+    totalPages,
   } = useVendorProducts();
+  console.log(totalPages, "lllll");
 
   // const isVendorSearchActive = vendorSearch.trim().length > 0;
 
@@ -99,7 +104,7 @@ export default function AddedProducts() {
     try {
       await deleteProduct({
         vendorId,
-        id: productToDelete.id, // ✅ correct
+        id: productToDelete.id,
       });
       toast.success("Product deleted successfully");
     } catch (err) {
@@ -140,46 +145,48 @@ export default function AddedProducts() {
     setDeleteOpen(true);
   };
 
-  if (isVendorFetching) {
-    return <Spinner />;
-  }
+  // if (isVendorFetching) {
+  //   return <Spinner />;
+  // }
   const isVendorSearchActive = vendorSearch.trim().length > 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      {/* ================= LOADING ================= */}
       {/* {isVendorFetching && (
         <div className="flex items-center justify-center py-24">
           <Spinner />
         </div>
       )} */}
 
-      {isVendorSearchActive && (
-        <div className="w-full flex items-center justify-end">
-          <ProductFilters
-            search={vendorSearch}
-            onSearch={setVendorSearch}
-            sortBy={vendorSortBy}
-            onSortChange={setVendorSortBy}
-            reverse={vendorReverse}
-            onReverseToggle={() => setVendorReverse(!vendorReverse)}
-            isFetching={isVendorFetching}
-            nameSortKey="ProductName"
-          />
+      {/* {isVendorSearchActive && ( */}
+      <div className="w-full flex items-center justify-end">
+        <ProductFilters
+          search={vendorSearch}
+          onSearch={setVendorSearch}
+          sortBy={vendorSortBy}
+          onSortChange={setVendorSortBy}
+          reverse={vendorReverse}
+          onReverseToggle={() => setVendorReverse(!vendorReverse)}
+          isFetching={isVendorFetching}
+          nameSortKey="ProductName"
+        />
+      </div>
+      {/* )} */}
+
+      {isVendorFetching && (
+        <div className="flex justify-center py-4">
+          <Spinner />
         </div>
       )}
 
-      {/* ================= CONTENT ================= */}
       {!isVendorFetching &&
         (() => {
-          // 1️⃣ Vendor has NO products at all
           if (!vendorProducts.length && !isVendorSearchActive) {
             return (
               <VendorNoProducts onAddProduct={() => setFiltersOpen(true)} />
             );
           }
 
-          // 2️⃣ Vendor has products but search has NO match
           if (!vendorProducts.length && isVendorSearchActive) {
             return (
               <div className="flex flex-col items-center justify-center py-24 text-center">
@@ -200,12 +207,8 @@ export default function AddedProducts() {
             );
           }
 
-          // 3️⃣ Vendor HAS products
           return (
             <>
-              {/* Vendor Filters */}
-
-              {/* Product Views */}
               <ProductTable
                 products={vendorProducts}
                 onEdit={openUpdateForm}
@@ -216,6 +219,12 @@ export default function AddedProducts() {
                 products={vendorProducts}
                 onEdit={openUpdateForm}
                 onRemove={openDeleteModal}
+              />
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                onPageChange={setPage}
+                show={vendorProducts.length > 0}
               />
               <button
                 onClick={() => setFiltersOpen(true)}
@@ -228,9 +237,6 @@ export default function AddedProducts() {
           );
         })()}
 
-      {/* ================= FLOATING ADD BUTTON ================= */}
-
-      {/* ================= ADMIN PRODUCT MODAL ================= */}
       <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
         <div className="flex flex-col gap-4 h-full">
           <ProductFilters
@@ -260,7 +266,6 @@ export default function AddedProducts() {
         </div>
       </Modal>
 
-      {/* ================= ADD PRODUCT ================= */}
       <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
         {selectedProduct && (
           <AddProductForm
@@ -270,7 +275,6 @@ export default function AddedProducts() {
         )}
       </Modal>
 
-      {/* ================= UPDATE PRODUCT ================= */}
       <Modal open={updateOpen} onClose={closeUpdateForm} title="Update Product">
         {selectedProduct && (
           <UpdateProductForm
@@ -280,7 +284,6 @@ export default function AddedProducts() {
         )}
       </Modal>
 
-      {/* ================= DELETE CONFIRMATION ================= */}
       <ConfirmDeleteModal
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
