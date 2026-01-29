@@ -6,9 +6,9 @@ import BankAccountSection from "../sections/BankAccountSection";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useZodForm } from "../hooks/useZodForm";
 import { bankAccountSchema } from "../schemas/bankAccount.schema";
-import {  useSaveBankDetailsMutation, useVendorFinancialQuery } from "../hooks/vendorQueryHooks";
 import { useAuth } from "@/providers/AuthContext";
 import { Navigate } from "react-router-dom";
+import { useSaveBankDetailsMutation, useUpdateBankDetailsMutation, useVendorFinancialQuery } from "../hooks/vendorQueryHooks";
 
 export default function BankAccountScreen({ onClose, onSave, initialData }) {
   
@@ -17,9 +17,7 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
  const { mutateAsync: save, isPending: isSaving } =
     useSaveBankDetailsMutation();
 
-// const { mutateAsync: update, isPending } =
-//     updateBankDetailsMutation();
-    
+    const { mutateAsync: updateBankAccout, isPending } = useUpdateBankDetailsMutation();
   
   const form = useZodForm(bankAccountSchema, {
     accountHolderName: "",
@@ -37,15 +35,14 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
     control,
   } = form;
 
-  // Debugging: Check if errors appear now
-  // console.log("Form Errors:", errors);
+  
 
   // Prefill form if editing
   useEffect(() => {
     if (initialData) {
       setValue("accountHolderName", initialData.accountHolderName);
       setValue("accountNumber", initialData.accountNumber);
-      setValue("ifscCode", initialData.ifscCode);
+      setValue("ifscCode", initialData.ifscCode); // Ensure backend key maps to form key
       setValue("bankName", initialData.bankName);
       setValue("branchName", initialData.branchName);
       setValue("isActive", initialData.isActive ?? true);
@@ -58,41 +55,62 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
   const { data } = useVendorFinancialQuery(userId);
 
   console.log(data, "data in account screen");
-  
 
+  const existingBanks = data?.bankDetails || [];
 
- const onSubmit = async (values) => {
+  const onSubmit = async (values) => {
   try {
-    // 1. ✅ Map Zod Form keys to Backend Schema keys
-    const apiBody = {
-      accountHolder: values.accountHolderName, // Backend: accountHolder, Form: accountHolderName
-      accountNumber: values.accountNumber,
-      ifsc: values.ifscCode,                   // Backend: ifsc, Form: ifscCode
-      bankName: values.bankName,
-      branchName: values.branchName,
-      isActive: values.isActive ?? true,       // Backend: IsActive (check casing in backend)
-    };
+    const existingBanks = data?.bankDetails || [];
 
-    console.log("Sending to API:", apiBody);
+    const isDuplicate = existingBanks.some((bank) => {
+      // If updating, skip the same record
+      if (initialData && bank.id === initialData.id) {
+        return false;
+      }
 
-    if (data?.id) {
-      // 2. ✅ Pass 'id' and 'payload' separately
-      await save({ 
-        id: data.id, 
-        payload: apiBody 
-      });
-      
-      toast.success("Bank Account Saved");
-      navigate("/supplier-profile"); // ✅ Use navigate() function
-    } else {
-      toast.error("Financial Profile ID missing");
+      return bank.accountNumber === values.accountNumber;
+    });
+
+    if (isDuplicate) {
+      toast.error("This bank account number already exists");
+      return; 
     }
 
+    // ✅ payload construction
+    const apiBody = {
+      accountHolder: values.accountHolderName,
+      accountNumber: values.accountNumber,
+      ifsc: values.ifscCode,
+      bankName: values.bankName,
+      branchName: values.branchName,
+      IsActive: values.isActive ?? true,
+    };
+
+    if (initialData && data?.id) {
+      await updateBankAccout({
+        id: data.id,
+        bankDetailsId: initialData.id,
+        payload: apiBody,
+      });
+
+      toast.success("Bank Account Updated");
+    } else if (data?.id) {
+      await save({
+        id: data.id,
+        payload: apiBody,
+      });
+
+      toast.success("Bank Account Added");
+    }
+
+    onClose();
   } catch (error) {
-    console.error("Error saving financial info:", error);
-    toast.error(error?.response?.data?.message || "Something went wrong.");
+    console.error(error);
+    toast.error("Operation failed");
   }
 };
+
+  
 
   return (
     <div className="w-full">

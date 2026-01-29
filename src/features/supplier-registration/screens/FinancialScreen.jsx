@@ -4,11 +4,9 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { Wallet } from "lucide-react";
 
-// Components
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import FinancialPaymentSection from "../sections/FinancialSection";
 
-// Hooks & Context
 import {
   useVendorFinancialMutation,
   useVendorFinancialQuery,
@@ -22,17 +20,14 @@ export default function FinancialScreen() {
   const { userId } = useAuth();
   const navigate = useNavigate();
 
-  // 1. Fetch Existing Data
   const { data } = useVendorFinancialQuery(userId);
 
   console.log(data.id,"dataID");
   
 
-  // 2. Mutations
   const { mutateAsync: save, isPending: isSaving } = useVendorFinancialMutation();
   const { mutateAsync: update, isPending: isUpdating } = useVendorFinancialUpdateMutation();
 
-  // 3. Form Setup
   const form = useZodForm(financialPaymentSchema);
   const {
     setValue,
@@ -41,7 +36,6 @@ export default function FinancialScreen() {
     control,
   } = form;
 
-  // 4. Populate Form on Load
   useEffect(() => {
     if (!data) return;
 
@@ -60,7 +54,6 @@ export default function FinancialScreen() {
     
 
     try {
-      // Construct Payload for ONLY the 3 requested values
       const payload = {
         id:data?.id,
         supplierProfileId: userId,

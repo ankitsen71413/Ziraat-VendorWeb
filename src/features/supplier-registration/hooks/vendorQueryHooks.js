@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  deleteBankAccount,
   deleteVendorFinancial,
   deleteVendorLicense,
   deleteVendorOperations,
@@ -27,6 +28,8 @@ import {
   saveVendorProducts,
   saveVendorProfile,
   saveVendorSupport,
+  toggleBankStatus,
+  updateBankDetails,
   updateProfileSection,
   updateVendorFinancial,
   updateVendorLicense,
@@ -36,6 +39,7 @@ import {
   updateVendorSupport,
   userExists,
 } from "../services/vendorService";
+import { toast } from "react-toastify";
 
 
 
@@ -47,7 +51,6 @@ import {
   export const useProfileMutation = () =>
   useMutation({ mutationFn: saveProfileSection });
 
-//user profile section
    export const useProfileQuery = (userId) =>
   useQuery({
     queryKey: ["profileSection", userId],
@@ -55,10 +58,7 @@ import {
     enabled: !!userId,
   });
 
-   
-  //update profile section
-// import { useMutation, useQueryClient } from "@tanstack/react-query";
-// import { updateProfileSection } from "../services/profileService";
+
 
 export const useUpdateProfileMutation = () => {
   const queryClient = useQueryClient();
@@ -67,7 +67,6 @@ export const useUpdateProfileMutation = () => {
     mutationFn: updateProfileSection,
 
     onSuccess: (_, variables) => {
-      // variables = payload passed to mutate()
 
       queryClient.setQueryData(
         ["profileSection", variables.coreUserId],
@@ -76,7 +75,7 @@ export const useUpdateProfileMutation = () => {
 
           return {
             ...oldData,
-            profilePic: variables.profilePic, // 👈 instant UI update
+            profilePic: variables.profilePic, 
           };
         }
       );
@@ -197,19 +196,44 @@ export const useSaveBankDetailsMutation = () => {
   });
 };
 
-// export const updateBankDetailsMutation = () =>
-//   useMutation({ mutationFn: updateBankDetails });
-
-// export const useVendorFinancialUpdateMutation = () =>
-//   useMutation({ mutationFn: updateVendorFinancial });
-
-// export const useVendorFinancialDeleteMutation = () =>
-//   useMutation({ mutationFn: deleteVendorFinancial });
-
-// ----------------------------------------------------
+export const useUpdateBankDetailsMutation = () =>
+  useMutation({ mutationFn: updateBankDetails });
 
 
 
+
+export const useBankAccountDeleteMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteBankAccount,
+    onSuccess: () => {
+      // Refresh the financial data to remove the deleted row from UI
+      queryClient.invalidateQueries(["vendorFinancial"]);
+      toast.success("Bank account deleted successfully");
+    },
+    onError: (error) => {
+      console.error(error);
+      toast.error(error?.response?.data?.message || "Failed to delete account");
+    },
+  });
+};
+
+// -----------------------bank account toggle buttton-----------------------------
+
+
+export const useToggleBankStatusMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: toggleBankStatus,
+    onSuccess: () => {
+      // Refresh the list immediately after success
+      queryClient.invalidateQueries(["vendorFinancial"]);
+    },
+    
+  });
+};
 
 
 
