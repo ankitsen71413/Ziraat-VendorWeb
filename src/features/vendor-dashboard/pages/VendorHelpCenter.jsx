@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { Rocket, CreditCard, Settings, Headphones } from "lucide-react";
 
-import TopHeader from "../components/DashboardHeader";
-import Sidebar from "../components/Sidebar";
 import HelpCategoryCard from "../components/HelpCategoryCard";
 import HelpArticleCard from "../components/HelpArticleCard";
-import SecondarySearchBar from "@/components/shared/SecondarySearchBar";
 import VendorFaq from "../components/VendorFaq";
 import HelpArticleModal from "../components/HelpArticleModal";
+
+import SecondarySearchBar from "@/components/shared/SecondarySearchBar";
 import CsCard from "@/components/shared/CsCard";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
@@ -61,16 +60,23 @@ export default function VendorHelpCenter() {
     <div className="min-h-screen flex bg-[var(--color-white)] overflow-x-hidden">
       <div className="flex-1 flex flex-col overflow-x-hidden">
         <ContentWrapper>
-        <main className="flex-1 w-full overflow-y-auto overflow-x-hidden px-4 sm:px-6 lg:px-10 py-5 sm:py-8">
-  
+          {/* ✅ MOBILE-ONLY BACK HEADER (TITLE KEPT) */}
+          <div className="block lg:hidden">
+            <VendorDashboardHeader
+              title="Help Center"
+              description="Guides, FAQs, and vendor support"
+            />
+          </div>
+
+          <main className="flex-1 w-full overflow-y-auto overflow-x-hidden px-4 sm:px-6 lg:px-10 py-5 sm:py-8">
             {/* HERO */}
             <section className="rounded-xl text-[var(--color-black)]">
               <div className="py-4 sm:py-6 text-center">
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3 text-[var(--color-black)]">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
                   How can we help you?
                 </h1>
 
-                <p className="text-sm sm:text-base text-[var(--color-black)] max-w-xl mx-auto">
+                <p className="text-sm sm:text-base max-w-xl mx-auto">
                   Search for guides, FAQs, or common vendor issues and get quick
                   solutions.
                 </p>
@@ -87,7 +93,7 @@ export default function VendorHelpCenter() {
 
             {/* CATEGORIES */}
             <section className="mt-8 sm:mt-10">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-5 sm:mb-6 text-[var(--color-black)]">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-5 sm:mb-6">
                 Check out our guide categories
               </h2>
 
@@ -111,7 +117,7 @@ export default function VendorHelpCenter() {
                 <CsCard>
                   <HelpCategoryCard
                     title="Performance"
-                    description="System updates, policy changes & feature enhancements."
+                    description="System updates, policies & enhancements."
                     icon={<Settings />}
                   />
                 </CsCard>
@@ -128,7 +134,7 @@ export default function VendorHelpCenter() {
 
             {/* ARTICLES */}
             <section className="mt-10 sm:mt-12">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-5 sm:mb-6 text-[var(--color-black)]">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-5 sm:mb-6">
                 Popular Help Articles
               </h2>
 
@@ -153,75 +159,58 @@ export default function VendorHelpCenter() {
             </section>
 
             {/* SUPPORT */}
-            <section className="mt-10 sm:mt-12 bg-[var(--color-white)] rounded-xl p-5 sm:p-7 lg:p-8">
+            <section className="mt-10 sm:mt-12 rounded-xl p-5 sm:p-7 lg:p-8">
               <div className="text-center">
-                <h3 className="text-2xl sm:text-3xl font-bold mb-2 text-[var(--color-black)]">
+                <h3 className="text-2xl sm:text-3xl font-bold mb-2">
                   Still need help?
                 </h3>
-                <p className="text-[var(--color-black)] mb-6 text-sm sm:text-base">
-                  Our support team is available 24/7. Choose the best way to reach us.
+                <p className="mb-6 text-sm sm:text-base">
+                  Our support team is available 24/7.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
                 <CsCard>
-                  <div className="border border-[var(--color-black)] rounded-xl p-5 sm:p-6 hover:bg-[var(--color-black-hover)] transition">
-                    <h4 className="font-semibold text-lg mb-2 text-[var(--color-black)]">
-                      Live Chat
-                    </h4>
-                    <p className="text-sm text-[var(--color-black)] mb-4">
-                      Chat instantly with our support team for quick help.
+                  <div className="border rounded-xl p-6">
+                    <h4 className="font-semibold text-lg mb-2">Live Chat</h4>
+                    <p className="text-sm mb-4">
+                      Chat instantly with our support team.
                     </p>
-                    <button className="w-full bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-hover)] text-[var(--color-white)] py-3 rounded-lg font-medium">
+                    <button className="w-full bg-[var(--color-secondary)] text-white py-3 rounded-lg">
                       Start Chat
                     </button>
                   </div>
                 </CsCard>
 
                 <CsCard>
-                  <div className="border border-[var(--color-black)] rounded-xl p-5 sm:p-6 hover:bg-[var(--color-black-hover)] transition">
-                    <h4 className="font-semibold text-lg mb-2 text-[var(--color-black)]">
-                      Email Support
-                    </h4>
-                    <p className="text-sm text-[var(--color-black)] mb-4">
-                      Send us your issue and we’ll respond within 24 hours.
+                  <div className="border rounded-xl p-6">
+                    <h4 className="font-semibold text-lg mb-2">Email Support</h4>
+                    <p className="text-sm mb-4">
+                      We’ll respond within 24 hours.
                     </p>
-                    <button className="w-full border border-[var(--color-secondary)] text-[var(--color-secondary)] py-3 rounded-lg font-medium hover:bg-[var(--color-secondary)] hover:text-[var(--color-white)] transition">
+                    <button className="w-full border border-[var(--color-secondary)] text-[var(--color-secondary)] py-3 rounded-lg">
                       Send Email
                     </button>
                   </div>
                 </CsCard>
 
                 <CsCard>
-                  <div className="border border-[var(--color-black)] rounded-xl p-5 sm:p-6 hover:bg-[var(--color-black-hover)] transition">
-                    <h4 className="font-semibold text-lg mb-2 text-[var(--color-black)]">
-                      Need Personalized Help?
+                  <div className="border rounded-xl p-6">
+                    <h4 className="font-semibold text-lg mb-2">
+                      Personalized Help
                     </h4>
-                    <p className="text-sm text-[var(--color-black)] mb-4">
-                      Tell us what went wrong and we’ll guide you step by step.
+                    <p className="text-sm mb-4">
+                      Get step-by-step guidance.
                     </p>
-                    <button className="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-white)] py-3 rounded-lg font-medium">
+                    <button className="w-full bg-[var(--color-primary)] text-white py-3 rounded-lg">
                       Get Help Now
                     </button>
                   </div>
                 </CsCard>
               </div>
-
-              <div className="mt-8">
-                <CsCard>
-                  <div className="flex flex-col md:flex-row justify-between gap-3 bg-[var(--color-black-hover)] rounded-xl p-4 sm:p-5">
-                    <p className="text-sm text-[var(--color-black)]">
-                      Average response time:{" "}
-                      <span className="font-semibold">10–30 minutes</span>
-                    </p>
-                    <p className="text-sm text-[var(--color-black)]">
-                      Vendor support priority available for verified vendors
-                    </p>
-                  </div>
-                </CsCard>
-              </div>
             </section>
 
+            {/* MODAL */}
             <HelpArticleModal
               open={openModal}
               onClose={() => setOpenModal(false)}

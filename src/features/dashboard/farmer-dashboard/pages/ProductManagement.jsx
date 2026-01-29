@@ -10,7 +10,7 @@ function StatCard({ title, value }) {
     <div
       className="bg-[var(--color-white)] border border-[var(--color-gray)]
                  rounded-xl p-4 sm:p-5 shadow-sm hover:shadow-md transition
-                 min-w-0"
+                 min-w-0 "
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-[11px] sm:text-xs text-[var(--color-black)] truncate">
@@ -70,7 +70,7 @@ export default function ProductManagement() {
 
   return (
     <ContentWrapper>
-      <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-4">
+      <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-4 ">
 
         <VendorDashboardHeader
           title="Product Management Inventory"

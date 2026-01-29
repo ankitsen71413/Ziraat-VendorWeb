@@ -137,15 +137,15 @@ export default [
 
       {/* <Route path="/bussiness-screen" element={<BusinessScreen />} /> */}
 
-      <Route path="/finance-screen" element={<FinancialScreen />} />
+      {/* <Route path="/finance-screen" element={<FinancialScreen />} /> */}
 
-      <Route path="/license-screen" element={<LicenseScreen />} />
+      {/* <Route path="/license-screen" element={<LicenseScreen />} /> */}
 
-      <Route path="/operations-screen" element={<OperationsScreen />} />
+      {/* <Route path="/operations-screen" element={<OperationsScreen />} /> */}
 
-      <Route path="/product-screen" element={<ProductsScreen />} />
+      {/* <Route path="/product-screen" element={<ProductsScreen />} /> */}
 
-      <Route path="/support-screen" element={<SupportScreen />} />
+      {/* <Route path="/support-screen" element={<SupportScreen />} /> */}
 
       <Route
         path="/supplier-profile-completion"

@@ -1,6 +1,6 @@
 // src/hooks/vendorQueryHooks.js
 
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   deleteVendorFinancial,
   deleteVendorLicense,
@@ -8,6 +8,7 @@ import {
   deleteVendorProducts,
   deleteVendorProfile,
   deleteVendorSupport,
+  getProfileSection,
   getVendorBrands,
   getVendorFinancial,
   getVendorInputs,
@@ -17,26 +18,74 @@ import {
   getVendorProfile,
   getVendorSupport,
   getVendorVerification,
+  login,
+  saveProfileSection,
   saveVendorFinancial,
   saveVendorLicense,
   saveVendorOperations,
   saveVendorProducts,
   saveVendorProfile,
   saveVendorSupport,
+  updateBankDetails,
+  updateProfileSection,
   updateVendorFinancial,
   updateVendorLicense,
   updateVendorOperations,
   updateVendorProducts,
   updateVendorProfile,
   updateVendorSupport,
+  userExists,
 } from "../services/vendorService";
 
-export const useVendorProfileQuery = (vendorId) =>
-  useQuery({
-    queryKey: ["vendorProfile", vendorId],
-    queryFn: () => getVendorProfile(vendorId),
-    enabled: !!vendorId,
+
+
+  export const useLoginMutation = () =>
+  useMutation({
+    mutationFn: login,
   });
+
+  export const useProfileMutation = () =>
+  useMutation({ mutationFn: saveProfileSection });
+
+//user profile section
+   export const useProfileQuery = (userId) =>
+  useQuery({
+    queryKey: ["profileSection", userId],
+    queryFn: () => getProfileSection(userId),
+    enabled: !!userId,
+  });
+
+   
+  //update profile section
+// import { useMutation, useQueryClient } from "@tanstack/react-query";
+// import { updateProfileSection } from "../services/profileService";
+
+export const useUpdateProfileMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateProfileSection,
+
+    onSuccess: (_, variables) => {
+      // variables = payload passed to mutate()
+
+      queryClient.setQueryData(
+        ["profileSection", variables.coreUserId],
+        (oldData) => {
+          if (!oldData) return oldData;
+
+          return {
+            ...oldData,
+            profilePic: variables.profilePic, // 👈 instant UI update
+          };
+        }
+      );
+    },
+  });
+};
+
+
+  //bussiness Section
 
 export const useVendorProfileMutation = () =>
   useMutation({ mutationFn: saveVendorProfile });
@@ -46,6 +95,16 @@ export const useVendorProfileUpdateMutation = () =>
 
 export const useVendorProfileDeleteMutation = () =>
   useMutation({ mutationFn: deleteVendorProfile });
+
+export const useVendorProfileQuery = (vendorId) =>
+  useQuery({
+    queryKey: ["vendorProfile", vendorId],
+    queryFn: () => getVendorProfile(vendorId),
+    enabled: !!vendorId,
+  });
+
+
+ 
 
 // ----------------------------------------------------
 // 📜 LICENSE & COMPLIANCE
@@ -119,9 +178,43 @@ export const useVendorOperationsUpdateMutation = () =>
 export const useVendorOperationsDeleteMutation = () =>
   useMutation({ mutationFn: deleteVendorOperations });
 
+
+//Bank Details Section 
+
+
+
+// export const useSaveBankDetailsMutation = () => {
+//   const queryClient = useQueryClient();
+
+//   return useMutation({
+//     mutationFn: saveBankDetails,
+//     onSuccess: (_, variables) => {
+//       queryClient.invalidateQueries([
+//         "bankDetails",
+//         variables.vendorId,
+//       ]);
+//     },
+//   });
+// };
+
+export const updateBankDetailsMutation = () =>
+  useMutation({ mutationFn: updateBankDetails });
+
+// export const useVendorFinancialUpdateMutation = () =>
+//   useMutation({ mutationFn: updateVendorFinancial });
+
+// export const useVendorFinancialDeleteMutation = () =>
+//   useMutation({ mutationFn: deleteVendorFinancial });
+
 // ----------------------------------------------------
+
+
+
+
+
+
 // 💰 FINANCIAL SECTION
-// ----------------------------------------------------
+
 export const useVendorFinancialQuery = (vendorId) =>
   useQuery({
     queryKey: ["vendorFinancial", vendorId],
@@ -166,3 +259,5 @@ export const useVendorVerificationQuery = (vendorId) =>
     queryFn: () => getVendorVerification(vendorId),
     enabled: !!vendorId,
   });
+
+  export const useCheckUserExists = () => useMutation({ mutationFn: userExists });

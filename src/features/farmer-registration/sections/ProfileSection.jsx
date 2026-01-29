@@ -8,49 +8,44 @@ import FormLayout from "@/components/shared/FormLayout";
 import { Controller } from "react-hook-form";
 import SelectField from "@/components/shared/custom-inputs/SelectField";
 
-export default function ProfileSection({ register, errors, control }) {
+export default function ProfileSection({ register,errors, control }) {
   const iconStyle = { color: "var(--color-secondary)", fontSize: 20 };
-  console.log(errors);
+
 
   return (
     <FormLayout>
       <FormInput
         name="fullName"
         label="Full Name"
-        register={register}
-        errors={errors.fullName}
+        errors={errors.fullName?.message}
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
       <FormInput
         name="email"
-        label="Email"
+        label="Email (optional)"
         type="email"
-        register={register}
-        errors={errors.email}
+        errors={errors.email?.message}
         icon={<EmailIcon sx={iconStyle} />}
       />
       <FormInput
         name="phone"
         label="Mobile Number (OTP Linked)"
         type="tel"
-        register={register}
-        errors={errors.phone}
+        errors={errors.phone?.message}
         icon={<PhoneIcon sx={iconStyle} />}
       />
       <FormInput
         name="age"
         label="Age"
         type="number"
-        register={register}
-        errors={errors.age}
+        errors={errors.age?.message}
       />
 
       <SelectField
         name="gender"
-        register={register}
         control={control}
         label="Gender"
-        errors={errors.gender}
+        errors={errors.gender?.message}
         options={[
           { value: "", label: "Select Gender" },
           { value: "male", label: "Male" },
@@ -77,16 +72,14 @@ export default function ProfileSection({ register, errors, control }) {
         name="password"
         label="Password"
         type="password"
-        register={register}
-        errors={errors.password}
+        errors={errors.password?.message}
         icon={<LockIcon sx={iconStyle} />}
       />
       <FormInput
         name="confirmPassword"
         label="Confirm Password"
         type="password"
-        register={register}
-        errors={errors.confirmPassword}
+        errors={errors.confirmPassword?.message}
         icon={<LockIcon sx={iconStyle} />}
       />
     </FormLayout>

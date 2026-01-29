@@ -127,21 +127,19 @@ export default function AddedProducts() {
   }
 
   if (isError) {
-    return <div className="p-6 text-red-600">Failed to load products</div>;
+    // return <div className="p-6 text-red-600">Failed to load products</div>;
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
-      <TopHeader />
+      {/* <TopHeader /> */}
 
-      {/* DESKTOP TABLE */}
       <ProductTable
         products={vendorProducts}
         onEdit={openUpdateForm}
         onRemove={openDeleteModal}
       />
 
-      {/* MOBILE LIST */}
       <ProductMobileList
         products={vendorProducts}
         onEdit={openUpdateForm}

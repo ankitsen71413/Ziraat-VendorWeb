@@ -3,6 +3,7 @@ import MultiSelectInput from "@/components/shared/custom-inputs/MultiSelectInput
 import { useFieldArray, useWatch } from "react-hook-form";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
+import { PlusCircle, PlusIcon } from "lucide-react";
 
 export default function ProductSection({ register, errors, control }) {
   // Static fallback options
@@ -31,63 +32,69 @@ export default function ProductSection({ register, errors, control }) {
   });
 
   return (
-        <ContentWrapper topSpacing>
-    
-    <section className="w-full rounded-xl border border-gray-200 bg-white p-4 sm:p-6 lg:p-8">
+    <section className="w-full rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm p-6 sm:p-8">
+      
       {/* Section Header */}
-      <div className="mb-6">
-        <h2 className="text-lg sm:text-xl font-semibold text-gray-800">
-          Products & Inventory
+      <div className="mb-8 border-b border-[var(--color-gray)] pb-4">
+        <h2 className="text-lg font-bold text-[var(--color-black)]">
+          Inventory Details
         </h2>
-        <p className="mt-1 text-sm text-gray-500">
-          Details about the agricultural inputs and brands you deal with
+        <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
+          Select the types of inputs and brands you currently stock.
         </p>
       </div>
 
       {/* Main Form Grid */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        
         {/* Inputs Sold */}
-        <MultiSelectInput
-          name="inputTypes"
-          control={control}
-          label="Type of Inputs Sold"
-          options={STATIC_INPUTS}
-          error={errors?.inputTypes?.message}
-        />
+        <div className="col-span-1">
+          <MultiSelectInput
+            name="inputTypes"
+            control={control}
+            label="Type of Inputs Sold"
+            options={STATIC_INPUTS}
+            error={errors?.inputTypes?.message}
+          />
+        </div>
 
         {/* Major Brands */}
-        <MultiSelectInput
-          name="majorBrands"
-          control={control}
-          label="Major Brands Stocked"
-          options={STATIC_BRANDS}
-          error={
-            majorBrands?.length === 0
-              ? { message: "At least one brand is required." }
-              : errors?.majorBrands?.message
-          }
-        />
+        <div className="col-span-1">
+          <MultiSelectInput
+            name="majorBrands"
+            control={control}
+            label="Major Brands Stocked"
+            options={STATIC_BRANDS}
+            error={
+              majorBrands?.length === 0
+                ? { message: "At least one brand is required." }
+                : errors?.majorBrands?.message
+            }
+          />
+        </div>
 
         {/* Storage Capacity */}
-        <FormInput
-          register={register}
-          optional
-          name="storageCapacityValue"
-          label="Storage Capacity (MT / Litres)"
-          errors={errors?.storageCapacityValue?.message}
-        />
+        <div className="col-span-1">
+          <FormInput
+            register={register}
+            optional
+            name="storageCapacityValue"
+            label="Storage Capacity (MT / Litres)"
+            errors={errors?.storageCapacityValue?.message}
+          />
+        </div>
       </div>
 
       {/* Divider */}
-      <div className="my-8 border-t border-gray-200" />
+      <div className="my-8 border-t border-[var(--color-gray)] border-dashed opacity-50" />
 
       {/* Custom Inputs Section */}
-      <div className="mb-4">
-        <h3 className="text-base font-semibold text-gray-800">
-          Other Inputs (Optional)
+      <div className="mb-6">
+        <h3 className="text-base font-bold text-[var(--color-black)]">
+          Additional Stock (Optional)
         </h3>
-        <p className="mt-1 text-sm text-gray-500">
-          Add any additional products with available stock
+        <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
+          Manually add specific products if they aren't covered above.
         </p>
       </div>
 
@@ -96,25 +103,27 @@ export default function ProductSection({ register, errors, control }) {
         {fields.map((item, index) => (
           <div
             key={item.id}
-            className="flex flex-col gap-3 rounded-lg border border-gray-200 p-4 sm:flex-row sm:items-end"
+            className="group relative flex flex-col gap-4 rounded-xl border border-[var(--color-gray)] bg-[var(--color-black-hover)] bg-opacity-30 p-4 sm:flex-row sm:items-start transition-all hover:border-[var(--color-black)] hover:bg-white"
           >
             {/* Product Name */}
             <div className="flex-1">
               <FormInput
                 register={register}
                 name={`customInputs[${index}].productName`}
-                label="Input Name"
+                label="Product Name"
+                placeholder="e.g. Urea 46%"
                 errors={errors.customInputs?.[index]?.productName?.message}
               />
             </div>
 
             {/* Stock Quantity */}
-            <div className="w-full sm:w-32">
+            <div className="w-full sm:w-40">
               <FormInput
                 register={register}
                 name={`customInputs[${index}].stockQuantity`}
-                label="Stock"
+                label="Stock Qty"
                 type="number"
+                placeholder="0"
                 errors={errors.customInputs?.[index]?.stockQuantity?.message}
               />
             </div>
@@ -123,9 +132,10 @@ export default function ProductSection({ register, errors, control }) {
             <button
               type="button"
               onClick={() => remove(index)}
-              className="inline-flex h-10 items-center justify-center rounded-md bg-red-500 px-4 text-sm font-semibold text-white transition hover:bg-red-600"
+              className="mt-1 sm:mt-1 p-2.5 rounded-lg text-[var(--color-error)] opacity-60 hover:opacity-100 hover:bg-red-50 transition-all self-end sm:self-auto"
+              title="Remove Item"
             >
-              Remove
+              <Trash2 size={18} />
             </button>
           </div>
         ))}
@@ -137,11 +147,11 @@ export default function ProductSection({ register, errors, control }) {
         onClick={() =>
           append({ productName: "", stockQuantity: "", unit: null })
         }
-        className="mt-6 inline-flex items-center gap-2 rounded-md bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-green-700"
+        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--color-white)] transition-all hover:bg-[var(--color-primary-hover)] active:scale-95 shadow-sm"
       >
-        + Add Input
+        <PlusIcon size={16} />
+        Add New Product
       </button>
     </section>
-    </ContentWrapper>
   );
 }

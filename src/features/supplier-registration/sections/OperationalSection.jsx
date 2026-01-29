@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 
 import ChipInput from "@/components/shared/form/inputs/ChipInput";
-import ContentWrapper from "@/components/shared/ContentWrapper";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
+import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 
 export default function OperationalSection({ control, errors }) {
   const { setValue } = useFormContext();
@@ -19,122 +19,89 @@ export default function OperationalSection({ control, errors }) {
     }
   }, [deliveryServiceAvailable, setValue]);
 
-  return (
-    <ContentWrapper topSpacing>
-        <div style={container}>
-      {/* Business Experience */}
-      <Section title="Business Experience">
-        <FormInput
-          control={control}
-          name="yearsInBusiness"
-          label="Years in Business"
-          type="phone"
-          errors={errors?.yearsInBusiness?.message}
-        />
-      </Section>
+return (
+    <section className="w-full rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm p-6 sm:p-8">
+      
+      {/* Section Header */}
+      <div className="mb-8 border-b border-[var(--color-gray)] pb-4">
+        <h2 className="text-lg font-bold text-[var(--color-black)]">
+          Business Metrics & Logistics
+        </h2>
+        <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
+          Define your operational capacity and service reach.
+        </p>
+      </div>
 
-      {/* Company Tie-ups */}
-      <Section title="Company Associations">
-        <ChipInput
-          control={control}
-          name="companyTieups"
-          label="Company Tie-ups (if any)"
-          placeholder="Add company name and press Enter"
-          error={errors?.companyTieups}
-        />
-      </Section>
+      {/* Form Grid */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        
+        {/* Business Experience */}
+        <div className="col-span-1">
+          <FormInput
+            control={control}
+            name="yearsInBusiness"
+            label="Years in Business"
+            type="number" // Changed to number input for better UX
+            errors={errors?.yearsInBusiness?.message}
+          />
+        </div>
 
-      {/* Delivery */}
-      <Section title="Delivery & Operations">
-        <SingleSelectInput
-          control={control}
-          name="deliveryServiceAvailable"
-          label="Delivery Service Available"
-          modalLabel="Delivery Service"
-          options={[
-            { value: "yes", label: "Yes" },
-            { value: "no", label: "No" },
-          ]}
-          error={errors?.deliveryServiceAvailable}
-        />
+        {/* Sales Volume */}
+        <div className="col-span-1">
+          <FormInput
+            control={control}
+            name="avgMonthlySalesVolume"
+            label="Avg. Monthly Sales Volume"
+            type="number"
+            errors={errors?.avgMonthlySalesVolume?.message}
+            optional
+          />
+        </div>
 
+        {/* Company Tie-ups (Full Width) */}
+        <div className="col-span-1 sm:col-span-2">
+          <ChipInput
+            control={control}
+            name="companyTieups"
+            label="Company Associations / Tie-ups"
+            placeholder="Type company name and press Enter..."
+            error={errors?.companyTieups}
+          />
+        </div>
+
+        {/* Divider for Logistics */}
+        <div className="col-span-1 sm:col-span-2 my-2 border-t border-[var(--color-gray)] border-dashed opacity-50" />
+
+        {/* Delivery Toggle */}
+        <div className="col-span-1">
+          <SingleSelectInput
+            control={control}
+            name="deliveryServiceAvailable"
+            label="Delivery Service Available?"
+            modalLabel="Delivery Service"
+            options={[
+              { value: "yes", label: "Yes, Available" },
+              { value: "no", label: "No" },
+            ]}
+            error={errors?.deliveryServiceAvailable}
+          />
+        </div>
+
+        {/* Service Areas (Conditional) */}
         {deliveryServiceAvailable === "yes" && (
-          <div style={{ marginTop: 16 }}>
+          <div className="col-span-1 sm:col-span-2 animate-in fade-in slide-in-from-top-2 duration-300">
             <ChipInput
               control={control}
               name="serviceArea"
-              label="Service Areas"
-              placeholder="Add area and press Enter"
+              label="Service Delivery Areas"
+              placeholder="Type area name (e.g. Downtown) and press Enter..."
               error={errors?.serviceArea}
               required
             />
           </div>
         )}
-      </Section>
 
-      {/* Sales */}
-      <Section title="Sales Information">
-        <FormInput
-          control={control}
-          name="avgMonthlySalesVolume"
-          label="Average Monthly Sales Volume"
-          type="phone"
-          errors={errors?.avgMonthlySalesVolume?.message}
-          optional
-        />
-      </Section>
-    </div>
-    </ContentWrapper>
-  
-  );
-}
-
-/* ---------------- Section Wrapper ---------------- */
-
-function Section({ title, children }) {
-  return (
-    <div style={sectionCard}>
-      <div style={sectionHeader}>
-        <span style={sectionAccent} />
-        <h4 style={sectionTitle}>{title}</h4>
       </div>
-      {children}
-    </div>
+    </section>
   );
 }
-
-/* ---------------- styles ---------------- */
-
-const container = {
-  display: "flex",
-  flexDirection: "column",
-  gap: 24,
-};
-
-const sectionCard = {
-  background: "#fff",
-  borderRadius: 12,
-  padding: 20,
-  border: "1px solid #eee",
-};
-
-const sectionHeader = {
-  display: "flex",
-  alignItems: "center",
-  gap: 8,
-  marginBottom: 16,
-};
-
-const sectionAccent = {
-  width: 4,
-  height: 18,
-  background: "#1976d2",
-  borderRadius: 2,
-};
-
-const sectionTitle = {
-  fontSize: 15,
-  fontWeight: 600,
-  margin: 0,
-  color: "#222",
-};

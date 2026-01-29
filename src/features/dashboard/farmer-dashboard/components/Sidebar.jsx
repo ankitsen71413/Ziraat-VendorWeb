@@ -10,65 +10,51 @@ import {
   LocalOffer,
   ManageAccounts,
 } from "@mui/icons-material";
-import logo from "/assets/images/ziraatleaf.png";
-import { useNavigate } from "react-router-dom";
 
-export default function Sidebar({ collapsed, activeView, setActiveView }) {
-  const sidebarRef = useRef(null);
-  const navItemRefs = useRef({});
-  const navigate = useNavigate();
+export default function Sidebar({
+  collapsed,
+  activeView,
+  setActiveView,
+}) {
+  /* ===================== CONSTANTS ===================== */
+  const SIDEBAR_WIDTH_COLLAPSED = 55;
+  const SIDEBAR_WIDTH_EXPANDED = 280;
+  const HEADER_OFFSET_HEIGHT = 150;
+  const MOBILE_NAV_HEIGHT = 60;
 
-  const SIDEBAR_COLLAPSED = 72;
-  const SIDEBAR_EXPANDED = 280;
-  const CONTENT_GAP = 16;
-
-  const [isMobile, setIsMobile] = useState(
+  /* ===================== STATE ===================== */
+  const [isMobileView, setIsMobileView] = useState(
     window.matchMedia("(max-width: 767px)").matches
   );
-
   const [tooltip, setTooltip] = useState(null);
 
+  /* ===================== REFS ===================== */
+  const navScrollContainerRef = useRef(null);
+  const itemRefs = useRef({}); // ✅ added for auto-scroll
+
+  /* ===================== RESPONSIVE ===================== */
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
-    const handler = () => setIsMobile(mq.matches);
+    const handler = () => setIsMobileView(mq.matches);
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  const isSidebarLayout = !isMobile;
-  const isWideMobile =
-    isMobile && window.innerWidth >= 533 && window.innerWidth <= 747;
+  const isDesktopSidebar = !isMobileView;
 
+  /* ===================== BODY SPACE FOR MOBILE NAV ===================== */
   useEffect(() => {
-    document.body.style.overflowX = "hidden";
-    return () => {
-      document.body.style.overflowX = "";
-    };
-  }, []);
-
-  useEffect(() => {
-    const root = document.getElementById("root");
-    if (!root) return;
-
-    root.style.transition = "padding-left 0.3s ease";
-
-    if (isSidebarLayout) {
-      const width = collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED;
-      root.style.paddingLeft = `${width + CONTENT_GAP}px`;
-      root.style.paddingBottom = "0px";
+    if (isMobileView) {
+      document.body.style.paddingBottom = `${MOBILE_NAV_HEIGHT}px`;
     } else {
-      root.style.paddingLeft = "0px";
-      root.style.paddingBottom = "60px";
+      document.body.style.paddingBottom = "";
     }
+  }, [isMobileView]);
 
-    return () => {
-      root.style.paddingLeft = "0px";
-      root.style.paddingBottom = "0px";
-    };
-  }, [collapsed, isSidebarLayout]);
-
+  /* ===================== TOOLTIP HANDLERS ===================== */
   const showTooltip = (e, label) => {
-    if (!collapsed || !isSidebarLayout) return;
+    if (!isDesktopSidebar) return;
+
     const rect = e.currentTarget.getBoundingClientRect();
     setTooltip({
       label,
@@ -79,7 +65,8 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
 
   const hideTooltip = () => setTooltip(null);
 
-  const navItems = [
+  /* ===================== NAV ITEMS ===================== */
+  const sidebarNavItems = [
     { key: "vendors", label: "Vendor Onboarding", icon: <Storefront /> },
     { key: "product", label: "Product Management", icon: <Inventory2 /> },
     { key: "sales", label: "Sales Management", icon: <PointOfSale /> },
@@ -90,92 +77,83 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
     { key: "users", label: "Users & Roles", icon: <ManageAccounts /> },
   ];
 
-  useEffect(() => {
-    const activeEl = navItemRefs.current[activeView];
-    if (activeEl) {
-      activeEl.scrollIntoView({
-        behavior: "smooth",
-        block: isSidebarLayout ? "nearest" : "center",
-        inline: isSidebarLayout ? "nearest" : "center",
-      });
-    }
-  }, [activeView, isSidebarLayout]);
-
+  /* ===================== RENDER ===================== */
   return createPortal(
     <>
       <aside
-        ref={sidebarRef}
-        className={`fixed bg-white z-[10001] transition-all duration-300 ease-out
-          ${isSidebarLayout ? "top-0 left-0 h-full" : "bottom-0 left-0 w-full"}`}
+        className={`fixed bg-white z-[10001] transition-all duration-300
+          ${
+            isDesktopSidebar
+              ? "left-0 border-r border-gray-200"
+              : "left-0 right-0 bottom-0"
+          }
+        `}
         style={
-          isSidebarLayout
-            ? { width: collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED }
-            : { height: "60px" }
+          isDesktopSidebar
+            ? {
+                top: HEADER_OFFSET_HEIGHT,
+                height: `calc(100vh - ${HEADER_OFFSET_HEIGHT}px)`,
+                width: collapsed
+                  ? SIDEBAR_WIDTH_COLLAPSED
+                  : SIDEBAR_WIDTH_EXPANDED,
+              }
+            : {
+                height: MOBILE_NAV_HEIGHT,
+                bottom: 0,
+                left: 0,
+                right: 0,
+              }
         }
       >
-        {isSidebarLayout && (
-          <div className="flex items-center justify-center py-5 px-3">
-            <img
-              src={logo}
-              alt="Logo"
-              className="h-8 cursor-pointer"
-              onClick={() => navigate("/")}
-            />
-          </div>
-        )}
-
         <nav
-          className={`no-scrollbar ${
-            isSidebarLayout
-              ? "flex flex-col gap-6 mt-1 px-2 overflow-y-auto"
-              : "flex items-center px-3 h-full overflow-x-auto gap-5"
-          }`}
+          ref={navScrollContainerRef}
+          className={
+            isDesktopSidebar
+              ? "flex flex-col gap-1 mt-4 px-3 overflow-y-auto"
+              : "flex items-center h-full px-3 gap-6 overflow-x-auto overflow-y-hidden"
+          }
         >
-          {navItems.map((item) => (
-            <button
-              key={item.key}
-              ref={(el) => (navItemRefs.current[item.key] = el)}
-              onClick={() => setActiveView(item.key)}
-              onMouseEnter={(e) => showTooltip(e, item.label)}
-              onMouseLeave={hideTooltip}
-              className={
-                isSidebarLayout
-                  ? `flex items-center ${
-                      collapsed ? "justify-center" : "justify-start"
-                    } px-3 py-2 rounded-full transition-colors
-                    hover:bg-black/5`
-                  : `flex flex-col items-center justify-center
-                    min-w-[64px] py-2 relative`
-              }
-            >
-              
-              <div className="flex flex-col items-center gap-2">
-                <span
-                  className={`${
-                    isSidebarLayout
-                      ? "text-xl"
-                      : isWideMobile
-                      ? "text-lg"
-                      : "text-xl"
-                  } ${
-                    activeView === item.key
-                      ? "text-black"
-                      : "text-black"
-                  }`}
-                >
-                  {item.icon}
-                </span>
+          {sidebarNavItems.map((item) => {
+            const isActive = activeView === item.key;
 
-               
-                {!isSidebarLayout && activeView === item.key && (
-                  <span className="h-[2px] w-12 rounded-full bg-primary" />
+            return (
+              <button
+                key={item.key}
+                ref={(el) => (itemRefs.current[item.key] = el)} // ✅ added
+                onClick={() => {
+                  setActiveView(item.key);
+
+                  // ✅ AUTO SCROLL ON MOBILE
+                  if (!isDesktopSidebar && itemRefs.current[item.key]) {
+                    itemRefs.current[item.key].scrollIntoView({
+                      behavior: "smooth",
+                      inline: "center",
+                      block: "nearest",
+                    });
+                  }
+                }}
+                onMouseEnter={(e) => showTooltip(e, item.label)}
+                onMouseLeave={hideTooltip}
+                className={
+                  isDesktopSidebar
+                    ? `flex items-center justify-center px-3 py-2 rounded-full transition-colors
+                       ${isActive ? "text-primary" : ""}`
+                    : `flex flex-col items-center justify-center min-w-[64px]
+                       ${isActive ? "text-primary" : ""}`
+                }
+              >
+                <span className="text-xl">{item.icon}</span>
+
+                {!isDesktopSidebar && isActive && (
+                  <span className="h-[2px] w-10 bg-primary mt-1 rounded-full" />
                 )}
-              </div>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </nav>
       </aside>
 
+      {/* ===================== TOOLTIP ===================== */}
       {tooltip &&
         createPortal(
           <div
@@ -193,6 +171,6 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
           document.body
         )}
     </>,
-    document.getElementById("sidebar-root")
+    document.body
   );
 }

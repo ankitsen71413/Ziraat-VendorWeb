@@ -18,12 +18,16 @@ import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useNavigate } from "react-router-dom";
 
 export default function SupportScreen() {
-  const { vendorProfileId } = useAuth();
+  const { vendorProfileId , userId} = useAuth();
 
-  const { data } = useVendorSupportQuery(vendorProfileId);
+  const { data } = useVendorSupportQuery(userId);
+
+  
 
   const { mutateAsync: save, isPending: isSaving } =
     useVendorSupportMutation();
+
+    
   const { mutateAsync: update, isPending: isUpdating } =
     useVendorSupportUpdateMutation();
 
@@ -51,7 +55,7 @@ export default function SupportScreen() {
 
   const onSubmit = async (values) => {
     const payload = {
-      supplierProfileId: vendorProfileId,
+      supplierProfileId: userId,
       ...values,
       fieldStaffAvailable: values.fieldStaffAvailable,
       fieldStaffCount: values.fieldStaffAvailable
@@ -69,7 +73,7 @@ export default function SupportScreen() {
         toast.success("Support info added");
       }
 
-      // router.replace(ROUTES.AUTH.VENDOR_PROFILE);
+      navigate("/supplier-profile"); 
     } catch (err) {
       toast.error(
         "Error saving data",
@@ -78,20 +82,46 @@ export default function SupportScreen() {
     }
   };
 
-  return (
-    
+ return (
+    <div className="min-h-screen  p-4 sm:p-6 lg:p-8">
+      <div className="max-w-6xl mx-auto space-y-8">
+        
+        {/* Page Header */}
+        <div>
+          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+            Support & Infrastructure
+          </h1>
+          <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
+            Detail the support services and infrastructure available for your customers.
+          </p>
+        </div>
 
-      <FormProvider {...form}>
-        <SupportSection errors={errors} control={control} register={register}/>
+        <FormProvider {...form}>
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+            
+            <SupportSection 
+              errors={errors} 
+              control={control} 
+              register={register} 
+            />
 
-        <FormActions
-          cancelLabel="Cancel"
-          onCancel={() => navigate(-1)}
-          submitLabel={data ? "Update" : "Add"}
-          onSubmit={handleSubmit(onSubmit)}
-          disabled={isSaving || isUpdating}
-          loading={isSaving || isUpdating}
-        />
-      </FormProvider>
+            {/* Actions - Right Aligned (End) */}
+            <div className="flex justify-end w-full">
+              <div className="w-full sm:w-auto">
+                <FormActions
+                  cancelLabel="Cancel"
+                  onCancel={() => navigate(-1)}
+                  submitLabel={data ? "Update Support Info" : "Save Support Info"}
+                  onSubmit={handleSubmit(onSubmit)}
+                  disabled={isSaving || isUpdating}
+                  loading={isSaving || isUpdating}
+                />
+              </div>
+            </div>
+
+          </form>
+        </FormProvider>
+      </div>
+    </div>
   );
 }

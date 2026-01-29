@@ -35,7 +35,7 @@ export default function CreditManagement() {
 
   return (
     <ContentWrapper>
-      <div className="space-y-8 px-4 sm:px-6 lg:px-8 pt-4 pb-6">
+      <div className="space-y-8 px-4 sm:px-6 lg:px-8 pt-4 pb-6 ">
 
         <VendorDashboardHeader
           title="Credit Management Dashboard"

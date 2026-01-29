@@ -25,7 +25,7 @@ const VendorDashboardHeader = ({ title, description, onBack }) => {
 
         {/* 🧾 Title */}
         <div className="flex flex-col justify-center">
-          <h1 className="text-lg font-medium text-gray-900 leading-none">
+          <h1 className="text-lg font-medium text-black leading-none">
             {title}
           </h1>
 

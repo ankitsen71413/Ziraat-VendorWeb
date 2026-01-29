@@ -1,15 +1,16 @@
-
 import { useState } from "react";
 import EmptyState from "../components/EmptyState";
-// import ProductTable from "../components/ProductTable";
 import ProductsFormModal from "../components/ProductsFormModal";
 import ProductForm from "../components/ProductForm";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import { useUpdateProductMutation, useDeleteProductMutation } from "@/hooks/useProductsQuery";
+import {
+  useUpdateProductMutation,
+  useDeleteProductMutation,
+} from "@/hooks/useProductsQuery";
+
 import Sidebar from "@/features/vendor-dashboard/components/Sidebar";
 import TopHeader from "@/features/vendor-dashboard/components/DashboardHeader";
-
-
+import ProductTable from "@/features/vendor-dashboard/products/components/ProductTable";
 
 export default function Products() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -26,6 +27,7 @@ export default function Products() {
     .map((p) => p.productId);
 
   const handleSubmit = (data) => {
+    // EDIT
     if (editingIndex !== null) {
       const productId = items[editingIndex].productId;
 
@@ -42,11 +44,12 @@ export default function Products() {
             setShowModal(false);
             setEditingIndex(null);
           },
-        }
+        },
       );
       return;
     }
 
+    // ADD
     setItems((prev) => [...prev, data]);
     setShowModal(false);
   };
@@ -67,13 +70,13 @@ export default function Products() {
         {/* Sidebar */}
         <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
-        {/* Right Content */}
+        {/* Right content */}
         <div className="flex-1 flex flex-col">
           {/* Header */}
-          <TopHeader onMenuClick={() => setSidebarOpen(true)} />
+          {/* <TopHeader onMenuClick={() => setSidebarOpen(true)} /> */}
 
           {/* Main */}
-          <main className="flex-1 ml-0 lg:ml-56 overflow-y-auto">
+          <main className="flex-1 ml-0 lg:ml-60 overflow-y-auto">
             <div className="min-h-screen px-6 py-8">
               <div className="max-w-7xl mx-auto">
                 {items.length === 0 ? (
@@ -98,7 +101,9 @@ export default function Products() {
               {showModal && (
                 <ProductsFormModal onClose={() => setShowModal(false)}>
                   <ProductForm
-                    initialData={editingIndex !== null ? items[editingIndex] : null}
+                    initialData={
+                      editingIndex !== null ? items[editingIndex] : null
+                    }
                     existingProductIds={productIds}
                     onSubmit={handleSubmit}
                   />
