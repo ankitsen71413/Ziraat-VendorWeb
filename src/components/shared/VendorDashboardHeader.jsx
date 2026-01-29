@@ -10,7 +10,7 @@ const VendorDashboardHeader = ({ title, description, onBack }) => {
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-white">
+    <header className="sticky top-0 z-20 bg-white pt-4 pb-1">
       <div className="flex items-center h-12">
         {/* ⬅ Back */}
         <button
@@ -29,11 +29,11 @@ const VendorDashboardHeader = ({ title, description, onBack }) => {
             {title}
           </h1>
 
-          {/* {description && (
-            <span className="text-xs text-gray-500 leading-tight">
-              {description}
+          {description && (
+            <span className="text-xs text-gray-500 leading-tight mt-2">
+              {/* {description} */}
             </span>
-          )} */}
+          )}
         </div>
       </div>
     </header>

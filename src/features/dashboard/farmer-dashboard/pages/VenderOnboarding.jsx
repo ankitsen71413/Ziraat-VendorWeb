@@ -8,6 +8,7 @@ import {
 
 import vendorData from "@/data/vendorOnboardingData.json";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 
 export default function VendorOnboarding() {
   const {
@@ -20,183 +21,186 @@ export default function VendorOnboarding() {
   } = vendorData;
 
   return (
-    <div className="p-3 sm:p-4 lg:p-6 space-y-6 sm:space-y-8">
-<VendorDashboardHeader
-  title="Vendor Onboarding Dashboard"
-  description="Overview of vendors, onboarding trends, assets, and delivery capacity"
-/>
-       {/* KPI CARDS */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {[
-          { label: "Active Vendors", value: kpis.activeVendors, Icon: Building2 },
-          { label: "Operational Zones", value: kpis.operationalZones, Icon: MapPin },
-          { label: "Delivery Vehicles", value: kpis.deliveryVehicles, Icon: Truck },
-          { label: "Delivery Staff", value: kpis.deliveryStaff, Icon: Users },
-        ].map((item, index) => (
-          <div
-            key={index}
-            className="flex items-center gap-3 p-4 sm:p-5 rounded-lg border bg-[var(--color-white)]
-                       shadow-sm hover:shadow-md transition"
-          >
-            <div className="p-2 sm:p-3 rounded-md bg-[var(--color-secondary)/10]">
-              <item.Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--color-secondary)]" />
+    <ContentWrapper>
+      {/* RESPONSIVE PAGE PADDING */}
+      <div className="space-y-6 px-4 sm:px-6 lg:px-8 pt-4 pb-4">
+        <VendorDashboardHeader
+          title="Vendor Onboarding Dashboard"
+          description="Track vendor growth, onboarding progress, assets, and delivery capacity"
+        />
+
+        {/* KPI CARDS */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { label: "Active Vendors", value: kpis.activeVendors, Icon: Building2 },
+            { label: "Operational Zones", value: kpis.operationalZones, Icon: MapPin },
+            { label: "Delivery Vehicles", value: kpis.deliveryVehicles, Icon: Truck },
+            { label: "Delivery Staff", value: kpis.deliveryStaff, Icon: Users },
+          ].map((item, index) => (
+            <div
+              key={index}
+              className="rounded-xl border bg-white p-4 sm:p-5 shadow-sm
+                         hover:shadow-lg hover:-translate-y-0.5 transition-all"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="p-3 rounded-lg bg-[var(--color-secondary)/10] shrink-0">
+                  <item.Icon className="w-6 h-6 text-[var(--color-secondary)]" />
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-xs text-gray-500 truncate">
+                    {item.label}
+                  </p>
+                  <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-black)] truncate">
+                    {item.value}
+                  </h2>
+                </div>
+              </div>
             </div>
-
-            <div>
-              <p className="text-[11px] sm:text-xs text-gray-600">
-                {item.label}
-              </p>
-              <h2 className="text-lg sm:text-xl lg:text-2xl font-semibold text-[var(--color-black)]">
-                {item.value}
-              </h2>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* INSIGHT CARDS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
-
-        {/* ONBOARDING */}
-        <div className="p-4 sm:p-6 rounded-lg border bg-[var(--color-white)] shadow-sm">
-          <h3 className="font-semibold mb-3 text-xs sm:text-sm">
-            Vendor Onboarding (Monthly)
-          </h3>
-          <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-            {onboardingTrend.map((item, index) => (
-              <li key={index} className="flex justify-between">
-                <span>{item.month}</span>
-                <span className="font-medium">{item.vendors}</span>
-              </li>
-            ))}
-          </ul>
+          ))}
         </div>
 
-        {/* KYC */}
-        <div className="p-4 sm:p-6 rounded-lg border bg-[var(--color-white)] shadow-sm">
-          <h3 className="font-semibold mb-3 text-xs sm:text-sm">
-            KYC Completion Rate (%)
-          </h3>
-          <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-            {kycCompletionTrend.map((item, index) => (
-              <li key={index} className="flex justify-between">
-                <span>{item.month}</span>
-                <span className="font-medium">{item.rate}%</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* INSIGHT CARDS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+          {[
+            {
+              title: "Vendor Onboarding (Monthly)",
+              data: onboardingTrend,
+              keyLabel: "month",
+              valueLabel: "vendors",
+            },
+            {
+              title: "KYC Completion Rate",
+              data: kycCompletionTrend,
+              keyLabel: "month",
+              valueLabel: "rate",
+              suffix: "%",
+            },
+            {
+              title: "Vehicles by Zone",
+              data: deliveryCapacityByZone,
+              keyLabel: "zone",
+              valueLabel: "vehicles",
+            },
+            {
+              title: "Warehouses by Location",
+              data: warehouseDistribution,
+              keyLabel: "location",
+              valueLabel: "count",
+            },
+          ].map((card, index) => (
+            <div
+              key={index}
+              className="rounded-xl border bg-white p-4 sm:p-6 shadow-sm hover:shadow-md transition overflow-hidden"
+            >
+              <h3 className="font-semibold text-sm mb-4 truncate">
+                {card.title}
+              </h3>
 
-        {/* VEHICLES */}
-        <div className="p-4 sm:p-6 rounded-lg border bg-[var(--color-white)] shadow-sm">
-          <h3 className="font-semibold mb-3 text-xs sm:text-sm">
-            Vehicles by Zone
-          </h3>
-          <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-            {deliveryCapacityByZone.map((item, index) => (
-              <li key={index} className="flex justify-between">
-                <span>{item.zone}</span>
-                <span className="font-medium">{item.vehicles}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* WAREHOUSES */}
-        <div className="p-4 sm:p-6 rounded-lg border bg-[var(--color-white)] shadow-sm">
-          <h3 className="font-semibold mb-3 text-xs sm:text-sm">
-            Warehouses by Location
-          </h3>
-          <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-            {warehouseDistribution.map((item, index) => (
-              <li key={index} className="flex justify-between">
-                <span>{item.location}</span>
-                <span className="font-medium">{item.count}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* TABLE */}
-      <div className="rounded-lg border bg-[var(--color-white)] shadow-sm overflow-x-auto">
-        <div className="p-4 sm:p-6 border-b">
-          <h3 className="text-base sm:text-lg font-semibold">
-            Vendor Assets & Delivery Teams
-          </h3>
-        </div>
-
-        <table className="w-full min-w-[800px] text-xs sm:text-sm">
-          <thead className="bg-[var(--color-gray)] sticky top-0 z-10">
-            <tr>
-              {[
-                "Vendor Code",
-                "Vendor Name",
-                "Territory",
-                "Warehouses",
-                "Drivers",
-                "Vehicles",
-                "KYC Status",
-              ].map((head) => (
-                <th
-                  key={head}
-                  className="px-3 sm:px-6 py-2 sm:py-3 text-left whitespace-nowrap"
-                >
-                  {head}
-                </th>
-              ))}
-            </tr>
-          </thead>
-
-          <tbody>
-            {vendors.map((vendor, index) => {
-              const isVerified = Object.values(vendor.kyc).every(
-                (v) => v === "Verified"
-              );
-
-              return (
-                <tr
-                  key={index}
-                  className="border-t hover:bg-[var(--color-gray)] transition"
-                >
-                  <td className="px-3 sm:px-6 py-3 whitespace-nowrap">
-                    {vendor.vendorCode}
-                  </td>
-                  <td className="px-3 sm:px-6 py-3 font-medium whitespace-nowrap">
-                    {vendor.vendorName}
-                  </td>
-                  <td className="px-3 sm:px-6 py-3 whitespace-nowrap">
-                    {vendor.territory}
-                  </td>
-                  <td className="px-3 sm:px-6 py-3">
-                    {vendor.warehouses.length}
-                  </td>
-                  <td className="px-3 sm:px-6 py-3">
-                    {vendor.deliveryTeam.drivers}
-                  </td>
-                  <td className="px-3 sm:px-6 py-3">
-                    {vendor.deliveryTeam.vehicles}
-                  </td>
-                  <td className="px-3 sm:px-6 py-3">
-                    <span
-                      className={`px-2 sm:px-3 py-0.5 sm:py-1 rounded-full
-                        text-[10px] sm:text-xs font-semibold
-                        ${
-                          isVerified
-                            ? "bg-[var(--color-primary)] text-white"
-                            : "bg-[var(--color-secondary)] text-white"
-                        }`}
-                    >
-                      {isVerified ? "Verified" : "Pending"}
+              <ul className="space-y-3 text-sm">
+                {card.data.map((item, i) => (
+                  <li
+                    key={i}
+                    className="flex justify-between items-center gap-4"
+                  >
+                    <span className="text-gray-600 truncate">
+                      {item[card.keyLabel]}
                     </span>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+                    <span className="font-medium whitespace-nowrap">
+                      {item[card.valueLabel]}
+                      {card.suffix || ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
 
-    </div>
+        {/* TABLE */}
+        <div className="rounded-xl border bg-white shadow-sm overflow-hidden">
+          <div className="p-4 sm:p-5 border-b">
+            <h3 className="text-lg font-semibold">
+              Vendor Assets & Delivery Teams
+            </h3>
+            <p className="text-xs text-gray-500 mt-1">
+              Overview of infrastructure and KYC readiness
+            </p>
+          </div>
+
+          {/* TABLE SCROLL WRAPPER */}
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[900px] text-sm">
+              <thead className="bg-[var(--color-gray)]/60">
+                <tr>
+                  {[
+                    "Vendor Code",
+                    "Vendor Name",
+                    "Territory",
+                    "Warehouses",
+                    "Drivers",
+                    "Vehicles",
+                    "KYC Status",
+                  ].map((head) => (
+                    <th
+                      key={head}
+                      className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-gray-600 whitespace-nowrap"
+                    >
+                      {head}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+
+              <tbody>
+                {vendors.map((vendor, index) => {
+                  const isVerified = Object.values(vendor.kyc).every(
+                    (v) => v === "Verified"
+                  );
+
+                  return (
+                    <tr
+                      key={index}
+                      className="border-t hover:bg-[var(--color-gray)]/40 transition"
+                    >
+                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                        {vendor.vendorCode}
+                      </td>
+                      <td className="px-3 sm:px-6 py-3 sm:py-4 font-medium whitespace-nowrap">
+                        {vendor.vendorName}
+                      </td>
+                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                        {vendor.territory}
+                      </td>
+                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                        {vendor.warehouses.length}
+                      </td>
+                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                        {vendor.deliveryTeam.drivers}
+                      </td>
+                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                        {vendor.deliveryTeam.vehicles}
+                      </td>
+                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
+                            ${
+                              isVerified
+                                ? "bg-[var(--color-primary)] text-white"
+                                : "bg-[var(--color-secondary)] text-white"
+                            }`}
+                        >
+                          {isVerified ? "Verified" : "Pending"}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </ContentWrapper>
   );
 }

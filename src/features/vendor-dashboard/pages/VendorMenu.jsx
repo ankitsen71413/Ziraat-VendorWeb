@@ -104,6 +104,11 @@ export default function VendorMenu() {
               path="/terms"
             />
             <MenuItem
+              icon={FileText}
+              label="Vendor Dashboard"
+              path="/dashboard"
+            />
+            <MenuItem
               icon={ShieldCheck}
               label="Privacy Policy"
               path="/privacy"

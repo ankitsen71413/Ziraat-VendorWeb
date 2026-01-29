@@ -24,7 +24,7 @@ export default function DeliveryLogisticsManagement() {
   const { deliveryMetrics, deliveryRoute, deliveryTrend } = deliveryData;
 
   return (
-    <div className="p-3 sm:p-4 lg:p-6 space-y-6 sm:space-y-8">
+    <div className="p-3 sm:p-4 lg:p-6 space-y-6 sm:space-y-8 ">
 
       <VendorDashboardHeader title="Logistic Management Dashboard" description="Oversee delivery metrics, routes, and daily delivery summaries"/>
 

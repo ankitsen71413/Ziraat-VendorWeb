@@ -3,7 +3,7 @@ import financialDashboardData from "@/data/financialDashboardData.json";
 
 export default function FinancialDashboard() {
   return (
-    <div className="p-6 space-y-8">
+    <div className="p-6 space-y-8 ">
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-[var(--color-black)]">

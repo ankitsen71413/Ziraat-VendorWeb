@@ -15,7 +15,7 @@ import FarmerProfileCompletion from "@/features/farmers/pages/FarmerProfileCompl
 import Faq from "@/features/FAQ/Faq";
 import FarmingTechniques from "@/features/farming-techniques/FarmingTechniques";
 import CropProtectionPage from "@/features/Protection-info/pages/ProtectionInfo";
-import VenderOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
+
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
@@ -27,6 +27,7 @@ import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersP
 import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
 import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
+import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
 
 // const SupplierRegistration = lazy(
 //   () => import("@/features/supplier-registration/SupplierRegistration")
@@ -161,7 +162,7 @@ export default [
   </Route>,
   <Route path="/dashboard" element={<DashboardLayout />}>
     
-    <Route path="orchard" element={<VenderOnboarding />} />
+    <Route path="orchard" element={<VendorOnboarding />} />
     <Route path="weather" element={<ProductManagement/>} />
     <Route path="soil" element={<SalesManagement/>} />
     <Route path="pest" element={<CreditManagement/>} />

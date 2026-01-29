@@ -8,17 +8,19 @@ import ReportAnalystic from "@/features/dashboard/farmer-dashboard/pages/ReportA
 import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersPromotion";
 import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import VenderOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
+import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
 
 // Pages
 
 export default function DashboardLayout() {
   const [collapsed, setCollapsed] = useState(true);
-  const [activeView, setActiveView] = useState("product");
+  const [activeView, setActiveView] = useState("vendors");
 
   const renderView = () => {
     switch (activeView) {
-      case "vendor":
-      // return <VenderOnboarding />;
+      case "vendors":
+       return <VenderOnboarding />;
       case "product":
         return <ProductManagement />;
       case "sales":
@@ -34,7 +36,7 @@ export default function DashboardLayout() {
       case "users":
         return <UserManagementPanel />;
       default:
-      // return <ProductManagement />;
+       return <VendorOnboarding />;
     }
   };
 
