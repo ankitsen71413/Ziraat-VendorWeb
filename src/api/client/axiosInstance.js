@@ -18,7 +18,7 @@ axiosInstance.interceptors.request.use(
 
     // Auth logic (except when disabled)
     if (config.auth !== false) {
-      const token = getItemFromLocalStorage("vendor-token");
+      const token = getItemFromLocalStorage("vendor_token");
       if (token) {
         config.headers = config.headers || {};
         config.headers.Authorization = `Bearer ${token}`;

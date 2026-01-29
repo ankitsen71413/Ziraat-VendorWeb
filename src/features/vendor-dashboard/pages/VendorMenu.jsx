@@ -15,8 +15,10 @@ import {
 import MenuItem from "../components/MenuItem";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import VendorMenuHeader from "../components/VendorMenuHeader";
+import { useAuth } from "@/providers/AuthContext";
 
 export default function VendorMenu() {
+  const { logoutAll } = useAuth();
   return (
     <ContentWrapper>
       <div className="min-h-screen bg-[var(--color-white)] py-4 space-y-6 mb-20">
@@ -126,8 +128,8 @@ export default function VendorMenu() {
 
         {/* ================= LOGOUT ================= */}
         <section>
-          <div className="space-y-0">
-            <MenuItem icon={LogOut} label="Log Out" path="/logout" danger />
+          <div className="space-y-0" onClick={() => logoutAll()}>
+            <MenuItem icon={LogOut} label="Log Out" path="/login" danger />
           </div>
         </section>
       </div>

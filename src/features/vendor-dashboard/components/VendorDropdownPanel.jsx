@@ -1,4 +1,5 @@
 import useIsMobile from "@/hooks/useInMobile";
+import { useAuth } from "@/providers/AuthContext";
 import { removeItemFromLocalStorage } from "@/utils/localStorage";
 import { HandshakeOutlined } from "@mui/icons-material";
 import {
@@ -18,12 +19,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
+  const { logoutAll } = useAuth();
   const navigate = useNavigate();
-  const isLoggedIn = !!localStorage.getItem("user_token");
+  const isLoggedIn = !!localStorage.getItem("vendor_token");
 
   const handleLogout = () => {
-    removeItemFromLocalStorage("token");
-    removeItemFromLocalStorage("loginData");
+    logoutAll();
     toast.success("Logged out successfully!");
     navigate("/login");
     onClose();
@@ -61,7 +62,6 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
       }`}
     >
       <div className="flex flex-col py-2">
-        {/* ABOUT */}
         <Link
           to="/about-us"
           onClick={onClose}
@@ -82,7 +82,6 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
 
         <hr className="my-1 border-[var(--color-black-hover)]" />
 
-        {/* VENDOR SECTION */}
         <p className="px-4 py-1 text-xs uppercase tracking-wide opacity-60">
           Vendor
         </p>
@@ -117,7 +116,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
         {isLoggedIn ? (
           <>
             <Link
-              to="/farmer-profile"
+              to="/supplier-profile"
               onClick={onClose}
               className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
             >

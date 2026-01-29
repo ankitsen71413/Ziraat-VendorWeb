@@ -46,6 +46,7 @@ const VendorRoutes = [
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
+      <Route path="/bussiness-screen" element={<BusinessScreen />} />
     </Route>
   </Route>,
 
@@ -75,7 +76,6 @@ const VendorRoutes = [
         <Route path="user-management" element={<UserManagementPanel />} />
       </Route>
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
-      <Route path="/bussiness-screen" element={<BusinessScreen />} />
       <Route path="/license-screen" element={<LicenseScreen />} />
       <Route path="/profile-screen" element={<EditProfileScreen />} />
       <Route path="/product-screen" element={<ProductsScreen />} />

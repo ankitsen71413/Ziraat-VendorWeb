@@ -1,20 +1,15 @@
-import { useRoleContext } from "@/providers/RoleContext";
-import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 
 const PublicRoute = () => {
-  const { user } = useRoleContext();
+  const vendorToken = localStorage.getItem("vendor_token");
+  const userToken = localStorage.getItem("user_token");
 
-  let token = false;
-
-  if (user?.role === "user") {
-    token = !!localStorage.getItem("user-token");
-  } else if (user?.role === "vendor") {
-    token = !!localStorage.getItem("vendor-token");
+  if (vendorToken) {
+    return <Navigate to="/" replace />;
   }
 
-  if (token) {
-    return <Navigate to="/home" replace />;
+  if (userToken) {
+    return <Navigate to="/bussiness-screen" replace />;
   }
 
   return <Outlet />;

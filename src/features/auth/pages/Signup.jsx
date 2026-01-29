@@ -62,10 +62,15 @@ export default function SignUp() {
     isLoggingIn;
 
   const onSubmit = async (data) => {
+    console.log(data, "data...");
+
     const normalizedData = {
       ...data,
       email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
     };
+
+    const getErrorMessage = (error, fallback = "Something went wrong") =>
+      error?.response?.data?.message || error?.message || fallback;
 
     if (step === 0) {
       try {
@@ -81,18 +86,17 @@ export default function SignUp() {
 
         const otpRes = await sendOtp(normalizedData.phone);
         if (!otpRes?.success) {
-          toast.error("Failed to send OTP");
+          toast.error(otpRes?.message || "Failed to send OTP");
           return;
         }
 
         setProfileData(normalizedData);
         setStep(1);
-      } catch {
-        toast.error("Something went wrong");
+      } catch (error) {
+        toast.error(getErrorMessage(error));
       }
     }
 
-    /** STEP 1 — OTP */
     if (step === 1) {
       try {
         const otpRes = await verifyOtp({
@@ -101,13 +105,13 @@ export default function SignUp() {
         });
 
         if (!otpRes?.success) {
-          toast.error("Invalid OTP");
+          toast.error(otpRes?.message || "Invalid OTP");
           return;
         }
 
         const signupRes = await signup(profileData);
         if (!signupRes?.success) {
-          toast.error("Signup failed");
+          toast.error(signupRes?.message || "Signup failed");
           return;
         }
 
@@ -116,13 +120,18 @@ export default function SignUp() {
           password: profileData.password,
         });
 
+        if (!loginRes?.success) {
+          toast.error(loginRes?.message || "Login failed");
+          return;
+        }
+
         await setUserToken(loginRes.token);
         await setUserId(loginRes.user);
 
         navigate("/bussiness-screen");
         toast.success("Registered successfully");
-      } catch {
-        toast.error("Something went wrong");
+      } catch (error) {
+        toast.error(getErrorMessage(error));
       }
     }
   };
