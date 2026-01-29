@@ -9,9 +9,13 @@ import { Controller } from "react-hook-form";
 import SelectField from "@/components/shared/custom-inputs/SelectField";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 
-export default function ProfileSection({ register,errors, control, onProfilePicChange }) {
+export default function ProfileSection({
+  register,
+  errors,
+  control,
+  onProfilePicChange,
+}) {
   const iconStyle = { color: "var(--color-secondary)", fontSize: 20 };
-
 
   return (
     <FormLayout>
@@ -55,15 +59,12 @@ export default function ProfileSection({ register,errors, control, onProfilePicC
         ]}
       />
 
-       <FormFileInput
-name="profilePic"  // <--- CHANGED from "profilePic"        label="Upload Profile Picture"
+      {/* <FormFileInput
+        name="profilePic"
         control={control}
         errors={errors?.profilePic?.message}
-        // 3. Connect the change event to the parent's handler
-        // Note: Check how your FormFileInput handles onChange. 
-        // If it's a standard input wrapper, you might need to pass it via props like this:
-        onChange={onProfilePicChange} 
-      />
+        onChange={onProfilePicChange}
+      /> */}
       {/* <Controller
         name="profilePic"
         control={control}

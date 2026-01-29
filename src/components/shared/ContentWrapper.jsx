@@ -4,6 +4,7 @@ export default function ContentWrapper({
   children,
   compactScreen = false,
   topSpacing = false,
+  className,
 }) {
   const isMobile = useIsMobile();
 
@@ -11,6 +12,8 @@ export default function ContentWrapper({
   const topMarginClass = topSpacing ? "top-spacing" : "";
 
   return (
-    <div className={`${widthClass} ${topMarginClass} mx-auto`}>{children}</div>
+    <div className={`${widthClass} ${topMarginClass} mx-auto ${className} `}>
+      {children}
+    </div>
   );
 }

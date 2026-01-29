@@ -24,7 +24,14 @@ import { useAuth } from "@/providers/AuthContext";
 const LoginPage = () => {
   const navigate = useNavigate();
 
-  const { setUserToken, setUserId } = useAuth();
+  const {
+    setUserToken,
+    setUserId,
+    setVendorToken,
+    setVendorId,
+    logoutUser,
+    setRoleMode,
+  } = useAuth();
 
   const [redirect, setRedirect] = useState(false);
   const [tab, setTab] = useState(0);
@@ -40,28 +47,76 @@ const LoginPage = () => {
     formState: { errors },
   } = methods;
 
-  const onSubmit = async (data) => {
-    console.log(data, "data");
+  // const onSubmit = async (data) => {
+  //   console.log(data, "data");
 
+  //   try {
+  //     const loginRes = await loginMutate({
+  //       // email: data.email,
+  //       mobileNumber: data.phone,
+  //       password: data.password,
+  //     });
+
+  //     console.log(loginRes, "res from login ...");
+
+  //     if (!loginRes?.success || !loginRes?.token) {
+  //       toast.error(loginRes?.message || "Login failed");
+  //       return;
+  //     }
+
+  //     await setUserToken(loginRes.token);
+  //     await setUserId(loginRes.user);
+
+  //     toast.success("Logged in Successfully");
+  //     navigate("/");
+  //   } catch (error) {
+  //     const backendError =
+  //       error?.response?.data?.[0]?.description ||
+  //       error?.response?.data?.message ||
+  //       "Something went wrong";
+
+  //     toast.error(backendError);
+  //   }
+  // };
+  const onSubmit = async (data) => {
     try {
       const loginRes = await loginMutate({
-        email: data.email,
         mobileNumber: data.phone,
         password: data.password,
       });
 
-      console.log(loginRes, "res");
+      console.log(loginRes, "res from login ...");
 
       if (!loginRes?.success || !loginRes?.token) {
         toast.error(loginRes?.message || "Login failed");
         return;
       }
 
-      await setUserToken(loginRes.token);
-      await setUserId(loginRes.user);
+      /**
+       * 🏪 VENDOR LOGIN
+       */
+      if (loginRes.vendorId !== null) {
+        // remove user session first
+        logoutUser();
+
+        setVendorToken(loginRes.token);
+        setVendorId(loginRes.vendorId);
+        setRoleMode("vendor");
+
+        toast.success("Vendor logged in successfully");
+        navigate("/");
+        return;
+      }
+
+      /**
+       * 👨‍🌾 USER LOGIN
+       */
+      setUserToken(loginRes.token);
+      setUserId(loginRes.user);
+      setRoleMode("user");
 
       toast.success("Logged in Successfully");
-      navigate("/home");
+      navigate("/bussiness-screen");
     } catch (error) {
       const backendError =
         error?.response?.data?.[0]?.description ||
@@ -87,8 +142,8 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div className="flex justify-center min-h-screen">
-      <div className="w-full max-w-md bg-var(--color-white) rounded-xl mt-20 lg:mt10 p-6">
+    <div className="flex justify-center">
+      <div className="w-full max-w-md bg-var(--color-white) rounded-xl p-6">
         <h1
           className="text-2xl font-semibold mb-6 text-center"
           style={{ color: "var(--color-black)" }}
@@ -96,7 +151,7 @@ const LoginPage = () => {
           Log in to your account
         </h1>
 
-        <Tabs
+        {/* <Tabs
           value={tab}
           onChange={(e, val) => setTab(val)}
           textColor="primary"
@@ -105,7 +160,7 @@ const LoginPage = () => {
         >
           <Tab label="Phone" />
           <Tab label="Email" />
-        </Tabs>
+        </Tabs> */}
 
         <Box className="mt-6">
           <FormProvider {...methods}>

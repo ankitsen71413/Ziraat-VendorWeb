@@ -10,9 +10,9 @@ const PublicLayout = () => {
     user?.role === "vendor" ? VendorAuthPageWrapper : AuthPageWrapper;
 
   return (
-    <Wrapper>
+    <AuthPageWrapper>
       <Outlet />
-    </Wrapper>
+    </AuthPageWrapper>
   );
 };
 

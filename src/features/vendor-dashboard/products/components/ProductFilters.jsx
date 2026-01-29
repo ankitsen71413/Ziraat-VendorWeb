@@ -10,6 +10,7 @@ export default function ProductFilters({
   onReverseToggle,
   onStockChange,
   onDateChange,
+  nameSortKey = "Name",
 }) {
   const [inputValue, setInputValue] = useState(search || "");
 
@@ -34,27 +35,27 @@ export default function ProductFilters({
           onChange={(e) => onSortChange(e.target.value)}
           className="w-full px-3 py-2 text-sm border rounded-md bg-white"
         >
-          <option value="Name">Sort: Name</option>
-          <option value="createdOn">Sort: Date</option>
-          <option value="stockQuantity">Sort: Stock</option>
+          <option value={nameSortKey}>Sort: Name</option>
+          <option value="CreatedOn">Sort: Date</option>
+          <option value="StockQuantity">Sort: Stock</option>
         </select>
 
         {/* Stock */}
-        <select
+        {/* <select
           onChange={(e) => onStockChange?.(e.target.value)}
           className="w-full px-3 py-2 text-sm border rounded-md bg-white"
         >
           <option value="">Stock: All</option>
           <option value="in">In stock</option>
           <option value="out">Out of stock</option>
-        </select>
+        </select> */}
 
         {/* Date */}
-        <input
+        {/* <input
           type="date"
           onChange={(e) => onDateChange?.(e.target.value)}
           className="w-full px-3 py-2 text-sm border rounded-md"
-        />
+        /> */}
 
         {/* Order */}
         <button

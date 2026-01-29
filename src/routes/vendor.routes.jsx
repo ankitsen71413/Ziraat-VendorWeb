@@ -38,12 +38,15 @@ import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/Use
 import AboutUs from "@/features/about-us/pages/AboutUs";
 import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
 import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
+import SignUpPage from "@/features/farmer-registration/SignUpPage";
+import SignUp from "@/features/auth/pages/Signup";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/sign-up" element={<SupplierRegistration />} />
+      <Route path="/sign-up" element={<SignUp />} />
+      <Route path="/bussiness-screen" element={<BusinessScreen />} />
     </Route>
   </Route>,
 
@@ -73,7 +76,6 @@ const VendorRoutes = [
         <Route path="user-management" element={<UserManagementPanel />} />
       </Route>
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
-      <Route path="/bussiness-screen" element={<BusinessScreen />} />
       <Route path="/license-screen" element={<LicenseScreen />} />
       <Route path="/profile-screen" element={<EditProfileScreen />} />
       <Route path="/product-screen" element={<ProductsScreen />} />

@@ -33,10 +33,11 @@ export const useAllProductsQuery = (payload) => {
 
 /* ================= VENDOR PRODUCTS ================= */
 
-export const useAllVendorProductsQuery = (payload) => {
+export const useAllVendorProductsQuery = (vendorId, payload) => {
   return useQuery({
-    queryKey: ["AllVendorProducts", payload],
-    queryFn: () => getAllVendorProducts(payload),
+    queryKey: ["AllVendorProducts", vendorId, payload],
+    queryFn: () => getAllVendorProducts({ vendorId, payload }),
+    enabled: !!vendorId,
     keepPreviousData: true,
   });
 };
