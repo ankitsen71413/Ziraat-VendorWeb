@@ -4,12 +4,14 @@ import {
 } from "@/hooks/useProductsQuery";
 import { useMemo, useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useAuth } from "@/providers/AuthContext";
 
 export function useAdminProducts(enabled = true) {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("Name");
   const [reverse, setReverse] = useState(true);
   const [page, setPage] = useState(1);
+  const { vendorId } = useAuth();
 
   const rowsPerPage = 10;
   const debouncedSearch = useDebounce(search);
@@ -41,6 +43,7 @@ export function useAdminProducts(enabled = true) {
 
   // 🔹 Used ONLY to disable already-assigned products
   const { data: vendorProducts } = useAllVendorProductsQuery({
+    vendorId,
     pagination: { start: 0, number: 1000 },
   });
 

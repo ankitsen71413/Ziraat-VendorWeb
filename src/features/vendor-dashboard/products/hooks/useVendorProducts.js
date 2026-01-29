@@ -1,12 +1,14 @@
 import { useAllVendorProductsQuery } from "@/hooks/useProductsQuery";
 import { useMemo, useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useAuth } from "@/providers/AuthContext";
 
 export function useVendorProducts() {
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState("Name");
+  const [sortBy, setSortBy] = useState("ProductName");
   const [reverse, setReverse] = useState(true);
   const [page, setPage] = useState(1);
+  const { vendorId } = useAuth();
 
   const rowsPerPage = 10;
   const debouncedSearch = useDebounce(search);
@@ -24,14 +26,17 @@ export function useVendorProducts() {
         },
       },
       sort: {
-        predicate: "",
+        predicate: sortBy || "",
         reverse,
       },
     }),
     [page, rowsPerPage, debouncedSearch, sortBy, reverse],
   );
 
-  const { data, isFetching, isError } = useAllVendorProductsQuery(payload);
+  const { data, isFetching, isError } = useAllVendorProductsQuery(
+    vendorId,
+    payload,
+  );
 
   return {
     vendorProducts: data?.items || [],

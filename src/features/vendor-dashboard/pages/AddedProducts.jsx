@@ -20,6 +20,7 @@ import ConfirmDeleteModal from "@/components/shared/ConfirmDeleteModal";
 import { useAdminProducts } from "../products/hooks/useAdminProducts";
 import { useVendorProducts } from "../products/hooks/useVendorProducts";
 import VendorNoProducts from "../products/components/VendorNoProducts";
+import { useAuth } from "@/providers/AuthContext";
 
 export default function AddedProducts() {
   /* ---------------- MODAL STATE ---------------- */
@@ -35,6 +36,7 @@ export default function AddedProducts() {
   const { mutateAsync: addVendorProduct } = useAddVendorProductMutation();
   const { mutateAsync: updateProduct } = useUpdateProductMutation();
   const { mutateAsync: deleteProduct } = useDeleteProductMutation();
+  const { vendorId } = useAuth();
 
   const {
     products,
@@ -64,7 +66,10 @@ export default function AddedProducts() {
   const assignVendorProduct = async (data) => {
     console.log(data, "add product");
     try {
-      await addVendorProduct(data);
+      await addVendorProduct({
+        vendorId,
+        payload: data,
+      });
       closeAddForm();
       toast.success("Product added successfully");
     } catch (err) {
@@ -76,7 +81,7 @@ export default function AddedProducts() {
     console.log(data, "update product");
 
     try {
-      await updateProduct({ payload: data });
+      await updateProduct({ vendorId, payload: data });
       closeUpdateForm();
       toast.success("Product updated successfully");
     } catch (err) {
@@ -92,7 +97,10 @@ export default function AddedProducts() {
     setDeleting(true);
 
     try {
-      await deleteProduct(productToDelete.id);
+      await deleteProduct({
+        vendorId,
+        id: productToDelete.id, // ✅ correct
+      });
       toast.success("Product deleted successfully");
     } catch (err) {
       toast.error("Failed to delete product");
@@ -156,6 +164,7 @@ export default function AddedProducts() {
             reverse={vendorReverse}
             onReverseToggle={() => setVendorReverse(!vendorReverse)}
             isFetching={isVendorFetching}
+            nameSortKey="ProductName"
           />
         </div>
       )}
@@ -232,6 +241,7 @@ export default function AddedProducts() {
             reverse={adminReverse}
             onReverseToggle={() => setAdminReverse(!adminReverse)}
             isFetching={isAdminFetching}
+            nameSortKey="Name"
           />
 
           <div className="flex-1 space-y-2 overflow-y-auto max-h-[420px]">

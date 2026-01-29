@@ -21,9 +21,9 @@ export const getAllProducts = async (payload) => {
 
 /* ================= VENDOR PRODUCTS ================= */
 
-export const getAllVendorProducts = async (payload) => {
+export const getAllVendorProducts = async ({ vendorId, payload }) => {
   const { data } = await axiosInstance.post(
-    "/api/vendors/10/products/grid",
+    `/api/vendors/${vendorId}/products/grid`,
     payload,
   );
   return data;
@@ -42,9 +42,9 @@ export const getProductById = async (id) => {
  * @param {number} params.id - Product ID
  * @param {Object} params.payload - Update payload
  */
-export const updateProduct = async ({ payload }) => {
+export const updateProduct = async ({ vendorId, payload }) => {
   const { data } = await axiosInstance.put(
-    `/api/vendors/10/products/${payload.id}`,
+    `/api/vendors/${vendorId}/products/${payload.id}`,
     payload,
   );
   return data;
@@ -52,9 +52,11 @@ export const updateProduct = async ({ payload }) => {
 
 /* ================= ADD PRODUCT TO VENDOR ================= */
 
-export const addVendorProduct = async (payload) => {
+export const addVendorProduct = async ({ vendorId, payload }) => {
+  console.log(vendorId, payload, "ppppp");
+
   const { data } = await axiosInstance.post(
-    "/api/vendors/10/products/assign",
+    `/api/vendors/${vendorId}/products/assign`,
     payload,
   );
   return data;
@@ -62,7 +64,9 @@ export const addVendorProduct = async (payload) => {
 
 /* ================= DELETE PRODUCT ================= */
 
-export const deleteProduct = async (id) => {
-  const { data } = await axiosInstance.delete(`/api/vendors/10/products/${id}`);
+export const deleteProduct = async ({ vendorId, id }) => {
+  const { data } = await axiosInstance.delete(
+    `/api/vendors/${vendorId}/products/${id}`,
+  );
   return data;
 };
