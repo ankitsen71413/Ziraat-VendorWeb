@@ -420,7 +420,7 @@ useEffect(() => {
                 : []
             }
             onEdit={
-              licenseData ? () => navigate("/bussiness-screen") : undefined
+              profileData ? () => navigate("/bussiness-screen") : undefined
             }
             onAdd={() => navigate("/bussiness-screen")}
           />
