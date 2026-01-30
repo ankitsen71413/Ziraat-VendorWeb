@@ -13,7 +13,7 @@ export default function BankTableRow({
   onEdit,
   onDelete,
 }) {
-  console.log(bank, "bank");
+  // console.log(bank, "bank");
 
   const isActive = useWatch({
     control,
