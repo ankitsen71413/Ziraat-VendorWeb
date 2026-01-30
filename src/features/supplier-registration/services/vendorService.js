@@ -149,11 +149,12 @@ export const getVendorOperations = async (vendorId) =>
 
 //--------------------Bank Details Section ----------------------
 
-export const saveBankDetails = async (  payload ) => {
-  // ✅ ID is now explicitly destructured to build the correct URL
+export const saveBankDetails = async ({ id, payload }) => {
+  // ✅ 1. 'id' is used in the URL
+  // ✅ 2. 'payload' is passed as the body (NOT the whole object)
   const { data } = await axiosInstance.post(
-    `/api/core/FinancialPayment/${payload.id}/bank-details`,
-    payload
+    `/api/core/FinancialPayment/${id}/bank-details`,
+    payload 
   );
   return data;
 };
@@ -161,24 +162,49 @@ export const saveBankDetails = async (  payload ) => {
 
 
 
-// export const updateBankDetails = async (data) => 
-//   (
-//     await axiosInstance.put(
-//     `/api/core/FinancialPayment/${data.id}/bank-details/${bankDetailsId}`,
-//       data
-//     )
-//   ).data;
+export const updateBankDetails = async ({ id, bankDetailsId, payload }) => {
+  const { data } = await axiosInstance.put(
+    // ✅ Now using the destructured variables correctly
+    `/api/core/FinancialPayment/${id}/bank-details/${bankDetailsId}`,
+    payload
+  );
+  return data;
+};
 
-// export const deleteVendorFinancial = async (vendorId) =>
-//   (await axiosInstance.delete(`/api/core/FinancialPayment/${vendorId}`)).data;
+
+export const deleteBankAccount = async ({ id, bankDetailsId }) => {
+  // id = Financial Profile ID (Parent)
+  // bankDetailsId = Bank Row ID (Child)
+  
+  const { data } = await axiosInstance.delete(
+    // ✅ Correct URL structure for deleting a specific nested item
+    `/api/core/FinancialPayment/${id}/bank-details/${bankDetailsId}`
+  );
+  return data;
+};
 
 // // ⬅️ SAFE GET
 // export const getVendorFinancial = async (vendorId) =>
 //   safeGet(axiosInstance.get(`/api/core/FinancialPayment/${vendorId}`));
-// ----------------------------------------------------
 
 
 
+// ---------------------bank account toggle button-------------------------------
+
+
+export const toggleBankStatus = async ({ id, bankDetailsId, isActive }) => {
+  // id: Financial Profile ID (Parent)
+  // bankDetailsId: The ID of the specific bank row
+  // isActive: The boolean value to send
+  
+  // Note: I'm sending { isActive } as the body. 
+  // If your backend expects just the boolean or a different key, adjust here.
+  const { data } = await axiosInstance.patch(
+    `/api/core/FinancialPayment/${id}/bank-details/${bankDetailsId}/toggle-status`,
+    { isActive } 
+  );
+  return data;
+};
 
 
 

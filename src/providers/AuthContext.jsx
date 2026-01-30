@@ -265,7 +265,7 @@ export const AuthProvider = ({ children }) => {
     setVendorIdState(storedVendorId ? Number(storedVendorId) : null);
 
     setInitialized(true);
-  }, []);
+  }, [userId]);
 
   /* -----------------------------------------
      SETTERS (Persisted)

@@ -5,7 +5,6 @@ import { User } from "lucide-react";
 
 export default function EditProfileSection({ errors }) {
 
-  const iconStyle = { color: "var(--color-secondary)", fontSize: 20 };
 
  return (
     <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] shadow-sm overflow-hidden">
@@ -56,13 +55,7 @@ export default function EditProfileSection({ errors }) {
             errors={errors.age?.message}
           />
            
-           {/* If you add 'phone' back to the form, place it here */}
-           {/* <FormInput
-            name="phone"
-            label="Phone Number"
-            type="phone"
-            errors={errors.phone?.message}
-          /> */}
+           
 
         </div>
       </div>

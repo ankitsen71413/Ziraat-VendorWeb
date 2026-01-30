@@ -4,11 +4,9 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { Wallet } from "lucide-react";
 
-// Components
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import FinancialPaymentSection from "../sections/FinancialSection";
 
-// Hooks & Context
 import {
   useVendorFinancialMutation,
   useVendorFinancialQuery,
@@ -22,17 +20,15 @@ export default function FinancialScreen() {
   const { userId } = useAuth();
   const navigate = useNavigate();
 
-  // 1. Fetch Existing Data
   const { data } = useVendorFinancialQuery(userId);
 
-  console.log(data.id,"dataID");
-  
+  // console.log(data.id,"dataID");
 
-  // 2. Mutations
-  const { mutateAsync: save, isPending: isSaving } = useVendorFinancialMutation();
-  const { mutateAsync: update, isPending: isUpdating } = useVendorFinancialUpdateMutation();
+  const { mutateAsync: save, isPending: isSaving } =
+    useVendorFinancialMutation();
+  const { mutateAsync: update, isPending: isUpdating } =
+    useVendorFinancialUpdateMutation();
 
-  // 3. Form Setup
   const form = useZodForm(financialPaymentSchema);
   const {
     setValue,
@@ -41,33 +37,29 @@ export default function FinancialScreen() {
     control,
   } = form;
 
-  // 4. Populate Form on Load
   useEffect(() => {
     if (!data) return;
 
     // Convert Booleans to "yes"/"no" for Select Inputs
     setValue("upiAvailable", data.upiAvailable ? "yes" : "no");
     setValue("creditFacility", data.creditFacility ? "yes" : "no");
-    
+
     // Direct Boolean for Toggle
-    setValue("sellingViaZiraat", data.sellingViaZiraat? "yes" : "no");
+    setValue("sellingViaZiraat", data.sellingViaZiraat ? "yes" : "no");
   }, [data, setValue]);
 
   const onSubmit = async (values) => {
     console.log("Submitting Financial Settings...");
 
-    console.log(values,"fghjk");
-    
+    console.log(values, "fghjk");
 
     try {
-      // Construct Payload for ONLY the 3 requested values
       const payload = {
-        id:data?.id,
+        id: data?.id,
         supplierProfileId: userId,
         upiAvailable: values.upiAvailable === "yes",
         creditFacility: values.creditFacility === "yes",
-        sellingViaZiraat: values.sellingViaZiraat === "yes"? true : false,
-      
+        sellingViaZiraat: values.sellingViaZiraat === "yes" ? true : false,
       };
 
       console.log("Payload:", payload);
@@ -90,7 +82,6 @@ export default function FinancialScreen() {
   return (
     <div className="min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto space-y-6">
-        
         {/* Page Header */}
         <div className="mb-2">
           <h1 className="text-2xl font-bold text-[var(--color-black)]">
@@ -103,10 +94,7 @@ export default function FinancialScreen() {
 
         <FormProvider {...form}>
           {/* Section Inputs */}
-          <FinancialPaymentSection
-            errors={errors}
-            control={control}
-          />
+          <FinancialPaymentSection errors={errors} control={control} />
 
           {/* Actions - Right Aligned for standard web forms, or maintain your design */}
           <div className="flex justify-end pt-4">
