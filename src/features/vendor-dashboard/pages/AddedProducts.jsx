@@ -1,7 +1,7 @@
 import TopHeader from "../components/DashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import Modal from "@/components/shared/Modal";
-import { Plus } from "lucide-react";
+import { Package, Plus } from "lucide-react";
 import ProductFilters from "../products/components/ProductFilters";
 import ProductSearchItem from "../products/components/ProductSearchItem";
 import ProductTable from "../products/components/ProductTable";
@@ -22,6 +22,7 @@ import { useVendorProducts } from "../products/hooks/useVendorProducts";
 import VendorNoProducts from "../products/components/VendorNoProducts";
 import { useAuth } from "@/providers/AuthContext";
 import Pagination from "../products/components/Pagination";
+import SectionHeader from "../components/SectionHeader";
 
 export default function AddedProducts() {
   /* ---------------- MODAL STATE ---------------- */
@@ -159,6 +160,12 @@ export default function AddedProducts() {
       )} */}
 
       {/* {isVendorSearchActive && ( */}
+      <SectionHeader
+        title="Products"
+        description="Manage, add, and update your products"
+        icon={<Package size={16} />}
+        onIconClick={() => navigate("/vendor-products")}
+      />
       <div className="w-full flex items-center justify-end">
         <ProductFilters
           search={vendorSearch}

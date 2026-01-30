@@ -3,6 +3,7 @@ import MobileVendorTabs from "@/features/vendor-dashboard/components/MobileVendo
 import VendorSidebar from "@/features/vendor-dashboard/components/VendorSidebar";
 import VendorTopHeader from "@/features/vendor-dashboard/components/VendorTopHeader";
 import useIsMobile from "@/hooks/useInMobile";
+import SectionHeader from "@/features/vendor-dashboard/components/SectionHeader";
 
 export default function VendorLayout() {
   const isMobile = useIsMobile();

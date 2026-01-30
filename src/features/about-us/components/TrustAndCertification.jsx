@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  ShieldCheck,
-  ClipboardCheck,
-  FlaskConical,
-  Leaf,
-} from "lucide-react";
+import { ShieldCheck, ClipboardCheck, FlaskConical, Leaf } from "lucide-react";
 
 export default function TrustAndCertification() {
   const certifications = [
@@ -57,10 +52,7 @@ export default function TrustAndCertification() {
           className="mx-auto mb-5 w-16 h-16 flex items-center justify-center
                      rounded-2xl bg-[var(--color-primary)]/10"
         >
-          <ShieldCheck
-            size={28}
-            className="text-[var(--color-primary)]"
-          />
+          <ShieldCheck size={28} className="text-[var(--color-primary)]" />
         </div>
 
         <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--color-black)]">
@@ -140,8 +132,8 @@ export default function TrustAndCertification() {
         {/* Supporting note */}
         <p className="text-xs text-gray-500 mt-6 leading-relaxed">
           All pesticide listings on Ziraat are verified against official
-          government registrations and manufacturer documentation before
-          being made available to farmers.
+          government registrations and manufacturer documentation before being
+          made available to farmers.
         </p>
       </div>
     </section>

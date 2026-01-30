@@ -14,15 +14,21 @@ import {
 
 import MenuItem from "../components/MenuItem";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import VendorMenuHeader from "../components/VendorMenuHeader";
 import { useAuth } from "@/providers/AuthContext";
+import SectionHeader from "../components/SectionHeader";
+import { Dashboard } from "@mui/icons-material";
 
 export default function VendorMenu() {
   const { logoutAll } = useAuth();
   return (
     <ContentWrapper>
       <div className="min-h-screen bg-[var(--color-white)] py-4 space-y-6 mb-20">
-        <VendorMenuHeader title="Settings" />
+        <SectionHeader
+          title="Vendor Menu"
+          description="Quick access to support and settings"
+          icon={<Dashboard fontSize="small" />}
+          onIconClick={() => navigate("/dashboard/weather")}
+        />
 
         {/* ================= ACCOUNT ================= */}
         <section>
