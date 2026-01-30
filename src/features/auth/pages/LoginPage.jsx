@@ -143,10 +143,19 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div className="flex justify-center">
-      <div className="w-full max-w-md bg-var(--color-white) rounded-xl p-6">
+    <div className="fixed inset-0 flex items-center justify-center px-4 bg-[var(--color-white)]">
+      <div className="w-full max-w-md rounded-xl p-6 overflow-y-auto">
+        <div className="flex items-center justify-center">
+          <img
+            src="/assets/images/ziraat.jpeg"
+            alt="ziraat"
+            width={80}
+            height={80}
+          />
+        </div>
+
         <h1
-          className="text-2xl font-semibold mb-6 text-center"
+          className="text-xl font-semibold  my-4 text-center"
           style={{ color: "var(--color-black)" }}
         >
           Log in to your account
@@ -210,7 +219,7 @@ const LoginPage = () => {
                   backgroundColor: "var(--color-primary)",
                   "&:hover": { backgroundColor: "var(--color-primary-hover)" },
                   textTransform: "none",
-                  fontWeight: "600",
+                  fontWeight: "540",
                   borderRadius: "12px",
                   py: 1.5,
                   color: "var(--color-white)",
@@ -253,7 +262,7 @@ const LoginPage = () => {
           <Link
             to="/sign-up"
             style={{
-              fontWeight: "500",
+              fontWeight: "540",
               textDecoration: "underline",
               color: "var(--color-black)",
             }}

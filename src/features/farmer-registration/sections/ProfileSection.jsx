@@ -25,28 +25,8 @@ export default function ProfileSection({
         errors={errors.fullName?.message}
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
-      <FormInput
-        name="email"
-        label="Email (optional)"
-        type="email"
-        errors={errors.email?.message}
-        icon={<EmailIcon sx={iconStyle} />}
-      />
-      <FormInput
-        name="phone"
-        label="Mobile Number (OTP Linked)"
-        type="tel"
-        errors={errors.phone?.message}
-        icon={<PhoneIcon sx={iconStyle} />}
-      />
-      <FormInput
-        name="age"
-        label="Age"
-        type="number"
-        errors={errors.age?.message}
-      />
 
-      <SelectField
+       <SelectField
         name="gender"
         control={control}
         label="Gender"
@@ -58,6 +38,49 @@ export default function ProfileSection({
           { value: "other", label: "Other" },
         ]}
       />
+
+      
+           <FormInput
+        name="age"
+        label="Age"
+        type="number"
+        errors={errors.age?.message}
+      />
+
+       <FormInput
+        name="email"
+        label="Email (optional)"
+        type="email"
+        errors={errors.email?.message}
+        icon={<EmailIcon sx={iconStyle} />}
+      />
+     
+    <FormInput
+        name="password"
+        label="Password"
+        type="password"
+        errors={errors.password?.message}
+        icon={<LockIcon sx={iconStyle} />}
+      />
+
+
+      <FormInput
+        name="confirmPassword"
+        label="Confirm Password"
+        type="password"
+        errors={errors.confirmPassword?.message}
+        icon={<LockIcon sx={iconStyle} />}
+      />
+
+       <FormInput
+        name="phone"
+        label="Mobile Number (OTP Linked)"
+        type="tel"
+        errors={errors.phone?.message}
+        icon={<PhoneIcon sx={iconStyle} />}
+      />
+
+      
 
       {/* <FormFileInput
         name="profilePic"
@@ -79,21 +102,7 @@ export default function ProfileSection({
           />
         )}
       /> */}
-
-      <FormInput
-        name="password"
-        label="Password"
-        type="password"
-        errors={errors.password?.message}
-        icon={<LockIcon sx={iconStyle} />}
-      />
-      <FormInput
-        name="confirmPassword"
-        label="Confirm Password"
-        type="password"
-        errors={errors.confirmPassword?.message}
-        icon={<LockIcon sx={iconStyle} />}
-      />
+ 
     </FormLayout>
   );
 }

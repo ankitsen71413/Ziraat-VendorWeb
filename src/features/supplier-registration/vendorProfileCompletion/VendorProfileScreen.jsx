@@ -45,7 +45,6 @@ import {
   CheckCircle,
   Coins,
   Container,
-  
   Headphones,
   HeartHandshake,
   Layers,
@@ -92,7 +91,7 @@ export default function VendorProfileScreen() {
   const navigate = useNavigate();
   const queryClient = new QueryClient();
 
-  const { userId, setVendorProfileId,  } = useAuth();
+  const { userId, setVendorProfileId } = useAuth();
 
   console.log(userId, "userID");
 
@@ -110,17 +109,13 @@ export default function VendorProfileScreen() {
     if (!userProfileData) {
       throw new Error("User profile data not loaded");
     }
-
-    
   };
 
   const { data: profileData } = useVendorProfileQuery(userId);
 
   const { data: licenseData } = useVendorLicenseQuery(userId);
 
-
   const { data: productsData } = useVendorProductsQuery(userId);
-
 
   const { data: operationsData } = useVendorOperationsQuery(userId);
 
@@ -130,7 +125,6 @@ export default function VendorProfileScreen() {
 
   const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
 
-  
   const { data: supportData } = useVendorSupportQuery(userId);
 
   const { mutateAsync: deleteLicenseApi } = useVendorLicenseDeleteMutation();
@@ -200,76 +194,66 @@ export default function VendorProfileScreen() {
     setIsBankModalOpen(true); // Open Modal
   };
 
+  const handleToggleBankStatus = async (bankDetailsId, newValue) => {
+    const banks = financialData.bankDetails;
 
-const handleToggleBankStatus = async (bankDetailsId, newValue) => {
-  const banks = financialData.bankDetails;
+    // console.log("Toggle attempt:", { bankDetailsId, newValue });
 
-  // console.log("Toggle attempt:", { bankDetailsId, newValue });
+    if (newValue === false) {
+      toast.info("Please activate a different account to switch.");
 
-  if (newValue === false) {
-    toast.info("Please activate a different account to switch.");
+      // Revert this toggle back ON immediately
+      const bankIndex = banks.findIndex((b) => b.id === bankDetailsId);
+      if (bankIndex !== -1) {
+        setValue(`bankDetails.${bankIndex}.isActive`, true);
+      }
 
-    // Revert this toggle back ON immediately
-    const bankIndex = banks.findIndex(b => b.id === bankDetailsId);
-    if (bankIndex !== -1) {
-      setValue(`bankDetails.${bankIndex}.isActive`, true);
+      return;
     }
 
-    return;
-  }
+    try {
+      // OPTIMISTIC UI UPDATE
+      banks.forEach((bank, index) => {
+        setValue(`bankDetails.${index}.isActive`, bank.id === bankDetailsId);
+      });
 
-  try {
-    // OPTIMISTIC UI UPDATE
-    banks.forEach((bank, index) => {
-      setValue(
-        `bankDetails.${index}.isActive`,
-        bank.id === bankDetailsId
+      await toggleStatus({
+        id: financialData.id,
+        bankDetailsId,
+        isActive: true,
+      });
+
+      const activeBank = banks.find((b) => b.id === bankDetailsId);
+
+      toast.success(
+        `Account ${maskValue(activeBank.accountNumber, 3)} is now active`,
       );
+    } catch (error) {
+      console.error("Toggle failed", error);
+      toast.error("Failed to update account status");
+    }
+  };
+
+  useEffect(() => {
+    if (!financialData?.bankDetails?.length) return;
+
+    const banks = financialData.bankDetails;
+
+    // Find active account from backend
+    const activeIndex = banks.findIndex((b) => b.isActive === true);
+
+    // If backend sent NO active account → fallback to first
+    const finalActiveIndex = activeIndex !== -1 ? activeIndex : 0;
+
+    console.log("Syncing toggles. Active index:", finalActiveIndex);
+
+    banks.forEach((bank, index) => {
+      setValue(`bankDetails.${index}.isActive`, index === finalActiveIndex, {
+        shouldDirty: false,
+        shouldTouch: false,
+      });
     });
-
-    await toggleStatus({
-      id: financialData.id,
-      bankDetailsId,
-      isActive: true,
-    });
-
-    const activeBank = banks.find(b => b.id === bankDetailsId);
-
-    toast.success(
-      `Account ${maskValue(activeBank.accountNumber, 3)} is now active`
-    );
-
-  } catch (error) {
-    console.error("Toggle failed", error);
-    toast.error("Failed to update account status");
-  }
-};
-
-
-useEffect(() => {
-  if (!financialData?.bankDetails?.length) return;
-
-  const banks = financialData.bankDetails;
-
-  // Find active account from backend
-  const activeIndex = banks.findIndex(b => b.isActive === true);
-
-  // If backend sent NO active account → fallback to first
-  const finalActiveIndex = activeIndex !== -1 ? activeIndex : 0;
-
-  console.log("Syncing toggles. Active index:", finalActiveIndex);
-
-  banks.forEach((bank, index) => {
-    setValue(
-      `bankDetails.${index}.isActive`,
-      index === finalActiveIndex,
-      { shouldDirty: false, shouldTouch: false }
-    );
-  });
-}, [financialData, setValue]);
-
-
-
+  }, [financialData, setValue]);
 
   const confirmBankDeletion = async () => {
     if (!financialData?.id || !bankToDelete) return;
@@ -305,7 +289,6 @@ useEffect(() => {
     }
   };
 
-
   const handleAddBank = () => {
     setSelectedBankToEdit(null); // Clear data for new entry
     setIsBankModalOpen(true);
@@ -323,8 +306,6 @@ useEffect(() => {
       )}
     </div>
   );
-
- 
 
   return (
     // <ContentWrapper >

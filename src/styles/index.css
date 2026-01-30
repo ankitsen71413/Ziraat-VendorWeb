@@ -131,6 +131,7 @@ button.social {
 }
 
 :root {
+  font-family: "Poppins", system-ui, Avenir, Helvetica, Arial, sans-serif;
   --color-primary: #2d6b06;
   --color-primary-hover: #245805;
   --color-secondary: #c7611f;

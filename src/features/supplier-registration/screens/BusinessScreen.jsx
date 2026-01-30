@@ -158,7 +158,7 @@ export default function BusinessScreen() {
             <div className="w-full sm:w-auto">
               <FormActions
                 cancelLabel="Cancel"
-                onCancel={() => navigate(-1)}
+                onCancel={() => navigate("/login")}
                 submitLabel={data ? "Update Profile" : "Save & Continue"}
                 disabled={isSaving || isUpdating}
                 loading={isSaving || isUpdating}
