@@ -26,7 +26,7 @@ import StepHeader from "../components/StepHeader";
 import { DEFAULT_EMAIL } from "@/constants/constants";
 
 export default function SignUp() {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(1);
   const [profileData, setProfileData] = useState(null);
 
   const navigate = useNavigate();
@@ -62,7 +62,7 @@ export default function SignUp() {
     isLoggingIn;
 
   const onSubmit = async (data) => {
-    console.log(data, "data...");
+    // console.log(data, "data...");
 
     const normalizedData = {
       ...data,
@@ -136,6 +136,27 @@ export default function SignUp() {
     }
   };
 
+   const handleResendOtp = async () => {
+    if (!profileData?.phone) {
+      showErrorToast("Phone number not found");
+      return;
+    }
+
+    try {
+      const otpRes = await sendOtpMutate(profileData.phone);
+
+      if (!otpRes?.success) {
+        toast.error(otpRes?.message || "Failed to resend OTP");
+        return;
+      }
+
+      showSuccessToast("OTP sent successfully");
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to resend OTP");
+    }
+  };
+
+
   return (
     <div>
       <FormProvider {...methods}>
@@ -170,18 +191,21 @@ export default function SignUp() {
           </div>
 
           {step === 0 && <ProfileSection errors={errors} />}
-          {step === 1 && <OtpVerificationSection errors={errors} />}
+          {step === 1 && <OtpVerificationSection errors={errors} onResend={handleResendOtp} />}
 
-          <FormActions
-            submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
-            cancelLabel="Cancel"
-            onCancel={() => navigate(-1)}
-            onSubmit={handleSubmit(onSubmit)}
-            loading={isLoading}
-            disabled={isLoading}
-          />
+          <div className="flex justify-end">
+  <div className="w-auto">
+    <FormActions
+      submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
+      cancelLabel="Cancel"
+      onCancel={() => navigate(-1)}
+      onSubmit={handleSubmit(onSubmit)}
+      loading={isLoading}
+      disabled={isLoading}
+    />
+  </div>
+</div>
         </Box>
       </FormProvider>
-    </div>
   );
 }

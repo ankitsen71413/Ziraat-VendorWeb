@@ -12,9 +12,15 @@ import { Dashboard, InfoOutline } from "@mui/icons-material";
 import { useEffect, useRef, useState } from "react";
 import VendorDropdownPanel from "./VendorDropdownPanel";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { useAuth } from "@/providers/AuthContext";
+import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
+import SectionHeader from "./SectionHeader";
 export default function VendorTopHeader() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const { userId } = useAuth();
+  const { data: userProfileData } = useProfileQuery(userId);
+  console.log(userProfileData, "user profile data...");
 
   const dropdownRef = useRef(null);
 
@@ -45,7 +51,7 @@ export default function VendorTopHeader() {
     { name: "About", path: "/about-us", icon: <Info size={16} /> },
   ];
 
-  const userName = "Vendor";
+  const userName = userProfileData?.fullName || "Vendor";
   const userInitial = userName.charAt(0).toUpperCase();
 
   return (

@@ -101,6 +101,7 @@ const LoginPage = () => {
 
         setVendorToken(loginRes.token);
         setVendorId(loginRes.vendorId);
+        setUserId(loginRes.user);
         setRoleMode("vendor");
 
         toast.success("Vendor logged in successfully");
