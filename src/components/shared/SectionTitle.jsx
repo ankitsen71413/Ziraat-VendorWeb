@@ -6,8 +6,8 @@ export default function SectionTitle({
   return (
     <h2
       className={`
-        ${centered ? "text-center" : "text-left"} sm:text-xl
-         font-semibold text-[var(--color-black)] ${className}
+        ${centered ? "text-center" : "text-left"} lg:text-2xl sm:text-md
+         font-semibold text-[var(--color-black)] ${className} mb-2
       `}
     >
       {title}

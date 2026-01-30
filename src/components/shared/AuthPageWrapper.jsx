@@ -6,12 +6,12 @@ export default function AuthPageWrapper({ children }) {
     <ContentWrapper compactScreen className={"mt-10"}>
       <div className=" flex flex-col ">
         <NavLink to="/" className="flex items-center gap-2 ">
-          <img
+          {/* <img
             src="assets/images/ziraat.jpeg"
             alt="ziraat"
             width={80}
             height={80}
-          />
+          /> */}
         </NavLink>
 
         <div>{children}</div>
