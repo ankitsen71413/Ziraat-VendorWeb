@@ -158,16 +158,31 @@ export default function SignUp() {
 
 
   return (
+    <div>
       <FormProvider {...methods}>
-        <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-          <SectionTitle
-            title="Create your account"
-            centered
-            className="text-xl"
-          />
+        <Box component="form" onSubmit={handleSubmit(onSubmit)} mb={3} >
+           
+           <div className="w-full">
+  <div className="flex items-center">
+    <img
+      src="/assets/images/ziraat.jpeg"
+      alt="ziraat"
+      width={80}
+      height={80}
+    />
+  </div>
+
+  <div className="flex justify-center mt-3">
+    <SectionTitle
+      title="Sign Up for Ziraat"
+      centered
+    />
+  </div>
+</div>
+
 
           {/* <FormStepper activeStep={step} steps={labels} /> */}
-          <div className="pt-6 pb-4">
+          <div className="pt-4 pb-2">
             <StepHeader
               activeStep={step}
               labels={labels}
