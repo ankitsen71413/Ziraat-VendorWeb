@@ -14,6 +14,7 @@ export default function BankTableRow({
   onDelete,
 }) {
   console.log(bank, "bank");
+  if (control == null) return;
 
   const isActive = useWatch({
     control,
