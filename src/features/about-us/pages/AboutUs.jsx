@@ -7,26 +7,22 @@ import ProductLifecycle from "../components/ProductLifecycle";
 import SupportCTA from "../components/SupportCTA";
 import TrustAndCertification from "../components/TrustAndCertification";
 
-
 export default function AboutUs() {
   return (
-   <div>
-     <AboutHero />
-  
+    <div>
+      <AboutHero />
 
-    <ContentWrapper>
-      <div className="min-h-screen bg-[var(--color-light)] px-4 sm:px-8 py-6 space-y-12">
-    
-       
-        {/* <StoryVision /> */}
-        {/* <ImpactStats /> */}
-        <WhyChooseZiraat />
-         <TrustAndCertification/>
-        {/* <ComplianceSection /> */}
-        <ProductLifecycle />
-        <SupportCTA />
-      </div>
-    </ContentWrapper>
-     </div>
+      <ContentWrapper>
+        <div className="min-h-screen bg-[var(--color-light)] px-4 sm:px-8 py-6 space-y-12">
+          {/* <StoryVision /> */}
+          {/* <ImpactStats /> */}
+          <WhyChooseZiraat />
+          <TrustAndCertification />
+          {/* <ComplianceSection /> */}
+          <ProductLifecycle />
+          <SupportCTA />
+        </div>
+      </ContentWrapper>
+    </div>
   );
 }

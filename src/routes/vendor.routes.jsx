@@ -44,13 +44,14 @@ const VendorRoutes = [
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
-      <Route path="/bussiness-screen" element={<BusinessScreen />} />
     </Route>
   </Route>,
 
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeScreen />} />
+      <Route path="/bussiness-screen" element={<BusinessScreen />} />
+
       <Route path="vendor-products" element={<Products />} />
       <Route path="/products" element={<AddedProducts />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />

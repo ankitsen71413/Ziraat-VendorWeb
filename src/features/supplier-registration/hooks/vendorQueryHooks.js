@@ -41,24 +41,20 @@ import {
 } from "../services/vendorService";
 import { toast } from "react-toastify";
 
-
-
-  export const useLoginMutation = () =>
+export const useLoginMutation = () =>
   useMutation({
     mutationFn: login,
   });
 
-  export const useProfileMutation = () =>
+export const useProfileMutation = () =>
   useMutation({ mutationFn: saveProfileSection });
 
-   export const useProfileQuery = (userId) =>
+export const useProfileQuery = (userId) =>
   useQuery({
     queryKey: ["profileSection", userId],
     queryFn: () => getProfileSection(userId),
     enabled: !!userId,
   });
-
-
 
 export const useUpdateProfileMutation = () => {
   const queryClient = useQueryClient();
@@ -67,7 +63,6 @@ export const useUpdateProfileMutation = () => {
     mutationFn: updateProfileSection,
 
     onSuccess: (_, variables) => {
-
       queryClient.setQueryData(
         ["profileSection", variables.coreUserId],
         (oldData) => {
@@ -75,16 +70,15 @@ export const useUpdateProfileMutation = () => {
 
           return {
             ...oldData,
-            profilePic: variables.profilePic, 
+            profilePic: variables.profilePic,
           };
-        }
+        },
       );
     },
   });
 };
 
-
-  //bussiness Section
+//bussiness Section
 
 export const useVendorProfileMutation = () =>
   useMutation({ mutationFn: saveVendorProfile });
@@ -95,15 +89,12 @@ export const useVendorProfileUpdateMutation = () =>
 export const useVendorProfileDeleteMutation = () =>
   useMutation({ mutationFn: deleteVendorProfile });
 
-export const useVendorProfileQuery = (vendorId) =>
+export const useVendorProfileQuery = (userId) =>
   useQuery({
-    queryKey: ["vendorProfile", vendorId],
-    queryFn: () => getVendorProfile(vendorId),
-    enabled: !!vendorId,
+    queryKey: ["vendorBusinessProfile", userId],
+    queryFn: () => getVendorProfile(userId),
+    enabled: !!userId,
   });
-
-
- 
 
 // ----------------------------------------------------
 // 📜 LICENSE & COMPLIANCE
@@ -177,10 +168,7 @@ export const useVendorOperationsUpdateMutation = () =>
 export const useVendorOperationsDeleteMutation = () =>
   useMutation({ mutationFn: deleteVendorOperations });
 
-
-//-------------------Bank Details Section---------------- 
-
-
+//-------------------Bank Details Section----------------
 
 export const useSaveBankDetailsMutation = () => {
   const queryClient = useQueryClient();
@@ -188,19 +176,13 @@ export const useSaveBankDetailsMutation = () => {
   return useMutation({
     mutationFn: saveBankDetails,
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries([
-        "bankDetails",
-        variables.vendorId,
-      ]);
+      queryClient.invalidateQueries(["bankDetails", variables.vendorId]);
     },
   });
 };
 
 export const useUpdateBankDetailsMutation = () =>
   useMutation({ mutationFn: updateBankDetails });
-
-
-
 
 export const useBankAccountDeleteMutation = () => {
   const queryClient = useQueryClient();
@@ -221,7 +203,6 @@ export const useBankAccountDeleteMutation = () => {
 
 // -----------------------bank account toggle buttton-----------------------------
 
-
 export const useToggleBankStatusMutation = () => {
   const queryClient = useQueryClient();
 
@@ -231,11 +212,8 @@ export const useToggleBankStatusMutation = () => {
       // Refresh the list immediately after success
       queryClient.invalidateQueries(["vendorFinancial"]);
     },
-    
   });
 };
-
-
 
 // 💰 FINANCIAL SECTION
 
@@ -284,4 +262,4 @@ export const useVendorVerificationQuery = (vendorId) =>
     enabled: !!vendorId,
   });
 
-  export const useCheckUserExists = () => useMutation({ mutationFn: userExists });
+export const useCheckUserExists = () => useMutation({ mutationFn: userExists });
