@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import SecondarySearchBar from "@/components/shared/SecondarySearchBar";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import FaqCard from "@/features/about-us/components/FaqCard";
+import FaqCard from "@/features/about-us/components/StoryVision";
 import { useBottomCardDataQuery, useCardsDataQuery, useFaqDataQuery, useGuidesAndResourcesDataQuery, useTopArticlesDataQuery, } from "@/hooks/useHelpCenterQuery";
 
 

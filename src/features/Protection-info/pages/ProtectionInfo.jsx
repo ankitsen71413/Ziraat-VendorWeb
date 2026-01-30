@@ -11,7 +11,7 @@ import {
 import PestDisease from "../component/PestDisease";
 import GuidesResources from "../component/GuidesResources";
 import ImageHeaderSection from "@/components/shared/ImageHeaderSection";
-import FAQCard from "@/features/about-us/components/FaqCard";
+import FAQCard from "@/features/about-us/components/StoryVision";
 import { useMethodsDataQuery, useProtectionInfoQuery } from "@/hooks/ProtectionInfoQuery";
 
 export default function CropProtectionPage() {
