@@ -1,15 +1,11 @@
 import { Route } from "react-router-dom";
 import ProtectedRoute from "@/components/shared/ProtectedRoute";
 import PublicRoute from "@/components/shared/PublicRoute";
-
 import PublicLayout from "@/app/layouts/PublicLayout";
 import VendorLayout from "@/app/layouts/VendorLayout";
 import DashboardLayout from "@/app/layouts/DashboardLayout";
-
 import NotFoundPage from "@/features/errors/NotFoundPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
-import SupplierRegistration from "@/features/supplier-registration/SupplierRegistration";
-
 import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
 import BusinessScreen from "@/features/supplier-registration/screens/BusinessScreen";
 import LicenseScreen from "@/features/supplier-registration/screens/LicenseScreen";
@@ -19,12 +15,10 @@ import OperationsScreen from "@/features/supplier-registration/screens/Operation
 import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
 import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
-
 import Products from "@/features/add-products/pages/Products";
 import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
 import VendorCustomerList from "@/features/vendor-dashboard/pages/VendorCustomerList";
 import VendorHelpCenter from "@/features/vendor-dashboard/pages/VendorHelpCenter";
-
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
@@ -36,8 +30,8 @@ import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/Use
 import AboutUs from "@/features/about-us/pages/AboutUs";
 import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
 import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
-import SignUpPage from "@/features/farmer-registration/SignUpPage";
 import SignUp from "@/features/auth/pages/Signup";
+import BusinessRoute from "@/components/shared/BusinessRoute";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -46,12 +40,14 @@ const VendorRoutes = [
       <Route path="/sign-up" element={<SignUp />} />
     </Route>
   </Route>,
+  <Route element={<BusinessRoute />} key="business">
+    <Route path="/bussiness-screen" element={<BusinessScreen />} />
+    {/* <Route path="/login" element={<LoginPage />} /> */}
+  </Route>,
 
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeScreen />} />
-      <Route path="/bussiness-screen" element={<BusinessScreen />} />
-
       <Route path="vendor-products" element={<Products />} />
       <Route path="/products" element={<AddedProducts />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />

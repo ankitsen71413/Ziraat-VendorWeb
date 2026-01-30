@@ -1,10 +1,9 @@
 import { Navigate, Outlet } from "react-router-dom";
 
 const ProtectedRoute = () => {
-  const hasUser = !!localStorage.getItem("user_token");
-  const hasVendor = !!localStorage.getItem("vendor_token");
+  const vendorToken = localStorage.getItem("vendor_token");
 
-  if (!hasUser && !hasVendor) {
+  if (!vendorToken) {
     return <Navigate to="/login" replace />;
   }
 

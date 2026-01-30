@@ -10,19 +10,20 @@ import TrustAndCertification from "../components/TrustAndCertification";
 export default function AboutUs() {
   return (
     <div>
-      <AboutHero />
+      {/* <AboutHero /> */}
 
-      <ContentWrapper>
-        <div className="min-h-screen bg-[var(--color-light)] px-4 sm:px-8 py-6 space-y-12">
-          {/* <StoryVision /> */}
-          {/* <ImpactStats /> */}
+      <div className="min-h-screen bg-[var(--color-light)] py-6 space-y-12">
+        {/* <StoryVision /> */}
+        {/* <ImpactStats /> */}
+        <ContentWrapper compactScreen>
           <WhyChooseZiraat />
-          <TrustAndCertification />
-          {/* <ComplianceSection /> */}
-          <ProductLifecycle />
-          <SupportCTA />
-        </div>
-      </ContentWrapper>
+        </ContentWrapper>
+
+        <TrustAndCertification />
+        {/* <ComplianceSection /> */}
+        <ProductLifecycle />
+        <SupportCTA />
+      </div>
     </div>
   );
 }
