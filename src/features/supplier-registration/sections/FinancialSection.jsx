@@ -1,12 +1,9 @@
-import { useWatch } from "react-hook-form";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
-import ToggleInput from "@/components/shared/form/inputs/ToggleInput";
 import { Wallet } from "lucide-react";
 
 export default function FinancialPaymentSection({ control, errors }) {
   
-  // Note: We don't need useWatch or useEffect here anymore 
-  // because this screen is now strictly for settings flags.
+  
 
   return (
     <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] shadow-sm overflow-hidden">
@@ -68,7 +65,6 @@ export default function FinancialPaymentSection({ control, errors }) {
           />
         </div>
 
-        {/* Toggle Input */}
        
     
 

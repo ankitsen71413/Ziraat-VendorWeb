@@ -12,11 +12,10 @@ import ConfirmDeleteModal from "../vendorProfileCompletion/components/ConfirmDel
 
 import { useProfileProgress } from "../hooks/useProfileProgress";
 
-
-
-
 import {
+  useBankAccountDeleteMutation,
   useProfileQuery,
+  useToggleBankStatusMutation,
   useUpdateProfileMutation,
   useVendorFinancialDeleteMutation,
   useVendorFinancialMutation,
@@ -46,13 +45,10 @@ import {
   CheckCircle,
   Coins,
   Container,
-  CreditCard,
-  Hash,
+  
   Headphones,
   HeartHandshake,
-  Landmark,
   Layers,
-  LucidePaintBucket,
   Mail,
   MapPin,
   MapPinIcon,
@@ -65,7 +61,6 @@ import {
   Store,
   TrendingUp,
   Truck,
-  User,
   UserCheck,
   Users,
   Workflow,
@@ -73,19 +68,16 @@ import {
 } from "lucide-react";
 
 import { maskValue } from "../maskValue";
-import ToggleInput from "@/components/shared/form/inputs/ToggleInput";
 import { useZodForm } from "../hooks/useZodForm";
-import { useWatch } from "react-hook-form";
 import TableDetailsCard from "./table/TableDetailsCard";
 import TableModal from "./table/TableModal";
 import BankTableRow from "./table/TableRow";
 import BankAccountScreen from "../screens/BankAccountScreen";
 
 export default function VendorProfileScreen() {
+  const form = useZodForm("");
 
-    const form = useZodForm("");
-  
- const {
+  const {
     setValue,
     handleSubmit,
     formState: { errors },
@@ -93,11 +85,14 @@ export default function VendorProfileScreen() {
   } = form;
 
   const [isBankModalOpen, setIsBankModalOpen] = useState(false);
+  const [selectedBankToEdit, setSelectedBankToEdit] = useState(null);
+
+  const [bankToDelete, setBankToDelete] = useState(null);
 
   const navigate = useNavigate();
   const queryClient = new QueryClient();
 
-  const { userId, setVendorProfileId, vendorProfileId } = useAuth();
+  const { userId, setVendorProfileId,  } = useAuth();
 
   console.log(userId, "userID");
 
@@ -108,65 +103,57 @@ export default function VendorProfileScreen() {
 
   // console.log(userProfileData,"profile data in vendor screen");
 
-    const { mutateAsync: updateUserProfile, isPending } =
-      useUpdateProfileMutation();
+  // const { mutateAsync: updateUserProfile, isPending } =
+  //   useUpdateProfileMutation();
 
-const handleProfilePicUploaded = async (fileUrl) => {
-  if (!userProfileData) {
-    throw new Error("User profile data not loaded");
-  }
+  const handleProfilePicUploaded = async (fileUrl) => {
+    if (!userProfileData) {
+      throw new Error("User profile data not loaded");
+    }
 
-//  const payload = {
-//     profileId: userId,
-//     fullname: userProfileData.fullname,
-//     email: userProfileData.email,
-//     phone: userProfileData.phone,
-//     age: userProfileData.age,
-//     gender: userProfileData.gender,
-//     profilepic: fileUrl,               // 🔥 updated value
-//     password: userProfileData.password || "",
-//     confirmpassword: userProfileData.confirmpassword || "",
-//   };
-
-//   return updateUserProfile(payload);
-};
+    
+  };
 
   const { data: profileData } = useVendorProfileQuery(userId);
 
   const { data: licenseData } = useVendorLicenseQuery(userId);
 
-  // console.log(licenseData, "license Data  in vendor screen");
 
   const { data: productsData } = useVendorProductsQuery(userId);
 
-  // console.log(productsData,"productData");
 
   const { data: operationsData } = useVendorOperationsQuery(userId);
 
   const { data: financialData } = useVendorFinancialQuery(userId);
+
+  // console.log(financialData, "financialData in vendor profile screen");
+
+  const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
+
   
-    // console.log(financialData, "financialData in vendor profile screen");
-    
-
-
   const { data: supportData } = useVendorSupportQuery(userId);
 
   const { mutateAsync: deleteLicenseApi } = useVendorLicenseDeleteMutation();
 
   const { mutateAsync: deleteProductsApi } = useVendorProductsDeleteMutation();
 
-  const { mutateAsync: deleteOperationsApi } = useVendorOperationsDeleteMutation();
+  const { mutateAsync: deleteOperationsApi } =
+    useVendorOperationsDeleteMutation();
 
-  const { mutateAsync: deleteFinancialApi } = useVendorFinancialDeleteMutation();
+  const { mutateAsync: deleteFinancialApi } =
+    useVendorFinancialDeleteMutation();
 
   const { mutateAsync: deleteSupportApi } = useVendorSupportDeleteMutation();
+
+  const { mutateAsync: deleteBankAccount, isPending: isDeletingBank } =
+    useBankAccountDeleteMutation();
 
   const { progress, missingSections } = useProfileProgress({
     business: profileData,
     license: licenseData,
     products: productsData,
     operations: operationsData,
-    // financial: financialData,
+    financial: financialData,
     support: supportData,
   });
 
@@ -205,36 +192,123 @@ const handleProfilePicUploaded = async (fileUrl) => {
       setDeleting(false);
     }
   };
-    
-  
 
-     const { mutateAsync: save, isPending: isSaving } =
-    useVendorFinancialMutation();
+  // --- API MUTATIONS ---
+
+  const handleEditBank = (bankData) => {
+    setSelectedBankToEdit(bankData); // Save data to state
+    setIsBankModalOpen(true); // Open Modal
+  };
 
 
-// --- API MUTATIONS ---
-  const { mutateAsync: saveFinancial } = useVendorFinancialMutation();
+const handleToggleBankStatus = async (bankDetailsId, newValue) => {
+  const banks = financialData.bankDetails;
 
-  const handleSaveBank = async (formData) => {
-    console.log("🟦 Saving Bank Data:", formData);
-    
-    // Construct payload (Example)
-    const payload = {
-       id: financialData?.id,
-       // If your backend expects a specific structure to ADD a bank, put it here
-       // or if it expects the full array + new item:
-       // bankDetails: [...(financialData?.bankDetails || []), formData]
-       ...formData 
-    };
+  // console.log("Toggle attempt:", { bankDetailsId, newValue });
+
+  if (newValue === false) {
+    toast.info("Please activate a different account to switch.");
+
+    // Revert this toggle back ON immediately
+    const bankIndex = banks.findIndex(b => b.id === bankDetailsId);
+    if (bankIndex !== -1) {
+      setValue(`bankDetails.${bankIndex}.isActive`, true);
+    }
+
+    return;
+  }
+
+  try {
+    // OPTIMISTIC UI UPDATE
+    banks.forEach((bank, index) => {
+      setValue(
+        `bankDetails.${index}.isActive`,
+        bank.id === bankDetailsId
+      );
+    });
+
+    await toggleStatus({
+      id: financialData.id,
+      bankDetailsId,
+      isActive: true,
+    });
+
+    const activeBank = banks.find(b => b.id === bankDetailsId);
+
+    toast.success(
+      `Account ${maskValue(activeBank.accountNumber, 3)} is now active`
+    );
+
+  } catch (error) {
+    console.error("Toggle failed", error);
+    toast.error("Failed to update account status");
+  }
+};
+
+
+useEffect(() => {
+  if (!financialData?.bankDetails?.length) return;
+
+  const banks = financialData.bankDetails;
+
+  // Find active account from backend
+  const activeIndex = banks.findIndex(b => b.isActive === true);
+
+  // If backend sent NO active account → fallback to first
+  const finalActiveIndex = activeIndex !== -1 ? activeIndex : 0;
+
+  console.log("Syncing toggles. Active index:", finalActiveIndex);
+
+  banks.forEach((bank, index) => {
+    setValue(
+      `bankDetails.${index}.isActive`,
+      index === finalActiveIndex,
+      { shouldDirty: false, shouldTouch: false }
+    );
+  });
+}, [financialData, setValue]);
+
+
+
+
+  const confirmBankDeletion = async () => {
+    if (!financialData?.id || !bankToDelete) return;
 
     try {
-        // await saveFinancial(payload); // UNCOMMENT TO ACTUALLY SAVE
-        toast.success("Bank details saved successfully");
-        setIsBankModalOpen(false);
-    } catch(err) {
-        console.error(err);
-        toast.error("Failed to save bank details");
+      await deleteBankAccount({
+        id: financialData.id,
+        bankDetailsId: bankToDelete,
+      });
+    } catch (error) {
+    } finally {
+      setBankToDelete(null); // Close modal
     }
+  };
+
+  const onClickDeleteIcon = (bankDetailsId) => {
+    setBankToDelete(bankDetailsId);
+  };
+
+  const handleDeleteBank = async (bankDetailsId) => {
+    if (!financialData?.id) return;
+
+    if (window.confirm("Are you sure you want to delete this account?")) {
+      try {
+        await deleteBankAccount({
+          id: financialData.id, // Parent ID
+          bankDetailsId: bankDetailsId, // Child ID
+        });
+        // Success toast is handled in the hook
+      } catch (error) {
+        // Error toast is handled in the hook
+      }
+    }
+  };
+
+
+  const handleAddBank = () => {
+    setSelectedBankToEdit(null); // Clear data for new entry
+    setIsBankModalOpen(true);
   };
 
   const statusValue = (value, enabledText, disabledText) => (
@@ -250,91 +324,7 @@ const handleProfilePicUploaded = async (fileUrl) => {
     </div>
   );
 
-const sellingViaZiraat = useWatch({
-  control,
-  name: "sellingViaZiraat",
-  defaultValue: false,
-});
-
-// useEffect(() => {
-//   // Guard: If data isn't loaded yet, do nothing
-//   if (!financialData) return;
-
-//   // Guard: If the form value matches the database value, do nothing.
-//   // This prevents the API from firing automatically on page load.
-//   if (sellingViaZiraat === financialData.sellingViaZiraat) return;
-
-//   const updateStatus = async () => {
-//     try {
-//       // Prepare the payload
-//       const payload = {
-//         id: financialData.id,
-//         sellingViaZiraat: sellingViaZiraat, 
-        
-//         // NOTE: If your API is a "PUT" (Replace) request instead of "PATCH", 
-//         // you might need to spread the existing data to avoid losing it:
-//         // ...financialData, 
-//         // sellingViaZiraat: sellingViaZiraat 
-//       };
-
-//       console.log("Sending Payload:", payload); // Debugging
-      
-//       await save(payload);
-//       toast.success("Marketplace status updated successfully");
-      
-//     } catch (error) {
-//       console.error("Error updating status:", error);
-//       toast.error("Failed to update status");
-      
-//       // Optional: Revert the toggle visually if the API fails
-//       setValue("sellingViaZiraat", !sellingViaZiraat);
-//     }
-//   };
-
-//   updateStatus();
-
-// }, [sellingViaZiraat, financialData, userId, save, setValue]);
  
-// const financialData = {
-//   upiAvailable: true,
-//   creditFacility: false,
-//   bankDetails: [
-//     {
-//       accountHolderName: "John Doe",
-//       accountNumber: "123456789012",
-//       bankName: "State Bank of India",
-//       branchName: "Srinagar Main",
-//       ifscCode: "SBIN0001234",
-//       isActive: true,
-//     },
-//     {
-//       accountHolderName: "Jane Smith",
-//       accountNumber: "0123040100005678",
-//       bankName: "J&K Bank",
-//       branchName: "Residency Road",
-//       ifscCode: "JAKA0RESIRO",
-//       isActive: false,
-//     },
-//     {
-//       accountHolderName: "Abdul Rashid",
-//       accountNumber: "50100123456789",
-//       bankName: "HDFC Bank",
-//       branchName: "Karan Nagar",
-//       ifscCode: "HDFC0001234",
-//       isActive: false,
-//     },
-//   ],
-// };
-
-
-  // if (!userProfileData) {
-
-  //   return (
-  //     <div className="flex justify-center py-20">
-  //       <Spinner />
-  //     </div>
-  //   );
-  // }
 
   return (
     // <ContentWrapper >
@@ -347,12 +337,9 @@ const sellingViaZiraat = useWatch({
           <VendorProfileHeader
             data={userProfileData}
             onEdit={() => navigate("/profile-screen")}
-              onProfilePicUploaded={handleProfilePicUploaded}
- 
+            onProfilePicUploaded={handleProfilePicUploaded}
           />
         </div>
-
-
 
         {/* Right: Progress (Takes 2 columns) */}
         <div className="lg:col-span-2 h-full">
@@ -432,8 +419,9 @@ const sellingViaZiraat = useWatch({
                   ]
                 : []
             }
-
-            onEdit={licenseData? () => navigate("/bussiness-screen"): undefined}
+            onEdit={
+              licenseData ? () => navigate("/bussiness-screen") : undefined
+            }
             onAdd={() => navigate("/bussiness-screen")}
           />
         </div>
@@ -604,7 +592,7 @@ const sellingViaZiraat = useWatch({
                     value: statusValue(
                       financialData?.upiAvailable,
                       "Available",
-                      "Not Available"
+                      "Not Available",
                     ),
                     icon: <Smartphone size={22} color="var(--color-white)" />,
                   },
@@ -613,32 +601,21 @@ const sellingViaZiraat = useWatch({
                     value: statusValue(
                       financialData?.creditFacility,
                       "Available",
-                      "Not Available"
+                      "Not Available",
                     ),
                     icon: <Coins size={22} color="var(--color-white)" />,
                   },
-                  // 🔥 NEW: Selling via Ziraat Flag Logic
+
                   {
                     title: "Selling at Ziraat",
                     icon: <Store size={22} color="var(--color-white)" />,
-                    value: financialData?.sellingViaZiraat ? (
-                      // IF TRUE: Show Add Account Button
-                      <button
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setIsBankModalOpen(true);
-                        }}
-                        className="px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 rounded-lg shadow-sm hover:bg-blue-700 transition-all flex items-center gap-1"
-                      >
-                        <Building2 size={14} />
-                        Add Account
-                      </button>
-                    ) : (
-                      // IF FALSE: Show Not Active Label
-                      statusValue(false, "Active", "Not Active")
+                    value: statusValue(
+                      financialData?.sellingViaZiraat,
+                      "Active",
+                      "Not Active",
                     ),
                   },
+                 
                 ]
               : []
           }
@@ -650,71 +627,72 @@ const sellingViaZiraat = useWatch({
           emptyActionLabel="Add Financial Details"
         />
 
-
-
-    
-  
-       {/* 2. BANK ACCOUNTS TABLE */}
-        {/* This card handles the "Add Account" (if empty) 
-            and "Add More" (if populated) via the onAdd prop.
-        */}
-        <TableDetailsCard
+      {financialData?.sellingViaZiraat && (
+          <TableDetailsCard
           heading="Account Information"
           hasData={financialData?.bankDetails?.length > 0}
           count={financialData?.bankDetails?.length || 0}
-          onAdd={() => setIsBankModalOpen(true)} // <--- Triggers the Modal
+          onAdd={() => {
+            setSelectedBankToEdit(null); // Clear data for ADD mode
+            setIsBankModalOpen(true);
+          }}
         >
-          {/* Only render table if we actually have details */}
           {financialData?.bankDetails?.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-gray-200">
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Account Name</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Account Number</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Bank</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase">Branch & IFSC</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase text-center">Active Status</th>
-                    <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase text-right">Actions</th>
-                  </tr>
-                </thead>
+                {/* ... thead ... */}
                 <tbody className="divide-y divide-gray-100">
-                  {financialData.bankDetails.map((bank, i) => (
-                    <BankTableRow
-                      key={i}
-                      index={i}
-                      bank={bank}
-                      control={control}
-                      handleToggleChange={() => {}} 
-                    />
-                  ))}
+                {financialData.bankDetails.map((bank, i) => (
+  <BankTableRow
+    key={bank.id}
+    index={i}
+    bank={bank}
+    control={control}
+    totalAccounts={financialData.bankDetails.length} // 👈 REQUIRED
+    handleToggleChange={(val) =>
+      handleToggleBankStatus(bank.id, val)
+    }
+    onEdit={() => handleEditBank(bank)}
+    onDelete={() => onClickDeleteIcon(bank.id)}
+  />
+))}
                 </tbody>
               </table>
             </div>
           ) : (
-            // Optional: Custom Empty State Message inside the card body
             <div className="p-8 text-center text-gray-500">
               <p>No bank accounts added yet.</p>
-              <p className="text-sm">Click "Add" to link a bank account.</p>
             </div>
           )}
         </TableDetailsCard>
+      )}
 
-{/* BANK FORM MODAL */}
+        {/* 3. Pass data to the Screen */}
         {isBankModalOpen && (
           <TableModal
-            title="Add Bank Account"
+            title={
+              selectedBankToEdit ? "Update Bank Account" : "Add Bank Account"
+            }
             onClose={() => setIsBankModalOpen(false)}
           >
             <BankAccountScreen
               onClose={() => setIsBankModalOpen(false)}
-              onSave={handleSaveBank} 
+              initialData={selectedBankToEdit} // <--- Passed to child
             />
           </TableModal>
         )}
 
-
-
+        {/* ✅ 6. MODAL: DELETE BANK ACCOUNT */}
+        <ConfirmDeleteModal
+          visible={!!bankToDelete}
+          title="Delete Bank Account"
+          description="Are you sure you want to delete this bank account? This action cannot be undone."
+          confirmText="Delete Account"
+          cancelText="Cancel"
+          onConfirm={confirmBankDeletion}
+          onCancel={() => setBankToDelete(null)}
+          loading={isDeletingBank}
+        />
 
         <DetailsCard
           heading="Support Services"

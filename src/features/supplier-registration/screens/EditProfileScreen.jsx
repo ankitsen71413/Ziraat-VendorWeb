@@ -9,12 +9,13 @@ import {
 } from "../hooks/vendorQueryHooks";
 
 import { useZodForm } from "../hooks/useZodForm";
-// import { profileEditSchema } from "../schemas/profileEdit.schema";
 import { useAuth } from "@/providers/AuthContext";
 
 import EditProfileSection from "../sections/EditProfileSection";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
-import { profileSchema } from "../schemas/profileSchema";
+import { profileUpdateSchema } from "../schemas/editProfile.schema";
+
+// ❌ REMOVED: import { Schema } from "@mui/icons-material"; (This was causing your weird log)
 
 export default function EditProfileScreen() {
   const navigate = useNavigate();
@@ -22,52 +23,71 @@ export default function EditProfileScreen() {
 
   const { data } = useProfileQuery(userId);
 
-  
+  const { mutateAsync: update, isPending } = useUpdateProfileMutation();
 
-  const { mutateAsync: update, isPending } =
-    useUpdateProfileMutation();
+  const form = useZodForm(profileUpdateSchema);
 
-  const form = useZodForm(profileSchema);
+  // ❌ REMOVED: console.log(Schema, "scmeghjk");
+
   const {
     setValue,
     handleSubmit,
     formState: { errors },
   } = form;
 
+  // ✅ FIX 1: Populate ALL fields found in your schema/payload
   useEffect(() => {
     if (!data) return;
     setValue("fullName", data.fullName);
     setValue("email", data.email);
-    setValue("age", data.age);
-    setValue("phone", data.phone)
+    setValue("age", data.age ? String(data.age) : ""); // Ensure age is handled as string/number correctly based on schema
+    setValue("phone", data.phone);
     
+    // You were missing these in your original code, 
+    // so submitting would have sent them as 'undefined'
+    setValue("gender", data.gender); 
+    setValue("profilePic", data.profilePic); 
   }, [data, setValue]);
 
   const onSubmit = async (val) => {
+    // ✅ FIX 2: Guard clause to ensure 'data' exists before accessing 'data.id'
+    if (!data?.id) {
+        toast.error("User data not loaded");
+        return;
+    }
+
     try {
-     await update({
-  id: data.id, // ✅ backend identifier
-  
-  ...val,
-});
+      const payload = {
+        id: data.id, 
+        fullName: val.fullName,
+        email: val.email,
+        phone: val.phone,
+        age: val.age,
+        gender: val.gender,
+        // ✅ FIX 3: Fallback. If form value is empty/undefined, keep the existing picture
+        profilePic: val.profilePic || data.profilePic, 
+      };
 
+      console.log("Sending Payload:", payload); // Debugging: Check the actual data being sent
 
+      await update(payload);
 
       toast.success("Profile updated successfully");
       navigate(-1);
-    }catch (err) {
-  console.error("UPDATE ERROR 👉", err);
-
-  toast.error(
-    err?.response?.data?.message ||
-    err?.message ||
-    "Update failed"
-  );
-}
+    } catch (err) {
+      console.error("UPDATE ERROR 👉", err);
+      toast.error(
+        err?.response?.data?.message ||
+        err?.message ||
+        "Update failed"
+      );
+    }
   };
 
- return (
-    <div className="min-h-screen  p-4 sm:p-6 lg:p-8">
+  if (!data) return <div>Loading...</div>; // Optional: Add a loading state
+
+  return (
+    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         
         {/* Page Header */}
@@ -81,11 +101,9 @@ export default function EditProfileScreen() {
         </div>
 
         <FormProvider {...form}>
-          
-            
             <EditProfileSection errors={errors} />
 
-            {/* Actions - Left Aligned & Responsive */}
+            {/* Actions */}
             <div className="flex justify-end">
               <div className="w-full sm:w-auto">
                 <FormActions
@@ -98,8 +116,6 @@ export default function EditProfileScreen() {
                 />
               </div>
             </div>
-
-        
         </FormProvider>
       </div>
     </div>

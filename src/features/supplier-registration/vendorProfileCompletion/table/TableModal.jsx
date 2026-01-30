@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 export default function TableModal({ title, onClose, children }) {
-  // 🔒 Lock body scroll when modal is open
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => {
@@ -13,8 +12,7 @@ export default function TableModal({ title, onClose, children }) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] w-screen h-screen bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
+      className="fixed inset-0 z-[10] w-screen h-screen bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
     >
       {/* Modal Content */}
       <div
@@ -49,6 +47,6 @@ export default function TableModal({ title, onClose, children }) {
         </div>
       </div>
     </div>,
-    document.body // 👈 Renders outside parent containers to ensure full-screen coverage
+    document.body 
   );
 }

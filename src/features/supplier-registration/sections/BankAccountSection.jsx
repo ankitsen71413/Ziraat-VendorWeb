@@ -35,11 +35,18 @@ export default function BankAccountSection({ control, errors }) {
         <FormInput
           name="accountNumber" // Matches Schema
           label="Account Number"
-          type="number"
           placeholder="e.g. 1234567890"
           errors={errors?.accountNumber?.message}
           icon={<CreditCard size={18} />}
         />
+
+         <FormInput
+  name="confirmAccountNumber"
+  label="Confirm Account Number"
+  placeholder="e.g. 1234567890"
+  errors={errors?.confirmAccountNumber?.message}
+  icon={<CreditCard size={18} />}
+/>
 
         <FormInput
           name="ifscCode" // Matches Schema
