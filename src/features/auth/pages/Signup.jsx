@@ -62,7 +62,7 @@ export default function SignUp() {
     isLoggingIn;
 
   const onSubmit = async (data) => {
-    console.log(data, "data...");
+    // console.log(data, "data...");
 
     const normalizedData = {
       ...data,
@@ -136,38 +136,71 @@ export default function SignUp() {
     }
   };
 
-  return (
-    <div className="py-10">
-      <FormProvider {...methods}>
-        <Box component="form" onSubmit={handleSubmit(onSubmit)}>
-          <SectionTitle
-            title="Create your account"
-            centered
-            className="text-xl"
-          />
+  const handleResendOtp = async () => {
+    if (!profileData?.phone) {
+      showErrorToast("Phone number not found");
+      return;
+    }
 
-          {/* <FormStepper activeStep={step} steps={labels} /> */}
-          <div className="pt-6 pb-4">
-            <StepHeader
-              activeStep={step}
-              labels={labels}
-              descriptions={descriptions}
+    try {
+      const otpRes = await sendOtpMutate(profileData.phone);
+
+      if (!otpRes?.success) {
+        toast.error(otpRes?.message || "Failed to resend OTP");
+        return;
+      }
+
+      showSuccessToast("OTP sent successfully");
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to resend OTP");
+    }
+  };
+
+  return (
+    <FormProvider {...methods}>
+      <Box component="form" onSubmit={handleSubmit(onSubmit)} mb={3}>
+        <div className="w-full">
+          <div className="flex items-center">
+            <img
+              src="/assets/images/ziraat.jpeg"
+              alt="ziraat"
+              width={80}
+              height={80}
             />
           </div>
 
-          {step === 0 && <ProfileSection errors={errors} />}
-          {step === 1 && <OtpVerificationSection errors={errors} />}
+          <div className="flex justify-center mt-3">
+            <SectionTitle title="Sign Up for Ziraat" centered />
+          </div>
+        </div>
 
-          <FormActions
-            submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
-            cancelLabel="Cancel"
-            onCancel={() => navigate(-1)}
-            onSubmit={handleSubmit(onSubmit)}
-            loading={isLoading}
-            disabled={isLoading}
+        {/* <FormStepper activeStep={step} steps={labels} /> */}
+        <div className="pt-4 pb-2">
+          <StepHeader
+            activeStep={step}
+            labels={labels}
+            descriptions={descriptions}
           />
-        </Box>
-      </FormProvider>
-    </div>
+        </div>
+
+        {step === 0 && <ProfileSection errors={errors} />}
+        {step === 1 && (
+          <OtpVerificationSection errors={errors} onResend={handleResendOtp} />
+        )}
+
+        <div className="flex justify-end">
+          <div className="w-auto">
+            <FormActions
+              submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
+              cancelLabel="Cancel"
+              onCancel={() => navigate(-1)}
+              onSubmit={handleSubmit(onSubmit)}
+              loading={isLoading}
+              disabled={isLoading}
+            />
+          </div>
+        </div>
+      </Box>
+    </FormProvider>
   );
 }
