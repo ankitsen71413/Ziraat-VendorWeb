@@ -1,19 +1,56 @@
-import Sidebar from "@/features/dashboard/farmer-dashboard/components/Sidebar";
 import React, { useState } from "react";
-import { Outlet } from "react-router-dom";
+import Sidebar from "@/features/dashboard/farmer-dashboard/components/Sidebar";
+import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
+import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
+import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
+import FeeManagement from "@/features/dashboard/farmer-dashboard/pages/FeeManagement";
+import ReportAnalystic from "@/features/dashboard/farmer-dashboard/pages/ReportAnalystic";
+import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersPromotion";
+import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
+import ContentWrapper from "@/components/shared/ContentWrapper";
+import VenderOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
+import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
+
+// Pages
 
 export default function DashboardLayout() {
   const [collapsed, setCollapsed] = useState(true);
-  return (
-    <div className="pt-2 flex min-h-screen bg-[var(--color-black-hover)]">
-      
-      <div className="fixed h-full">
-        <Sidebar collapsed={collapsed} setCollapsed={setCollapsed} />
-      </div>
+  const [activeView, setActiveView] = useState("vendors");
 
-      <main className={`flex-1 space-y-6 overflow-y-auto`}>
-        <Outlet />
-      </main>
+  const renderView = () => {
+    switch (activeView) {
+      case "vendors":
+       return <VenderOnboarding />;
+      case "product":
+        return <ProductManagement />;
+      case "sales":
+        return <SalesManagement />;
+      case "credit":
+        return <CreditManagement />;
+      case "fees":
+        return <FeeManagement />;
+      case "analytics":
+        return <ReportAnalystic />;
+      case "offers":
+        return <OffersPromotion />;
+      case "users":
+        return <UserManagementPanel />;
+      default:
+       return <VendorOnboarding />;
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen">
+      <Sidebar
+        collapsed={collapsed}
+        setCollapsed={setCollapsed}
+        activeView={activeView}
+        setActiveView={setActiveView}
+      />
+      <ContentWrapper>
+        <main className="flex-1 overflow-y-auto">{renderView()}</main>
+      </ContentWrapper>
     </div>
   );
 }

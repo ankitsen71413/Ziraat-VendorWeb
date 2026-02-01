@@ -1,9 +1,7 @@
-// LicenseScreen.jsx
 import { useEffect } from "react";
 import { FormProvider } from "react-hook-form";
-
-
-// import { useFileUploadMutation } from "@/src/hooks/useFileUpload";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 import {
   useVendorLicenseMutation,
@@ -11,112 +9,149 @@ import {
   useVendorLicenseUpdateMutation,
 } from "../hooks/vendorQueryHooks";
 
-
 import LicenseSection from "../sections/LicenseSection";
 import { useAuth } from "@/providers/AuthContext";
 import { useZodForm } from "../hooks/useZodForm";
-import { toast } from "react-toastify";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
-import { useNavigate } from "react-router-dom";
+import { useFileDeleteMutation, useFileUploadMutation } from "../hooks/useFileUpload";
 import { licensingComplianceSchema } from "../schemas/licensing.schema";
 
 export default function LicenseScreen() {
-  const { vendorProfileId } = useAuth();
+  const navigate = useNavigate();
+  const { userId, vendorProfileId } = useAuth();
+  
+  const { data } = useVendorLicenseQuery(userId);
 
-  const { data } = useVendorLicenseQuery(vendorProfileId);
-  const { mutateAsync: save, isPending: isSaving } =
-    useVendorLicenseMutation();
-  const { mutateAsync: update, isPending: isUpdating } =
-    useVendorLicenseUpdateMutation();
+  console.log(data,"license data");
+  
 
-  // const { mutateAsync: uploadFileAsync } = useFileUploadMutation();
+  const { mutateAsync: save, isPending: isSaving } = useVendorLicenseMutation();
+
+  const { mutateAsync: update, isPending: isUpdating } = useVendorLicenseUpdateMutation();
+  
+  const { mutateAsync: uploadFileAsync } = useFileUploadMutation();
+
+  const { mutateAsync: deleteFileAsync } = useFileDeleteMutation();
 
   const form = useZodForm(licensingComplianceSchema);
-  const navigate = useNavigate();
   const {
-    register,
     setValue,
     handleSubmit,
     formState: { errors },
-    control,
   } = form;
 
+  // Initialize form with existing data
   useEffect(() => {
-    if (!data) return;
-
-    Object.entries(data).forEach(([key, value]) => {
-      if (value === null || value === undefined) return;
-
-      if (key === "licenseCopyUrl" && typeof value === "string") {
-        setValue("licenseCopyUrl", {
-          uri: value,
-          name: value.split("/").pop() || "License File",
-          type: "application/octet-stream",
-          isRemote: true,
-        });
-        return;
-      }
-
-      setValue(key, value);
-    });
+    if (data) {
+      Object.entries(data).forEach(([key, value]) => {
+        if (value !== null && value !== undefined) {
+          // If the key is the license URL, mark it as remote so we don't re-upload
+          if (key === "licenseCopyUrl" && typeof value === "string") {
+            setValue("licenseCopyUrl", {
+              uri: value,
+              isRemote: true,
+            });
+          } else {
+            setValue(key, value);
+          }
+        }
+      });
+    }
   }, [data, setValue]);
 
   const onSubmit = async (values) => {
-    try {
-      let licenseCopyUrl;
+    let uploadedFileUrl = null;
 
-      if (values.licenseCopyUrl) {
+    try {
+      let licenseCopyUrl = data?.licenseCopyUrl; // Default to existing URL
+
+      // 1. Upload file ONLY if it's a new local file selection
+      // On Web, a new file selection is usually a File object or an object containing one
+      if (values.licenseCopyUrl && !values.licenseCopyUrl.isRemote) {
+        
+        // Extract the actual File object if your input wraps it
+        const fileToUpload = values.licenseCopyUrl.file || values.licenseCopyUrl;
+
         const uploadRes = await uploadFileAsync({
-          file: values.licenseCopyUrl,
-          ownerType: "vendor",
-          ownerId: vendorProfileId,
-          purpose: "license",
+          file: fileToUpload, 
+          UserType: "supplier",
+          UserId: userId,
+          FileCategory: "documents",
         });
 
-        licenseCopyUrl = uploadRes.url;
+        licenseCopyUrl = uploadRes.data.fileUrl;
+        uploadedFileUrl = licenseCopyUrl; 
       }
 
-      if (data) {
-        const payload = {
-          licensingId: data?.id,
-          supplierProfileId: vendorProfileId,
-          ...values,
-          licenseCopyUrl,
-        };
-        await update(payload);
+      // 2. Prepare Payload
+      const payload = {
+        ...values,
+        supplierProfileId: userId,
+        licenseCopyUrl: licenseCopyUrl,
+      };
+
+      // 3. Save or Update
+      if (data?.id) {
+        await update({
+          licensingId: data.id,
+          ...payload,
+        });
         toast.success("License Updated");
       } else {
-        const payload = {
-          supplierProfileId: vendorProfileId,
-          ...values,
-          licenseCopyUrl,
-        };
         await save(payload);
         toast.success("License Saved!");
       }
 
-      // router.replace(ROUTES.AUTH.VENDOR_PROFILE);
+      navigate("/supplier-profile"); 
+
     } catch (err) {
-      console.error(err);
-      toast.error("Error saving license");
+      console.error("Save Error:", err);
+      
+      if (uploadedFileUrl) {
+        try {
+          await deleteFileAsync({ blobName: uploadedFileUrl });
+        } catch (deleteErr) {
+          console.error("Failed to rollback file:", deleteErr);
+        }
+      }
+      toast.error("Error saving license information");
     }
   };
 
-  return (
-    <div>
-    
-      <FormProvider {...form}>
-        <LicenseSection errors={errors} control={control} register={register} />
+ return (
+    <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">
+      <div className="max-w-6xl mx-auto space-y-8">
+        
+        {/* Page Header */}
+        <div>
+          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+            License & Compliance
+          </h1>
+          <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
+            Provide your official dealer license and tax-related details to verify your business.
+          </p>
+        </div>
 
-        <FormActions
-          cancelLabel="Cancel"
-          submitLabel={data ? "Update" : "Add"}
-          onSubmit={handleSubmit(onSubmit)}
-          disabled={isSaving || isUpdating}
-          loading={isSaving || isUpdating}
-          onCancel={() => navigate(-1)}
-        />
-      </FormProvider>
+        <FormProvider {...form}>
+            
+            <LicenseSection errors={errors} />
+
+            {/* Actions - Right Aligned (End) */}
+            <div className="flex justify-end w-full">
+              <div className="w-full sm:w-auto">
+                <FormActions
+                  cancelLabel="Cancel"
+                  submitLabel={data ? "Update License" : "Add License"}
+                  onSubmit={handleSubmit(onSubmit)}
+                  disabled={isSaving || isUpdating}
+                  loading={isSaving || isUpdating}
+                  onCancel={() => navigate(-1)}
+                />
+              </div>
+            </div>
+
+        </FormProvider>
       </div>
+    </div>
   );
 }

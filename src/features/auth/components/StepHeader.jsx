@@ -14,7 +14,7 @@ const StepHeader = ({ activeStep, labels, descriptions }) => {
           mb: { xs: 1, sm: 1.5, md: 4 },
           flexDirection: "row",
           gap: { xs: 0.75, sm: 0 },
-          // px: { xs: 0, sm: 1, md: 2 },
+          px: { xs: 0, sm: 1, md: 2 },
           flexWrap: "nowrap",
         }}
       >

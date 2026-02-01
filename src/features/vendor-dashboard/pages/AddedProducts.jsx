@@ -1,235 +1,303 @@
-// import { useEffect, useState } from "react";
-// import TopHeader from "../components/DashboardHeader";
-
-// import { useNavigate } from "react-router-dom";
-// import ProductTable from "@/features/add-products/components/ProductTable";
-// import Modal from "@/components/shared/Modal";
-// import ProductForm from "@/features/add-products/components/ProductForm";
-// import BackButton from "@/components/shared/BackButton";
-
-// export default function AddedProducts() {
-//   const [items, setItems] = useState([]);
-
-//   const [openModal, setOpenModal] = useState(false);
-//   const [editIndex, setEditIndex] = useState(null);
-//   const [editProduct, setEditProduct] = useState(null);
-
-//   const navigate = useNavigate();
-
-//   useEffect(() => {
-//     const saved = JSON.parse(localStorage.getItem("addedProducts")) || [];
-//     setItems(saved);
-//   }, []);
-
-//   const updateLocalStorage = (updatedItems) => {
-//     localStorage.setItem("addedProducts", JSON.stringify(updatedItems));
-//   };
-
-//   const handleDelete = (index) => {
-//     const confirmDelete = window.confirm("Are you sure you want to delete?");
-//     if (!confirmDelete) return;
-
-//     const updated = [...items];
-//     updated.splice(index, 1);
-
-//     setItems(updated);
-//     updateLocalStorage(updated);
-//   };
-
-//   const handleEdit = (index) => {
-//     const product = items[index];
-
-//     setEditIndex(index);
-//     setEditProduct(product);
-//     setOpenModal(true);
-//   };
-
-//   const handleUpdateProduct = (updatedData) => {
-//     const updated = [...items];
-
-//     updated[editIndex] = {
-//       ...updated[editIndex],
-//       ...updatedData,
-//     };
-
-//     setItems(updated);
-//     updateLocalStorage(updated);
-
-//     alert("Product updated successfully ");
-
-//     setOpenModal(false);
-//     setEditIndex(null);
-//     setEditProduct(null);
-//   };
-
-//   const handleAdd = () => {
-//     navigate("/all-products");
-//   };
-
-//   return (
-//     <div className="min-h-screen flex bg-[var(--color-white)]">
-//       {/* Content */}
-//       <div className="flex-1 flex flex-col">
-//         <TopHeader onMenuClick={() => setSidebarOpen(true)} />
-
-//         {/* Main Content */}
-//         <main className="flex-1 lg:mt-10 overflow-y-auto">
-//           {/* <BackButton /> */}
-//           <div className="p-4 sm:p-6 lg:p-8 space-y-6">
-//             <ProductTable
-//               items={items}
-//               onEdit={handleEdit}
-//               onDelete={handleDelete}
-//               onAdd={handleAdd}
-//             />
-//           </div>
-
-//           {/* Edit Modal */}
-//           <Modal
-//             open={openModal}
-//             onClose={() => {
-//               setOpenModal(false);
-//               setEditIndex(null);
-//               setEditProduct(null);
-//             }}
-//             title="Edit Product"
-//           >
-//             {editProduct && (
-//               <ProductForm
-//                 initialData={editProduct}
-//                 onSubmit={handleUpdateProduct}
-//               />
-//             )}
-//           </Modal>
-//         </main>
-//       </div>
-//     </div>
-//   );
-// }
-import { useEffect, useState } from "react";
 import TopHeader from "../components/DashboardHeader";
-import { useNavigate } from "react-router-dom";
-import ProductTable from "@/features/add-products/components/ProductTable";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 import Modal from "@/components/shared/Modal";
-import ProductForm from "@/features/add-products/components/ProductForm";
-import { useDeleteProductMutation } from "@/hooks/useProductsQuery";
+import { Package, Plus } from "lucide-react";
+import ProductFilters from "../products/components/ProductFilters";
+import ProductSearchItem from "../products/components/ProductSearchItem";
+import ProductTable from "../products/components/ProductTable";
+import ProductMobileList from "../products/components/ProductMobileList";
+import AddProductForm from "../products/components/AddProductForm";
+import UpdateProductForm from "../products/components/UpdateProductForm";
+import { useState } from "react";
+import Spinner from "@/components/ui/Spinner";
+import {
+  useAddVendorProductMutation,
+  useDeleteProductMutation,
+  useUpdateProductMutation,
+} from "@/hooks/useProductsQuery";
+import { toast } from "react-toastify";
+import ConfirmDeleteModal from "@/components/shared/ConfirmDeleteModal";
+import { useAdminProducts } from "../products/hooks/useAdminProducts";
+import { useVendorProducts } from "../products/hooks/useVendorProducts";
+import VendorNoProducts from "../products/components/VendorNoProducts";
+import { useAuth } from "@/providers/AuthContext";
+import Pagination from "../products/components/Pagination";
+import SectionHeader from "../components/SectionHeader";
 
 export default function AddedProducts() {
-  const [items, setItems] = useState([]);
+  /* ---------------- MODAL STATE ---------------- */
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
+  const [updateOpen, setUpdateOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [productToDelete, setProductToDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
-  const [openModal, setOpenModal] = useState(false);
-  const [editIndex, setEditIndex] = useState(null);
-  const [editProduct, setEditProduct] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(null);
 
-  const navigate = useNavigate();
+  const { mutateAsync: addVendorProduct } = useAddVendorProductMutation();
+  const { mutateAsync: updateProduct } = useUpdateProductMutation();
+  const { mutateAsync: deleteProduct } = useDeleteProductMutation();
+  const { vendorId } = useAuth();
 
-  // ✅ Delete Mutation
-  const { mutateAsync: deleteProductApi, isPending: deleting } =
-    useDeleteProductMutation();
+  const {
+    products,
+    search: adminSearch,
+    sortBy: adminSortBy,
+    reverse: adminReverse,
+    setSearch: setAdminSearch,
+    setSortBy: setAdminSortBy,
+    setReverse: setAdminReverse,
+    isFetching: isAdminFetching,
+  } = useAdminProducts();
 
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("addedProducts")) || [];
-    setItems(saved);
-  }, []);
+  const {
+    vendorProducts,
+    assignedProductIds,
+    search: vendorSearch,
+    sortBy: vendorSortBy,
+    reverse: vendorReverse,
+    setSearch: setVendorSearch,
+    setSortBy: setVendorSortBy,
+    setReverse: setVendorReverse,
+    isFetching: isVendorFetching,
+    page,
+    setPage,
+    totalPages,
+  } = useVendorProducts();
+  console.log(totalPages, "lllll");
 
-  const updateLocalStorage = (updatedItems) => {
-    localStorage.setItem("addedProducts", JSON.stringify(updatedItems));
-  };
+  // const isVendorSearchActive = vendorSearch.trim().length > 0;
 
-  // ✅ DELETE (API + local update)
-  const handleDelete = async (productId) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete?");
-    if (!confirmDelete) return;
-
-    if (!productId) {
-      alert("Product id not found!");
-      return;
+  const assignVendorProduct = async (data) => {
+    console.log(data, "add product");
+    try {
+      await addVendorProduct({
+        vendorId,
+        payload: data,
+      });
+      closeAddForm();
+      toast.success("Product added successfully");
+    } catch (err) {
+      closeAddForm();
+      toast.error("Failed to add product");
     }
+  };
+  const updateVendorProduct = async (data) => {
+    console.log(data, "update product");
 
     try {
-      // 🔥 API delete call
-      await deleteProductApi(productId);
-
-      // remove from UI + localStorage
-      const updated = items.filter((item) => item.productId !== productId);
-
-      setItems(updated);
-      updateLocalStorage(updated);
-
-      alert("Product deleted successfully ✅");
-    } catch (error) {
-      console.log("Delete error:", error);
-      alert("Delete failed ❌");
+      await updateProduct({ vendorId, payload: data });
+      closeUpdateForm();
+      toast.success("Product updated successfully");
+    } catch (err) {
+      closeUpdateForm();
+      toast.error("Failed to update product");
+      console.error("Failed to update product:", err);
     }
   };
 
-  const handleEdit = (index) => {
-    const product = items[index];
-    setEditIndex(index);
-    setEditProduct(product);
-    setOpenModal(true);
+  const confirmDeleteProduct = async () => {
+    if (!productToDelete) return;
+
+    setDeleting(true);
+
+    try {
+      await deleteProduct({
+        vendorId,
+        id: productToDelete.id,
+      });
+      toast.success("Product deleted successfully");
+    } catch (err) {
+      toast.error("Failed to delete product");
+    } finally {
+      setDeleting(false);
+      setDeleteOpen(false);
+      setProductToDelete(null);
+    }
   };
 
-  const handleUpdateProduct = (updatedData) => {
-    const updated = [...items];
+  const closeFilters = () => setFiltersOpen(false);
 
-    updated[editIndex] = {
-      ...updated[editIndex],
-      ...updatedData,
-    };
-
-    setItems(updated);
-    updateLocalStorage(updated);
-
-    alert("Product updated successfully ✅");
-
-    setOpenModal(false);
-    setEditIndex(null);
-    setEditProduct(null);
+  const openAddForm = (product) => {
+    setFiltersOpen(false);
+    setSelectedProduct(product);
+    setAddOpen(true);
   };
 
-  const handleAdd = () => {
-    navigate("/all-products");
+  const closeAddForm = () => {
+    setAddOpen(false);
+    setSelectedProduct(null);
   };
+
+  const openUpdateForm = (product) => {
+    console.log(product, "iiii");
+
+    setSelectedProduct(product);
+    setUpdateOpen(true);
+  };
+
+  const closeUpdateForm = () => {
+    setUpdateOpen(false);
+    setSelectedProduct(null);
+  };
+  const openDeleteModal = (product) => {
+    setProductToDelete(product);
+    setDeleteOpen(true);
+  };
+
+  // if (isVendorFetching) {
+  //   return <Spinner />;
+  // }
+  const isVendorSearchActive = vendorSearch.trim().length > 0;
 
   return (
-    <div className="min-h-screen flex bg-[var(--color-white)]">
-      <div className="flex-1 flex flex-col">
-        <TopHeader />
+    <div className="min-h-screen flex flex-col bg-white">
+      {/* {isVendorFetching && (
+        <div className="flex items-center justify-center py-24">
+          <Spinner />
+        </div>
+      )} */}
 
-        <main className="flex-1 lg:mt-10 overflow-y-auto">
-          <div className="p-4 sm:p-6 lg:p-8 space-y-6">
-            <ProductTable
-              items={items}
-              onEdit={handleEdit}
-              onDelete={(index) => {
-                const product = items[index];
-                const id = product?.productId || product?._id;
-                handleDelete(id);
-              }}
-              onAdd={handleAdd}
-              deleting={deleting}
-            />
-          </div>
-
-          <Modal
-            open={openModal}
-            onClose={() => {
-              setOpenModal(false);
-              setEditIndex(null);
-              setEditProduct(null);
-            }}
-            title="Edit Product"
-          >
-            {editProduct && (
-              <ProductForm
-                initialData={editProduct}
-                onSubmit={handleUpdateProduct}
-              />
-            )}
-          </Modal>
-        </main>
+      {/* {isVendorSearchActive && ( */}
+      <SectionHeader
+        title="Products"
+        description="Manage, add, and update your products"
+        icon={<Package size={16} />}
+        onIconClick={() => navigate("/vendor-products")}
+      />
+      <div className="w-full flex items-center justify-end">
+        <ProductFilters
+          search={vendorSearch}
+          onSearch={setVendorSearch}
+          sortBy={vendorSortBy}
+          onSortChange={setVendorSortBy}
+          reverse={vendorReverse}
+          onReverseToggle={() => setVendorReverse(!vendorReverse)}
+          isFetching={isVendorFetching}
+          nameSortKey="ProductName"
+        />
       </div>
+      {/* )} */}
+
+      {isVendorFetching && (
+        <div className="flex justify-center py-4">
+          <Spinner />
+        </div>
+      )}
+
+      {!isVendorFetching &&
+        (() => {
+          if (!vendorProducts.length && !isVendorSearchActive) {
+            return (
+              <VendorNoProducts onAddProduct={() => setFiltersOpen(true)} />
+            );
+          }
+
+          if (!vendorProducts.length && isVendorSearchActive) {
+            return (
+              <div className="flex flex-col items-center justify-center py-24 text-center">
+                <h3 className="text-lg font-semibold text-gray-900">
+                  No products found
+                </h3>
+                <p className="text-sm text-gray-500 mt-2">
+                  Try adjusting your search or filters
+                </p>
+
+                {/* <button
+                  onClick={() => setVendorSearch("")}
+                  className="mt-6 text-sm text-primary underline"
+                >
+                  Clear search
+                </button> */}
+              </div>
+            );
+          }
+
+          return (
+            <>
+              <ProductTable
+                products={vendorProducts}
+                onEdit={openUpdateForm}
+                onRemove={openDeleteModal}
+              />
+
+              <ProductMobileList
+                products={vendorProducts}
+                onEdit={openUpdateForm}
+                onRemove={openDeleteModal}
+              />
+              <Pagination
+                page={page}
+                totalPages={totalPages}
+                onPageChange={setPage}
+                show={vendorProducts.length > 0}
+              />
+              <button
+                onClick={() => setFiltersOpen(true)}
+                className="fixed bottom-28 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg z-50"
+                aria-label="Add product"
+              >
+                <Plus size={28} />
+              </button>
+            </>
+          );
+        })()}
+
+      <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
+        <div className="flex flex-col gap-4 h-full">
+          <ProductFilters
+            search={adminSearch}
+            onSearch={setAdminSearch}
+            sortBy={adminSortBy}
+            onSortChange={setAdminSortBy}
+            reverse={adminReverse}
+            onReverseToggle={() => setAdminReverse(!adminReverse)}
+            isFetching={isAdminFetching}
+            nameSortKey="Name"
+          />
+
+          <div className="flex-1 space-y-2 overflow-y-auto max-h-[420px]">
+            {products.map((product) => {
+              const isAssigned = assignedProductIds.has(product.id);
+              return (
+                <ProductSearchItem
+                  key={product.id}
+                  product={product}
+                  onSelect={openAddForm}
+                  disabled={isAssigned}
+                />
+              );
+            })}
+          </div>
+        </div>
+      </Modal>
+
+      <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
+        {selectedProduct && (
+          <AddProductForm
+            initialData={selectedProduct}
+            onSubmit={assignVendorProduct}
+          />
+        )}
+      </Modal>
+
+      <Modal open={updateOpen} onClose={closeUpdateForm} title="Update Product">
+        {selectedProduct && (
+          <UpdateProductForm
+            initialData={selectedProduct}
+            onSubmit={updateVendorProduct}
+          />
+        )}
+      </Modal>
+
+      <ConfirmDeleteModal
+        open={deleteOpen}
+        onClose={() => setDeleteOpen(false)}
+        onConfirm={confirmDeleteProduct}
+        itemName={productToDelete?.productName}
+        loading={deleting}
+      />
     </div>
   );
 }

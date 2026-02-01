@@ -10,8 +10,9 @@ import {
 } from "lucide-react";
 import SecondarySearchBar from "@/components/shared/SecondarySearchBar";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import FaqCard from "@/features/about-us/components/FaqCard";
+import FaqCard from "@/features/about-us/components/StoryVision";
 import { useBottomCardDataQuery, useCardsDataQuery, useFaqDataQuery, useGuidesAndResourcesDataQuery, useTopArticlesDataQuery, } from "@/hooks/useHelpCenterQuery";
+
 
 
 export default function AgricultureHelpCenter() {
@@ -66,6 +67,7 @@ export default function AgricultureHelpCenter() {
   return (
     <ContentWrapper>
       <div className="min-h-screen bg-[var(--color-white)] text-[var(--color-black)] mt-6 lg:mt-32 md:mt-20">
+
         <div className="border-b bg-[var(--color-white)] pb-6 pt-12 text-center">
           <h1 className="text-3xl sm:text-4xl font-bold mb-6">
             Hi, how can we help?

@@ -1,43 +1,72 @@
 import axiosInstance from "@/api/client/axiosInstance";
 
+/* ================= QUICK SEARCH ================= */
 
+export const quickSearchProducts = async (name) => {
+  const { data } = await axiosInstance.get("/api/products/quick-search", {
+    params: { name },
+  });
+  return data;
+};
+
+/* ================= ALL CATALOG PRODUCTS ================= */
 
 export const getAllProducts = async (payload) => {
-  const { data } = await axiosInstance.post("/api/products/grid", payload, {
-    auth: true,
-  });
-
+  const { data } = await axiosInstance.post(
+    "/api/catalog/ProductsApi/grid",
+    payload,
+  );
   return data;
 };
+
+/* ================= VENDOR PRODUCTS ================= */
+
+export const getAllVendorProducts = async ({ vendorId, payload }) => {
+  const { data } = await axiosInstance.post(
+    `/api/vendors/${vendorId}/products/grid`,
+    payload,
+  );
+  return data;
+};
+
+/* ================= PRODUCT BY ID ================= */
 
 export const getProductById = async (id) => {
-  const { data } = await axiosInstance.get(`/api/products/${id}`, {
-    auth: true,
-  });
-
+  const { data } = await axiosInstance.get(`/api/products/${id}`);
   return data;
 };
 
-
-export const updateProduct = async ({ id, payload }) => {
-  const { data } = await axiosInstance.put(`/api/products/${id}`, payload, {
-    auth: true,
-  });
-
+/* ================= UPDATE PRODUCT ================= */
+/**
+ * @param {Object} params
+ * @param {number} params.id - Product ID
+ * @param {Object} params.payload - Update payload
+ */
+export const updateProduct = async ({ vendorId, payload }) => {
+  const { data } = await axiosInstance.put(
+    `/api/vendors/${vendorId}/products/${payload.id}`,
+    payload,
+  );
   return data;
 };
 
-export const addVendorProduct = async (payload) => {
-  const { data } = await axiosInstance.post(`/api/products`, payload, {
-    auth: true,
-  });
+/* ================= ADD PRODUCT TO VENDOR ================= */
 
+export const addVendorProduct = async ({ vendorId, payload }) => {
+  console.log(vendorId, payload, "ppppp");
+
+  const { data } = await axiosInstance.post(
+    `/api/vendors/${vendorId}/products/assign`,
+    payload,
+  );
   return data;
 };
-export const deleteProduct = async (id) => {
-  const { data } = await axiosInstance.delete(`/api/products/${id}`, {
-    auth: true,
-  });
 
+/* ================= DELETE PRODUCT ================= */
+
+export const deleteProduct = async ({ vendorId, id }) => {
+  const { data } = await axiosInstance.delete(
+    `/api/vendors/${vendorId}/products/${id}`,
+  );
   return data;
 };

@@ -1,4 +1,5 @@
-import { colors } from "@mui/material";
+import { useEffect } from "react";
+import { createPortal } from "react-dom"; // 1. Import createPortal
 
 export default function ConfirmDeleteModal({
   visible,
@@ -10,109 +11,68 @@ export default function ConfirmDeleteModal({
   onCancel,
   loading = false,
 }) {
+  // 🔒 Lock body scroll when modal is open
+  useEffect(() => {
+    if (visible) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [visible]);
+
   if (!visible) return null;
 
-  return (
+  // 2. Wrap the entire return statement in createPortal
+  return createPortal(
     <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        backgroundColor: "rgba(0,0,0,0.5)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 24,
-        zIndex: 1000,
-      }}
-      onClick={onCancel} // click outside to close
+      className="fixed inset-0 z-[9999] w-screen h-screen bg-black/60 flex items-center justify-center backdrop-blur-sm"
+      onClick={onCancel}
     >
       {/* Modal Card */}
       <div
         onClick={(e) => e.stopPropagation()}
-        style={{
-          width: "100%",
-          maxWidth: 420,
-          borderRadius: 16,
-          backgroundColor: colors.light,
-          padding: 24,
-        }}
+        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl m-4" // Added m-4 for safety on small mobile screens
       >
         {/* Title */}
-        <p
-          style={{
-            fontSize: 18,
-            fontWeight: 600,
-            marginBottom: 8,
-            color: colors.dark,
-          }}
-        >
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">
           {title}
-        </p>
+        </h3>
 
         {/* Description */}
-        <p
-          style={{
-            fontSize: 14,
-            marginBottom: 24,
-            color: colors.neutral,
-          }}
-        >
+        <p className="text-sm text-gray-600 mb-6">
           {description}
         </p>
 
         {/* Actions */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "flex-end",
-            gap: 16,
-          }}
-        >
+        <div className="flex justify-end gap-3">
           <button
             type="button"
             onClick={onCancel}
-            style={{
-              padding: "8px 16px",
-              borderRadius: 8,
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-            }}
+            className="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition"
           >
-            <p
-              style={{
-                fontWeight: 500,
-                color: colors.darkHover,
-              }}
-            >
-              {cancelText}
-            </p>
+            {cancelText}
           </button>
 
           <button
             type="button"
             disabled={loading}
             onClick={onConfirm}
-            style={{
-              padding: "8px 16px",
-              borderRadius: 8,
-              backgroundColor: colors.error,
-              border: "none",
-              cursor: loading ? "not-allowed" : "pointer",
-              opacity: loading ? 0.7 : 1,
-            }}
+            className={`px-4 py-2 rounded-lg text-sm font-semibold text-white transition
+              ${
+                loading
+                  ? "bg-red-400 cursor-not-allowed"
+                  : "bg-red-600 hover:bg-red-700"
+              }`}
           >
-            <p
-              style={{
-                color: colors.light,
-                fontWeight: 600,
-              }}
-            >
-              {loading ? "Deleting..." : confirmText}
-            </p>
+            {loading ? "Deleting..." : confirmText}
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body // 3. Render directly into the body
   );
 }

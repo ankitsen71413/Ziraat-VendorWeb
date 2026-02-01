@@ -1,20 +1,13 @@
-import { useAuthSync } from "@/hooks/useAuthSync";
-import { getItemFromLocalStorage } from "@/utils/localStorage";
 import { Navigate, Outlet } from "react-router-dom";
 
 const ProtectedRoute = () => {
-  const token = getItemFromLocalStorage("token");
-  useAuthSync();
+  const vendorToken = localStorage.getItem("vendor_token");
 
-  if (!token) {
+  if (!vendorToken) {
     return <Navigate to="/login" replace />;
   }
 
-  return (
-    <>
-      <Outlet />
-    </>
-  );
+  return <Outlet />;
 };
 
 export default ProtectedRoute;

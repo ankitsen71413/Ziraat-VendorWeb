@@ -1,6 +1,5 @@
-import ContentWrapper from "@/components/shared/ContentWrapper";
-import { colors } from "@mui/material";
 import React from "react";
+import { Loader2 } from "lucide-react";
 
 export default function FormActions({
   cancelLabel,
@@ -14,35 +13,27 @@ export default function FormActions({
   const isDisabled = disabled || loading;
 
   return (
-   <ContentWrapper >
-
-     <div
-      style={{
-        width: "100%",
-        marginTop: 16,
-        display: "flex",
-        flexDirection: showCancel ? "row" : "column",
-        gap: 14,
-        alignItems: showCancel ? "stretch" : "center",
-        padding: 0,
-      }}
-    >
+    <div className="mt-6 flex gap-3 justify-end">
       {/* Cancel Button */}
       {showCancel && (
         <button
           type="button"
           onClick={onCancel}
           disabled={isDisabled}
-          style={{
-            flex: 1,
-            borderRadius: 12,
-            border: `1px solid ${colors.darkHover}`,
-            backgroundColor: "transparent",
-            color: colors.dark,
-            height: 44,
-            cursor: isDisabled ? "not-allowed" : "pointer",
-            opacity: isDisabled ? 0.6 : 1,
-          }}
+          className="
+            inline-flex
+            items-center
+            justify-center
+            px-4 py-1.5
+            text-sm font-medium
+            rounded-md
+            border border-gray-300
+            text-gray-700
+            bg-white
+            hover:bg-gray-50
+            disabled:opacity-50
+            disabled:cursor-not-allowed
+          "
         >
           {cancelLabel}
         </button>
@@ -53,25 +44,24 @@ export default function FormActions({
         type="button"
         onClick={onSubmit}
         disabled={isDisabled}
-        style={{
-          flex: showCancel ? 1 : undefined,
-          width: showCancel ? undefined : "60%",
-          borderRadius: 12,
-          backgroundColor: colors.primary,
-          color: colors.light,
-          height: 44,
-          border: "none",
-          cursor: isDisabled ? "not-allowed" : "pointer",
-          opacity: isDisabled ? 0.6 : 1,
-          boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+        className="
+          inline-flex
+          items-center
+          justify-center
+          gap-2
+          px-4 py-1.5
+          text-sm font-medium
+          rounded-md
+          bg-[var(--color-primary)]
+          text-white
+          hover:bg-[var(--color-primary-hover)]
+          disabled:opacity-50
+          disabled:cursor-not-allowed
+        "
       >
-        {loading ? "Submitting..." : submitLabel}
+        {loading && <Loader2 size={16} className="animate-spin" />}
+        {loading ? "Processing..." : submitLabel}
       </button>
     </div>
-   </ContentWrapper>
   );
 }

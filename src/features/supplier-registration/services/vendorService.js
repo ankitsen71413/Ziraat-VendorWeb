@@ -1,9 +1,45 @@
 // ----------------------------------------------------
 //  VENDOR PROFILE (Business Info)
 
+import axiosInstance from "@/api/client/axiosInstance";
 import { safeGet } from "@/helpers/safeGet";
 
+// -----------------profile section-----------------------------------
+export const getProfileSection = async (userId) =>
+  safeGet(
+    axiosInstance.get(
+      `/api/core/userProfile/GetProfileByUserId?userId=${userId}`
+    )
+  );
 
+ 
+  export const updateProfileSection = async ({  ...payload }) => {
+    
+  const res = await axiosInstance.put(
+    `/api/core/userProfile/${payload.id}`,
+    payload
+  );
+  return res.data;
+};
+//----------------------------
+  
+export const login = async (credentials) => {
+  const { data } = await axiosInstance.post(
+    "/api/core/account/login",
+    credentials,
+    { headers: { "Content-Type": "application/json" } }
+  );
+  return data;
+};
+// ----------------------------------------------------
+
+export const saveProfileSection = async (data) => {
+  const response = await axiosInstance.post("/api/core/userProfile", data);
+  return response.data;
+};
+
+
+//  VENDOR PROFILE (Business Info)
 // ----------------------------------------------------
 export const saveVendorProfile = async (data) =>
   (await axiosInstance.post("/api/core/BusinessInformation", data)).data;
@@ -15,7 +51,6 @@ export const updateVendorProfile = async (data) =>
 export const deleteVendorProfile = async (vendorId) =>
   (await axiosInstance.delete(`/api/core/vendor/profile/${vendorId}`)).data;
 
-// ⬅️ SAFE GET
 export const getVendorProfile = async (vendorId) =>
   safeGet(
     axiosInstance.get(
@@ -109,25 +144,92 @@ export const getVendorOperations = async (vendorId) =>
   safeGet(axiosInstance.get(`/api/core/OperationalDetails/${vendorId}`));
 
 // ----------------------------------------------------
-//  FINANCIAL SECTION
-// ----------------------------------------------------
+
+
+
+//--------------------Bank Details Section ----------------------
+
+export const saveBankDetails = async ({ id, payload }) => {
+  // ✅ 1. 'id' is used in the URL
+  // ✅ 2. 'payload' is passed as the body (NOT the whole object)
+  const { data } = await axiosInstance.post(
+    `/api/core/FinancialPayment/${id}/bank-details`,
+    payload 
+  );
+  return data;
+};
+
+
+
+
+export const updateBankDetails = async ({ id, bankDetailsId, payload }) => {
+  const { data } = await axiosInstance.put(
+    // ✅ Now using the destructured variables correctly
+    `/api/core/FinancialPayment/${id}/bank-details/${bankDetailsId}`,
+    payload
+  );
+  return data;
+};
+
+
+export const deleteBankAccount = async ({ id, bankDetailsId }) => {
+  // id = Financial Profile ID (Parent)
+  // bankDetailsId = Bank Row ID (Child)
+  
+  const { data } = await axiosInstance.delete(
+    // ✅ Correct URL structure for deleting a specific nested item
+    `/api/core/FinancialPayment/${id}/bank-details/${bankDetailsId}`
+  );
+  return data;
+};
+
+// // ⬅️ SAFE GET
+// export const getVendorFinancial = async (vendorId) =>
+//   safeGet(axiosInstance.get(`/api/core/FinancialPayment/${vendorId}`));
+
+
+
+// ---------------------bank account toggle button-------------------------------
+
+
+export const toggleBankStatus = async ({ id, bankDetailsId, isActive }) => {
+  // id: Financial Profile ID (Parent)
+  // bankDetailsId: The ID of the specific bank row
+  // isActive: The boolean value to send
+  
+  // Note: I'm sending { isActive } as the body. 
+  // If your backend expects just the boolean or a different key, adjust here.
+  const { data } = await axiosInstance.patch(
+    `/api/core/FinancialPayment/${id}/bank-details/${bankDetailsId}/toggle-status`,
+    { isActive } 
+  );
+  return data;
+};
+
+
+
+
+
+//  ------------------------FINANCIAL SECTION------------------
 export const saveVendorFinancial = async (data) =>
   (await axiosInstance.post("/api/core/FinancialPayment/save", data)).data;
-
-export const updateVendorFinancial = async (data) =>
-  (
-    await axiosInstance.put(
-      `/api/core/FinancialPayment/${data.supplierProfileId}`,
-      data
-    )
-  ).data;
-
-export const deleteVendorFinancial = async (vendorId) =>
-  (await axiosInstance.delete(`/api/core/FinancialPayment/${vendorId}`)).data;
 
 // ⬅️ SAFE GET
 export const getVendorFinancial = async (vendorId) =>
   safeGet(axiosInstance.get(`/api/core/FinancialPayment/${vendorId}`));
+
+
+export const updateVendorFinancial = async (data) =>
+  (
+    await axiosInstance.post(
+      `/api/core/FinancialPayment/save`, data)
+  ).data;
+
+
+export const deleteVendorFinancial = async (vendorId) =>
+  (await axiosInstance.delete(`/api/core/FinancialPayment/${vendorId}`)).data;
+
+
 
 // ----------------------------------------------------
 //  SUPPORT SERVICES
@@ -156,3 +258,12 @@ export const getVendorSupport = async (vendorId) =>
 // ----------------------------------------------------
 export const getVendorVerification = async (vendorId) =>
   safeGet(axiosInstance.get(`/api/core/vendor/verification/${vendorId}`));
+
+
+export const userExists = async (user) => {
+  const { data } = await axiosInstance.post(
+    `/api/core/userProfile/CheckExistingEmailandPhoneNumber/`,
+    user
+  );
+  return data;
+};

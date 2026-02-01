@@ -6,7 +6,7 @@ export const useAuthSync = () => {
 
   useEffect(() => {
     const handleStorageChange = (e) => {
-      if (e.key === "token" && !e.newValue) {
+      if (e.key === "vendor_token" && !e.newValue) {
         navigate("/login");
       }
     };

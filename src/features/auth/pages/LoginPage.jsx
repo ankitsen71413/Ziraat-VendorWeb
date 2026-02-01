@@ -10,70 +10,122 @@ import {
   Box,
   CircularProgress,
 } from "@mui/material";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { FormProvider } from "react-hook-form";
 import {
   phoneLoginSchema,
   emailLoginSchema,
 } from "@/features/farmer-registration/schemas/authSchemas";
 import FormInput from "../../../components/shared/custom-inputs/FormInput";
-import { useLoginMutation } from "@/hooks/useFarmerProfileMutations";
-import { setItemsInLocalStorage } from "@/utils/localStorage";
-import userCredentials from "../../../data/userCredentials.json";
-import { useUser } from "@/providers/UserProvider";
+
+import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
+import { useLoginMutation } from "@/features/supplier-registration/hooks/vendorQueryHooks";
+import { useAuth } from "@/providers/AuthContext";
 
 const LoginPage = () => {
   const navigate = useNavigate();
+
+  const {
+    setUserToken,
+    setUserId,
+    setVendorToken,
+    setVendorId,
+    logoutUser,
+    setRoleMode,
+  } = useAuth();
+
   const [redirect, setRedirect] = useState(false);
   const [tab, setTab] = useState(0);
 
-  const { mutate: loginMutate, isPending } = useLoginMutation();
-  const { setUserId } = useUser();
+  const { mutateAsync: loginMutate, isPending } = useLoginMutation();
 
   const schema = tab === 0 ? phoneLoginSchema : emailLoginSchema;
 
+  const methods = useZodForm(schema);
+
   const {
-    register,
     handleSubmit,
     formState: { errors },
-  } = useForm({ resolver: zodResolver(schema) });
+  } = methods;
 
-  const onSubmit = (data) => {
-    // const isEmailLogin = tab === 1;
-    // const { email, phone, password } = data;
-    // const isValid =
-    //   (isEmailLogin &&
-    //     email === userCredentials.email &&
-    //     password === userCredentials.password) ||
-    //   (!isEmailLogin &&
-    //     phone === userCredentials.phone &&
-    //     password === userCredentials.password);
+  // const onSubmit = async (data) => {
+  //   console.log(data, "data");
 
-    // if (!isValid) {
-    //   toast.error("Invalid Credentials.");
-    //   return;
-    // }
-    setItemsInLocalStorage("token", "demo-token-12345");
+  //   try {
+  //     const loginRes = await loginMutate({
+  //       // email: data.email,
+  //       mobileNumber: data.phone,
+  //       password: data.password,
+  //     });
 
-    setRedirect(true);
-    // const payload =
-    //   tab === 0
-    //     ? { phone: data.phone, password: data.password }
-    //     : { email: data.email, password: data.password };
+  //     console.log(loginRes, "res from login ...");
 
-    // loginMutate(payload, {
-    //   onSuccess: (res) => {
-    //     console.log(res, "res from login");
-    //     setItemsInLocalStorage("userLoginToken", res.token);
-    //     toast.success("Login successful!");
-    //     setRedirect(true);
-    //   },
-    //   onError: (err) => {
-    //     toast.error(
-    //       err?.response?.data?.error || "Network error. Please try again later."
-    //     );
-    //   },
-    // });
+  //     if (!loginRes?.success || !loginRes?.token) {
+  //       toast.error(loginRes?.message || "Login failed");
+  //       return;
+  //     }
+
+  //     await setUserToken(loginRes.token);
+  //     await setUserId(loginRes.user);
+
+  //     toast.success("Logged in Successfully");
+  //     navigate("/");
+  //   } catch (error) {
+  //     const backendError =
+  //       error?.response?.data?.[0]?.description ||
+  //       error?.response?.data?.message ||
+  //       "Something went wrong";
+
+  //     toast.error(backendError);
+  //   }
+  // };
+  const onSubmit = async (data) => {
+    try {
+      const loginRes = await loginMutate({
+        mobileNumber: data.phone,
+        password: data.password,
+      });
+
+      console.log(loginRes, "res from login ...");
+
+      if (!loginRes?.success || !loginRes?.token) {
+        toast.error(loginRes?.message || "Login failed");
+        return;
+      }
+
+      /**
+       * 🏪 VENDOR LOGIN
+       */
+      if (loginRes.vendorId !== null) {
+        // remove user session first
+        logoutUser();
+
+        setVendorToken(loginRes.token);
+        setVendorId(loginRes.vendorId);
+        setUserId(loginRes.user);
+        setRoleMode("vendor");
+
+        toast.success("Vendor logged in successfully");
+        navigate("/");
+        return;
+      }
+
+      /**
+       * 👨‍🌾 USER LOGIN
+       */
+      setUserToken(loginRes.token);
+      setUserId(loginRes.user);
+      setRoleMode("user");
+
+      toast.success("Logged in Successfully");
+      navigate("/bussiness-screen");
+    } catch (error) {
+      const backendError =
+        error?.response?.data?.[0]?.description ||
+        error?.response?.data?.message ||
+        "Something went wrong";
+
+      toast.error(backendError);
+    }
   };
 
   const handleGoogleLogin = async (credential) => {
@@ -91,16 +143,25 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div className="flex justify-center min-h-screen">
-      <div className="w-full max-w-md bg-var(--color-white) rounded-xl mt-20 lg:mt10 p-6">
+    <div className="fixed inset-0 flex items-center justify-center px-4 bg-[var(--color-white)]">
+      <div className="w-full max-w-md rounded-xl p-6 overflow-y-auto">
+        <div className="flex items-center justify-center">
+          <img
+            src="/assets/images/ziraat.jpeg"
+            alt="ziraat"
+            width={80}
+            height={80}
+          />
+        </div>
+
         <h1
-          className="text-2xl font-semibold mb-6 text-center"
+          className="text-xl font-semibold  my-4 text-center"
           style={{ color: "var(--color-black)" }}
         >
           Log in to your account
         </h1>
 
-        <Tabs
+        {/* <Tabs
           value={tab}
           onChange={(e, val) => setTab(val)}
           textColor="primary"
@@ -109,71 +170,69 @@ const LoginPage = () => {
         >
           <Tab label="Phone" />
           <Tab label="Email" />
-        </Tabs>
+        </Tabs> */}
 
         <Box className="mt-6">
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
-          >
-            {tab === 0 ? (
-              <>
-                <FormInput
-                  name="phone"
-                  label="Phone number"
-                  type="tel"
-                  register={register}
-                  errors={errors.phone}
-                />
-                <FormInput
-                  name="password"
-                  label="Password"
-                  type="password"
-                  register={register}
-                  errors={errors.password}
-                />
-              </>
-            ) : (
-              <>
-                <FormInput
-                  name="email"
-                  label="Email"
-                  type="email"
-                  register={register}
-                  errors={errors.email}
-                />
-                <FormInput
-                  name="password"
-                  label="Password"
-                  type="password"
-                  register={register}
-                  errors={errors.password}
-                />
-              </>
-            )}
-
-            <Button
-              fullWidth
-              type="submit"
-              variant="contained"
-              disabled={isPending}
-              sx={{
-                backgroundColor: "var(--color-primary)",
-                "&:hover": { backgroundColor: "var(--color-primary-hover)" },
-                textTransform: "none",
-                fontWeight: "600",
-                borderRadius: "12px",
-                py: 1.5,
-                color: "var(--color-white)",
-              }}
+          <FormProvider {...methods}>
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="flex flex-col gap-4"
             >
-              {isPending ? (
-                <CircularProgress size={24} sx={{ color: "white" }} />
+              {tab === 0 ? (
+                <>
+                  <FormInput
+                    name="phone"
+                    label="Phone number"
+                    type="tel"
+                    errors={errors.phone?.message}
+                  />
+                  <FormInput
+                    name="password"
+                    label="Password"
+                    type="password"
+                    errors={errors.password?.message}
+                  />
+                </>
               ) : (
-                "Continue"
+                <>
+                  <FormInput
+                    name="email"
+                    label="Email"
+                    type="email"
+                    errors={errors.email?.message}
+                  />
+                  <FormInput
+                    name="password"
+                    label="Password"
+                    type="password"
+                    errors={errors.password?.message}
+                  />
+                </>
               )}
-            </Button>
-          </form>
+
+              <Button
+                fullWidth
+                type="submit"
+                variant="contained"
+                disabled={isPending}
+                sx={{
+                  backgroundColor: "var(--color-primary)",
+                  "&:hover": { backgroundColor: "var(--color-primary-hover)" },
+                  textTransform: "none",
+                  fontWeight: "540",
+                  borderRadius: "12px",
+                  py: 1.5,
+                  color: "var(--color-white)",
+                }}
+              >
+                {isPending ? (
+                  <CircularProgress size={24} sx={{ color: "white" }} />
+                ) : (
+                  "Continue"
+                )}
+              </Button>
+            </form>
+          </FormProvider>
         </Box>
 
         <Divider
@@ -203,7 +262,7 @@ const LoginPage = () => {
           <Link
             to="/sign-up"
             style={{
-              fontWeight: "500",
+              fontWeight: "540",
               textDecoration: "underline",
               color: "var(--color-black)",
             }}

@@ -7,50 +7,30 @@ import LockIcon from "@mui/icons-material/Lock";
 import FormLayout from "@/components/shared/FormLayout";
 import { Controller } from "react-hook-form";
 import SelectField from "@/components/shared/custom-inputs/SelectField";
+import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 
-export default function ProfileSection({ register, errors, control }) {
+export default function ProfileSection({
+  register,
+  errors,
+  control,
+  onProfilePicChange,
+}) {
   const iconStyle = { color: "var(--color-secondary)", fontSize: 20 };
-  console.log(errors);
 
   return (
     <FormLayout>
       <FormInput
         name="fullName"
         label="Full Name"
-        register={register}
-        errors={errors.fullName}
+        errors={errors.fullName?.message}
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
-      <FormInput
-        name="email"
-        label="Email"
-        type="email"
-        register={register}
-        errors={errors.email}
-        icon={<EmailIcon sx={iconStyle} />}
-      />
-      <FormInput
-        name="phone"
-        label="Mobile Number (OTP Linked)"
-        type="tel"
-        register={register}
-        errors={errors.phone}
-        icon={<PhoneIcon sx={iconStyle} />}
-      />
-      <FormInput
-        name="age"
-        label="Age"
-        type="number"
-        register={register}
-        errors={errors.age}
-      />
 
-      <SelectField
+       <SelectField
         name="gender"
-        register={register}
         control={control}
         label="Gender"
-        errors={errors.gender}
+        errors={errors.gender?.message}
         options={[
           { value: "", label: "Select Gender" },
           { value: "male", label: "Male" },
@@ -58,7 +38,57 @@ export default function ProfileSection({ register, errors, control }) {
           { value: "other", label: "Other" },
         ]}
       />
-      <Controller
+
+      
+           <FormInput
+        name="age"
+        label="Age"
+        type="number"
+        errors={errors.age?.message}
+      />
+
+       <FormInput
+        name="email"
+        label="Email (optional)"
+        type="email"
+        errors={errors.email?.message}
+        icon={<EmailIcon sx={iconStyle} />}
+      />
+     
+    <FormInput
+        name="password"
+        label="Password"
+        type="password"
+        errors={errors.password?.message}
+        icon={<LockIcon sx={iconStyle} />}
+      />
+
+
+      <FormInput
+        name="confirmPassword"
+        label="Confirm Password"
+        type="password"
+        errors={errors.confirmPassword?.message}
+        icon={<LockIcon sx={iconStyle} />}
+      />
+
+       <FormInput
+        name="phone"
+        label="Mobile Number (OTP Linked)"
+        type="tel"
+        errors={errors.phone?.message}
+        icon={<PhoneIcon sx={iconStyle} />}
+      />
+
+      
+
+      {/* <FormFileInput
+        name="profilePic"
+        control={control}
+        errors={errors?.profilePic?.message}
+        onChange={onProfilePicChange}
+      /> */}
+      {/* <Controller
         name="profilePic"
         control={control}
         render={({ field, fieldState }) => (
@@ -71,24 +101,8 @@ export default function ProfileSection({ register, errors, control }) {
             optional
           />
         )}
-      />
-
-      <FormInput
-        name="password"
-        label="Password"
-        type="password"
-        register={register}
-        errors={errors.password}
-        icon={<LockIcon sx={iconStyle} />}
-      />
-      <FormInput
-        name="confirmPassword"
-        label="Confirm Password"
-        type="password"
-        register={register}
-        errors={errors.confirmPassword}
-        icon={<LockIcon sx={iconStyle} />}
-      />
+      /> */}
+ 
     </FormLayout>
   );
 }
