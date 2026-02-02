@@ -15,44 +15,44 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 const stats = [
   {
     label: "Total Agro Revenue",
-    value: "₹42,500",
+    value: "₹0",
     icon: IndianRupee,
     color: "var(--color-primary)",
   },
   {
     label: "Total Farm Orders",
-    value: "1,240",
+    value: "0",
     icon: ShoppingCart,
     color: "var(--color-secondary)",
   },
   {
     label: "Pesticide Products",
-    value: "458",
+    value: "0",
     icon: Package,
     color: "var(--color-primary)",
   },
   {
     label: "Pending Dispatches",
-    value: "14",
+    value: "0",
     icon: Truck,
     color: "var(--color-error)",
   },
 ];
 
 const monthlyData = [
-  { month: "Jan", revenue: 120000 },
-  { month: "Feb", revenue: 165000 },
-  { month: "Mar", revenue: 210000 },
-  { month: "Apr", revenue: 185000 },
-  { month: "May", revenue: 240000 },
-  { month: "Jun", revenue: 225000 },
+  { month: "Jan", revenue: 0 },
+  { month: "Feb", revenue: 0 },
+  { month: "Mar", revenue: 0 },
+  { month: "Apr", revenue: 0 },
+  { month: "May", revenue: 0 },
+  { month: "Jun", revenue: 0 },
 ];
 
 const lowStock = [
-  { name: "Chlorpyrifos 20% EC", qty: 2 },
-  { name: "Neem Oil Concentrate", qty: 5 },
+  { name: "Chlorpyrifos 20% EC", qty: 0 },
+  { name: "Neem Oil Concentrate", qty: 0 },
   { name: "Imidacloprid 17.8% SL", qty: 0 },
-  { name: "Neem Oil Concentrate", qty: 5 },
+  { name: "Neem Oil Concentrate", qty: 0 },
 ];
 
 const recentOrders = [
@@ -60,37 +60,37 @@ const recentOrders = [
     id: "#ZR-8829",
     customer: "Farmer – Rahul Patil",
     status: "Processing",
-    amount: "₹1,200",
+    amount: "₹0",
   },
   {
     id: "#ZR-8827",
     customer: "Agro Store – GreenGrow",
     status: "Shipped",
-    amount: "₹710",
+    amount: "₹0",
   },
 ];
 
 const pendingOrders = [
-  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: 2, amount: "₹980" },
+  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: "N/A", amount: "₹0" },
   {
     id: "#ZR-8830",
     buyer: "Agro Store – KisanMart",
-    days: 4,
-    amount: "₹2,450",
+    days: "N/A",
+    amount: "₹0",
   },
-  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: 2, amount: "₹980" },
+  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: "N/A", amount: "₹0" },
   {
     id: "#ZR-8830",
     buyer: "Agro Store – KisanMart",
-    days: 4,
-    amount: "₹2,450",
+    days: "N/A",
+    amount: "₹0",
   },
 ];
 
 const dispatchStats = [
-  { label: "Processing", value: 8, color: "var(--color-secondary)" },
-  { label: "Ready to Ship", value: 4, color: "var(--color-primary)" },
-  { label: "Delayed", value: 2, color: "var(--color-error)" },
+  { label: "Processing", value: 0, color: "var(--color-secondary)" },
+  { label: "Ready to Ship", value: 0, color: "var(--color-primary)" },
+  { label: "Delayed", value: 0, color: "var(--color-error)" },
 ];
 
 /* ===================== COMPONENT ===================== */
@@ -286,7 +286,7 @@ export default function VendorDashboard() {
                     </td>
                     <td className="block sm:table-cell py-1">{o.buyer}</td>
                     <td className="block sm:table-cell py-1 text-[var(--color-secondary)]">
-                      {o.days} days
+                      {o.days} 
                     </td>
                     <td className="block sm:table-cell py-1">{o.amount}</td>
                   </tr>
