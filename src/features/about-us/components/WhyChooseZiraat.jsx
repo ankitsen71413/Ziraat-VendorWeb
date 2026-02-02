@@ -7,6 +7,7 @@ import {
   ClipboardCheck,
   Factory,
 } from "lucide-react";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 
 const reasons = [
   {
@@ -55,63 +56,65 @@ const reasons = [
 
 export default function WhyChooseZiraat() {
   return (
-    <section className="bg-[var(--color-white)] py-12 sm:py-16">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
-        <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--color-black)]">
-          Why Farmers & Partners Trust{" "}
-          <span className="text-[var(--color-secondary)]">Ziraat</span>
-        </h2>
-        <p className="text-sm sm:text-base text-gray-600 mt-3">
-          Built on compliance, quality assurance, and a deep understanding of
-          Indian agriculture
-        </p>
-      </div>
+    <ContentWrapper>
+      <section className="bg-[var(--color-white)] py-12 sm:py-16">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--color-black)]">
+            Why Farmers & Partners Trust{" "}
+            <span className="text-[var(--color-secondary)]">Ziraat</span>
+          </h2>
+          <p className="text-sm sm:text-base text-gray-600 mt-3">
+            Built on compliance, quality assurance, and a deep understanding of
+            Indian agriculture
+          </p>
+        </div>
 
-      {/* Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {reasons.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={item.title}
-              className="bg-[var(--color-white)]
+        {/* Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {reasons.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="bg-[var(--color-white)]
                          rounded-2xl
                          p-6
                          border border-[var(--color-gray)]
                          shadow-sm
                          text-center"
-            >
-              {/* Centered Icon */}
-              <div
-                className="mx-auto w-14 h-14 flex items-center justify-center
+              >
+                {/* Centered Icon */}
+                <div
+                  className="mx-auto w-14 h-14 flex items-center justify-center
                            rounded-2xl "
-                style={{ backgroundColor: `${item.color}20` }}
-              >
-                <Icon size={24} style={{ color: item.color }} />
+                  style={{ backgroundColor: `${item.color}20` }}
+                >
+                  <Icon size={24} style={{ color: item.color }} />
+                </div>
+
+                {/* Title */}
+                <h3 className="text-sm font-semibold text-[var(--color-black)] mb-2">
+                  {item.title}
+                </h3>
+
+                {/* Meta */}
+                <p
+                  className="text-xs font-medium mb-3"
+                  style={{ color: item.color }}
+                >
+                  {item.meta}
+                </p>
+
+                {/* Description */}
+                <p className="text-xs text-gray-600 leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
-
-              {/* Title */}
-              <h3 className="text-sm font-semibold text-[var(--color-black)] mb-2">
-                {item.title}
-              </h3>
-
-              {/* Meta */}
-              <p
-                className="text-xs font-medium mb-3"
-                style={{ color: item.color }}
-              >
-                {item.meta}
-              </p>
-
-              {/* Description */}
-              <p className="text-xs text-gray-600 leading-relaxed">
-                {item.desc}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-    </section>
+            );
+          })}
+        </div>
+      </section>
+    </ContentWrapper>
   );
 }
