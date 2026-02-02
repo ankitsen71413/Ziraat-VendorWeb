@@ -139,7 +139,7 @@ import ExploreNearby from "../components/ExploreNearby";
 import SharePopUp from "@/components/ui/SharePopUp";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import agriculturalOptions from "@/data/agriculturalOptions";
-import { useProductsQuery } from "@/hooks/useProductsQuery";
+
 
 const PlacePage = () => {
   const { id } = useParams();

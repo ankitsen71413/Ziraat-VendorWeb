@@ -5,8 +5,8 @@
     {
       "id": 1,
       "name": "Organic Fertilizer",
-      "price": 1200,
-      "quantity": 45,
+      "price": 0,
+      "quantity": 0,
       "batchNo": "BATCH-OF-001",
       "manufacturingDate": "2025-01-10",
       "expiryDate": "2026-01-10",
@@ -15,8 +15,8 @@
     {
       "id": 2,
       "name": "Bio Pesticide",
-      "price": 850,
-      "quantity": 8,
+      "price": 0,
+      "quantity": 0,
       "batchNo": "BATCH-BP-009",
       "manufacturingDate": "2024-12-01",
       "expiryDate": "2025-06-01",
@@ -25,7 +25,7 @@
     {
       "id": 3,
       "name": "Hybrid Seeds Pack",
-      "price": 500,
+      "price": 0,
       "quantity": 0,
       "batchNo": "BATCH-HS-014",
       "manufacturingDate": "2024-08-15",
