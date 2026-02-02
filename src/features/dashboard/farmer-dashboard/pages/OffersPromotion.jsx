@@ -9,7 +9,7 @@ function OffersPromotion() {
 
   return (
     <ContentWrapper>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6 sm:space-y-8">
+      <div className="max-w-7xl mx-auto py-4 sm:py-6 space-y-6 sm:space-y-8">
 
         <VendorDashboardHeader
           title={pageTitle}
@@ -43,7 +43,7 @@ function OffersPromotion() {
           </div>
 
           <div className="flex justify-end">
-            <button className="w-full sm:w-auto px-5 py-2 rounded-lg text-sm font-medium text-[var(--color-white)] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] transition">
+            <button className="w-full sm:w-auto py-2 rounded-lg text-sm font-medium text-[var(--color-white)] bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] transition">
               {vendorOffers.actionButton}
             </button>
           </div>
@@ -76,8 +76,8 @@ function OffersPromotion() {
                 key={index}
                 className={
                   action.type === "primary"
-                    ? "w-full sm:w-auto px-5 py-2 rounded-lg text-sm font-medium text-[var(--color-white)] bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-hover)] transition"
-                    : "w-full sm:w-auto px-5 py-2 rounded-lg text-sm font-medium text-[var(--color-primary)] border border-[var(--color-primary)] hover:bg-[var(--color-black-hover)] transition"
+                    ? "w-full sm:w-auto py-2 rounded-lg text-sm font-medium text-[var(--color-white)] bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-hover)] transition"
+                    : "w-full sm:w-auto py-2 rounded-lg text-sm font-medium text-[var(--color-primary)] border border-[var(--color-primary)] hover:bg-[var(--color-black-hover)] transition"
                 }
               >
                 {action.label}

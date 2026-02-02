@@ -32,7 +32,8 @@ const SalesManagement = () => {
 
   return (
     <ContentWrapper>
-      <div  className="space-y-6 px-4 sm:px-6 lg:px-8 pt-4 pb-4">
+      {/* ⬇️ px removed here */}
+      <div className="space-y-6 pt-4 pb-4">
 
         <VendorDashboardHeader
           title="Sales Management Dashboard (Cash + Credit)"
@@ -158,7 +159,10 @@ const SalesManagement = () => {
 
               <tbody>
                 {creditClients.map((c, i) => (
-                  <tr key={i} className="border-t hover:bg-[var(--color-black-hover)]">
+                  <tr
+                    key={i}
+                    className="border-t hover:bg-[var(--color-black-hover)]"
+                  >
                     <td className="px-3 sm:px-4 py-3 font-semibold text-left">
                       {c.client}
                     </td>

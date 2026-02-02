@@ -4,7 +4,7 @@
       "id": 1,
       "buyerName": "Ravi Traders",
       "vendorCode": "VND-001",
-      "creditLimit": 200000,
+      "creditLimit": 0,
       "currency": "INR",
       "validFrom": "2025-04-01",
       "validTill": "2026-03-31",
@@ -15,7 +15,7 @@
       "id": 2,
       "buyerName": "Sita Agro",
       "vendorCode": "VND-001",
-      "creditLimit": 100000,
+      "creditLimit": 0,
       "currency": "INR",
       "validFrom": "2025-01-01",
       "validTill": "2025-12-31",
@@ -26,7 +26,7 @@
       "id": 3,
       "buyerName": "Krishna Foods",
       "vendorCode": "VND-001",
-      "creditLimit": 50000,
+      "creditLimit": 0,
       "currency": "INR",
       "validFrom": "2025-06-01",
       "validTill": "2025-11-15",
@@ -42,7 +42,7 @@
         "buyerName": "Ravi Traders",
         "invoiceDate": "2025-10-01",
         "dueDate": "2025-10-10",
-        "amount": 45000,
+        "amount": 0,
         "currency": "INR",
         "paymentStatus": "PENDING",
         "settlementMode": ["OFFLINE", "ONLINE"],
@@ -57,7 +57,7 @@
         "buyerName": "Sita Agro",
         "invoiceDate": "2025-09-25",
         "dueDate": "2025-10-05",
-        "amount": 30000,
+        "amount": 0,
         "currency": "INR",
         "paymentStatus": "PAID",
         "settlementMode": ["OFFLINE", "ONLINE"],
@@ -85,7 +85,7 @@
       },
       {
         "trigger": "BEFORE_DUE_DATE",
-        "offsetDays": -2,
+        "offsetDays": 0,
         "messageType": ["SMS", "WHATSAPP"]
       },
       {
@@ -95,7 +95,7 @@
       },
       {
         "trigger": "OVERDUE",
-        "offsetDays": 5,
+        "offsetDays": 0,
         "penaltyApplicable": true,
         "messageType": ["SMS", "WHATSAPP"]
       }
@@ -105,8 +105,8 @@
 
   "settlementDiscountControls": {
     "enabled": true,
-    "discountPercentage": 3,
-    "discountValidityDays": 7,
+    "discountPercentage": 0,
+    "discountValidityDays": 0,
     "autoDeduction": true
   }
 }

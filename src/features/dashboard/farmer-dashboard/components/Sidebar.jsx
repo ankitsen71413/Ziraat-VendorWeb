@@ -74,7 +74,7 @@ export default function Sidebar({
     { key: "fees", label: "Platform Fees", icon: <Percent /> },
     { key: "analytics", label: "Analytics", icon: <Analytics /> },
     { key: "offers", label: "Offers", icon: <LocalOffer /> },
-    { key: "users", label: "Users & Roles", icon: <ManageAccounts /> },
+    // { key: "users", label: "Users & Roles", icon: <ManageAccounts /> },
   ];
 
   /* ===================== RENDER ===================== */

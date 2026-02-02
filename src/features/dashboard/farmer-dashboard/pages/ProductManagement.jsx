@@ -10,7 +10,7 @@ function StatCard({ title, value }) {
     <div
       className="bg-[var(--color-white)] border border-[var(--color-gray)]
                  rounded-xl p-4 sm:p-5 shadow-sm hover:shadow-md transition
-                 min-w-0 "
+                 min-w-0"
     >
       <div className="flex items-center justify-between gap-3">
         <p className="text-[11px] sm:text-xs text-[var(--color-black)] truncate">
@@ -28,12 +28,6 @@ function StatCard({ title, value }) {
 export default function ProductManagement() {
   const [products, setProducts] = useState(productData.products);
 
-  const togglePublish = (id) => {
-    setProducts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, published: !p.published } : p)),
-    );
-  };
-
   const updateStock = (id, type) => {
     setProducts((prev) =>
       prev.map((p) => {
@@ -47,30 +41,19 @@ export default function ProductManagement() {
     );
   };
 
-  const handleBulkUpload = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    console.log("Uploaded file:", file.name);
-  };
-
   const stats = useMemo(
     () => ({
       totalProducts: products.length,
-      lowStock: products.filter((p) => p.quantity > 0 && p.quantity <= 10)
-        .length,
-      stockOut: products.filter((p) => p.quantity === 0).length,
-      expiringSoon: products.filter(
-        (p) =>
-          new Date(p.expiryDate) <
-          new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-      ).length,
+      lowStock: 0,
+      stockOut: products.length,
+      expiringSoon: 0,
     }),
     [products],
   );
 
   return (
     <ContentWrapper>
-      <div className="space-y-6 px-4 sm:px-6 lg:px-8 py-4 ">
+      <div className="space-y-6 py-4">
 
         <VendorDashboardHeader
           title="Product Management Inventory"
@@ -114,7 +97,7 @@ export default function ProductManagement() {
                   ].map((h) => (
                     <th
                       key={h}
-                      className="px-3 sm:px-6 py-2 sm:py-3 text-center
+                      className="py-2 sm:py-3 text-center
                                  text-xs font-semibold whitespace-nowrap"
                     >
                       {h}
@@ -138,31 +121,31 @@ export default function ProductManagement() {
                       className="border-t border-[var(--color-gray)]
                                  hover:bg-[var(--color-black-hover)] transition"
                     >
-                      <td className="px-3 sm:px-6 py-3 font-medium text-left whitespace-nowrap">
+                      <td className="py-3 font-medium text-left whitespace-nowrap">
                         {p.name}
                       </td>
 
-                      <td className="px-3 sm:px-6 py-3 text-center whitespace-nowrap">
+                      <td className="py-3 text-center whitespace-nowrap">
                         ₹{p.price}
                       </td>
 
                       <td
-                        className={`px-3 sm:px-6 py-3 text-center font-semibold whitespace-nowrap ${stockColor}`}
+                        className={`py-3 text-center font-semibold whitespace-nowrap ${stockColor}`}
                       >
                         {p.quantity}
                       </td>
 
-                      <td className="px-3 sm:px-6 py-3 text-center whitespace-nowrap">
+                      <td className="py-3 text-center whitespace-nowrap">
                         {p.batchNo}
                       </td>
 
-                      <td className="px-3 sm:px-6 py-3 text-center whitespace-nowrap">
+                      <td className="py-3 text-center whitespace-nowrap">
                         {p.expiryDate}
                       </td>
 
-                      <td className="px-3 sm:px-6 py-3 text-center whitespace-nowrap">
+                      <td className="py-3 text-center whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1
+                          className={`inline-flex px-2 items-center py-0.5 sm:py-1
                             rounded-full text-[10px] sm:text-xs font-semibold
                             ${
                               p.published
@@ -174,11 +157,11 @@ export default function ProductManagement() {
                         </span>
                       </td>
 
-                      <td className="px-3 sm:px-6 py-3 whitespace-nowrap">
+                      <td className="py-3 whitespace-nowrap">
                         <div className="flex justify-center gap-1 sm:gap-2">
                           <button
                             onClick={() => updateStock(p.id, "inc")}
-                            className="px-2 py-1 rounded-md bg-[var(--color-primary)]
+                            className="py-1 px-1 rounded-lg bg-[var(--color-primary)]
                                        text-white text-[10px] sm:text-xs"
                           >
                             +
@@ -186,18 +169,10 @@ export default function ProductManagement() {
 
                           <button
                             onClick={() => updateStock(p.id, "dec")}
-                            className="px-2 py-1 rounded-md bg-[var(--color-error)]
+                            className="py-1 px-1 rounded-lg bg-[var(--color-error)]
                                        text-white text-[10px] sm:text-xs"
                           >
                             -
-                          </button>
-
-                          <button
-                            onClick={() => togglePublish(p.id)}
-                            className="px-2 sm:px-3 py-1 rounded-md bg-[var(--color-secondary)]
-                                       text-white text-[10px] sm:text-xs"
-                          >
-                            Toggle
                           </button>
                         </div>
                       </td>
@@ -206,37 +181,6 @@ export default function ProductManagement() {
                 })}
               </tbody>
             </table>
-          </div>
-        </div>
-
-        {/* ================= BULK UPLOAD ================= */}
-        <div
-          className="p-4 sm:p-6 rounded-xl border border-[var(--color-gray)]
-                     bg-[var(--color-black-hover)] space-y-4"
-        >
-          <div>
-            <h3 className="font-semibold text-sm sm:text-base text-[var(--color-black)]">
-              Bulk Stock Upload
-            </h3>
-            <p className="text-xs sm:text-sm text-[var(--color-black)]">
-              Upload CSV / Excel to update multiple products at once
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-start sm:items-center">
-            <input
-              type="file"
-              accept=".csv,.xlsx"
-              onChange={handleBulkUpload}
-              className="text-xs sm:text-sm text-[var(--color-black)]"
-            />
-
-            <button
-              className="px-4 sm:px-5 py-2 rounded-lg bg-[var(--color-primary)]
-                         text-white text-xs sm:text-sm whitespace-nowrap"
-            >
-              Upload File
-            </button>
           </div>
         </div>
 

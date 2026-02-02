@@ -22,8 +22,7 @@ export default function VendorOnboarding() {
 
   return (
     <ContentWrapper>
-      {/* RESPONSIVE PAGE PADDING */}
-      <div className="space-y-6 px-4 sm:px-6 lg:px-8 pt-4 pb-4">
+      <div className="space-y-6 pt-4 pb-4">
         <VendorDashboardHeader
           title="Vendor Onboarding Dashboard"
           description="Track vendor growth, onboarding progress, assets, and delivery capacity"
@@ -48,7 +47,7 @@ export default function VendorOnboarding() {
                 </div>
 
                 <div className="min-w-0">
-                  <p className="text-xs text-gray-500 truncate">
+                  <p className="text-xs text-[var(--color-black)] truncate">
                     {item.label}
                   </p>
                   <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-black)] truncate">
@@ -103,10 +102,10 @@ export default function VendorOnboarding() {
                     key={i}
                     className="flex justify-between items-center gap-4"
                   >
-                    <span className="text-gray-600 truncate">
+                    <span className="text-[var(--color-black)] truncate">
                       {item[card.keyLabel]}
                     </span>
-                    <span className="font-medium whitespace-nowrap">
+                    <span className="font-medium whitespace-nowrap text-[var(--color-black)]">
                       {item[card.valueLabel]}
                       {card.suffix || ""}
                     </span>
@@ -123,12 +122,11 @@ export default function VendorOnboarding() {
             <h3 className="text-lg font-semibold">
               Vendor Assets & Delivery Teams
             </h3>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-[var(--color-black)] mt-1">
               Overview of infrastructure and KYC readiness
             </p>
           </div>
 
-          {/* TABLE SCROLL WRAPPER */}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-sm">
               <thead className="bg-[var(--color-gray)]/60">
@@ -144,7 +142,7 @@ export default function VendorOnboarding() {
                   ].map((head) => (
                     <th
                       key={head}
-                      className="px-3 sm:px-6 py-3 text-left text-xs font-semibold text-gray-600 whitespace-nowrap"
+                      className="py-3 text-left text-xs font-semibold text-[var(--color-black)] whitespace-nowrap"
                     >
                       {head}
                     </th>
@@ -163,25 +161,25 @@ export default function VendorOnboarding() {
                       key={index}
                       className="border-t hover:bg-[var(--color-gray)]/40 transition"
                     >
-                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                      <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.vendorCode}
                       </td>
-                      <td className="px-3 sm:px-6 py-3 sm:py-4 font-medium whitespace-nowrap">
+                      <td className="py-3 sm:py-4 font-medium whitespace-nowrap">
                         {vendor.vendorName}
                       </td>
-                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                      <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.territory}
                       </td>
-                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                      <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.warehouses.length}
                       </td>
-                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                      <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.deliveryTeam.drivers}
                       </td>
-                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                      <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.deliveryTeam.vehicles}
                       </td>
-                      <td className="px-3 sm:px-6 py-3 sm:py-4 whitespace-nowrap">
+                      <td className="py-3 sm:py-4 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
                             ${
