@@ -1,0 +1,62 @@
+import ContentWrapper from "@/components/shared/ContentWrapper";
+
+const VendorFooter = () => {
+  return (
+    <footer
+      className="w-full py-4"
+      style={{
+        backgroundColor: "var(--color-white)",
+        borderTop: "1px solid var(--color-gray)",
+      }}
+    >
+      <ContentWrapper>
+        <div className=" px-4 flex flex-col md:flex-row items-center justify-between gap-3 text-sm">
+          <p
+            className="text-center md:text-left flex flex-col sm:flex-row items-center gap-1"
+            style={{ color: "var(--color-black)" }}
+          >
+            <span>
+              © {new Date().getFullYear()} Ziraat. All rights reserved
+            </span>
+
+            {/* Separator (hidden on mobile) */}
+            <span className="hidden sm:inline">|</span>
+
+            {/* Designed by */}
+            <span
+              className="font-medium"
+              style={{ color: "var(--color-secondary)" }}
+            >
+              Designed by{" "}
+              <span
+                className="hover:underline cursor-pointer"
+                style={{ color: "var(--color-primary)" }}
+              >
+                CodeStrix Software Solutions
+              </span>
+            </span>
+          </p>
+
+          {/* Right */}
+          <nav
+            className="flex flex-wrap items-center justify-center gap-4"
+            style={{ color: "var(--color-black)" }}
+            aria-label="Footer navigation"
+          >
+            <a href="/terms" className="hover:underline">
+              Terms
+            </a>
+            <a href="/privacy" className="hover:underline">
+              Privacy
+            </a>
+            <a href="/faq" className="hover:underline">
+              Faq
+            </a>
+          </nav>
+        </div>
+      </ContentWrapper>
+    </footer>
+  );
+};
+
+export default VendorFooter;

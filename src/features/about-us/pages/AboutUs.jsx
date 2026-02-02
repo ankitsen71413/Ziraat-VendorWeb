@@ -6,23 +6,30 @@ import WhyChooseZiraat from "../components/WhyChooseZiraat";
 import ProductLifecycle from "../components/ProductLifecycle";
 import SupportCTA from "../components/SupportCTA";
 import TrustAndCertification from "../components/TrustAndCertification";
+import useIsMobile from "@/hooks/useInMobile";
+import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 
 export default function AboutUs() {
+  const isMobile = useIsMobile();
   return (
     <div>
-      <AboutHero />
-
       <ContentWrapper>
-        <div className="min-h-screen bg-[var(--color-light)] px-4 sm:px-8 py-6 space-y-12">
-          {/* <StoryVision /> */}
-          {/* <ImpactStats /> */}
-          <WhyChooseZiraat />
-          <TrustAndCertification />
-          {/* <ComplianceSection /> */}
-          <ProductLifecycle />
-          <SupportCTA />
-        </div>
+        {isMobile && (
+          <VendorDashboardHeader
+            title="About Us"
+            description="Learn more about our company and mission"
+          />
+        )}
       </ContentWrapper>
+
+      {/* <AboutHero /> */}
+
+      {/* <StoryVision /> */}
+      {/* <ImpactStats /> */}
+      <WhyChooseZiraat />
+      <TrustAndCertification />
+      <ProductLifecycle />
+      <SupportCTA />
     </div>
   );
 }
