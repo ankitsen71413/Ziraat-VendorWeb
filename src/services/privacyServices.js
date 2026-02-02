@@ -1,7 +1,7 @@
-import axiosInstance from "@/api/client/axiosInstance";
+import mockAxios from "@/api/client/mockAxios";
 
 export const privacyData = async () => {
-  const { data } = await axiosInstance.get("/data/privacy/privacyData.json", {
+  const { data } = await mockAxios.get("/data/privacy/privacyData.json", {
     auth: false,
   });
 

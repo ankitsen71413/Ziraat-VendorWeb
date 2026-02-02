@@ -9,11 +9,10 @@ export default function SectionHeader({
 }) {
   const isMobile = useIsMobile();
 
-  // ❌ Do not render on desktop/tablet
   if (!isMobile) return null;
 
   return (
-    <div className="flex items-center justify-between py-4 bg-[var(--color-primary)]/10 rounded-2xl shadow-sm">
+    <div className="flex items-center justify-between py-4 bg-[var(--color-primary)]/10 rounded-2xl">
       {/* Left: Title & Description */}
       <div>
         <h2 className="text-base font-bold text-[var(--color-primary)]">
@@ -26,14 +25,13 @@ export default function SectionHeader({
         )}
       </div>
 
-      {/* Right: Icon Button */}
       {icon && (
         <button
           onClick={onIconClick}
           className="flex items-center gap-2 px-4 py-2 rounded-xl
-            bg-[var(--color-primary)] text-[var(--color-white)]
+             text-[var(--color-secondary)]
             hover:bg-[var(--color-primary-hover)]
-            transition-shadow shadow-sm"
+            transition-shadow"
         >
           {icon}
         </button>
