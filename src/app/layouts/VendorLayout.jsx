@@ -14,7 +14,7 @@ export default function VendorLayout() {
       <div className="flex-1 flex flex-col">
         {!isMobile && <VendorTopHeader />}
 
-        <main className="">
+        <main className="mt-4">
           <Outlet />
         </main>
         <footer>{!isMobile && <VendorFooter />}</footer>
