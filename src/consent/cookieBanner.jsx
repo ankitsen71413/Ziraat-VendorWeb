@@ -8,7 +8,7 @@ export default function CookieBanner() {
       cookieName={COOKIE_NAME}
       enableDeclineButton
       buttonText="Accept all"
-      declineButtonText="Reject non-essential"
+      declineButtonText="Reject all"
       expires={180}
       sameSite="lax"
       cookieSecurity={true}

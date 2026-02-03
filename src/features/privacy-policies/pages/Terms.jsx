@@ -5,10 +5,11 @@ import { useTermsDataQuery } from "@/hooks/termsQuery";
 import useIsMobile from "@/hooks/useInMobile";
 
 function Terms() {
+  const isMobile = useIsMobile();
+
   const { data } = useTermsDataQuery();
 
   if (!data) return <Spinner />;
-  const isMobile = useIsMobile();
 
   return (
     <ContentWrapper compactScreen>
