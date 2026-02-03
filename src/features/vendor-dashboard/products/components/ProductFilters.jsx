@@ -1,70 +1,42 @@
 import React, { useState } from "react";
-import { ArrowUpDown } from "lucide-react";
+import { Search, Plus } from "lucide-react";
 
 export default function ProductFilters({
   search,
   onSearch,
-  sortBy,
-  onSortChange,
-  reverse,
-  onReverseToggle,
-  onStockChange,
-  onDateChange,
-  nameSortKey = "Name",
+  onAddProduct, 
 }) {
   const [inputValue, setInputValue] = useState(search || "");
 
   return (
-    <div className="w-full border-b pb-3 mb-4">
-      <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr_auto] gap-2 items-center">
-        {/* Search */}
-        <input
-          type="text"
-          value={inputValue}
-          onChange={(e) => {
-            setInputValue(e.target.value);
-            onSearch(e.target.value);
-          }}
-          placeholder="Search products"
-          className="w-full px-3 py-2 text-sm border rounded-md outline-none focus:border-[var(--color-primary)]"
-        />
+    <div className="w-full bg-[var(--color-white)] border border-[var(--color-gray)] rounded-2xl px-4 py-3 mb-4 shadow-sm">
+      <div className="flex items-center justify-end">
 
-        {/* Sort By */}
-        <select
-          value={sortBy}
-          onChange={(e) => onSortChange(e.target.value)}
-          className="w-full px-3 py-2 text-sm border rounded-md bg-white"
-        >
-          <option value={nameSortKey}>Sort: Name</option>
-          <option value="CreatedOn">Sort: Date</option>
-          <option value="StockQuantity">Sort: Stock</option>
-        </select>
+        {/* SEARCH INPUT */}
+        <div className="relative w-full sm:w-80">
+          <Search
+            size={16}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-black)]"
+          />
 
-        {/* Stock */}
-        {/* <select
-          onChange={(e) => onStockChange?.(e.target.value)}
-          className="w-full px-3 py-2 text-sm border rounded-md bg-white"
-        >
-          <option value="">Stock: All</option>
-          <option value="in">In stock</option>
-          <option value="out">Out of stock</option>
-        </select> */}
+          <input
+            type="text"
+            value={inputValue}
+            onChange={(e) => {
+              setInputValue(e.target.value);
+              onSearch(e.target.value);
+            }}
+            placeholder="Search products…"
+            className="w-full pr-11 pl-4 py-2.5 text-sm rounded-xl
+                       border border-[var(--color-gray)] 
+                       focus:border-[var(--color-primary)]
+                       focus:ring-1 focus:ring-[var(--color-primary)]
+                       outline-none transition"
+          />
+        </div>
 
-        {/* Date */}
-        {/* <input
-          type="date"
-          onChange={(e) => onDateChange?.(e.target.value)}
-          className="w-full px-3 py-2 text-sm border rounded-md"
-        /> */}
+       
 
-        {/* Order */}
-        <button
-          onClick={onReverseToggle}
-          className="px-3 py-2 border rounded-md hover:bg-[var(--color-black-hover)] transition"
-          title="Toggle order"
-        >
-          <ArrowUpDown size={16} />
-        </button>
       </div>
     </div>
   );
