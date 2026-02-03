@@ -100,7 +100,7 @@ export default function TrustAndCertification() {
         </div>
 
         {/* ================= DIVIDER ================= */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 mt-10 mb-2">
           <div className="flex-1 h-px bg-[var(--color-gray)]" />
           <span className="text-xs uppercase tracking-wide text-gray-500">
             Regulatory Trust

@@ -44,7 +44,7 @@ export default function DashboardLayout() {
 
   return (
     <div className="flex min-h-screen">
-      <div className={!isMobile ? "mr-20" : ""}>
+      <div className={!isMobile ? "mr-16" : ""}>
         <Sidebar
           collapsed={collapsed}
           setCollapsed={setCollapsed}

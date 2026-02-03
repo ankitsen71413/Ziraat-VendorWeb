@@ -78,7 +78,7 @@ export default function WhyChooseZiraat() {
               <div
                 key={item.title}
                 className="bg-[var(--color-white)]
-                         rounded-2xl
+                         rounded-2xl cs-card
                          p-6
                          border border-[var(--color-gray)]
                          shadow-sm

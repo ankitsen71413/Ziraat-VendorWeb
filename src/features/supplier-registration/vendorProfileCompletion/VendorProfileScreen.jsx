@@ -121,11 +121,8 @@ export default function VendorProfileScreen() {
 
   const { data: financialData } = useVendorFinancialQuery(userId);
 
-  // console.log(financialData, "financialData in vendor profile screen");
-
-  const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
-
   const { data: supportData } = useVendorSupportQuery(userId);
+  const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
 
   const { mutateAsync: deleteLicenseApi } = useVendorLicenseDeleteMutation();
 
@@ -596,7 +593,6 @@ export default function VendorProfileScreen() {
                       "Not Active",
                     ),
                   },
-                 
                 ]
               : []
           }
@@ -608,45 +604,45 @@ export default function VendorProfileScreen() {
           emptyActionLabel="Add Financial Details"
         />
 
-      {financialData?.sellingViaZiraat && (
+        {financialData?.sellingViaZiraat && (
           <TableDetailsCard
-          heading="Account Information"
-          hasData={financialData?.bankDetails?.length > 0}
-          count={financialData?.bankDetails?.length || 0}
-          onAdd={() => {
-            setSelectedBankToEdit(null); // Clear data for ADD mode
-            setIsBankModalOpen(true);
-          }}
-        >
-          {financialData?.bankDetails?.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                {/* ... thead ... */}
-                <tbody className="divide-y divide-gray-100">
-                {financialData.bankDetails.map((bank, i) => (
-  <BankTableRow
-    key={bank.id}
-    index={i}
-    bank={bank}
-    control={control}
-    totalAccounts={financialData.bankDetails.length} // 👈 REQUIRED
-    handleToggleChange={(val) =>
-      handleToggleBankStatus(bank.id, val)
-    }
-    onEdit={() => handleEditBank(bank)}
-    onDelete={() => onClickDeleteIcon(bank.id)}
-  />
-))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="p-8 text-center text-gray-500">
-              <p>No bank accounts added yet.</p>
-            </div>
-          )}
-        </TableDetailsCard>
-      )}
+            heading="Account Information"
+            hasData={financialData?.bankDetails?.length > 0}
+            count={financialData?.bankDetails?.length || 0}
+            onAdd={() => {
+              setSelectedBankToEdit(null); // Clear data for ADD mode
+              setIsBankModalOpen(true);
+            }}
+          >
+            {financialData?.bankDetails?.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  {/* ... thead ... */}
+                  <tbody className="divide-y divide-gray-100">
+                    {financialData.bankDetails.map((bank, i) => (
+                      <BankTableRow
+                        key={bank.id}
+                        index={i}
+                        bank={bank}
+                        control={control}
+                        totalAccounts={financialData.bankDetails.length} // 👈 REQUIRED
+                        handleToggleChange={(val) =>
+                          handleToggleBankStatus(bank.id, val)
+                        }
+                        onEdit={() => handleEditBank(bank)}
+                        onDelete={() => onClickDeleteIcon(bank.id)}
+                      />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="p-8 text-center text-gray-500">
+                <p>No bank accounts added yet.</p>
+              </div>
+            )}
+          </TableDetailsCard>
+        )}
 
         {/* 3. Pass data to the Screen */}
         {isBankModalOpen && (
