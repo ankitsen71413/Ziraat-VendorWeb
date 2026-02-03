@@ -5,7 +5,7 @@ import { Package, Plus } from "lucide-react";
 import ProductFilters from "../products/components/ProductFilters";
 import ProductSearchItem from "../products/components/ProductSearchItem";
 import ProductTable from "../products/components/ProductTable";
-import ProductMobileList from "../products/components/ProductMobileList";
+
 import AddProductForm from "../products/components/AddProductForm";
 import UpdateProductForm from "../products/components/UpdateProductForm";
 import { useState } from "react";
@@ -138,7 +138,7 @@ export default function AddedProducts() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-[var(--color-white)]">
       <SectionHeader
         title="Products"
         description="Manage, add, and update your products"
@@ -189,6 +189,8 @@ export default function AddedProducts() {
           return (
             <>
               {/* ✅ UPDATED TABLE USAGE */}
+              <ContentWrapper>
+               
               <ProductTable
                 products={vendorProducts}
                 sortBy={vendorSortBy}
@@ -198,12 +200,24 @@ export default function AddedProducts() {
                 onEdit={openUpdateForm}
                 onRemove={openDeleteModal}
               />
+             
+              </ContentWrapper>
 
-              <ProductMobileList
+              {/* <ProductMobileList
                 products={vendorProducts}
                 onEdit={openUpdateForm}
                 onRemove={openDeleteModal}
-              />
+              /> */}
+              {/* <ProductMobileList
+  products={vendorProducts}
+  onEdit={openUpdateForm}
+  onRemove={openDeleteModal}
+  sortBy={vendorSortBy}
+  setSortBy={setVendorSortBy}
+  reverse={vendorReverse}
+  setReverse={setVendorReverse}
+/> */}
+
 
               <Pagination
                 page={page}

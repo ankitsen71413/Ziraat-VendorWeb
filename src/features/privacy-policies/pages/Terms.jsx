@@ -1,30 +1,36 @@
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
+import Spinner from "@/components/ui/Spinner";
 import { useTermsDataQuery } from "@/hooks/termsQuery";
+import useIsMobile from "@/hooks/useInMobile";
 
 function Terms() {
   const { data } = useTermsDataQuery();
 
-  if (!data) return <p>Loading...</p>;
+  if (!data) return <Spinner />;
+  const isMobile = useIsMobile();
 
   return (
     <ContentWrapper compactScreen>
-      <div className="py-8 lg:mt-32">
-        <div className="text-[var(--color-black)]">
+      {isMobile && (
+        <VendorDashboardHeader
+          title="Terms"
+          description="Rules and conditions for using our services"
+        />
+      )}
 
-          {/* SUBTITLE */}
+      <div className="py-8">
+        <div className="text-[var(--color-black)]">
           <h6 className="pb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-black)] sm:text-sm">
             {data?.subtitle}
           </h6>
 
-          {/* TITLE */}
           <h1 className="text-2xl font-bold sm:text-3xl md:text-4xl">
             {data?.title}
           </h1>
 
           {/* INTRO */}
-          <p className="pt-5 text-base sm:text-lg md:text-xl">
-            {data?.intro}
-          </p>
+          <p className="pt-5 text-base sm:text-lg md:text-xl">{data?.intro}</p>
 
           {/* DESCRIPTION */}
           <p className="pt-5 text-base sm:text-lg md:text-xl">
@@ -34,12 +40,11 @@ function Terms() {
           {/* CONDITIONS LIST */}
           <p className="pt-5 text-base sm:text-lg md:text-xl">
             When using our Services, you agree to:
-            <br /><br />
-
+            <br />
+            <br />
             {data?.conditions?.map((item, i) => (
               <div key={i}>• {item}</div>
             ))}
-
             <br />
             <b>{data?.conditionsNotice}</b>
           </p>
@@ -68,7 +73,6 @@ function Terms() {
             <br />
             {data?.footer?.note}
           </p>
-
         </div>
       </div>
     </ContentWrapper>

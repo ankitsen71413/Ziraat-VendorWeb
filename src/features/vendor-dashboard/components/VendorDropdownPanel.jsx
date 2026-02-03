@@ -1,7 +1,12 @@
 import useIsMobile from "@/hooks/useInMobile";
 import { useAuth } from "@/providers/AuthContext";
 import { removeItemFromLocalStorage } from "@/utils/localStorage";
-import { HandshakeOutlined } from "@mui/icons-material";
+import {
+  Dashboard,
+  DashboardCustomize,
+  DashboardSharp,
+  HandshakeOutlined,
+} from "@mui/icons-material";
 import {
   Info,
   User,
@@ -14,6 +19,11 @@ import {
   PackagePlus,
   FlaskRoundIcon,
   Home,
+  LineChart,
+  BarChart2,
+  BarChart4,
+  LineChartIcon,
+  LucideLayoutDashboard,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -63,12 +73,12 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
     >
       <div className="flex flex-col py-2">
         <Link
-          to="/about-us"
+          to="/dashboard"
           onClick={onClose}
           className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
         >
-          <Info size={16} />
-          <span>About Us</span>
+          <LucideLayoutDashboard size={16} />
+          <span>Dashboard</span>
         </Link>
 
         <Link

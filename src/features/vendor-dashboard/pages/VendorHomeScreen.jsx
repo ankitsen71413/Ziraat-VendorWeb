@@ -98,10 +98,10 @@ const dispatchStats = [
 export default function VendorDashboard() {
   return (
     <ContentWrapper>
-      <div className="min-h-screen bg-[var(--color-light)] py-4 sm:py-6 space-y-6 sm:space-y-8 mb-20">
+      <div className="min-h-screen bg-[var(--color-light)] py-4 sm:py-6 space-y-6 sm:space-y-8">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-semibold text-[var(--color-black)]">
+          <h1 className="text-xl font-semibold text-[var(--color-black)]">
             Ziraat Vendor Dashboard
           </h1>
           <p className="text-sm text-[var(--color-black)]">
@@ -109,7 +109,6 @@ export default function VendorDashboard() {
           </p>
         </div>
 
-        {/* KPI CARDS */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {stats.map((item) => {
             const Icon = item.icon;
