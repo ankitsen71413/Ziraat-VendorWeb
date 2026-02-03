@@ -136,7 +136,7 @@ export default function VendorOnboarding() {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto p-4">
             <table className="w-full min-w-[900px] text-sm">
               <thead className="bg-[var(--color-gray)]/60">
                 <tr>
@@ -179,9 +179,7 @@ export default function VendorOnboarding() {
                       <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.territory}
                       </td>
-                      <td className="py-3 sm:py-4 whitespace-nowrap">
-                        {vendor.warehouses.length}
-                      </td>
+                      <td className="py-3 sm:py-4 whitespace-nowrap">{0}</td>
                       <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.deliveryTeam.drivers}
                       </td>

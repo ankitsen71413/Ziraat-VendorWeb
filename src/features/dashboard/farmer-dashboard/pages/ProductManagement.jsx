@@ -43,9 +43,9 @@ export default function ProductManagement() {
 
   const stats = useMemo(
     () => ({
-      totalProducts: products.length,
+      totalProducts: 0,
       lowStock: 0,
-      stockOut: products.length,
+      stockOut: 0,
       expiringSoon: 0,
     }),
     [products],
@@ -54,7 +54,6 @@ export default function ProductManagement() {
   return (
     <ContentWrapper>
       <div className="space-y-6 py-4">
-
         <VendorDashboardHeader
           title="Product Management Inventory"
           description="Manage your product listings, stock levels, and availability with ease."
@@ -82,113 +81,45 @@ export default function ProductManagement() {
             </h2>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[850px] text-xs sm:text-sm">
-              <thead className="bg-[var(--color-black-hover)] sticky top-0 z-10">
+          <div className="border rounded-lg bg-white overflow-x-auto">
+            <table className="w-full min-w-[700px] text-sm">
+              <thead className="border-b bg-gray-50">
                 <tr>
-                  {[
-                    "Product",
-                    "Price",
-                    "Stock",
-                    "Batch",
-                    "Expiry",
-                    "Status",
-                    "Actions",
-                  ].map((h) => (
-                    <th
-                      key={h}
-                      className="py-2 sm:py-3 text-center
-                                 text-xs font-semibold whitespace-nowrap"
-                    >
-                      {h}
-                    </th>
-                  ))}
+                  <th className="p-3 text-left">Product</th>
+                  <th className="p-3 text-center">Price</th>
+                  <th className="p-3 text-center">Stock</th>
+                  <th className="p-3 text-center">Status</th>
                 </tr>
               </thead>
 
               <tbody>
-                {products.map((p) => {
-                  const stockColor =
-                    p.quantity === 0
-                      ? "text-[var(--color-error)]"
-                      : p.quantity <= 10
-                      ? "text-[var(--color-secondary)]"
-                      : "text-[var(--color-primary)]";
-
-                  return (
-                    <tr
-                      key={p.id}
-                      className="border-t border-[var(--color-gray)]
-                                 hover:bg-[var(--color-black-hover)] transition"
-                    >
-                      <td className="py-3 font-medium text-left whitespace-nowrap">
-                        {p.name}
-                      </td>
-
-                      <td className="py-3 text-center whitespace-nowrap">
-                        ₹{p.price}
-                      </td>
-
-                      <td
-                        className={`py-3 text-center font-semibold whitespace-nowrap ${stockColor}`}
+                {products.map((p) => (
+                  <tr key={p.id} className="border-b last:border-none">
+                    <td className="p-3">{p.name}</td>
+                    <td className="p-3 text-center">₹{p.price}</td>
+                    <td className="p-3 text-center">{p.quantity}</td>
+                    <td className="p-3 text-center">
+                      <span
+                        className={`px-2 py-1 rounded text-xs ${
+                          p.published
+                            ? "bg-green-100 text-green-700"
+                            : "bg-gray-100 text-gray-600"
+                        }`}
                       >
-                        {p.quantity}
-                      </td>
-
-                      <td className="py-3 text-center whitespace-nowrap">
-                        {p.batchNo}
-                      </td>
-
-                      <td className="py-3 text-center whitespace-nowrap">
-                        {p.expiryDate}
-                      </td>
-
-                      <td className="py-3 text-center whitespace-nowrap">
-                        <span
-                          className={`inline-flex px-2 items-center py-0.5 sm:py-1
-                            rounded-full text-[10px] sm:text-xs font-semibold
-                            ${
-                              p.published
-                                ? "bg-[var(--color-primary)] text-white"
-                                : "bg-[var(--color-gray)] text-[var(--color-black)]"
-                            }`}
-                        >
-                          {p.published ? "Published" : "Unpublished"}
-                        </span>
-                      </td>
-
-                      <td className="py-3 whitespace-nowrap">
-                        <div className="flex justify-center gap-1 sm:gap-2">
-                          <button
-                            onClick={() => updateStock(p.id, "inc")}
-                            className="py-1 px-1 rounded-lg bg-[var(--color-primary)]
-                                       text-white text-[10px] sm:text-xs"
-                          >
-                            +
-                          </button>
-
-                          <button
-                            onClick={() => updateStock(p.id, "dec")}
-                            className="py-1 px-1 rounded-lg bg-[var(--color-error)]
-                                       text-white text-[10px] sm:text-xs"
-                          >
-                            -
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
+                        {p.published ? "Published" : "Draft"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </div>
 
         {/* ================= FOOTER ================= */}
-        <div className="text-[10px] sm:text-xs text-[var(--color-black)] text-right">
+        {/* <div className="text-[10px] sm:text-xs text-[var(--color-black)] text-right">
           Last updated: {productData.lastUpdated}
-        </div>
-
+        </div> */}
       </div>
     </ContentWrapper>
   );
