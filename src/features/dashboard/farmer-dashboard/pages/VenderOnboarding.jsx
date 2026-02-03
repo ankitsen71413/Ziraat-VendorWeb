@@ -1,16 +1,13 @@
 import React from "react";
-import {
-  Building2,
-  MapPin,
-  Truck,
-  Users,
-} from "lucide-react";
+import { Building2, MapPin, Truck, Users } from "lucide-react";
 
 import vendorData from "@/data/vendorOnboardingData.json";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import useIsMobile from "@/hooks/useInMobile";
 
 export default function VendorOnboarding() {
+  // const isMobile = useIsMobile();
   const {
     kpis,
     onboardingTrend,
@@ -31,9 +28,21 @@ export default function VendorOnboarding() {
         {/* KPI CARDS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: "Active Vendors", value: kpis.activeVendors, Icon: Building2 },
-            { label: "Operational Zones", value: kpis.operationalZones, Icon: MapPin },
-            { label: "Delivery Vehicles", value: kpis.deliveryVehicles, Icon: Truck },
+            {
+              label: "Active Vendors",
+              value: kpis.activeVendors,
+              Icon: Building2,
+            },
+            {
+              label: "Operational Zones",
+              value: kpis.operationalZones,
+              Icon: MapPin,
+            },
+            {
+              label: "Delivery Vehicles",
+              value: kpis.deliveryVehicles,
+              Icon: Truck,
+            },
             { label: "Delivery Staff", value: kpis.deliveryStaff, Icon: Users },
           ].map((item, index) => (
             <div
@@ -153,7 +162,7 @@ export default function VendorOnboarding() {
               <tbody>
                 {vendors.map((vendor, index) => {
                   const isVerified = Object.values(vendor.kyc).every(
-                    (v) => v === "Verified"
+                    (v) => v === "Verified",
                   );
 
                   return (

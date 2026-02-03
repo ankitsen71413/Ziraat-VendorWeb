@@ -34,7 +34,6 @@ const SalesManagement = () => {
     <ContentWrapper>
       {/* ⬇️ px removed here */}
       <div className="space-y-6 pt-4 pb-4">
-
         <VendorDashboardHeader
           title="Sales Management Dashboard (Cash + Credit)"
           description="A unified system to efficiently manage, track, and control both cash and credit sales from invoicing to settlement in one streamlined workflow."
@@ -147,13 +146,17 @@ const SalesManagement = () => {
             <table className="w-full min-w-[640px] text-xs sm:text-sm">
               <thead className="bg-[var(--color-black-hover)]">
                 <tr>
-                  {["Client", "Credit Limit", "Outstanding", "Overdue", "Reminders"].map(
-                    (h) => (
-                      <th key={h} className="px-3 sm:px-4 py-2 text-center">
-                        {h}
-                      </th>
-                    )
-                  )}
+                  {[
+                    "Client",
+                    "Credit Limit",
+                    "Outstanding",
+                    "Overdue",
+                    "Reminders",
+                  ].map((h) => (
+                    <th key={h} className="px-3 sm:px-4 py-2 text-center">
+                      {h}
+                    </th>
+                  ))}
                 </tr>
               </thead>
 
@@ -184,7 +187,6 @@ const SalesManagement = () => {
             </table>
           </CardContent>
         </Card>
-
       </div>
     </ContentWrapper>
   );

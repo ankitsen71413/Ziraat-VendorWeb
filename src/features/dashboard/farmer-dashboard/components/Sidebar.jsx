@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Storefront,
@@ -9,6 +9,7 @@ import {
   Analytics,
   LocalOffer,
 } from "@mui/icons-material";
+import useIsMobile from "@/hooks/useInMobile";
 
 export default function Sidebar({ collapsed, activeView, setActiveView }) {
   /* ===================== CONSTANTS ===================== */
@@ -17,24 +18,15 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
   const HEADER_OFFSET_HEIGHT = 150;
   const MOBILE_NAV_HEIGHT = 60;
 
+  /* ===================== HOOK ===================== */
+  const isMobile = useIsMobile();
+  const isDesktopSidebar = !isMobile;
+
   /* ===================== STATE ===================== */
-  const [isMobileView, setIsMobileView] = useState(
-    window.matchMedia("(max-width: 767px)").matches,
-  );
   const [tooltip, setTooltip] = useState(null);
 
   /* ===================== REFS ===================== */
   const itemRefs = useRef({});
-
-  /* ===================== RESPONSIVE ===================== */
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const handler = () => setIsMobileView(mq.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  const isDesktopSidebar = !isMobileView;
 
   /* ===================== NAV ITEMS ===================== */
   const sidebarNavItems = [
@@ -109,7 +101,7 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
                 className={
                   isDesktopSidebar
                     ? `flex items-center justify-center px-3 py-2 rounded-full
-                       ${isActive ? "text-primary " : "text-gray-600"}`
+                       ${isActive ? "text-primary" : "text-gray-600"}`
                     : `flex flex-col items-center justify-center min-w-[64px]
                        ${isActive ? "text-primary" : "text-gray-600"}`
                 }
