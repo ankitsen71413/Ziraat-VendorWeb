@@ -75,7 +75,7 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
         <nav
           className={
             isDesktopSidebar
-              ? "flex flex-col gap-2 p-3"
+              ? "flex flex-col gap-2"
               : "flex items-center h-full px-3 gap-6 overflow-x-auto"
           }
         >
