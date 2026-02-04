@@ -12,7 +12,10 @@ function SuccessPopUp({
       <div className="absolute inset-0" onClick={onClose}></div>
 
       <div className="relative bg-[var(--color-white)] rounded-lg shadow-lg p-6 w-full max-w-sm text-center">
-        <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-2"> Success</h3>
+        <h3 className="text-lg font-semibold text-[var(--color-primary)] mb-2">
+          {" "}
+          Success
+        </h3>
         <p className="text-slate-700 mb-4">{message}</p>
         <button
           onClick={onClose}
@@ -33,7 +36,7 @@ export default function SuccessPopUpTest() {
     <div className="flex flex-col items-center justify-center min-h-screen gap-4">
       <button
         onClick={() => setOpen(true)}
-        className="bg-blue-500 text-[var(--color-white)] rounded-md px-8 py-4 text-lg font-bold hover:bg-blue-600 transition"
+        className="bg-blue-500 text-[var(--color-white)] rounded-md px-8 py-4 text-lg  hover:bg-blue-600 transition"
       >
         Open Success PopUp
       </button>

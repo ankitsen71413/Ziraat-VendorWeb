@@ -11,13 +11,12 @@ export default function SupportSection({ control, errors }) {
     defaultValue: "no",
   });
 
- return (
+  return (
     <div className="w-full rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm p-6 sm:p-8 space-y-8">
-      
       {/* ---------- Advisory & Staff ---------- */}
       <section>
         <div className="mb-6 border-b border-[var(--color-gray)] pb-4">
-          <h3 className="text-lg font-bold text-[var(--color-black)]">
+          <h3 className="text-lg  text-[var(--color-black)]">
             Advisory & Field Support
           </h3>
           <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
@@ -70,7 +69,7 @@ export default function SupportSection({ control, errors }) {
       {/* ---------- Service & Delivery ---------- */}
       <section>
         <div className="mb-6 border-b border-[var(--color-gray)] pb-4 pt-4">
-          <h3 className="text-lg font-bold text-[var(--color-black)]">
+          <h3 className="text-lg  text-[var(--color-black)]">
             Service & Delivery
           </h3>
           <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
@@ -95,8 +94,7 @@ export default function SupportSection({ control, errors }) {
             type="number"
             placeholder="e.g. 50"
             errors={errors?.deliveryRange?.message}
-                        required={true}
-
+            required={true}
           />
         </div>
       </section>
@@ -104,7 +102,7 @@ export default function SupportSection({ control, errors }) {
       {/* ---------- Infrastructure ---------- */}
       <section>
         <div className="mb-6 border-b border-[var(--color-gray)] pb-4 pt-4">
-          <h3 className="text-lg font-bold text-[var(--color-black)]">
+          <h3 className="text-lg  text-[var(--color-black)]">
             Infrastructure Availability
           </h3>
           <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
@@ -138,7 +136,6 @@ export default function SupportSection({ control, errors }) {
           />
         </div>
       </section>
-      
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import Spinner from "@/components/ui/Spinner";
 import VendorDashboard from "@/features/vendor-dashboard/pages/VendorHomeScreen";
-import CompleteProfileModal from "@/features/vendor/components/CompleteProfileModal";
 import ProfileGatePage from "@/features/vendor/pages/ProfileGatePage";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
 import { useEffect, useState } from "react";

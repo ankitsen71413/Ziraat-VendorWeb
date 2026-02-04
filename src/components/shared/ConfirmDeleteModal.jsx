@@ -23,8 +23,7 @@ export default function ConfirmDeleteModal({
       {/* Danger Alert */}
       <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4">
         <p className="text-sm text-[var(--color-error)] font-medium">
-          This action is{" "}
-          <span className="font-bold">permanent and irreversible.</span>
+          This action is <span className="">permanent and irreversible.</span>
         </p>
         <p className="mt-1 text-sm text-[var(--color-error)]">
           Deleting this product will permanently remove:

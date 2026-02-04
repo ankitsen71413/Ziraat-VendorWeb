@@ -31,7 +31,7 @@ export default function FormFileInput({
                 if (!file) return;
 
                 // Add a flag to identify new files easily if needed
-                file.__isNew = true; 
+                file.__isNew = true;
                 onChange(file);
                 clearErrors(name);
               }}
@@ -63,26 +63,36 @@ export default function FormFileInput({
                 `}
               >
                 {/* Icon based on state */}
-                <div className={`
+                <div
+                  className={`
                    flex items-center justify-center p-2 rounded-lg transition-colors
                   
-                `}>
+                `}
+                >
                   {hasFile ? (
-                    <FileText size={20} className="text-[var(--color-secondary)]" />
+                    <FileText
+                      size={20}
+                      className="text-[var(--color-secondary)]"
+                    />
                   ) : (
-                    <UploadCloud size={20} className="text-[var(--color-black)] opacity-40" />
+                    <UploadCloud
+                      size={20}
+                      className="text-[var(--color-black)] opacity-40"
+                    />
                   )}
                 </div>
 
                 {/* Text Content */}
                 <div className="flex flex-col truncate pr-2">
-                  <span className={`text-sm truncate ${hasFile ? "font-medium text-[var(--color-black)]" : "text-[var(--color-black)] opacity-60"}`}>
-                    {hasFile ? (value.name || "Uploaded Document") : label}
+                  <span
+                    className={`text-sm truncate ${hasFile ? "font-medium text-[var(--color-black)]" : "text-[var(--color-black)] opacity-60"}`}
+                  >
+                    {hasFile ? value.name || "Uploaded Document" : label}
                   </span>
                   {!hasFile && (
-                     <span className="text-[10px] text-[var(--color-black)] opacity-40">
-                       {optional ? "Optional" : "Click to browse"}
-                     </span>
+                    <span className="text-[10px] text-[var(--color-black)] opacity-40">
+                      {optional ? "Optional" : "Click to browse"}
+                    </span>
                   )}
                 </div>
               </div>
@@ -94,22 +104,22 @@ export default function FormFileInput({
                     <button
                       type="button"
                       onClick={() => {
-                         let src = null;
-                         
-                         // 1. Handle Existing Remote File (e.g. { uri: "https://...", isRemote: true })
-                         if (value.isRemote && value.uri) {
-                           src = value.uri;
-                         } 
-                         // 2. Handle New Local File (File object)
-                         else if (value instanceof File) {
-                           src = URL.createObjectURL(value);
-                         }
+                        let src = null;
 
-                         if (src) {
-                           window.open(src, "_blank");
-                         } else {
-                           alert("Cannot preview this file.");
-                         }
+                        // 1. Handle Existing Remote File (e.g. { uri: "https://...", isRemote: true })
+                        if (value.isRemote && value.uri) {
+                          src = value.uri;
+                        }
+                        // 2. Handle New Local File (File object)
+                        else if (value instanceof File) {
+                          src = URL.createObjectURL(value);
+                        }
+
+                        if (src) {
+                          window.open(src, "_blank");
+                        } else {
+                          alert("Cannot preview this file.");
+                        }
                       }}
                       className="p-1.5 rounded-md hover:bg-[var(--color-black-hover)] text-[var(--color-black)] opacity-60 hover:opacity-100 transition-all"
                       title="Preview in new tab"
@@ -141,7 +151,7 @@ export default function FormFileInput({
             {/* Error Message */}
             {showError && (
               <p className="mt-1 ml-1 text-xs text-[var(--color-error)]">
-                {typeof error === 'string' ? error : "Required Field"}
+                {"Required Field"}
               </p>
             )}
           </div>

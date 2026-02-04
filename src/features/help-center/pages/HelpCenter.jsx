@@ -11,24 +11,26 @@ import {
 import SecondarySearchBar from "@/components/shared/SecondarySearchBar";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import FaqCard from "@/features/about-us/components/StoryVision";
-import { useBottomCardDataQuery, useCardsDataQuery, useFaqDataQuery, useGuidesAndResourcesDataQuery, useTopArticlesDataQuery, } from "@/hooks/useHelpCenterQuery";
-
-
+import {
+  useBottomCardDataQuery,
+  useCardsDataQuery,
+  useFaqDataQuery,
+  useGuidesAndResourcesDataQuery,
+  useTopArticlesDataQuery,
+} from "@/hooks/useHelpCenterQuery";
 
 export default function AgricultureHelpCenter() {
-  const {data:FaqData} = useFaqDataQuery();
+  const { data: FaqData } = useFaqDataQuery();
 
-  const {data:CardData} = useCardsDataQuery();
- 
-  
+  const { data: CardData } = useCardsDataQuery();
 
-  const {data: TopArticlesData} = useTopArticlesDataQuery();
-  const {data: GuidesData} = useGuidesAndResourcesDataQuery();
-  const {data: BottomCardData} = useBottomCardDataQuery();
+  const { data: TopArticlesData } = useTopArticlesDataQuery();
+  const { data: GuidesData } = useGuidesAndResourcesDataQuery();
+  const { data: BottomCardData } = useBottomCardDataQuery();
 
   const handleClick = (link) => {
     if (link) window.location.href = link;
-  }
+  };
 
   // const helpCenterfaqs = [
   //   {
@@ -67,11 +69,8 @@ export default function AgricultureHelpCenter() {
   return (
     <ContentWrapper>
       <div className="min-h-screen bg-[var(--color-white)] text-[var(--color-black)] mt-6 lg:mt-32 md:mt-20">
-
         <div className="border-b bg-[var(--color-white)] pb-6 pt-12 text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-6">
-            Hi, how can we help?
-          </h1>
+          <h1 className="text-3xl sm:text-4xl  mb-6">Hi, how can we help?</h1>
           <div className="flex justify-center w-full px-4">
             <div className="w-full max-w-xl">
               <SecondarySearchBar />
@@ -79,7 +78,7 @@ export default function AgricultureHelpCenter() {
           </div>
         </div>
         <div className="max-w-6xl mx-auto mt-12 px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xl sm:text-2xl font-bold mb-6">
+          <h2 className="text-xl sm:text-2xl  mb-6">
             Guides for getting started
           </h2>
           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -106,7 +105,7 @@ export default function AgricultureHelpCenter() {
 
         <div className="max-w-6xl mx-auto mt-12 space-y-12 px-4 sm:px-6 lg:px-8">
           <div>
-            <h2 className="text-2xl font-bold mb-6">Top Articles</h2>
+            <h2 className="text-2xl  mb-6">Top Articles</h2>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 text-sm">
               {TopArticlesData?.map((item, idx) => (
                 <div key={idx}>
@@ -120,7 +119,7 @@ export default function AgricultureHelpCenter() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold mb-5">Popular Topics</h2>
+            <h2 className="text-2xl  mb-5">Popular Topics</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
               {[
                 { icon: Sprout, label: "Organic Farming" },
@@ -140,7 +139,7 @@ export default function AgricultureHelpCenter() {
           </div>
 
           <div>
-            <h2 className="text-2xl font-bold mb-5">Guides & Resources</h2>
+            <h2 className="text-2xl  mb-5">Guides & Resources</h2>
             <ul className="space-y-6 text-sm">
               {GuidesData?.map((item, idx) => (
                 <li key={idx} className="border-b last:border-none pb-4">
@@ -162,7 +161,7 @@ export default function AgricultureHelpCenter() {
         <div className="py-14 mt-16 text-[var(--color-black)]">
           <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 items-start">
             <div className="md:col-span-2 space-y-8 mt-[-59px]">
-              <h2 className="text-2xl font-bold ml-3">Explore More</h2>
+              <h2 className="text-2xl  ml-3">Explore More</h2>
               <div className="grid sm:grid-cols-2 gap-6">
                 {BottomCardData?.map((item, idx) => (
                   <div
@@ -175,7 +174,7 @@ export default function AgricultureHelpCenter() {
                       className="w-full h-40 sm:h-48 object-cover"
                     />
                     <div className="p-4">
-                      <h3 className="font-bold text-[var(--color-black)]">
+                      <h3 className=" text-[var(--color-black)]">
                         {item.title}
                       </h3>
                       <p className="text-sm text-[var(--color-black)]">
@@ -194,7 +193,7 @@ export default function AgricultureHelpCenter() {
                 className="w-full h-32 sm:h-40 object-cover"
               />
               <div className="p-6 space-y-6">
-                <h2 className="text-xl font-bold">Get in Touch</h2>
+                <h2 className="text-xl ">Get in Touch</h2>
                 <p className="text-sm text-[var(--color-black)]">
                   We’d love to hear from you! Choose a contact option below:
                 </p>

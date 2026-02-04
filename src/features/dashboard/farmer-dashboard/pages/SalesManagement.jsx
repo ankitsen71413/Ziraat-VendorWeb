@@ -58,7 +58,7 @@ const SalesManagement = () => {
                   </span>
                 </div>
 
-                <p className="text-lg sm:text-xl font-bold mt-2 text-[var(--color-secondary)]">
+                <p className="text-lg sm:text-xl  mt-2 text-[var(--color-secondary)]">
                   {kpi.value}
                 </p>
               </Card>
@@ -125,7 +125,7 @@ const SalesManagement = () => {
                     className="border rounded-lg p-3 sm:p-4 flex flex-col items-center"
                   >
                     <span className="text-[10px] sm:text-xs">{item.name}</span>
-                    <span className="text-base sm:text-lg font-bold mt-1">
+                    <span className="text-base sm:text-lg  mt-1">
                       {item.value}
                     </span>
                   </li>

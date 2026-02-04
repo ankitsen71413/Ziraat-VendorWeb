@@ -10,6 +10,7 @@ import {
   LogOut,
   Info,
   Trash2,
+  User,
 } from "lucide-react";
 
 import MenuItem from "../components/MenuItem";
@@ -108,18 +109,27 @@ export default function VendorMenu() {
         </section>
 
         {/* ================= DANGER ZONE ================= */}
-
         <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
             Account
           </p>
           <div className="space-y-1">
+            {/* My Account / Profile link */}
+            <MenuItem
+              icon={User} // or any profile icon you have
+              label="My Account"
+              path="/supplier-profile" // link to profile page
+            />
+
+            {/* Change Password */}
             <MenuItem
               icon={ShieldCheck}
               label="Change Password"
               path="/vendor/change-password"
             />
           </div>
+
+          {/* Log Out */}
           <div className="mb-0" onClick={() => logoutAll()}>
             <MenuItem icon={LogOut} label="Log Out" path="/login" danger />
           </div>

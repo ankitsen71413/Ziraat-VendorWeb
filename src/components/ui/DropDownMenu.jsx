@@ -62,7 +62,7 @@ const DropdownMenu = () => {
         >
           <Heart size={18} className="text-[var(--color-black)]" />
           {wishlist.length > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-secondary)] text-[10px] font-bold text-[var(--color-white)] animate-popin">
+            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-secondary)] text-[10px]  text-[var(--color-white)] animate-popin">
               {wishlist.length}
             </span>
           )}
@@ -75,7 +75,7 @@ const DropdownMenu = () => {
         >
           <ShoppingCart size={18} className="text-[var(--color-black)]" />
           {cartList.length > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-secondary)] text-[10px] font-bold text-[var(--color-white)] animate-popin">
+            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--color-secondary)] text-[10px]  text-[var(--color-white)] animate-popin">
               {cartList.length}
             </span>
           )}

@@ -59,7 +59,7 @@ export default function VendorOnboarding() {
                   <p className="text-xs text-[var(--color-black)] truncate">
                     {item.label}
                   </p>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-black)] truncate">
+                  <h2 className="text-xl sm:text-2xl  text-[var(--color-black)] truncate">
                     {item.value}
                   </h2>
                 </div>

@@ -1,15 +1,13 @@
 import { useState } from "react";
 
-export default function FarmMedia({ 
-  media = { images: [], videos: [] }
- }) {
+export default function FarmMedia({ media = { images: [], videos: [] } }) {
   const [activeTab, setActiveTab] = useState("images");
   const [preview, setPreview] = useState(null);
 
   return (
     <>
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-black)]">
+        <h2 className="text-xl sm:text-2xl  text-[var(--color-black)]">
           Farm Media
         </h2>
         <div className="flex space-x-2">
@@ -85,7 +83,7 @@ export default function FarmMedia({
           <div className="relative max-w-4xl w-full mx-4">
             <button
               onClick={() => setPreview(null)}
-              className="absolute -top-10 right-0 text-white text-2xl font-bold hover:text-gray-300"
+              className="absolute -top-10 right-0 text-white text-2xl  hover:text-gray-300"
             >
               ✕
             </button>

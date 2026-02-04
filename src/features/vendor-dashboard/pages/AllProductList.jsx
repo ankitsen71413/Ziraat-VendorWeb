@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import TopHeader from "../components/DashboardHeader";
 import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
@@ -19,7 +18,6 @@ export default function AllProductList() {
   const [openModal, setOpenModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
- 
   const payload = useMemo(() => {
     return {};
   }, []);
@@ -43,7 +41,7 @@ export default function AllProductList() {
   const filteredProducts = useMemo(() => {
     if (!search) return products;
     return products.filter((p) =>
-      p.title?.toLowerCase().includes(search.toLowerCase())
+      p.title?.toLowerCase().includes(search.toLowerCase()),
     );
   }, [products, search]);
 
@@ -78,7 +76,6 @@ export default function AllProductList() {
     setOpenModal(true);
   };
 
-
   const handleSaveProduct = (formData) => {
     const payload = {
       productId: formData.productId,
@@ -101,110 +98,114 @@ export default function AllProductList() {
   };
 
   return (
-     <PageWrapper>
-    <div className="min-h-screen bg-[var(--color-black-hover)]/20">
-       <div className="flex-1 flex flex-col">
-             <TopHeader />
-     
-             <main className="flex-1 lg:mt-10 overflow-y-auto">
-          <div className="space-y-6">
-           
-            <div className="relative overflow-hidden bg-[var(--color-white)]">
-              <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[var(--color-primary)]/10 via-transparent to-transparent" />
+    <PageWrapper>
+      <div className="min-h-screen bg-[var(--color-black-hover)]/20">
+        <div className="flex-1 flex flex-col">
+          <TopHeader />
 
-              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                {/* Title */}
-                <div>
-                  <h1 className="text-2xl sm:text-3xl font-bold text-[var(--color-black)]">
-                    Product List
-                  </h1>
-                  <p className="text-sm sm:text-base text-[var(--color-black)]/60 mt-1">
-                    Browse products and add them with your own price & quantity.
-                  </p>
-                </div>
+          <main className="flex-1 lg:mt-10 overflow-y-auto">
+            <div className="space-y-6">
+              <div className="relative overflow-hidden bg-[var(--color-white)]">
+                <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[var(--color-primary)]/10 via-transparent to-transparent" />
 
-                {/* Search */}
-                <div className="w-full sm:w-[340px]">
-                  <div
-                    className="flex items-center gap-2
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                  {/* Title */}
+                  <div>
+                    <h1 className="text-2xl sm:text-3xl  text-[var(--color-black)]">
+                      Product List
+                    </h1>
+                    <p className="text-sm sm:text-base text-[var(--color-black)]/60 mt-1">
+                      Browse products and add them with your own price &
+                      quantity.
+                    </p>
+                  </div>
+
+                  {/* Search */}
+                  <div className="w-full sm:w-[340px]">
+                    <div
+                      className="flex items-center gap-2
                     px-4 py-3 rounded-2xl
                     border border-[var(--color-gray)]
                     bg-[var(--color-white)]
                     focus-within:border-[var(--color-primary)]
                     transition"
-                  >
-                    <Search size={18} className="text-[var(--color-black)]/50" />
-                    <input
-                      value={search}
-                      onChange={(e) => handleSearch(e.target.value)}
-                      placeholder="Search product..."
-                      className="w-full outline-none bg-transparent text-sm"
-                    />
+                    >
+                      <Search
+                        size={18}
+                        className="text-[var(--color-black)]/50"
+                      />
+                      <input
+                        value={search}
+                        onChange={(e) => handleSearch(e.target.value)}
+                        placeholder="Search product..."
+                        className="w-full outline-none bg-transparent text-sm"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* ERROR */}
-            {isError && (
-              <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
-                <p className="text-lg font-semibold text-[var(--color-error)]">
-                  Failed to load products
-                </p>
-                <p className="text-sm text-[var(--color-gray-dark)] mt-1">
-                  Please check API or internet connection.
-                </p>
-              </div>
-            )}
+              {/* ERROR */}
+              {isError && (
+                <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
+                  <p className="text-lg font-semibold text-[var(--color-error)]">
+                    Failed to load products
+                  </p>
+                  <p className="text-sm text-[var(--color-gray-dark)] mt-1">
+                    Please check API or internet connection.
+                  </p>
+                </div>
+              )}
 
-            {/* LOADING */}
-            {isLoading && (
-              <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
-                <p className="text-lg font-semibold text-[var(--color-black)]">
-                  Loading products...
-                </p>
-              </div>
-            )}
+              {/* LOADING */}
+              {isLoading && (
+                <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
+                  <p className="text-lg font-semibold text-[var(--color-black)]">
+                    Loading products...
+                  </p>
+                </div>
+              )}
 
-            {/* EMPTY */}
-            {!isLoading && !isError && paginatedProducts.length === 0 && (
-              <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
-                <p className="text-lg font-semibold text-[var(--color-black)]">
-                  No products found
-                </p>
-                <p className="text-sm text-[var(--color-gray-dark)] mt-1">
-                  Try searching with a different keyword.
-                </p>
-              </div>
-            )}
+              {/* EMPTY */}
+              {!isLoading && !isError && paginatedProducts.length === 0 && (
+                <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
+                  <p className="text-lg font-semibold text-[var(--color-black)]">
+                    No products found
+                  </p>
+                  <p className="text-sm text-[var(--color-gray-dark)] mt-1">
+                    Try searching with a different keyword.
+                  </p>
+                </div>
+              )}
 
-            {/* ================== DESKTOP TABLE ================== */}
-            {!isLoading && !isError && paginatedProducts.length > 0 && (
-              <div className="hidden lg:block rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[1000px] table-fixed">
-                    <thead className="bg-[var(--color-light-gray)] sticky top-0 z-10">
-                      <tr className="text-left text-xs font-bold uppercase text-[var(--color-black)]/70">
-                        <th className="px-4 py-4 w-[90px]">Photo</th>
-                        <th className="px-4 py-4 w-[180px]">ID</th>
-                        <th className="px-4 py-4 w-[220px]">Title</th>
-                        <th className="px-4 py-4">Description</th>
-                        <th className="px-4 py-4 w-[140px]">Stock</th>
-                        <th className="px-4 py-4 w-[150px] text-right">
-                          Action
-                        </th>
-                      </tr>
-                    </thead>
+              {/* ================== DESKTOP TABLE ================== */}
+              {!isLoading && !isError && paginatedProducts.length > 0 && (
+                <div className="hidden lg:block rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm overflow-hidden">
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[1000px] table-fixed">
+                      <thead className="bg-[var(--color-light-gray)] sticky top-0 z-10">
+                        <tr className="text-left text-xs  uppercase text-[var(--color-black)]/70">
+                          <th className="px-4 py-4 w-[90px]">Photo</th>
+                          <th className="px-4 py-4 w-[180px]">ID</th>
+                          <th className="px-4 py-4 w-[220px]">Title</th>
+                          <th className="px-4 py-4">Description</th>
+                          <th className="px-4 py-4 w-[140px]">Stock</th>
+                          <th className="px-4 py-4 w-[150px] text-right">
+                            Action
+                          </th>
+                        </tr>
+                      </thead>
 
-                    <tbody>
-                      {paginatedProducts.map((product, index) => {
-                        const img =
-                          product?.photos?.[0] || "/assets/images/no-image.png";
+                      <tbody>
+                        {paginatedProducts.map((product, index) => {
+                          const img =
+                            product?.photos?.[0] ||
+                            "/assets/images/no-image.png";
 
-                        return (
-                          <tr
-                            key={product._id}
-                            className={`
+                          return (
+                            <tr
+                              key={product._id}
+                              className={`
                               border-t border-[var(--color-gray)]
                               transition
                               ${
@@ -214,32 +215,102 @@ export default function AllProductList() {
                               }
                               hover:bg-[var(--color-black-hover)]/50
                             `}
-                          >
-                            <td className="px-4 py-4 align-middle">
-                              <div className="h-12 w-12 rounded-2xl bg-[var(--color-light-gray)] overflow-hidden flex items-center justify-center">
-                                <img
-                                  src={img}
-                                  alt={product.title}
-                                  className="h-full w-full object-contain p-1"
-                                />
-                              </div>
-                            </td>
+                            >
+                              <td className="px-4 py-4 align-middle">
+                                <div className="h-12 w-12 rounded-2xl bg-[var(--color-light-gray)] overflow-hidden flex items-center justify-center">
+                                  <img
+                                    src={img}
+                                    alt={product.title}
+                                    className="h-full w-full object-contain p-1"
+                                  />
+                                </div>
+                              </td>
 
-                            <td className="px-4 py-4 align-middle whitespace-nowrap text-sm font-semibold text-[var(--color-black)]">
-                              {product._id}
-                            </td>
+                              <td className="px-4 py-4 align-middle whitespace-nowrap text-sm font-semibold text-[var(--color-black)]">
+                                {product._id}
+                              </td>
 
-                            <td className="px-4 py-4 align-middle text-sm font-semibold text-[var(--color-black)]">
+                              <td className="px-4 py-4 align-middle text-sm font-semibold text-[var(--color-black)]">
+                                {product.title}
+                              </td>
+
+                              <td className="px-4 py-4 align-middle text-sm text-[var(--color-gray-dark)]">
+                                <p className="line-clamp-2 leading-relaxed">
+                                  {product.description}
+                                </p>
+                              </td>
+
+                              <td className="px-4 py-4 align-middle">
+                                <span
+                                  className={`text-xs font-semibold px-3 py-1 rounded-full ${
+                                    product.inStock
+                                      ? "text-[var(--color-primary)]"
+                                      : "text-[var(--color-error)]"
+                                  }`}
+                                >
+                                  {product.inStock
+                                    ? "In Stock"
+                                    : "Out of Stock"}
+                                </span>
+                              </td>
+
+                              <td className="px-4 py-4 align-middle text-right">
+                                <button
+                                  onClick={() => handleOpenPopup(product)}
+                                  disabled={!product.inStock || adding}
+                                  className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${
+                                    product.inStock && !adding
+                                      ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
+                                      : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
+                                  }`}
+                                >
+                                  <Plus size={16} />
+                                  {adding ? "Adding..." : "Add to my profile"}
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ================== MOBILE + MEDIUM CARDS ================== */}
+              {!isLoading && !isError && paginatedProducts.length > 0 && (
+                <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {paginatedProducts.map((product) => {
+                    const img =
+                      product?.photos?.[0] || "/assets/images/no-image.png";
+
+                    return (
+                      <div
+                        key={product._id}
+                        className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm p-4 sm:p-5 space-y-4"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="h-16 w-16 rounded-2xl bg-[var(--color-light-gray)] overflow-hidden flex items-center justify-center shrink-0">
+                            <img
+                              src={img}
+                              alt={product.title}
+                              className="h-full w-full object-contain p-1"
+                            />
+                          </div>
+
+                          <div className="flex-1 min-w-0">
+                            <p className="text-base  text-[var(--color-black)] truncate">
                               {product.title}
-                            </td>
+                            </p>
 
-                            <td className="px-4 py-4 align-middle text-sm text-[var(--color-gray-dark)]">
-                              <p className="line-clamp-2 leading-relaxed">
-                                {product.description}
-                              </p>
-                            </td>
+                            <p className="text-xs text-[var(--color-gray-dark)] mt-1 break-all">
+                              <span className="font-semibold text-[var(--color-black)]">
+                                ID:
+                              </span>{" "}
+                              {product._id}
+                            </p>
 
-                            <td className="px-4 py-4 align-middle">
+                            <div className="mt-2">
                               <span
                                 className={`text-xs font-semibold px-3 py-1 rounded-full ${
                                   product.inStock
@@ -249,181 +320,116 @@ export default function AllProductList() {
                               >
                                 {product.inStock ? "In Stock" : "Out of Stock"}
                               </span>
-                            </td>
-
-                            <td className="px-4 py-4 align-middle text-right">
-                              <button
-                                onClick={() => handleOpenPopup(product)}
-                                disabled={!product.inStock || adding}
-                                className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${
-                                  product.inStock && !adding
-                                    ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
-                                    : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
-                                }`}
-                              >
-                                <Plus size={16} />
-                                {adding ? "Adding..." : "Add to my profile"}
-                              </button>
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* ================== MOBILE + MEDIUM CARDS ================== */}
-            {!isLoading && !isError && paginatedProducts.length > 0 && (
-              <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {paginatedProducts.map((product) => {
-                  const img =
-                    product?.photos?.[0] || "/assets/images/no-image.png";
-
-                  return (
-                    <div
-                      key={product._id}
-                      className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm p-4 sm:p-5 space-y-4"
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className="h-16 w-16 rounded-2xl bg-[var(--color-light-gray)] overflow-hidden flex items-center justify-center shrink-0">
-                          <img
-                            src={img}
-                            alt={product.title}
-                            className="h-full w-full object-contain p-1"
-                          />
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <p className="text-base font-bold text-[var(--color-black)] truncate">
-                            {product.title}
-                          </p>
-
-                          <p className="text-xs text-[var(--color-gray-dark)] mt-1 break-all">
-                            <span className="font-semibold text-[var(--color-black)]">
-                              ID:
-                            </span>{" "}
-                            {product._id}
-                          </p>
-
-                          <div className="mt-2">
-                            <span
-                              className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                                product.inStock
-                                  ? "text-[var(--color-primary)]"
-                                  : "text-[var(--color-error)]"
-                              }`}
-                            >
-                              {product.inStock ? "In Stock" : "Out of Stock"}
-                            </span>
+                            </div>
                           </div>
                         </div>
+
+                        <div>
+                          <p className="text-xs font-semibold text-[var(--color-black)]/70 uppercase">
+                            Description
+                          </p>
+                          <p className="text-sm text-[var(--color-gray-dark)] mt-1 leading-relaxed line-clamp-3">
+                            {product.description}
+                          </p>
+                        </div>
+
+                        <div className="flex justify-end">
+                          <button
+                            onClick={() => handleOpenPopup(product)}
+                            disabled={!product.inStock || adding}
+                            className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${
+                              product.inStock && !adding
+                                ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
+                                : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
+                            }`}
+                          >
+                            <Plus size={16} />
+                            {adding ? "Adding..." : "Add"}
+                          </button>
+                        </div>
                       </div>
+                    );
+                  })}
+                </div>
+              )}
 
-                      <div>
-                        <p className="text-xs font-semibold text-[var(--color-black)]/70 uppercase">
-                          Description
-                        </p>
-                        <p className="text-sm text-[var(--color-gray-dark)] mt-1 leading-relaxed line-clamp-3">
-                          {product.description}
-                        </p>
-                      </div>
-
-                      <div className="flex justify-end">
-                        <button
-                          onClick={() => handleOpenPopup(product)}
-                          disabled={!product.inStock || adding}
-                          className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${
-                            product.inStock && !adding
-                              ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
-                              : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
-                          }`}
-                        >
-                          <Plus size={16} />
-                          {adding ? "Adding..." : "Add"}
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Pagination */}
-            {!isLoading && !isError && totalPages > 1 && (
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[var(--color-white)]">
-                <p className="text-sm text-[var(--color-gray-dark)]">
-                  Showing{" "}
-                  <span className="font-semibold text-[var(--color-black)]">
-                    {(page - 1) * rowsPerPage + 1}
-                  </span>{" "}
-                  -{" "}
-                  <span className="font-semibold text-[var(--color-black)]">
-                    {Math.min(page * rowsPerPage, filteredProducts.length)}
-                  </span>{" "}
-                  of{" "}
-                  <span className="font-semibold text-[var(--color-black)]">
-                    {filteredProducts.length}
-                  </span>
-                </p>
-
-                <div className="flex items-center justify-end gap-2">
-                  <button
-                    onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-                    disabled={page === 1}
-                    className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
-                      page === 1
-                        ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
-                        : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
-                    }`}
-                  >
-                    <span className="flex items-center gap-1">
-                      <ChevronLeft size={16} /> Prev
+              {/* Pagination */}
+              {!isLoading && !isError && totalPages > 1 && (
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[var(--color-white)]">
+                  <p className="text-sm text-[var(--color-gray-dark)]">
+                    Showing{" "}
+                    <span className="font-semibold text-[var(--color-black)]">
+                      {(page - 1) * rowsPerPage + 1}
+                    </span>{" "}
+                    -{" "}
+                    <span className="font-semibold text-[var(--color-black)]">
+                      {Math.min(page * rowsPerPage, filteredProducts.length)}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-semibold text-[var(--color-black)]">
+                      {filteredProducts.length}
                     </span>
-                  </button>
-
-                  <p className="text-sm font-semibold text-[var(--color-black)] px-2">
-                    {page}/{totalPages}
                   </p>
 
-                  <button
-                    onClick={() =>
-                      setPage((prev) => Math.min(prev + 1, totalPages))
-                    }
-                    disabled={page === totalPages}
-                    className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
-                      page === totalPages
-                        ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
-                        : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
-                    }`}
-                  >
-                    <span className="flex items-center gap-1">
-                      Next <ChevronRight size={16} />
-                    </span>
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+                  <div className="flex items-center justify-end gap-2">
+                    <button
+                      onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+                      disabled={page === 1}
+                      className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
+                        page === 1
+                          ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
+                          : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
+                      }`}
+                    >
+                      <span className="flex items-center gap-1">
+                        <ChevronLeft size={16} /> Prev
+                      </span>
+                    </button>
 
-          {/* Popup Modal */}
-          <Modal
-            open={openModal}
-            onClose={() => {
-              setOpenModal(false);
-              setSelectedProduct(null);
-            }}
-            title="Add Product"
-          >
-            {selectedProduct && (
-              <ProductForm initialData={selectedProduct} onSubmit={handleSaveProduct} />
-            )}
-          </Modal>
-        </main>
-         <MobileVendorTabs />
+                    <p className="text-sm font-semibold text-[var(--color-black)] px-2">
+                      {page}/{totalPages}
+                    </p>
+
+                    <button
+                      onClick={() =>
+                        setPage((prev) => Math.min(prev + 1, totalPages))
+                      }
+                      disabled={page === totalPages}
+                      className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
+                        page === totalPages
+                          ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
+                          : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
+                      }`}
+                    >
+                      <span className="flex items-center gap-1">
+                        Next <ChevronRight size={16} />
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Popup Modal */}
+            <Modal
+              open={openModal}
+              onClose={() => {
+                setOpenModal(false);
+                setSelectedProduct(null);
+              }}
+              title="Add Product"
+            >
+              {selectedProduct && (
+                <ProductForm
+                  initialData={selectedProduct}
+                  onSubmit={handleSaveProduct}
+                />
+              )}
+            </Modal>
+          </main>
+          <MobileVendorTabs />
+        </div>
       </div>
-    </div>
-     </PageWrapper>
+    </PageWrapper>
   );
 }

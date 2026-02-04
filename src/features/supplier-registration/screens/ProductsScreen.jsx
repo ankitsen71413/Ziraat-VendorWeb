@@ -8,7 +8,6 @@ import {
   useVendorProductsUpdateMutation,
 } from "../hooks/vendorQueryHooks";
 
-
 import ProductSection from "../sections/ProductSection";
 import { toast } from "react-toastify";
 import { useAuth } from "@/providers/AuthContext";
@@ -54,7 +53,7 @@ export default function ProductsScreen() {
         productName: c.productName,
         stockQuantity: c.stockQuantity || "",
         unit: c.unit || null,
-      })) ?? []
+      })) ?? [],
     );
   }, [data, setValue]);
 
@@ -87,19 +86,18 @@ export default function ProductsScreen() {
         toast.success("Products Added");
       }
 
-      navigate("/supplier-profile"); 
+      navigate("/supplier-profile");
     } catch (error) {
       toast.error("Error saving products", error?.message || "Unknown error");
     }
   };
 
- return (
+  return (
     <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto space-y-8">
-        
         {/* Page Header */}
         <div>
-          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+          <h1 className="text-2xl  text-[var(--color-black)]">
             Products & Inventory
           </h1>
           <p className="text-[var(--color-black)] text-sm mt-1">
@@ -109,11 +107,10 @@ export default function ProductsScreen() {
 
         <FormProvider {...form}>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-            
-            <ProductSection 
-              errors={errors} 
-              control={control} 
-              register={register} 
+            <ProductSection
+              errors={errors}
+              control={control}
+              register={register}
             />
 
             {/* Actions - Right Aligned (End) */}
@@ -129,7 +126,6 @@ export default function ProductsScreen() {
                 />
               </div>
             </div>
-
           </form>
         </FormProvider>
       </div>

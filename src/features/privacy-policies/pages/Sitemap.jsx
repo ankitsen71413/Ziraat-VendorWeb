@@ -58,7 +58,7 @@
 //     <ContentWrapper topSpacing>
 //       {/* Header */}
 //       <div className="text-center mb-14 px-4">
-//         <h2 className="text-4xl font-bold">Sitemap</h2>
+//         <h2 className="text-4xl ">Sitemap</h2>
 //         <p className="text-gray-600 mt-2">
 //           Explore all sections of our platform in a visual tree layout.
 //         </p>
@@ -187,7 +187,7 @@
 //     <ContentWrapper topSpacing>
 //       <div className="w-full min-h-screen flex flex-col items-center">
 //  <div className="text-center mb-14 px-4">
-//         <h2 className="text-4xl font-bold">Sitemap</h2>
+//         <h2 className="text-4xl ">Sitemap</h2>
 //          <p className="text-gray-600 mt-2">
 //           Explore all sections of our platform in a visual tree layout.
 //         </p>
@@ -348,7 +348,7 @@ export default function SitemapFinal() {
     <ContentWrapper topSpacing>
       <div className="w-full min-h-screen flex flex-col items-center px-4 md:px-8">
         <div className="text-center mb-14 px-4">
-          <h2 className="text-4xl font-bold">Sitemap</h2>
+          <h2 className="text-4xl ">Sitemap</h2>
           <p className="text-gray-600 mt-2">
             Explore all sections of our platform in a visual tree layout
           </p>
