@@ -23,6 +23,7 @@ import VendorNoProducts from "../products/components/VendorNoProducts";
 import { useAuth } from "@/providers/AuthContext";
 import Pagination from "../products/components/Pagination";
 import SectionHeader from "../components/SectionHeader";
+import ProductSearch from "../products/components/ProductSearch";
 
 export default function AddedProducts() {
   /* ---------------- MODAL STATE ---------------- */
@@ -147,7 +148,7 @@ export default function AddedProducts() {
 
       {/* FILTER BAR */}
       <div className="w-full flex items-center justify-end">
-        <ProductFilters
+        <ProductSearch
           search={vendorSearch}
           onSearch={setVendorSearch}
           sortBy={vendorSortBy}
@@ -179,16 +180,16 @@ export default function AddedProducts() {
             return (
               <div className="flex flex-col items-center justify-center py-24">
                 <h3 className="text-lg font-semibold">No products found</h3>
-                <p className="text-sm text-gray-500 mt-2">
+                <p className="text-sm text-[var(--color-black)] mt-2">
                   Try adjusting your search
                 </p>
               </div>
             );
           }
-
+          
           return (
             <>
-              {/* ✅ UPDATED TABLE USAGE */}
+              {/*  UPDATED TABLE USAGE */}
               <ContentWrapper>
                
               <ProductTable
@@ -229,11 +230,11 @@ export default function AddedProducts() {
             <button
   onClick={() => setFiltersOpen(true)}
   className="
-    fixed bottom-24 right-9
+    fixed bottom-20 right-9
     w-12 h-12
     flex items-center justify-center
     bg-[var(--color-primary)]
-    text-white
+    text-[var(--color-white)]
     rounded-full
     shadow-xl
     z-50
@@ -250,31 +251,61 @@ export default function AddedProducts() {
 
       {/* MODALS */}
       <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
-        <div className="flex flex-col gap-4 h-full">
-          <ProductFilters
-            search={adminSearch}
-            onSearch={setAdminSearch}
-            sortBy={adminSortBy}
-            onSortChange={setAdminSortBy}
-            reverse={adminReverse}
-            onReverseToggle={() => setAdminReverse(!adminReverse)}
-            isFetching={isAdminFetching}
-            nameSortKey="Name"
-            
-          />
+  <div className="flex flex-col h-full  ">
 
-          <div className="flex-1 space-y-2 overflow-y-auto max-h-[420px]">
-            {products.map((product) => (
-              <ProductSearchItem
-                key={product.id}
-                product={product}
-                onSelect={openAddForm}
-                disabled={assignedProductIds.has(product.id)}
-              />
-            ))}
-          </div>
+    {/*  Sticky Filters */}
+    <div className="sticky top-0 z-30 bg-[var(--color-white)] pb-3 border-b border-[var(--color-gray)]">
+      <ProductFilters
+        search={adminSearch}
+        onSearch={setAdminSearch}
+        sortBy={adminSortBy}
+        onSortChange={setAdminSortBy}
+        reverse={adminReverse}
+        onReverseToggle={() => setAdminReverse(!adminReverse)}
+        isFetching={isAdminFetching}
+        nameSortKey="Name"
+      />
+    </div>
+
+    {/*  Scrollable Product List */}
+    <div
+      className="
+        flex-1
+        mt-2
+        max-h-[50vh]        
+        md:max-h-[410px] 
+        overflow-y-auto
+        space-y-2
+        pr-1
+       no-scrollbar
+      "
+    >
+      {products.map((product) => (
+        <div
+          key={product.id}
+          className="
+            group
+            rounded-xl
+            border border-[var(--color-gray)]
+            bg-[var(--color-white)]
+            hover:bg-gray-50
+            hover:shadow-sm
+            active:scale-[0.99]
+            transition
+          "
+        >
+          <ProductSearchItem
+            product={product}
+            onSelect={openAddForm}
+            disabled={assignedProductIds.has(product.id)}
+          />
         </div>
-      </Modal>
+      ))}
+    </div>
+
+  </div>
+</Modal>
+
 
       <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
         {selectedProduct && (

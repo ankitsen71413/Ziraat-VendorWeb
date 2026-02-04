@@ -1,10 +1,10 @@
+
 import { useEffect, useState } from "react";
-import { PackagePlus } from "lucide-react";
+import { PackagePlus, Loader2 } from "lucide-react";
 
 export default function UpdateProductForm({ onSubmit, initialData }) {
-  console.log(initialData, "ininininin");
-
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     id: "",
@@ -32,10 +32,13 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
-  const handleToggle = (e) => setForm({ ...form, isActive: e.target.checked });
 
-  const handleSubmit = (e) => {
+  const handleToggle = () =>
+    setForm({ ...form, isActive: !form.isActive });
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     if (!form.assignedPrice) return setError("Price is required");
     if (!form.stockQuantity) return setError("Quantity is required");
     if (
@@ -45,21 +48,26 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
       return setError("Discount cannot exceed price");
 
     setError("");
-    onSubmit({
-      id: Number(form.id),
-      productId: Number(form.productId),
-      assignedPrice: Number(form.assignedPrice),
-      discountPrice: form.discountPrice ? Number(form.discountPrice) : 0,
-      stockQuantity: Number(form.stockQuantity),
-      isActive: form.isActive,
-    });
+    setLoading(true);
+
+    try {
+      await onSubmit({
+        id: Number(form.id),
+        productId: Number(form.productId),
+        assignedPrice: Number(form.assignedPrice),
+        discountPrice: form.discountPrice ? Number(form.discountPrice) : 0,
+        stockQuantity: Number(form.stockQuantity),
+        isActive: form.isActive,
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="text-lg font-bold text-gray-700">Update Product</h2>
 
-      <p className="text-sm text-gray-500">{form.productName}</p>
+      <p className="text-sm text-[var(--color-black)]">{form.productName}</p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <input
@@ -68,15 +76,18 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
           value={form.assignedPrice}
           onChange={handleChange}
           placeholder="Original Price"
-          className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-200 outline-none"
+          disabled={loading}
+          className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
         />
+
         <input
           name="discountPrice"
           type="number"
           value={form.discountPrice}
           onChange={handleChange}
           placeholder="Discount Price"
-          className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-200 outline-none"
+          disabled={loading}
+          className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
         />
       </div>
 
@@ -86,27 +97,59 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
         value={form.stockQuantity}
         onChange={handleChange}
         placeholder="Stock Quantity"
-        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-200 outline-none"
+        disabled={loading}
+        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
       />
 
-      <label className="flex items-center gap-2">
-        <input
-          type="checkbox"
-          checked={form.isActive}
-          onChange={handleToggle}
-          className="w-5 h-5 accent-blue-500"
-        />
-        <span>Active</span>
-      </label>
+      {/* Toggle */}
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-medium text-[var(--color-black)]">
+          Product Status
+        </span>
 
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+        <button
+          type="button"
+          onClick={handleToggle}
+          disabled={loading}
+          className={`relative inline-flex h-6 w-11 items-center rounded-full transition
+          ${form.isActive ? "bg-[var(--color-primary)]" : "bg-[var(--color-gray)]"}
+          disabled:opacity-50`}
+        >
+          <span
+            className={`inline-block h-4 w-4 transform rounded-full bg-[var(--color-white)] transition
+            ${form.isActive ? "translate-x-6" : "translate-x-1"}`}
+          />
+        </button>
+      </div>
 
+      <p className="text-xs text-[var(--color-black)]">
+        Status:{" "}
+        <span className={form.isActive ? "text-[var(--color-primary)]" : "text-[var(--color-error)]"}>
+          {form.isActive ? "Active" : "Inactive"}
+        </span>
+      </p>
+
+      {error && <p className="text-[var(--color-error)] text-sm">{error}</p>}
+
+      {/* Submit Button with Loader */}
       <button
         type="submit"
-        className="w-full bg-green-600 text-white py-2 rounded-lg font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+        disabled={loading}
+        className="w-full bg-[var(--color-primary)] text-[var(--color-white)] py-2 rounded-lg font-semibold
+                   transition flex items-center justify-center gap-2 disabled:opacity-60"
       >
-        <PackagePlus size={18} /> Update Product
+        {loading ? (
+          <>
+            <Loader2 className="animate-spin" size={18} />
+            Updating...
+          </>
+        ) : (
+          <>
+          Update Product
+          </>
+        )}
       </button>
+
     </form>
   );
 }

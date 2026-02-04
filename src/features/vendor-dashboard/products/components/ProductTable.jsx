@@ -49,7 +49,7 @@ export default function ProductTable({
 
         <table className="w-full min-w-[900px] text-sm">
           
-          {/* 🔹 STICKY HEADER */}
+          {/*  STICKY HEADER */}
           <thead className="sticky top-0 z-10 bg-[var(--color-gray)]  border-b">
             <tr className="text-[var(--color-black)] ">
               <th className="px-4 md:px-6 py-3 md:py-4 text-left w-[30%]">
@@ -149,14 +149,14 @@ export default function ProductTable({
                   <div className="inline-flex gap-2">
                     <button
                       onClick={() => onEdit(p)}
-                      className="p-2 rounded-lg border border-[var(--color-gray)] text-[var(--color-black)]  transition"
+                      className="p-2  text-[var(--color-black)]  transition"
                     >
                       <Pencil size={16} />
                     </button>
 
                     <button
                       onClick={() => onRemove(p)}
-                      className="p-2 rounded-lg border border-[var(--color-gray)] text-[var(--color-error)]  transition"
+                      className="p-2   text-[var(--color-error)]  transition"
                     >
                       <RemoveCircle fontSize="small" />
                     </button>
