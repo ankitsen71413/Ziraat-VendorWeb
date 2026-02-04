@@ -3,24 +3,21 @@ import useIsMobile from "@/hooks/useInMobile";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-
 export default function ProfileGatePage({ completedCount, licenseCompleted }) {
   const completionPercent = Math.round((completedCount / 6) * 100);
   const isMobile = useIsMobile();
 
   return (
     <ContentWrapper>
-<div
-  className="
+      <div
+        className="
     relative
-    min-h-screen md:min-h-screen lg:min-h-[70vh]
+    min-h-screen md:min-h-screen lg:min-h-[80vh]
     flex items-center justify-center
     bg-[var(--color-white)]
     mb-4
   "
->
-
-        
+      >
         {isMobile && (
           <div className="absolute top-4 left-1">
             <img
@@ -48,8 +45,8 @@ export default function ProfileGatePage({ completedCount, licenseCompleted }) {
 
           <p className="mt-5 text-sm text-[var(--color-black)]">
             You're just a step away. Make sure your profile is{" "}
-            <strong>70% complete</strong> and a{" "}
-            <strong>Valid License</strong> is required to continue.
+            <strong>70% complete</strong> and a <strong>Valid License</strong>{" "}
+            is required to continue.
           </p>
 
           {/* Progress */}
