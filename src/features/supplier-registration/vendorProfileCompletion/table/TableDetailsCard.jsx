@@ -11,13 +11,9 @@ export default function TableDetailsCard({
 }) {
   return (
     <CsCard
-      paddingVertical={1.5}
-      paddingHorizontal={1.5}
-      marginVertical={20}
-      // borderWidth={1}
-      // borderColor="var(--color-gray-200)"
-      // backgroundColor="var(--color-white)"
-      // className=" w-full"
+     paddingVertical={0.5}
+      paddingHorizontal={1}
+     
     >
       {/* HEADER */}
       {/* Responsive Flex: Column on mobile, Row on sm+ */}

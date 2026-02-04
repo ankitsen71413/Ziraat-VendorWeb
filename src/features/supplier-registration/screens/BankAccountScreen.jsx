@@ -13,8 +13,11 @@ import {
   useUpdateBankDetailsMutation,
   useVendorFinancialQuery,
 } from "../hooks/vendorQueryHooks";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 
 export default function BankAccountScreen({ onClose, onSave, initialData }) {
+  // console.log(initialData,"initial data");
+  
   const { mutateAsync: save, isPending: isSaving } =
     useSaveBankDetailsMutation();
 
@@ -27,7 +30,7 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
     ifscCode: "",
     bankName: "",
     branchName: "",
-    isActive: true,
+    isActive: false,
   });
 
   const {
@@ -46,7 +49,7 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
       setValue("ifscCode", initialData.ifscCode); // Ensure backend key maps to form key
       setValue("bankName", initialData.bankName);
       setValue("branchName", initialData.branchName);
-      setValue("isActive", initialData.isActive ?? true);
+      setValue("isActive", initialData.isActive ?? false);
     }
   }, [initialData, setValue]);
 
@@ -54,7 +57,6 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
 
   const { data } = useVendorFinancialQuery(userId);
 
-  console.log(data, "data in account screen");
 
   const existingBanks = data?.bankDetails || [];
 
@@ -83,12 +85,12 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
         ifsc: values.ifscCode,
         bankName: values.bankName,
         branchName: values.branchName,
-        IsActive: values.isActive ?? true,
+        IsActive: values.isActive ?? false,
       };
 
       if (initialData && data?.id) {
         await updateBankAccout({
-          id: data.id,
+          id: data?.id,
           bankDetailsId: initialData.id,
           payload: apiBody,
         });
@@ -111,11 +113,12 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
   };
 
   return (
-    <div className="w-full">
+    <ContentWrapper>
+      <div className="">
       <FormProvider {...form}>
         <BankAccountSection control={control} errors={errors} />
 
-        <div className="flex justify-end w-full pt-4 border-t border-[var(--color-gray)] mt-6">
+        <div className="flex justify-end">
           <div className="w-full sm:w-auto">
             <FormActions
               cancelLabel="Cancel"
@@ -129,5 +132,6 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
         </div>
       </FormProvider>
     </div>
+    </ContentWrapper>
   );
 }

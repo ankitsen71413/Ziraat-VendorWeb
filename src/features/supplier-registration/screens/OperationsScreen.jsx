@@ -96,7 +96,7 @@ return (
           <h1 className="text-2xl font-bold text-[var(--color-black)]">
             Operations Details
           </h1>
-          <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
+          <p className="text-[var(--color-black)] text-sm mt-1">
             Manage your business experience, logistics, and market reach.
           </p>
         </div>

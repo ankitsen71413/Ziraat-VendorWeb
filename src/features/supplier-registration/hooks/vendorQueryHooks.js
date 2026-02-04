@@ -131,8 +131,18 @@ export const useVendorProductsMutation = () =>
 export const useVendorProductsUpdateMutation = () =>
   useMutation({ mutationFn: updateVendorProducts });
 
-export const useVendorProductsDeleteMutation = () =>
-  useMutation({ mutationFn: deleteVendorProducts });
+export const useVendorProductsDeleteMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteVendorProducts,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["vendorProductDelete"],
+      });
+    },
+  });
+};
 
 //////////////////////////////////////////////////
 

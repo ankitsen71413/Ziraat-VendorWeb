@@ -22,7 +22,6 @@ export default function VendorTopHeader() {
   const navigate = useNavigate();
   const { userId } = useAuth();
   const { data: userProfileData } = useProfileQuery(userId);
-  console.log(userProfileData, "user profile data...");
 
   const dropdownRef = useRef(null);
 

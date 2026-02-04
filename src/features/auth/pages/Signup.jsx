@@ -61,100 +61,118 @@ export default function SignUp() {
     isSigningUp ||
     isLoggingIn;
 
-  const onSubmit = async (data) => {
-    // console.log(data, "data...");
 
-    const normalizedData = {
-      ...data,
-      email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
-    };
+    const sendOtpHandler = async (phone) => {
+  try {
+    const otpRes = await sendOtp(phone);
 
-    const getErrorMessage = (error, fallback = "Something went wrong") =>
-      error?.response?.data?.message || error?.message || fallback;
-
-    if (step === 0) {
-      try {
-        const existsRes = await verifyUserExists({
-          phone: normalizedData.phone,
-          email: normalizedData.email,
-        });
-
-        if (!existsRes?.success) {
-          toast.error(existsRes.message);
-          return;
-        }
-
-        const otpRes = await sendOtp(normalizedData.phone);
-        if (!otpRes?.success) {
-          toast.error(otpRes?.message || "Failed to send OTP");
-          return;
-        }
-
-        setProfileData(normalizedData);
-        setStep(1);
-      } catch (error) {
-        toast.error(getErrorMessage(error));
-      }
+    if (!otpRes?.success) {
+      throw new Error(otpRes?.message || "Failed to send OTP");
     }
 
-    if (step === 1) {
-      try {
-        const otpRes = await verifyOtp({
-          phoneNumber: profileData.phone,
-          otp: data.otp,
-        });
+    return otpRes;
+  } catch (error) {
+    throw error;
+  }
+};
 
-        if (!otpRes?.success) {
-          toast.error(otpRes?.message || "Invalid OTP");
-          return;
-        }
 
-        const signupRes = await signup(profileData);
-        if (!signupRes?.success) {
-          toast.error(signupRes?.message || "Signup failed");
-          return;
-        }
-
-        const loginRes = await login({
-          mobileNumber: profileData.phone,
-          password: profileData.password,
-        });
-
-        if (!loginRes?.success) {
-          toast.error(loginRes?.message || "Login failed");
-          return;
-        }
-
-        await setUserToken(loginRes.token);
-        await setUserId(loginRes.user);
-
-        navigate("/bussiness-screen");
-        toast.success("Registered successfully");
-      } catch (error) {
-        toast.error(getErrorMessage(error));
-      }
-    }
+ const onSubmit = async (data) => {
+  const normalizedData = {
+    ...data,
+    email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
   };
 
-  const handleResendOtp = async () => {
-    if (!profileData?.phone) {
-      showErrorToast("Phone number not found");
-      return;
-    }
+  try {
+    /* ================= STEP 0 ================= */
+    if (step === 0) {
+      const existsRes = await verifyUserExists({
 
-    try {
-      const otpRes = await sendOtpMutate(profileData.phone);
+        phone: normalizedData.phone,
+        email: normalizedData.email,
+      });
 
-      if (!otpRes?.success) {
-        toast.error(otpRes?.message || "Failed to resend OTP");
+      if (!existsRes?.success) {
+        console.log();
+        
+        toast.error(existsRes?.message || "User verification failed");
         return;
       }
 
-      showSuccessToast("OTP sent successfully");
-    } catch (error) {
-      toast.error(error?.response?.data?.message || "Failed to resend OTP");
+      await sendOtpHandler(normalizedData.phone);
+
+      setProfileData(normalizedData);
+      setStep(1);
+      toast.success("OTP sent successfully");
     }
-  };
+
+    /* ================= STEP 1 ================= */
+    if (step === 1) {
+  try {
+    const otpVerifyRes = await verifyOtp({
+      phoneNumber: profileData.phone,
+      otp: data.otp,
+    });
+
+    if (!otpVerifyRes?.success) {
+      toast.error(otpVerifyRes?.message || "Invalid OTP");
+      return;
+    }
+
+    const signupRes = await signup(profileData);
+    if (!signupRes?.success) {
+      toast.error(signupRes?.message || "Signup failed");
+      return;
+    }
+
+    const loginRes = await login({
+      mobileNumber: profileData.phone,
+      password: profileData.password,
+    });
+
+    if (!loginRes?.success) {
+      toast.error(loginRes?.message || "Login failed");
+      return;
+    }
+
+    await setUserToken(loginRes.token);
+    await setUserId(loginRes.user);
+
+    toast.success("Registered successfully");
+    navigate("/bussiness-screen");
+  } catch (error) {
+    // 🔥 THIS is the missing part
+    toast.error(
+      error?.response?.data?.message || "Invalid OTP"
+    );
+  }
+}
+
+  } catch (error) {
+    toast.error(getErrorMessage(error));
+  }
+};
+
+
+ const handleResendOtp = async () => {
+  if (!profileData?.phone) {
+
+    
+    toast.error("Phone number not found");
+    return;
+  }
+
+  try {
+    await sendOtpHandler(profileData.phone);
+
+        console.log(profileData?.phone);
+
+    toast.success("OTP resent successfully");
+  } catch (error) {
+    toast.error(getErrorMessage(error, "Failed to resend OTP"));
+  }
+};
+
 
   return (
     <FormProvider {...methods}>
