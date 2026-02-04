@@ -60,5 +60,5 @@ export default function VendorProductRoute() {
     return <AddedProducts />;
   }
 
-  return <Outlet />;
+  //   return <Outlet />;
 }
