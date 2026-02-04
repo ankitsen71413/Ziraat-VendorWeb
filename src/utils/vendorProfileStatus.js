@@ -23,6 +23,7 @@ export const getVendorProductAccessStatus = ({
   console.log(supportData);
 
   const completedCount = sections.filter(Boolean).length;
+  console.log(completedCount, "completed count");
 
   if (!licenseData) {
     return {
@@ -32,7 +33,7 @@ export const getVendorProductAccessStatus = ({
     };
   }
 
-  if (completedCount < 4) {
+  if (completedCount < 5) {
     return {
       allowed: false,
       reason: "PROFILE_INCOMPLETE",
