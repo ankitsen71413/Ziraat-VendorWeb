@@ -7,10 +7,19 @@ export default function EditProfileSection({ errors }) {
 
 
  return (
-    <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] shadow-sm overflow-hidden">
+<div
+  className="
+  
+    rounded-2xl
+    overflow-hidden
+
+    border-0 shadow-none
+    md:border md:border-[var(--color-gray)]
+    md:shadow-sm
+  "
+>
       
-      <div className="p-6 sm:p-8">
-        
+<div className="p-0 md:p-6 lg:p-8">        
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-start gap-4 mb-8">
           <div className="p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
@@ -46,17 +55,16 @@ export default function EditProfileSection({ errors }) {
             type="email"
             errors={errors.email?.message}
           />
-
-          <FormInput
+            <div className=" pb-1"> 
+              <FormInput
             name="age"
             label="Age"
             placeholder="e.g. 35"
             type="number"
             errors={errors.age?.message}
-          />
+          /></div>
+         
            
-           
-
         </div>
       </div>
     </div>

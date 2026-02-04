@@ -13,12 +13,8 @@ export default function DetailsCard({
 
   return (
     <CsCard
-      paddingVertical={1.25}
-      paddingHorizontal={1.25}
-      marginVertical={15}
-      borderWidth={0.5}
-      borderColor="var(--color-gray)"
-      backgroundColor="var(--color-white)"
+     paddingVertical={0.5}
+      paddingHorizontal={1}
     >
       {/* MAIN HEADER */}
       <div className="flex items-center justify-between mb-5">
@@ -60,14 +56,7 @@ export default function DetailsCard({
         /* SUB CARDS GRID */
 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {items.map((item) => (
-            // <CsCard
-            //   key={item.title}
-            //   paddingVertical={1}
-            //   paddingHorizontal={1}
-            //   borderWidth={0.25}
-            //   borderColor="var(--color-gray)"
-            //   backgroundColor="var(--color-white)"
-            // >
+          
               <div className="flex items-start gap-3 pb-8">
                 {/* Icon */}
                 <div className="w-10 h-10 rounded-xl bg-[var(--color-secondary)] flex items-center justify-center shrink-0">

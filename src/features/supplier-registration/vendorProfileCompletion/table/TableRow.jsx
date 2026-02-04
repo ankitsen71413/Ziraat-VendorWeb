@@ -109,7 +109,7 @@ export default function BankTableRow({
           <button
             type="button"
             onClick={onEdit}
-            className="p-2 text-[var(--color-black)] opacity-60 hover:opacity-100 hover:text-[var(--color-primary)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
+            className="p-2 text-[var(--color-primary)] hover:opacity-100 hover:text-[var(--color-primary)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
             title="Edit Details"
           >
             <PencilLineIcon size={18} />
@@ -118,7 +118,7 @@ export default function BankTableRow({
           <button
             type="button"
             onClick={onDelete}
-            className="p-2 text-[var(--color-black)] opacity-60 hover:opacity-100 hover:text-[var(--color-error)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
+            className="p-2 text-[var(--color-error)] hover:opacity-100 hover:text-[var(--color-error)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
             title="Remove Account"
           >
             <Trash2Icon size={18} />

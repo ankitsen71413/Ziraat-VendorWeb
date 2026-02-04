@@ -3,7 +3,7 @@ import { ShieldCheck, Timer } from "lucide-react";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 
 export default function OtpVerificationSection({ errors, onResend }) {
-  const OTP_DURATION = 120; // 2 minutes
+  const OTP_DURATION = 30; // 2 minutes
   const [timeLeft, setTimeLeft] = useState(OTP_DURATION);
   const timerRef = useRef(null);
 
@@ -38,6 +38,9 @@ export default function OtpVerificationSection({ errors, onResend }) {
   };
 
   const isExpired = timeLeft === 0;
+
+
+  
 
   return (
     <div className="flex flex-col items-center justify-center py-8 animate-in zoom-in-95 duration-300">

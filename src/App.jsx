@@ -22,7 +22,7 @@ function App() {
   }, []);
 
   const { user } = useRoleContext();
-  console.log(user, "user in app.jsx");
+  // console.log(user, "user in app.jsx");
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>

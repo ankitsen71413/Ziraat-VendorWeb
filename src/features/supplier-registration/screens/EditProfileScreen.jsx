@@ -14,6 +14,7 @@ import { useAuth } from "@/providers/AuthContext";
 import EditProfileSection from "../sections/EditProfileSection";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { profileUpdateSchema } from "../schemas/editProfile.schema";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 
 // ❌ REMOVED: import { Schema } from "@mui/icons-material"; (This was causing your weird log)
 
@@ -87,7 +88,9 @@ export default function EditProfileScreen() {
   if (!data) return <div>Loading...</div>; // Optional: Add a loading state
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8">
+   <ContentWrapper compactScreen>
+
+     <div className="min-h-screen sm:p-6 lg:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         
         {/* Page Header */}
@@ -119,5 +122,6 @@ export default function EditProfileScreen() {
         </FormProvider>
       </div>
     </div>
+   </ContentWrapper>
   );
 }

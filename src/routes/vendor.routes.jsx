@@ -32,6 +32,7 @@ import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
 import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
 import SignUp from "@/features/auth/pages/Signup";
 import BusinessRoute from "@/components/shared/BusinessRoute";
+import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -46,7 +47,8 @@ const VendorRoutes = [
   </Route>,
 
   <Route element={<ProtectedRoute />} key="vendor">
-    <Route element={<VendorLayout />}>
+
+      <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeScreen />} />
       <Route path="vendor-products" element={<Products />} />
       <Route path="/products" element={<AddedProducts />} />
@@ -54,6 +56,8 @@ const VendorRoutes = [
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
+      <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
+
 
       {/* 📊 Dashboard */}
       <Route path="dashboard" element={<DashboardLayout />}>

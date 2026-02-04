@@ -13,7 +13,7 @@ export default function FormActions({
   const isDisabled = disabled || loading;
 
   return (
-    <div className="mt-6 flex gap-3 justify-end">
+    <div className=" flex gap-3 justify-end">
       {/* Cancel Button */}
       {showCancel && (
         <button
