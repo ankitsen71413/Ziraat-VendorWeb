@@ -82,19 +82,18 @@ export default function BankTableRow({
 
       {/* Toggle Button */}
 
-
       <td className="py-5 px-4 text-center">
-  <div className="flex justify-center">
-    <ToggleInput
-      control={control}
-      name={`bankDetails.${index}.isActive`}
-      optional
-      onValueChange={(val) => {
-        handleToggleChange(val);
-      }}
-    />
-  </div>
-</td>
+        <div className="flex justify-center">
+          <ToggleInput
+            control={control}
+            name={`bankDetails.${index}.isActive`}
+            optional
+            onValueChange={(val) => {
+              handleToggleChange(val);
+            }}
+          />
+        </div>
+      </td>
 
       {/* <td className="py-5 px-4 text-center">
         {totalAccounts > 1 && (
@@ -129,14 +128,16 @@ export default function BankTableRow({
             <PencilLineIcon size={18} />
           </button>
 
-          <button
-            type="button"
-            onClick={onDelete}
-            className="p-2 text-[var(--color-error)] hover:opacity-100 hover:text-[var(--color-error)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
-            title="Remove Account"
-          >
-            <Trash2Icon size={18} />
-          </button>
+          {totalAccounts > 1 && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="p-2 text-[var(--color-error)] hover:opacity-100 hover:text-[var(--color-error)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
+              title="Remove Account"
+            >
+              <Trash2Icon size={18} />
+            </button>
+          )}
         </div>
       </td>
     </tr>

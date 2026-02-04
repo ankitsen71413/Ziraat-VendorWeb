@@ -20,11 +20,11 @@ export default function ConfirmDeleteModal({
 
   return (
     <Modal open={open} onClose={onClose} title={title}>
-      
       {/* Danger Alert */}
       <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4">
         <p className="text-sm text-[var(--color-error)] font-medium">
-          This action is <span className="font-bold">permanent and irreversible.</span>
+          This action is{" "}
+          <span className="font-bold">permanent and irreversible.</span>
         </p>
         <p className="mt-1 text-sm text-[var(--color-error)]">
           Deleting this product will permanently remove:
@@ -78,7 +78,7 @@ export default function ConfirmDeleteModal({
         <button
           onClick={handleConfirm}
           disabled={loading || !confirmed}
-          className="px-4 py-2 rounded-lg bg-[var(--color-error)] text-white hover:text-[var(--color-error)]
+          className="px-4 py-2 rounded-lg bg-[var(--color-error)] text-white hover:bg-[var(--color-error)]
                      disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? "Processing..." : confirmText}

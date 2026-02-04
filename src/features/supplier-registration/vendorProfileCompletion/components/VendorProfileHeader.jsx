@@ -1,4 +1,12 @@
-import { Camera, Feather, CheckCircle2, Trash2, Pencil, X, Loader2 } from "lucide-react"; // 1. Import Loader2
+import {
+  Camera,
+  Feather,
+  CheckCircle2,
+  Trash2,
+  Pencil,
+  X,
+  Loader2,
+} from "lucide-react"; // 1. Import Loader2
 import { useRef, useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useFileUploadMutation } from "../../hooks/useFileUpload";
@@ -7,15 +15,16 @@ import ConfirmDeleteModal from "./ConfirmDeleteModal";
 
 export default function VendorProfileHeader({ data, onEdit }) {
   const fileInputRef = useRef(null);
-  
+
   const [showMenu, setShowMenu] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  
+
   // 2. Local state for file upload process
   const [isUploading, setIsUploading] = useState(false);
 
   const { mutateAsync: uploadFileAsync } = useFileUploadMutation();
-  const { mutateAsync: updateProfile, isPending: isUpdating } = useUpdateProfileMutation();
+  const { mutateAsync: updateProfile, isPending: isUpdating } =
+    useUpdateProfileMutation();
 
   // 3. Combined loading state (Upload + API Update)
   const isLoading = isUploading || isUpdating;
@@ -66,10 +75,10 @@ export default function VendorProfileHeader({ data, onEdit }) {
       await updateProfile({
         id: data.id,
         ...data,
-        profilePic: "", 
+        profilePic: "",
       });
       toast.success("Profile picture removed");
-      setIsDeleteModalOpen(false); 
+      setIsDeleteModalOpen(false);
     } catch (err) {
       console.error(err);
       toast.error("Failed to remove picture");
@@ -111,14 +120,12 @@ export default function VendorProfileHeader({ data, onEdit }) {
 
   return (
     // UPDATED: Added 'border-0' (default) and 'lg:border' (large screens only)
-<div className="flex flex-col items-center justify-center p-4 md:p-6 transition-all duration-300 border-0 shadow-none lg:border lg:border-gray-100 lg:shadow-sm h-full rounded-2xl">      
+    <div className="cs-card flex flex-col items-center justify-center p-4 md:p-6 transition-all duration-300 border-0 shadow-none lg:border lg:border-gray-100 lg:shadow-sm h-full rounded-2xl">
       {/* --- AVATAR GROUP --- */}
       <div className="relative mb-4 md:mb-6 group">
-        
         {/* Profile Circle */}
         {/* RESTORED: ring-[var(--color-secondary)] */}
         <div className="h-28 w-28 md:h-36 md:w-36 lg:h-44 lg:w-44 rounded-full overflow-hidden border-4 border-white shadow-xl ring-2 ring-[var(--color-secondary)] bg-gray-100 relative z-20 transition-all duration-500">
-          
           {isLoading && (
             <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px]">
               <Loader2 className="h-8 w-8 md:h-10 md:w-10 text-white animate-spin" />
@@ -142,7 +149,6 @@ export default function VendorProfileHeader({ data, onEdit }) {
 
         {/* --- ACTION AREA --- */}
         <div className="absolute bottom-1 right-1 md:bottom-2 md:right-2 z-30 flex items-center">
-          
           {/* Main Icon Button */}
           {/* RESTORED: bg-[var(--color-secondary)] */}
           <button
@@ -160,24 +166,29 @@ export default function VendorProfileHeader({ data, onEdit }) {
             `}
           >
             {hasImage ? (
-               showMenu ? <X className="h-3.5 w-3.5 md:h-5 md:w-5" /> : <Pencil className="h-3.5 w-3.5 md:h-5 md:w-5" />
+              showMenu ? (
+                <X className="h-3.5 w-3.5 md:h-5 md:w-5" />
+              ) : (
+                <Pencil className="h-3.5 w-3.5 md:h-5 md:w-5" />
+              )
             ) : (
-               <Camera className="h-3.5 w-3.5 md:h-5 md:w-5" />
+              <Camera className="h-3.5 w-3.5 md:h-5 md:w-5" />
             )}
           </button>
 
           {/* Sliding Side Menu */}
           {hasImage && !isLoading && (
-            <div 
+            <div
               onClick={(e) => e.stopPropagation()}
               className={`
                 absolute right-1/2 top-1/2 -translate-y-1/2 h-9 md:h-11
                 flex items-center gap-1 md:gap-2 bg-white pl-6 pr-2 md:pl-8 md:pr-3 rounded-full shadow-md border border-gray-100
                 transition-all duration-300 ease-out origin-right z-10
                 
-                ${showMenu 
-                  ? "opacity-100 w-max translate-x-[100%] pointer-events-auto" 
-                  : "opacity-0 w-0 translate-x-0 pointer-events-none lg:group-hover:opacity-100 lg:group-hover:w-max lg:group-hover:translate-x-[100%] lg:group-hover:pointer-events-auto"
+                ${
+                  showMenu
+                    ? "opacity-100 w-max translate-x-[100%] pointer-events-auto"
+                    : "opacity-0 w-0 translate-x-0 pointer-events-none lg:group-hover:opacity-100 lg:group-hover:w-max lg:group-hover:translate-x-[100%] lg:group-hover:pointer-events-auto"
                 }
               `}
             >
@@ -218,7 +229,9 @@ export default function VendorProfileHeader({ data, onEdit }) {
       {/* Name & Details */}
       <div className="text-center space-y-1 md:space-y-2">
         <div className="flex items-center justify-center gap-2">
-          <h2 className="text-xl md:text-3xl lg:text-4xl font-bold capitalize text-gray-900">{name}</h2>
+          <h2 className="text-xl md:text-3xl lg:text-4xl font-bold capitalize text-gray-900">
+            {name}
+          </h2>
           <CheckCircle2 className="h-5 w-5 md:h-6 md:w-6 text-blue-500 fill-blue-50" />
         </div>
         <p className="text-xs md:text-sm font-semibold text-gray-500 uppercase tracking-widest">
@@ -252,8 +265,6 @@ export default function VendorProfileHeader({ data, onEdit }) {
         onCancel={() => setIsDeleteModalOpen(false)}
         loading={isLoading}
       />
-
     </div>
   );
-
 }

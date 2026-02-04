@@ -579,9 +579,9 @@ export default function VendorProfileScreen() {
             : []
         }
         onEdit={financialData ? () => navigate("/finance-screen") : undefined}
-        onDelete={
-          financialData ? () => setDeleteSection("financial") : undefined
-        }
+        // onDelete={
+        //   financialData ? () => setDeleteSection("financial") : undefined
+        // }
         onAdd={() => navigate("/finance-screen")}
         emptyActionLabel="Add Financial Details"
       />
