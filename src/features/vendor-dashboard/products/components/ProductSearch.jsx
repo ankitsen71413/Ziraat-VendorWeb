@@ -1,11 +1,7 @@
 import React, { useState } from "react";
 import { Search, X } from "lucide-react";
 
-export default function ProductSearch({
-  search,
-  onSearch,
-  onAddProduct,
-}) {
+export default function ProductSearch({ search, onSearch, onAddProduct }) {
   const [inputValue, setInputValue] = useState(search || "");
 
   const handleClear = () => {
@@ -14,12 +10,10 @@ export default function ProductSearch({
   };
 
   return (
-    <div className="w-full bg-[var(--color-white)] px-4 py-3 mb-4">
+    <div className="w-full bg-[var(--color-white)] py-3 mb-4">
       <div className="flex items-center justify-end">
-
         {/* SEARCH INPUT */}
         <div className="relative w-full sm:w-80">
-
           {/* Search Icon (only when input empty) */}
           {!inputValue && (
             <Search
@@ -56,7 +50,6 @@ export default function ProductSearch({
                        outline-none transition"
           />
         </div>
-
       </div>
     </div>
   );

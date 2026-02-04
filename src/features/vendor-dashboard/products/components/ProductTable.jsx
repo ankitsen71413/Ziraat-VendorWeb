@@ -41,14 +41,10 @@ export default function ProductTable({
 
   return (
     <div className="bg-[var(--color-white)] border border-[var(--color-gray)] rounded-3xl shadow-sm overflow-hidden">
-      
-    
       <div className="relative overflow-x-auto">
-      
         <div className="pointer-events-none absolute right-0 top-0 h-full w-8 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" />
 
         <table className="w-full min-w-[900px] text-sm">
-          
           {/*  STICKY HEADER */}
           <thead className="sticky top-0 z-10 bg-[var(--color-gray)]  border-b">
             <tr className="text-[var(--color-black)] ">
@@ -85,10 +81,7 @@ export default function ProductTable({
           {/* BODY */}
           <tbody>
             {products.map((p) => (
-              <tr
-                key={p.id}
-                className="border-b last:border-b-0  transition"
-              >
+              <tr key={p.id} className="border-b last:border-b-0  transition">
                 {/* PRODUCT */}
                 <td className="px-4 md:px-6 py-3 md:py-4">
                   <span className="text-sm text-[var(--color-black)]">
@@ -137,7 +130,9 @@ export default function ProductTable({
                   >
                     <span
                       className={`h-2 w-2 rounded-full ${
-                        p.isActive ? "bg-[var(--color-primary)]" : "bg-[var(--color-error)]"
+                        p.isActive
+                          ? "bg-[var(--color-primary)]"
+                          : "bg-[var(--color-error)]"
                       }`}
                     />
                     {p.isActive ? "Active" : "Inactive"}
@@ -165,7 +160,6 @@ export default function ProductTable({
               </tr>
             ))}
           </tbody>
-
         </table>
       </div>
     </div>
