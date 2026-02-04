@@ -118,13 +118,11 @@ export default function VendorProfileScreen() {
 
   const { data: financialData } = useVendorFinancialQuery(userId);
 
-    // console.log(financialData, "financialData in vendor profile screen");
-
+  // console.log(financialData, "financialData in vendor profile screen");
 
   const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
 
   const { data: supportData } = useVendorSupportQuery(userId);
-  const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
 
   const { mutateAsync: deleteLicenseApi } = useVendorLicenseDeleteMutation();
 
@@ -387,8 +385,9 @@ export default function VendorProfileScreen() {
               ]
             : []
         }
-
-         onEdit={profileData ? () => navigate("/editBussiness-screen") : undefined}
+        onEdit={
+          profileData ? () => navigate("/editBussiness-screen") : undefined
+        }
         onAdd={() => navigate("/bussiness-screen")}
       />
 
@@ -588,7 +587,7 @@ export default function VendorProfileScreen() {
       />
 
       {financialData?.sellingViaZiraat && (
-        <TableDetailsCard 
+        <TableDetailsCard
           heading="Account Information"
           hasData={financialData?.bankDetails?.length > 0}
           count={financialData?.bankDetails?.length || 0}
