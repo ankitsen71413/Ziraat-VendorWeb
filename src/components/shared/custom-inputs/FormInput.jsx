@@ -8,6 +8,7 @@ export default function FormInput({
   label,
   type = "text",
   errors,
+  required = false, // ✅ add required prop
   ...props
 }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -24,76 +25,82 @@ export default function FormInput({
           value={field.value ?? ""}
           fullWidth
           label={label}
+          required={required} // ✅ enable default MUI asterisk
           type={type === "password" && showPassword ? "text" : type}
           error={!!errors}
           helperText={errors}
           {...props}
-          
           variant="outlined"
           sx={{
             "& .MuiOutlinedInput-root": {
               backgroundColor: "var(--color-white)",
               borderRadius: "10px",
               transition: "all 0.2s ease-in-out",
-              
-              // 1. Default Border
+
+              // Default Border
               "& fieldset": {
                 borderColor: "var(--color-gray)",
                 borderWidth: "1px",
               },
 
-              // 2. Hover Border (Darker Gray/Black)
+              // Hover Border
               "&:hover fieldset": {
-                borderColor: "var(--color-black)", 
+                borderColor: "var(--color-black)",
               },
 
-              // 3. Focus/Click Border (CHANGED: Now Black instead of Green, No Glow)
+              // Focus Border
               "&.Mui-focused fieldset": {
-                borderColor: "var(--color-black)", // Changed from primary(green) to black
+                borderColor: "var(--color-black)",
                 borderWidth: "1px",
-                // Removed boxShadow (the glow)
               },
 
-              // 4. Error Border
+              // Error Border
               "&.Mui-error fieldset": {
                 borderColor: "var(--color-error)",
               },
-              
-              // Input Text Styling
+
+              // Input Text
               "& input": {
-                color: "var(--color-black)", 
+                color: "var(--color-black)",
                 padding: "14px 14px",
                 fontSize: "0.95rem",
               },
             },
-            
+
             // Label Styling
             "& .MuiInputLabel-root": {
               color: "var(--color-black)",
               opacity: 0.6,
               fontSize: "0.95rem",
-              
-              // Focus Label Color (CHANGED: Now Black instead of Green)
+
               "&.Mui-focused": {
-                color: "var(--color-black)", 
+                color: "var(--color-black)",
                 opacity: 1,
               },
+
               "&.Mui-error": {
                 color: "var(--color-error)",
               },
+
+              // 🔴 REQUIRED ASTERISK STYLE
+              "& .MuiInputLabel-asterisk": {
+                color: "var(--color-error)",
+                fontSize: "1.1rem",
+                fontWeight: 600,
+              },
             },
 
-            // Helper Text Styling
+            // Helper Text
             "& .MuiFormHelperText-root": {
               marginLeft: "4px",
               marginTop: "6px",
               fontSize: "0.75rem",
+
               "&.Mui-error": {
                 color: "var(--color-error)",
               },
             },
           }}
-
           InputProps={{
             endAdornment:
               type === "password" ? (
@@ -102,13 +109,20 @@ export default function FormInput({
                     onClick={() => setShowPassword((s) => !s)}
                     edge="end"
                     size="small"
-                    sx={{ 
-                      color: "var(--color-black)", 
+                    sx={{
+                      color: "var(--color-black)",
                       opacity: 0.5,
-                      "&:hover": { opacity: 1, color: "var(--color-black)" } // Changed hover to black
+                      "&:hover": {
+                        opacity: 1,
+                        color: "var(--color-black)",
+                      },
                     }}
                   >
-                    {showPassword ? <VisibilityOff fontSize="small" /> : <Visibility fontSize="small" />}
+                    {showPassword ? (
+                      <VisibilityOff fontSize="small" />
+                    ) : (
+                      <Visibility fontSize="small" />
+                    )}
                   </IconButton>
                 </InputAdornment>
               ) : null,

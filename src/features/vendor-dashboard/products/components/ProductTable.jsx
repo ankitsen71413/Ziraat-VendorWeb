@@ -120,21 +120,12 @@ export default function ProductTable({
                 {/* STATUS */}
                 <td className="px-4 md:px-6 py-3 md:py-4 text-center">
                   <span
-                    className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold
-                      ${
-                        p.isActive
-                          ? " text-[var(--color-primary)]"
-                          : " text-[var(--color-error)]"
-                      }
-                    `}
+                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold"
+                    style={{
+                      backgroundColor: "rgba(45, 107, 6, 0.12)", // light brand green
+                      color: "var(--color-primary)", // dark green text
+                    }}
                   >
-                    <span
-                      className={`h-2 w-2 rounded-full ${
-                        p.isActive
-                          ? "bg-[var(--color-primary)]"
-                          : "bg-[var(--color-error)]"
-                      }`}
-                    />
                     {p.isActive ? "Active" : "Inactive"}
                   </span>
                 </td>

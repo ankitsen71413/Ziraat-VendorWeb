@@ -317,7 +317,7 @@ import {
 import { toast } from "react-toastify";
 
 /* ----------------------------------------------------
-   🔁 SHARED INVALIDATION HELPER (ADDED)
+   🔁 SHARED INVALIDATION HELPER
 ---------------------------------------------------- */
 const invalidateVendorQueries = (queryClient, vendorId) => {
   queryClient.invalidateQueries({
@@ -359,10 +359,8 @@ export const useUpdateProfileMutation = () => {
     onSuccess: (_, variables) => {
       queryClient.setQueryData(
         ["profileSection", variables.coreUserId],
-        (oldData) => {
-          if (!oldData) return oldData;
-          return { ...oldData, profilePic: variables.profilePic };
-        },
+        (oldData) =>
+          oldData ? { ...oldData, profilePic: variables.profilePic } : oldData,
       );
     },
   });
@@ -393,8 +391,16 @@ export const useVendorProfileUpdateMutation = () => {
   });
 };
 
-export const useVendorProfileDeleteMutation = () =>
-  useMutation({ mutationFn: deleteVendorProfile });
+export const useVendorProfileDeleteMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteVendorProfile,
+    onSuccess: (_, variables) => {
+      invalidateVendorQueries(queryClient, variables.vendorId);
+    },
+  });
+};
 
 export const useVendorProfileQuery = (userId) =>
   useQuery({
@@ -427,8 +433,17 @@ export const useVendorLicenseMutation = () => {
 export const useVendorLicenseUpdateMutation = () =>
   useMutation({ mutationFn: updateVendorLicense });
 
-export const useVendorLicenseDeleteMutation = () =>
-  useMutation({ mutationFn: deleteVendorLicense });
+export const useVendorLicenseDeleteMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteVendorLicense,
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries(["VendorLicense", variables.vendorId]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
+    },
+  });
+};
 
 /* ----------------------------------------------------
    🛒 PRODUCTS
@@ -451,10 +466,9 @@ export const useVendorProductsDeleteMutation = () => {
 
   return useMutation({
     mutationFn: deleteVendorProducts,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["vendorProductDelete"],
-      });
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries(["VendorProducts", variables.vendorId]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
     },
   });
 };
@@ -499,8 +513,17 @@ export const useVendorOperationsMutation = () => {
 export const useVendorOperationsUpdateMutation = () =>
   useMutation({ mutationFn: updateVendorOperations });
 
-export const useVendorOperationsDeleteMutation = () =>
-  useMutation({ mutationFn: deleteVendorOperations });
+export const useVendorOperationsDeleteMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteVendorOperations,
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries(["VendorOperations", variables.vendorId]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
+    },
+  });
+};
 
 /* ----------------------------------------------------
    💰 FINANCIAL & BANK
@@ -526,8 +549,17 @@ export const useVendorFinancialMutation = () => {
 export const useVendorFinancialUpdateMutation = () =>
   useMutation({ mutationFn: updateVendorFinancial });
 
-export const useVendorFinancialDeleteMutation = () =>
-  useMutation({ mutationFn: deleteVendorFinancial });
+export const useVendorFinancialDeleteMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteVendorFinancial,
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries(["VendorFinancial", variables.vendorId]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
+    },
+  });
+};
 
 export const useSaveBankDetailsMutation = () => {
   const queryClient = useQueryClient();
@@ -536,6 +568,7 @@ export const useSaveBankDetailsMutation = () => {
     mutationFn: saveBankDetails,
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries(["bankDetails", variables.vendorId]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
     },
   });
 };
@@ -548,8 +581,9 @@ export const useBankAccountDeleteMutation = () => {
 
   return useMutation({
     mutationFn: deleteBankAccount,
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries(["vendorFinancial"]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
       toast.success("Bank account deleted successfully");
     },
     onError: (error) => {
@@ -563,8 +597,9 @@ export const useToggleBankStatusMutation = () => {
 
   return useMutation({
     mutationFn: toggleBankStatus,
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       queryClient.invalidateQueries(["vendorFinancial"]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
     },
   });
 };
@@ -593,8 +628,17 @@ export const useVendorSupportMutation = () => {
 export const useVendorSupportUpdateMutation = () =>
   useMutation({ mutationFn: updateVendorSupport });
 
-export const useVendorSupportDeleteMutation = () =>
-  useMutation({ mutationFn: deleteVendorSupport });
+export const useVendorSupportDeleteMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteVendorSupport,
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries(["VendorSupport", variables.vendorId]);
+      invalidateVendorQueries(queryClient, variables.vendorId);
+    },
+  });
+};
 
 /* ----------------------------------------------------
    🔍 VERIFICATION
