@@ -26,13 +26,13 @@ import {
   useSendOtpMutation,
 } from "@/features/supplier-registration/hooks/useOtpQuery";
 import { useZodForm } from "./hooks/useZodForm";
-import SignUpPage from "../farmer-registration/SignUpPage";
 import { profileSchema } from "./schemas/profileSchema";
 import { setItemsInLocalStorage } from "@/utils/localStorage";
 import FormActions from "./vendorProfileCompletion/components/FormActions";
 import { useAuth } from "@/providers/AuthContext";
 import { otpSchema } from "./schemas/otp.schema";
 import { useFileUploadMutation } from "./hooks/useFileUpload";
+import SignUp from "../auth/pages/Signup";
 
 export default function SupplierRegistration({ data, isSaving, isUpdating }) {
   const [step, setStep] = useState(0);
@@ -161,7 +161,7 @@ export default function SupplierRegistration({ data, isSaving, isUpdating }) {
 
             <Box className="rounded-2xl">
               <FormProvider {...methods}>
-                {step === 0 && <SignUpPage errors={errors} />}
+                {step === 0 && <SignUp errors={errors} />}
 
                 {step === 1 && <OtpVerificationSection errors={errors} />}
 
