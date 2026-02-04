@@ -37,6 +37,7 @@ import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
 import Terms from "@/features/privacy-policies/pages/Terms";
 import Faq from "@/features/FAQ/Faq";
 import VendorProductRoute from "@/app/layouts/VendorProductRoute";
+import VendorHomeRoute from "@/app/layouts/VendorHomeRoute";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -52,7 +53,7 @@ const VendorRoutes = [
 
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
-      <Route index element={<VendorProfileScreen />} />
+      <Route index element={<VendorHomeRoute />} />
       <Route path="/analytics" element={<VendorHomeScreen />} />
       <Route path="vendor-products" element={<Products />} />
       <Route path="/products" element={<VendorProductRoute />} />
