@@ -187,13 +187,15 @@ export default function SignUp() {
             />
           </div>
 
-          <div className="flex justify-center mt-3">
-            <SectionTitle title="Sign Up for Ziraat" centered />
-          </div>
+          {step == 0 && (
+            <div className="flex justify-center mt-8 -mb-10">
+              <SectionTitle title="Sign Up for Ziraat" centered />
+            </div>
+          )}
         </div>
 
         {/* <FormStepper activeStep={step} steps={labels} /> */}
-        <div className="pt-4 pb-2">
+        <div className=" pb-2 mt-16">
           <StepHeader
             activeStep={step}
             labels={labels}

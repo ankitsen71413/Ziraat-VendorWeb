@@ -35,7 +35,7 @@ export default function CreditManagement() {
 
   return (
     <ContentWrapper>
-      <div className="space-y-8 px-4 sm:px-6 lg:px-8 pt-4 pb-6 ">
+      <div className="space-y-8 pt-4 pb-6">
 
         <VendorDashboardHeader
           title="Credit Management Dashboard"
@@ -68,7 +68,7 @@ export default function CreditManagement() {
                   </div>
 
                   <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${riskBadge(
+                    className={`py-0.5 rounded-full text-[10px] px-2 font-semibold ${riskBadge(
                       client.riskCategory
                     )}`}
                   >
@@ -95,7 +95,7 @@ export default function CreditManagement() {
 
                 <p className="mt-2 text-[10px] sm:text-xs text-[var(--color-secondary)]">
                   Status:{" "}
-                  <span className="font-medium text-[var(--color-black)]">
+                  <span className="font-medium px-2 text-[var(--color-black)]">
                     {client.status}
                   </span>
                 </p>
@@ -130,7 +130,7 @@ export default function CreditManagement() {
                   ].map((h) => (
                     <th
                       key={h}
-                      className="px-3 sm:px-4 py-2 sm:py-3
+                      className="py-2 sm:py-3
                                  text-left font-semibold whitespace-nowrap"
                     >
                       {h}
@@ -147,26 +147,26 @@ export default function CreditManagement() {
                                hover:bg-[var(--color-black-hover)]
                                transition"
                   >
-                    <td className="px-3 sm:px-4 py-3 whitespace-nowrap">
+                    <td className="py-3 whitespace-nowrap">
                       {bill.buyerName}
                     </td>
 
-                    <td className="px-3 sm:px-4 py-3 whitespace-nowrap font-medium">
+                    <td className="py-3 whitespace-nowrap font-medium">
                       {bill.invoiceId}
                     </td>
 
-                    <td className="px-3 sm:px-4 py-3 text-[10px] sm:text-xs">
+                    <td className="py-3 text-[10px] sm:text-xs">
                       <div>Invoice: {bill.invoiceDate}</div>
                       <div>Due: {bill.dueDate}</div>
                     </td>
 
-                    <td className="px-3 sm:px-4 py-3 whitespace-nowrap font-semibold">
+                    <td className="py-3 whitespace-nowrap font-semibold">
                       ₹{bill.amount.toLocaleString()} {bill.currency}
                     </td>
 
-                    <td className="px-3 sm:px-4 py-3">
+                    <td className="py-3">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${paymentStatusBadge(
+                        className={`py-0.5 px-2 rounded-full text-[10px] font-semibold ${paymentStatusBadge(
                           bill.paymentStatus
                         )}`}
                       >
@@ -174,11 +174,11 @@ export default function CreditManagement() {
                       </span>
                     </td>
 
-                    <td className="px-3 sm:px-4 py-3 text-[10px] sm:text-xs">
+                    <td className="py-3 text-[10px] sm:text-xs">
                       {bill.settlementMode.join(", ")}
                     </td>
 
-                    <td className="px-3 sm:px-4 py-3 flex flex-wrap gap-2 text-[10px] sm:text-xs">
+                    <td className="py-3 flex flex-wrap gap-2 text-[10px] sm:text-xs">
                       {bill.actions?.pdfDownload && (
                         <button className="text-[var(--color-primary)]">
                           PDF
@@ -226,7 +226,7 @@ export default function CreditManagement() {
                   </p>
 
                   <span
-                    className="px-2 py-0.5 rounded-full text-[10px]
+                    className="py-0.5 px-2 rounded-full text-[10px]
                                bg-[var(--color-black-hover)]"
                   >
                     {formatOffset(rule.offsetDays)}
@@ -235,7 +235,7 @@ export default function CreditManagement() {
 
                 {rule.penaltyApplicable && (
                   <span
-                    className="inline-block mb-2 px-2 py-0.5 rounded-full
+                    className="inline-block mb-2 py-0.5 rounded-full
                                text-[10px]
                                bg-[var(--color-error)/10]
                                text-[var(--color-error)] font-medium"
@@ -253,7 +253,7 @@ export default function CreditManagement() {
                     {rule.messageType.map((type) => (
                       <span
                         key={type}
-                        className="px-2 py-0.5 rounded-md
+                        className="py-0.5 px-2 rounded-md
                                    text-[10px]
                                    bg-[var(--color-black-hover)]"
                       >

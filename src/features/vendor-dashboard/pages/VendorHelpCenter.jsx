@@ -72,7 +72,7 @@ export default function VendorHelpCenter() {
             {/* HERO */}
             <section className="rounded-xl text-[var(--color-black)]">
               <div className="py-4 sm:py-6 text-center">
-                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl mb-3">
                   How can we help you?
                 </h1>
 
@@ -81,13 +81,13 @@ export default function VendorHelpCenter() {
                   solutions.
                 </p>
 
-                <div className="mt-5 sm:mt-6 max-w-2xl mx-auto w-full">
+                {/* <div className="mt-5 sm:mt-6 max-w-2xl mx-auto w-full">
                   <SecondarySearchBar
                     placeholder="Search for guides, FAQs, or issues"
                     onSearch={handleSearch}
                     className="w-full"
                   />
-                </div>
+                </div> */}
               </div>
             </section>
 
@@ -184,7 +184,9 @@ export default function VendorHelpCenter() {
 
                 <CsCard>
                   <div className="border rounded-xl p-6">
-                    <h4 className="font-semibold text-lg mb-2">Email Support</h4>
+                    <h4 className="font-semibold text-lg mb-2">
+                      Email Support
+                    </h4>
                     <p className="text-sm mb-4">
                       We’ll respond within 24 hours.
                     </p>
@@ -199,9 +201,7 @@ export default function VendorHelpCenter() {
                     <h4 className="font-semibold text-lg mb-2">
                       Personalized Help
                     </h4>
-                    <p className="text-sm mb-4">
-                      Get step-by-step guidance.
-                    </p>
+                    <p className="text-sm mb-4">Get step-by-step guidance.</p>
                     <button className="w-full bg-[var(--color-primary)] text-white py-3 rounded-lg">
                       Get Help Now
                     </button>

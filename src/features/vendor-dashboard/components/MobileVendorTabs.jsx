@@ -6,10 +6,7 @@ import {
   Menu,
   UserCog,
   Home,
-  ShoppingBag,
-  Settings,
-  Package,
-  User,
+  BarChart,
 } from "lucide-react";
 
 export default function MobileVendorTabs() {
@@ -18,8 +15,8 @@ export default function MobileVendorTabs() {
   const tabs = [
     { label: "Home", icon: Home, path: "/" },
     { label: "Products", icon: Package2Icon, path: "/products" },
-    // { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Profile", icon: User, path: "/supplier-profile" },
+    { label: "Analytics", icon: BarChart, path: "/analytics" },
+    // { label: "Profile", icon: User, path: "/supplier-profile" },
     { label: "Menu", icon: Menu, path: "/menu" },
   ];
 

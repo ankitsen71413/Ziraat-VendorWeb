@@ -32,8 +32,8 @@ const SalesManagement = () => {
 
   return (
     <ContentWrapper>
-      <div  className="space-y-6 px-4 sm:px-6 lg:px-8 pt-4 pb-4">
-
+      {/* ⬇️ px removed here */}
+      <div className="space-y-6 pt-4 pb-4">
         <VendorDashboardHeader
           title="Sales Management Dashboard (Cash + Credit)"
           description="A unified system to efficiently manage, track, and control both cash and credit sales from invoicing to settlement in one streamlined workflow."
@@ -146,19 +146,26 @@ const SalesManagement = () => {
             <table className="w-full min-w-[640px] text-xs sm:text-sm">
               <thead className="bg-[var(--color-black-hover)]">
                 <tr>
-                  {["Client", "Credit Limit", "Outstanding", "Overdue", "Reminders"].map(
-                    (h) => (
-                      <th key={h} className="px-3 sm:px-4 py-2 text-center">
-                        {h}
-                      </th>
-                    )
-                  )}
+                  {[
+                    "Client",
+                    "Credit Limit",
+                    "Outstanding",
+                    "Overdue",
+                    "Reminders",
+                  ].map((h) => (
+                    <th key={h} className="px-3 sm:px-4 py-2 text-center">
+                      {h}
+                    </th>
+                  ))}
                 </tr>
               </thead>
 
               <tbody>
                 {creditClients.map((c, i) => (
-                  <tr key={i} className="border-t hover:bg-[var(--color-black-hover)]">
+                  <tr
+                    key={i}
+                    className="border-t hover:bg-[var(--color-black-hover)]"
+                  >
                     <td className="px-3 sm:px-4 py-3 font-semibold text-left">
                       {c.client}
                     </td>
@@ -180,7 +187,6 @@ const SalesManagement = () => {
             </table>
           </CardContent>
         </Card>
-
       </div>
     </ContentWrapper>
   );

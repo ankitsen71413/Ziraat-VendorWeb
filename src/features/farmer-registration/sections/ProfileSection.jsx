@@ -23,10 +23,11 @@ export default function ProfileSection({
         name="fullName"
         label="Full Name"
         errors={errors.fullName?.message}
+        required={true}
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
 
-       <SelectField
+      <SelectField
         name="gender"
         control={control}
         label="Gender"
@@ -39,48 +40,49 @@ export default function ProfileSection({
         ]}
       />
 
-      
-           <FormInput
+      <FormInput
         name="age"
         label="Age"
         type="number"
+        required={true}
         errors={errors.age?.message}
       />
 
-       <FormInput
+      <FormInput
         name="email"
         label="Email (optional)"
         type="email"
         errors={errors.email?.message}
+        // required={true}
         icon={<EmailIcon sx={iconStyle} />}
       />
-     
-    <FormInput
+
+      <FormInput
         name="password"
         label="Password"
         type="password"
+        required={true}
         errors={errors.password?.message}
         icon={<LockIcon sx={iconStyle} />}
       />
-
 
       <FormInput
         name="confirmPassword"
         label="Confirm Password"
         type="password"
+        required={true}
         errors={errors.confirmPassword?.message}
         icon={<LockIcon sx={iconStyle} />}
       />
 
-       <FormInput
+      <FormInput
         name="phone"
         label="Mobile Number (OTP Linked)"
         type="tel"
+        required={true}
         errors={errors.phone?.message}
         icon={<PhoneIcon sx={iconStyle} />}
       />
-
-      
 
       {/* <FormFileInput
         name="profilePic"
@@ -102,7 +104,6 @@ export default function ProfileSection({
           />
         )}
       /> */}
- 
     </FormLayout>
   );
 }

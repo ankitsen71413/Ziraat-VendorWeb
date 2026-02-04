@@ -124,6 +124,7 @@ export default function VendorProfileScreen() {
   const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
 
   const { data: supportData } = useVendorSupportQuery(userId);
+  const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
 
   const { mutateAsync: deleteLicenseApi } = useVendorLicenseDeleteMutation();
 

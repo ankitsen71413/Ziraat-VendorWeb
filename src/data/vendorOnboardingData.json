@@ -1,37 +1,37 @@
 {
   "kpis": {
-    "activeVendors": 24,
-    "operationalZones": 6,
-    "deliveryVehicles": 38,
-    "deliveryStaff": 112
+    "activeVendors": 0,
+    "operationalZones": 0,
+    "deliveryVehicles": 0,
+    "deliveryStaff": 0
   },
 
   "onboardingTrend": [
-    { "month": "Jan", "vendors": 12 },
-    { "month": "Feb", "vendors": 18 },
-    { "month": "Mar", "vendors": 15 },
-    { "month": "Apr", "vendors": 22 }
+    { "month": "Jan", "vendors": 0 },
+    { "month": "Feb", "vendors": 0 },
+    { "month": "Mar", "vendors": 0 },
+    { "month": "Apr", "vendors": 0 }
   ],
 
   "kycCompletionTrend": [
-    { "month": "Jan", "rate": 85 },
-    { "month": "Feb", "rate": 90 },
-    { "month": "Mar", "rate": 88 },
-    { "month": "Apr", "rate": 95 }
+    { "month": "Jan", "rate": 0 },
+    { "month": "Feb", "rate": 0 },
+    { "month": "Mar", "rate": 0 },
+    { "month": "Apr", "rate": 0 }
   ],
 
   "deliveryCapacityByZone": [
-    { "zone": "North", "vehicles": 12 },
-    { "zone": "South", "vehicles": 9 },
-    { "zone": "East", "vehicles": 7 },
-    { "zone": "West", "vehicles": 10 }
+    { "zone": "North", "vehicles": 0 },
+    { "zone": "South", "vehicles": 0 },
+    { "zone": "East", "vehicles": 0 },
+    { "zone": "West", "vehicles": 0 }
   ],
 
   "warehouseDistribution": [
-    { "location": "Srinagar", "count": 3 },
-    { "location": "Anantnag", "count": 2 },
-    { "location": "Baramulla", "count": 4 },
-    { "location": "Pulwama", "count": 1 }
+    { "location": "Srinagar", "count": 0 },
+    { "location": "Anantnag", "count": 0 },
+    { "location": "Baramulla", "count": 0 },
+    { "location": "Pulwama", "count": 0 }
   ],
 
   "vendors": [
@@ -50,16 +50,9 @@
           "address": "Industrial Area, Zainakote"
         }
       ],
-      "contactPersons": [
-        {
-          "name": "Aamir Khan",
-          "role": "Manager",
-          "phone": "+91 9876543210"
-        }
-      ],
       "deliveryTeam": {
-        "drivers": 10,
-        "vehicles": 5
+        "drivers": 0,
+        "vehicles": 0
       }
     },
     {
@@ -81,16 +74,9 @@
           "address": "Market Yard"
         }
       ],
-      "contactPersons": [
-        {
-          "name": "Bilal Ahmad",
-          "role": "Operations Head",
-          "phone": "+91 9123456789"
-        }
-      ],
       "deliveryTeam": {
-        "drivers": 14,
-        "vehicles": 7
+        "drivers": 0,
+        "vehicles": 0
       }
     },
     {
@@ -108,16 +94,9 @@
           "address": "Fruit Mandi"
         }
       ],
-      "contactPersons": [
-        {
-          "name": "Sameer Sheikh",
-          "role": "Support",
-          "phone": "+91 9988776655"
-        }
-      ],
       "deliveryTeam": {
-        "drivers": 8,
-        "vehicles": 4
+        "drivers": 0,
+        "vehicles": 0
       }
     }
   ]

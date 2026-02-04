@@ -10,17 +10,19 @@ import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/Use
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import VenderOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
 import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
+import useIsMobile from "@/hooks/useInMobile";
 
 // Pages
 
 export default function DashboardLayout() {
   const [collapsed, setCollapsed] = useState(true);
   const [activeView, setActiveView] = useState("vendors");
+  const isMobile = useIsMobile();
 
   const renderView = () => {
     switch (activeView) {
       case "vendors":
-       return <VenderOnboarding />;
+        return <VenderOnboarding />;
       case "product":
         return <ProductManagement />;
       case "sales":
@@ -36,18 +38,20 @@ export default function DashboardLayout() {
       case "users":
         return <UserManagementPanel />;
       default:
-       return <VendorOnboarding />;
+        return <VendorOnboarding />;
     }
   };
 
   return (
     <div className="flex min-h-screen">
-      <Sidebar
-        collapsed={collapsed}
-        setCollapsed={setCollapsed}
-        activeView={activeView}
-        setActiveView={setActiveView}
-      />
+      <div className={!isMobile ? "mr-16" : ""}>
+        <Sidebar
+          collapsed={collapsed}
+          setCollapsed={setCollapsed}
+          activeView={activeView}
+          setActiveView={setActiveView}
+        />
+      </div>
       <ContentWrapper>
         <main className="flex-1 overflow-y-auto">{renderView()}</main>
       </ContentWrapper>

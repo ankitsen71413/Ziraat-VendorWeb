@@ -7,6 +7,8 @@ import {
   Home,
   Users,
   Info,
+  LineChart,
+  BarChart,
 } from "lucide-react";
 import { Dashboard, InfoOutline } from "@mui/icons-material";
 import { useEffect, useRef, useState } from "react";
@@ -44,8 +46,8 @@ export default function VendorTopHeader() {
     { name: "Products", path: "/products", icon: <Package size={16} /> },
     {
       name: "Analytics",
-      path: "/dashboard",
-      icon: <Dashboard fontSize="small" />,
+      path: "/analytics",
+      icon: <BarChart fontSize="small" />,
     },
     { name: "About", path: "/about-us", icon: <Info size={16} /> },
   ];
@@ -91,13 +93,13 @@ export default function VendorTopHeader() {
           <div className="flex items-center gap-3">
             {/* Notification */}
             <button className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition">
-              <Bell size={18} />
-              <span
-                className="absolute -top-1 -right-1 w-4 h-4 text-[10px] flex items-center justify-center rounded-full text-white"
+              <Bell size={22} />
+              {/* <span
+                className="absolute -top-1 -right-1 w-5 h-5 text-[10px] flex items-center justify-center rounded-full text-white"
                 style={{ backgroundColor: "var(--color-secondary)" }}
               >
-                3
-              </span>
+                0
+              </span> */}
             </button>
 
             {/* Profile Menu */}
