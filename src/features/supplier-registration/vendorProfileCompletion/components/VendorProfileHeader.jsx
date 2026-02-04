@@ -120,7 +120,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
 
   return (
     // UPDATED: Added 'border-0' (default) and 'lg:border' (large screens only)
-    <div className="cs-card flex flex-col items-center justify-center p-4 md:p-6 transition-all duration-300 border-0 shadow-none lg:border lg:border-gray-100 lg:shadow-sm h-full rounded-2xl">
+    <div className=" flex flex-col items-center justify-center p-4 md:p-6 transition-all duration-300 border-0 shadow-none lg:border lg:border-gray-100 lg:shadow-sm h-full rounded-2xl">
       {/* --- AVATAR GROUP --- */}
       <div className="relative mb-4 md:mb-6 group">
         {/* Profile Circle */}
@@ -229,7 +229,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
       {/* Name & Details */}
       <div className="text-center space-y-1 md:space-y-2">
         <div className="flex items-center justify-center gap-2">
-          <h2 className="text-xl md:text-3xl lg:text-4xl font-bold capitalize text-gray-900">
+          <h2 className="text-xl md:text-3xl lg:text-4xl  capitalize text-gray-900">
             {name}
           </h2>
           <CheckCircle2 className="h-5 w-5 md:h-6 md:w-6 text-blue-500 fill-blue-50" />
@@ -245,7 +245,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
           <button
             onClick={onEdit}
             disabled={isLoading}
-            className="flex items-center gap-2 px-5 py-2 md:px-8 md:py-2.5 rounded-full border border-gray-300 font-bold text-sm md:text-base text-gray-700 hover:bg-black/5 hover:border-gray-400 transition-all active:scale-95 disabled:opacity-50"
+            className="flex items-center gap-2 px-5 py-2 md:px-8 md:py-2.5 rounded-full border border-gray-300  text-sm md:text-base text-gray-700 hover:bg-black/5 hover:border-gray-400 transition-all active:scale-95 disabled:opacity-50"
           >
             {/* RESTORED: text-[var(--color-secondary)] */}
             <Feather className="h-4 w-4 md:h-5 md:w-5 text-[var(--color-secondary)]" />

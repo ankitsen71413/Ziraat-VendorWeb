@@ -13,9 +13,7 @@ export default function KPIGrid() {
     <div className="grid grid-cols-4 gap-4">
       {kpis.map((k, i) => (
         <ChartCard key={i} title={k.label}>
-          <div className="text-2xl font-bold text-[var(--color-black)]">
-            {k.value}
-          </div>
+          <div className="text-2xl  text-[var(--color-black)]">{k.value}</div>
         </ChartCard>
       ))}
     </div>

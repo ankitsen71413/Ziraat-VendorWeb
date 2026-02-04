@@ -38,7 +38,7 @@ export default function BankTableRow({
         <div className="flex flex-col">
           <div className="flex items-center gap-2">
             <span
-              className={`text-sm font-bold ${isActive ? "text-[var(--color-black)]" : "text-[var(--color-black)] opacity-50"}`}
+              className={`text-sm  ${isActive ? "text-[var(--color-black)]" : "text-[var(--color-black)] opacity-50"}`}
             >
               {bank.accountHolderName}
             </span>

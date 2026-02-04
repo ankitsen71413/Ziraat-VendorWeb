@@ -43,30 +43,30 @@ export default function EditProfileScreen() {
     setValue("email", data.email);
     setValue("age", data.age ? String(data.age) : ""); // Ensure age is handled as string/number correctly based on schema
     setValue("phone", data.phone);
-    
-    // You were missing these in your original code, 
+
+    // You were missing these in your original code,
     // so submitting would have sent them as 'undefined'
-    setValue("gender", data.gender); 
-    setValue("profilePic", data.profilePic); 
+    setValue("gender", data.gender);
+    setValue("profilePic", data.profilePic);
   }, [data, setValue]);
 
   const onSubmit = async (val) => {
     // ✅ FIX 2: Guard clause to ensure 'data' exists before accessing 'data.id'
     if (!data?.id) {
-        toast.error("User data not loaded");
-        return;
+      toast.error("User data not loaded");
+      return;
     }
 
     try {
       const payload = {
-        id: data.id, 
+        id: data.id,
         fullName: val.fullName,
         email: val.email,
         phone: val.phone,
         age: val.age,
         gender: val.gender,
         // ✅ FIX 3: Fallback. If form value is empty/undefined, keep the existing picture
-        profilePic: val.profilePic || data.profilePic, 
+        profilePic: val.profilePic || data.profilePic,
       };
 
       console.log("Sending Payload:", payload); // Debugging: Check the actual data being sent
@@ -78,9 +78,7 @@ export default function EditProfileScreen() {
     } catch (err) {
       console.error("UPDATE ERROR 👉", err);
       toast.error(
-        err?.response?.data?.message ||
-        err?.message ||
-        "Update failed"
+        err?.response?.data?.message || err?.message || "Update failed",
       );
     }
   };
@@ -88,22 +86,20 @@ export default function EditProfileScreen() {
   if (!data) return <div>Loading...</div>; // Optional: Add a loading state
 
   return (
-   <ContentWrapper compactScreen>
+    <ContentWrapper compactScreen>
+      <div className="min-h-screen sm:p-6 lg:p-8">
+        <div className="max-w-3xl mx-auto space-y-6">
+          {/* Page Header */}
+          <div className="mb-2">
+            <h1 className="text-2xl  text-[var(--color-black)]">
+              Edit Profile
+            </h1>
+            <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
+              Update your personal details and contact information.
+            </p>
+          </div>
 
-     <div className="min-h-screen sm:p-6 lg:p-8">
-      <div className="max-w-3xl mx-auto space-y-6">
-        
-        {/* Page Header */}
-        <div className="mb-2">
-          <h1 className="text-2xl font-bold text-[var(--color-black)]">
-            Edit Profile
-          </h1>
-          <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
-            Update your personal details and contact information.
-          </p>
-        </div>
-
-        <FormProvider {...form}>
+          <FormProvider {...form}>
             <EditProfileSection errors={errors} />
 
             {/* Actions */}
@@ -119,9 +115,9 @@ export default function EditProfileScreen() {
                 />
               </div>
             </div>
-        </FormProvider>
+          </FormProvider>
+        </div>
       </div>
-    </div>
-   </ContentWrapper>
+    </ContentWrapper>
   );
 }

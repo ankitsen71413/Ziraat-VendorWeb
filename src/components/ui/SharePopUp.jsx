@@ -57,7 +57,7 @@ function SharePopUp({ onClose, placeData }) {
           <FaTimes className="text-[var(--color-black)] w-5 h-5" />
         </button>
 
-        <p className="font-bold mx-6 mt-6 text-2xl text-center sm:text-left">
+        <p className=" mx-6 mt-6 text-2xl text-center sm:text-left">
           Share the Product
         </p>
 

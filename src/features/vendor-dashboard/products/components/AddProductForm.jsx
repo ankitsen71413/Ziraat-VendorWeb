@@ -44,8 +44,7 @@ export default function AddProductForm({ onSubmit, initialData }) {
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleToggle = () =>
-    setForm({ ...form, isActive: !form.isActive });
+  const handleToggle = () => setForm({ ...form, isActive: !form.isActive });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -87,10 +86,7 @@ export default function AddProductForm({ onSubmit, initialData }) {
   return (
     <>
       <form onSubmit={handleSubmit} className="space-y-4">
-
-        <h2 className="text-lg font-bold text-[var(--color-black)]">
-          Assign Product
-        </h2>
+        <h2 className="text-lg  text-[var(--color-black)]">Assign Product</h2>
 
         <p className="text-sm text-[var(--color-black)]">{form.name}</p>
 
@@ -199,14 +195,11 @@ function Modal({ title, message, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div className="bg-[var(--color-white)] rounded-xl p-6 w-[90%] max-w-sm shadow-lg">
-
         <h3 className="text-lg font-semibold text-[var(--color-black)]">
           {title}
         </h3>
 
-        <p className="text-sm text-[var(--color-black)] mt-2">
-          {message}
-        </p>
+        <p className="text-sm text-[var(--color-black)] mt-2">{message}</p>
 
         <div className="flex justify-end mt-6">
           <button
@@ -216,7 +209,6 @@ function Modal({ title, message, onClose }) {
             OK
           </button>
         </div>
-
       </div>
     </div>
   );

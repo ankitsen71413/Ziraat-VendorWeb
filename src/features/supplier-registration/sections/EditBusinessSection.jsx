@@ -6,7 +6,12 @@ import { useCascadingLocation } from "../hooks/useCascadingLocation";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 
-export default function EditBusinessSection({ control, errors, data, register }) {
+export default function EditBusinessSection({
+  control,
+  errors,
+  data,
+  register,
+}) {
   const { states, districts, tehsils, setSelectedState, setSelectedDistrict } =
     useCascadingLocation();
 
@@ -15,9 +20,8 @@ export default function EditBusinessSection({ control, errors, data, register })
     if (data?.district) setSelectedDistrict(data.district);
   }, [data, setSelectedState, setSelectedDistrict]);
 
- return (
+  return (
     <div className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-gray)] shadow-sm overflow-hidden">
-      
       {/* ---------------- Business Info Section ---------------- */}
       <div className="p-6 sm:p-8 lg:p-10">
         <div className="flex flex-col sm:flex-row sm:items-start gap-4 mb-6">
@@ -25,11 +29,12 @@ export default function EditBusinessSection({ control, errors, data, register })
             <Briefcase className="h-6 w-6 text-[var(--color-white)]" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[var(--color-black)]">
+            <h3 className="text-lg  text-[var(--color-black)]">
               Business Information
             </h3>
             <p className="text-sm text-[var(--color-black)] opacity-60 mt-1 max-w-xl">
-              Provide the official details of your establishment. This information will be visible on your profile.
+              Provide the official details of your establishment. This
+              information will be visible on your profile.
             </p>
           </div>
         </div>
@@ -94,11 +99,12 @@ export default function EditBusinessSection({ control, errors, data, register })
             <MapPin className="h-6 w-6 text-[var(--color-white)]" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[var(--color-black)]">
+            <h3 className="text-lg  text-[var(--color-black)]">
               Location Details
             </h3>
             <p className="text-sm text-[var(--color-black)] opacity-60 mt-1 max-w-xl">
-              Select your region to help us connect you with nearby customers and logistics partners.
+              Select your region to help us connect you with nearby customers
+              and logistics partners.
             </p>
           </div>
         </div>

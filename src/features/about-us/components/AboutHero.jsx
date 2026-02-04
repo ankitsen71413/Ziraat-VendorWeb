@@ -38,7 +38,7 @@ export default function AboutHero() {
           {/* Title */}
           <h1
             className="text-3xl sm:text-4xl lg:text-5xl
-                       font-bold
+                       
                        text-[var(--color-black)]
                        sm:text-white
                        leading-tight mb-4"

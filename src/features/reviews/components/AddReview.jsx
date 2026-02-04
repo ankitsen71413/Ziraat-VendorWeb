@@ -37,7 +37,7 @@
 
 //             {/* Title */}
 //             <div className="text-center mb-6">
-//               <h2 className="text-2xl font-bold text-gray-800 mb-2">
+//               <h2 className="text-2xl  text-gray-800 mb-2">
 //                 Add Your Review
 //               </h2>
 //               <p className="text-gray-500 text-sm">
@@ -154,9 +154,7 @@ export default function AddReview({ onAdd }) {
             </button>
 
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold text-gray-800 mb-2">
-                Add Your Review
-              </h2>
+              <h2 className="text-2xl  text-gray-800 mb-2">Add Your Review</h2>
               <p className="text-gray-500 text-sm">
                 We value your feedback! Share your experience with others.
               </p>

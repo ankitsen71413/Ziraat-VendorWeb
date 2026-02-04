@@ -17,9 +17,7 @@ function PrivacyPolicy() {
               {data?.subtitle}
             </h6>
 
-            <h1 className="text-2xl font-bold sm:text-3xl md:text-4xl">
-              {data?.title}
-            </h1>
+            <h1 className="text-2xl  sm:text-3xl md:text-4xl">{data?.title}</h1>
 
             <p className="pt-6 text-base sm:text-lg md:text-xl">
               {data?.description}

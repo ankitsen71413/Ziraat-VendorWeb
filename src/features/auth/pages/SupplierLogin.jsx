@@ -48,7 +48,7 @@ export default function SupplierLogin() {
     <main className="flex items-center justify-center min-h-screen  p-4">
       <section className="w-full max-w-md bg-[var(--color-white)] rounded-2xl border border-[var(--color-neutral-medium)] p-8 shadow-lg">
         <header className="text-center mb-6">
-          <h1 className="text-3xl font-bold text-[var(--color-neutral-dark)] mb-2">
+          <h1 className="text-3xl  text-[var(--color-neutral-dark)] mb-2">
             Supplier Login
           </h1>
           <p className="text-sm text-[var(--color-neutral-dark)]">

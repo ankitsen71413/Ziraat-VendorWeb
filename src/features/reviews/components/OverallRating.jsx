@@ -32,7 +32,7 @@ export default function OverallRating() {
       <div className="mt-6 border-b border-[var(--color-border)] pb-6">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
           <div className="hidden md:block">
-            <h3 className="font-bold mb-3 text-[15px] text-[var(--color-neutral-dark)]">
+            <h3 className=" mb-3 text-[15px] text-[var(--color-neutral-dark)]">
               Overall rating
             </h3>
             <div className="space-y-1">
@@ -59,13 +59,13 @@ export default function OverallRating() {
                   index !== 0 ? "border-l border-[var(--color-border)]" : ""
                 }`}
               >
-                <p className="font-bold text-[15px] text-[var(--color-neutral-dark)]">
+                <p className=" text-[15px] text-[var(--color-neutral-dark)]">
                   {cat.label}
                 </p>
-                <span className="text-[17px] font-bold text-[var(--color-neutral-dark)] mt-4">
+                <span className="text-[17px]  text-[var(--color-neutral-dark)] mt-4">
                   {cat.score}
                 </span>
-                <span className="text-[var(--color-secondary)] font-bold mt-4">
+                <span className="text-[var(--color-secondary)]  mt-4">
                   {cat.icon}
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function OverallRating() {
                 <p className="font-semibold text-sm text-[var(--color-neutral-dark)]">
                   {cat.label}
                 </p>
-                <span className="text-lg font-bold text-[var(--color-neutral-dark)]">
+                <span className="text-lg  text-[var(--color-neutral-dark)]">
                   {cat.score}
                 </span>
               </div>

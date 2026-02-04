@@ -22,9 +22,7 @@ export default function LeafTitleBlock({
           className={`${leafSizeClasses[leafSize]} ${leafColor}`}
           strokeWidth={1}
         />
-        <h1
-          className={`font-bold ${titleSizeClasses[titleSize]} ${titleColor}`}
-        >
+        <h1 className={` ${titleSizeClasses[titleSize]} ${titleColor}`}>
           {title}
         </h1>
         <Leaf

@@ -84,7 +84,7 @@ export default function FinancialScreen() {
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Page Header */}
         <div className="mb-2">
-          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+          <h1 className="text-2xl  text-[var(--color-black)]">
             Financial Details
           </h1>
           <p className="text-[var(--color-black)]  text-sm mt-1">

@@ -93,7 +93,7 @@ export default function VendorHelpCenter() {
 
             {/* CATEGORIES */}
             <section className="mt-8 sm:mt-10">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-5 sm:mb-6">
+              <h2 className="text-2xl sm:text-3xl  mb-5 sm:mb-6">
                 Check out our guide categories
               </h2>
 
@@ -134,7 +134,7 @@ export default function VendorHelpCenter() {
 
             {/* ARTICLES */}
             <section className="mt-10 sm:mt-12">
-              <h2 className="text-2xl sm:text-3xl font-bold mb-5 sm:mb-6">
+              <h2 className="text-2xl sm:text-3xl  mb-5 sm:mb-6">
                 Popular Help Articles
               </h2>
 
@@ -161,9 +161,7 @@ export default function VendorHelpCenter() {
             {/* SUPPORT */}
             <section className="mt-10 sm:mt-12 rounded-xl p-5 sm:p-7 lg:p-8">
               <div className="text-center">
-                <h3 className="text-2xl sm:text-3xl font-bold mb-2">
-                  Still need help?
-                </h3>
+                <h3 className="text-2xl sm:text-3xl  mb-2">Still need help?</h3>
                 <p className="mb-6 text-sm sm:text-base">
                   Our support team is available 24/7.
                 </p>

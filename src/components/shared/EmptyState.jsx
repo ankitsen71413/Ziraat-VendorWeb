@@ -21,12 +21,10 @@ const EmptyState = ({ title, subTitle, btnText, img }) => {
       />
 
       <div>
-        <h2 className="text-2xl md:text-4xl font-bold mb-3 text-[var(--color-black)]">
+        <h2 className="text-2xl md:text-4xl  mb-3 text-[var(--color-black)]">
           {title}
         </h2>
         <p className="mb-4 text-sm md:text-base">{subTitle}</p>
-
-
 
         <button
           onClick={() => navigate("/")}

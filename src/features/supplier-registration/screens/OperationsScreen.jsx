@@ -20,14 +20,13 @@ import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useNavigate } from "react-router-dom";
 
 export default function OperationsScreen() {
-      const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const { userId } = useAuth();
 
   const { data } = useVendorOperationsQuery(userId);
 
   console.log(data, "data in operational screen");
-  
 
   const { mutateAsync: save, isPending: isSaving } =
     useVendorOperationsMutation();
@@ -49,10 +48,9 @@ export default function OperationsScreen() {
     setValue("yearsInBusiness", String(data.yearsInBusiness));
     setValue(
       "deliveryServiceAvailable",
-      data.deliveryServiceAvailable ? "yes" : "no"
+      data.deliveryServiceAvailable ? "yes" : "no",
     );
     setValue("avgMonthlySalesVolume", String(data.avgMonthlySalesVolume));
-
 
     // Prefill as string arrays
     setValue("companyTieups", data.companyTieups?.map((x) => x.name) ?? []);
@@ -78,22 +76,18 @@ export default function OperationsScreen() {
         toast.success("Changes saved");
       }
 
-      navigate("/supplier-profile"); 
+      navigate("/supplier-profile");
     } catch (error) {
-      toast.error(
-        "Error saving operations",
-        error?.message || "Unknown error"
-      );
+      toast.error("Error saving operations", error?.message || "Unknown error");
     }
   };
 
-return (
+  return (
     <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto space-y-8">
-        
         {/* Page Header */}
         <div>
-          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+          <h1 className="text-2xl  text-[var(--color-black)]">
             Operations Details
           </h1>
           <p className="text-[var(--color-black)] text-sm mt-1">
@@ -103,22 +97,22 @@ return (
 
         <FormProvider {...form}>
           {/* <form onSubmit={handleSubmit(onSubmit)} className="space-y-8"> */}
-            
-            <OperationalSection control={control} errors={errors} />
 
-            {/* Actions - Right Aligned (End) */}
-            <div className="flex justify-end w-full">
-              <div className="w-full sm:w-auto">
-                <FormActions
-                  cancelLabel="Cancel"
-                  onCancel={() => navigate(-1)}
-                  submitLabel={data ? "Update Operations" : "Save Details"}
-                  onSubmit={handleSubmit(onSubmit)}
-                  disabled={isSaving || isUpdating}
-                  loading={isSaving || isUpdating}
-                />
-              </div>
+          <OperationalSection control={control} errors={errors} />
+
+          {/* Actions - Right Aligned (End) */}
+          <div className="flex justify-end w-full">
+            <div className="w-full sm:w-auto">
+              <FormActions
+                cancelLabel="Cancel"
+                onCancel={() => navigate(-1)}
+                submitLabel={data ? "Update Operations" : "Save Details"}
+                onSubmit={handleSubmit(onSubmit)}
+                disabled={isSaving || isUpdating}
+                loading={isSaving || isUpdating}
+              />
             </div>
+          </div>
 
           {/* </form> */}
         </FormProvider>

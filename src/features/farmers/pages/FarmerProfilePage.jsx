@@ -23,21 +23,21 @@ const FarmerProfilePage = () => {
 
   const farmerData = data?.find((d) => d.section === "farmerData") || {};
 
-  const farmerProfession = data?.find((d) => d.section === "farmerProfession")?.items || [];
+  const farmerProfession =
+    data?.find((d) => d.section === "farmerProfession")?.items || [];
 
-  const farmerAddress = data?.find((d) => d.section === "farmerAddress")?.items || [];
+  const farmerAddress =
+    data?.find((d) => d.section === "farmerAddress")?.items || [];
 
-  const farmerEducation = data?.find((d) => d.section === "farmerEducation")?.items || [];
+  const farmerEducation =
+    data?.find((d) => d.section === "farmerEducation")?.items || [];
 
   return (
     <div className="lg:pt-36 lg:p-8 flex items-center justify-center font-sans">
       {/* Main Card Container */}
       <div className="lg:rounded-sm lg:shadow-sm w-full max-w-6xl overflow-hidden bg-[var(--color-white)]">
         <div className="w-full border-b border-[var(--color-gray)] px-1 py-4 flex justify-between items-center bg-[var(--color-white)]">
-          <SectionTitle
-            title="Farmer Profile"
-            className="lg:font-bold lg:text-2xl"
-          />
+          <SectionTitle title="Farmer Profile" className="lg: lg:text-2xl" />
           <div className="flex items-center space-x-4">
             <Link
               to={"/farmer-profile-completion"}

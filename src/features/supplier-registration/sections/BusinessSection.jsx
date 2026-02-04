@@ -34,7 +34,7 @@ export default function BusinessSection({ control, errors, data, register }) {
             <Briefcase className="h-4 w-4 md:h-6 md:w-6 text-[var(--color-white)]" />
           </div>
           <div>
-            <h3 className="text-base md:text-lg font-bold text-[var(--color-black)]">
+            <h3 className="text-base md:text-lg  text-[var(--color-black)]">
               Business Information
             </h3>
             <p className="text-xs md:text-sm text-[var(--color-black)]  mt-1 max-w-xl leading-snug md:leading-normal">
@@ -105,7 +105,7 @@ export default function BusinessSection({ control, errors, data, register }) {
             <MapPin className="h-4 w-4 md:h-6 md:w-6 text-[var(--color-white)]" />
           </div>
           <div>
-            <h3 className="text-base md:text-lg font-bold text-[var(--color-black)]">
+            <h3 className="text-base md:text-lg  text-[var(--color-black)]">
               Location Details
             </h3>
             <p className="text-xs md:text-sm text-[var(--color-black)]  mt-1 max-w-xl leading-snug md:leading-normal">

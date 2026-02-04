@@ -26,7 +26,7 @@ const VendorNoProducts = ({ onAddProduct }) => {
       </div>
 
       {/* Heading */}
-      <h2 className="text-2xl font-bold text-gray-900">Your store is empty</h2>
+      <h2 className="text-2xl  text-gray-900">Your store is empty</h2>
 
       {/* Description */}
       <p className="text-gray-500 mt-3 max-w-lg leading-relaxed">

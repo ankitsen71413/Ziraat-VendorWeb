@@ -68,7 +68,7 @@ export default function ProductForm({ onSubmit, initialData, type }) {
     <form onSubmit={handleSubmit} className="space-y-5">
       {/* Heading */}
       <div className="space-y-1">
-        <h2 className="text-lg font-bold text-[var(--color-primary)]">
+        <h2 className="text-lg  text-[var(--color-primary)]">
           Add Product Details
         </h2>
         <p className="text-xs sm:text-sm text-[var(--color-overlay)]">

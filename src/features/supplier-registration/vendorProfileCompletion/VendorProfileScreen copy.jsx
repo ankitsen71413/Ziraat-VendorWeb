@@ -131,7 +131,6 @@ const supportData = {
  * This allows the row to style itself (Active vs Inactive) instantly.
  */
 
-
 /* ---------------- MAIN COMPONENT ---------------- */
 
 export default function VendorProfileScreen() {
@@ -193,7 +192,12 @@ export default function VendorProfileScreen() {
             progress={90}
             missingSections={[]}
             completedSections={[
-              "Business", "License", "Products", "Operations", "Financial", "Support"
+              "Business",
+              "License",
+              "Products",
+              "Operations",
+              "Financial",
+              "Support",
             ]}
           />
         </div>
@@ -203,15 +207,37 @@ export default function VendorProfileScreen() {
       {/* (Keep your existing cards here) */}
       <DetailsCard
         heading="Business Details"
-        items={[{ title: "Shop Name", value: profileData.shopName, icon: <Workflow /> }]}
+        items={[
+          {
+            title: "Shop Name",
+            value: profileData.shopName,
+            icon: <Workflow />,
+          },
+        ]}
       />
 
       {/* FINANCIAL */}
       <DetailsCard
         heading="Financial Information"
         items={[
-          { title: "UPI / Digital Payments", value: statusValue(financialData.upiAvailable, "Available", "Not Available"), icon: <Smartphone /> },
-          { title: "Credit Facility", value: statusValue(financialData.creditFacility, "Available", "Not Available"), icon: <Coins /> },
+          {
+            title: "UPI / Digital Payments",
+            value: statusValue(
+              financialData.upiAvailable,
+              "Available",
+              "Not Available",
+            ),
+            icon: <Smartphone />,
+          },
+          {
+            title: "Credit Facility",
+            value: statusValue(
+              financialData.creditFacility,
+              "Available",
+              "Not Available",
+            ),
+            icon: <Coins />,
+          },
         ]}
       />
 
@@ -235,12 +261,24 @@ export default function VendorProfileScreen() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-gray-200">
-                  <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Account Name</th>
-                  <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Account Number</th>
-                  <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Bank</th>
-                  <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider">Branch & IFSC</th>
-                  <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-center">Active Status</th>
-                  <th className="py-3 px-4 text-xs font-bold text-gray-400 uppercase tracking-wider text-right">Actions</th>
+                  <th className="py-3 px-4 text-xs  text-gray-400 uppercase tracking-wider">
+                    Account Name
+                  </th>
+                  <th className="py-3 px-4 text-xs  text-gray-400 uppercase tracking-wider">
+                    Account Number
+                  </th>
+                  <th className="py-3 px-4 text-xs  text-gray-400 uppercase tracking-wider">
+                    Bank
+                  </th>
+                  <th className="py-3 px-4 text-xs  text-gray-400 uppercase tracking-wider">
+                    Branch & IFSC
+                  </th>
+                  <th className="py-3 px-4 text-xs  text-gray-400 uppercase tracking-wider text-center">
+                    Active Status
+                  </th>
+                  <th className="py-3 px-4 text-xs  text-gray-400 uppercase tracking-wider text-right">
+                    Actions
+                  </th>
                 </tr>
               </thead>
 
@@ -263,12 +301,21 @@ export default function VendorProfileScreen() {
       {/* SUPPORT */}
       <DetailsCard
         heading="Support Services"
-        items={[{ title: "After Sales", value: supportData.afterSalesService, icon: <Headphones /> }]}
+        items={[
+          {
+            title: "After Sales",
+            value: supportData.afterSalesService,
+            icon: <Headphones />,
+          },
+        ]}
       />
 
       {isBankModalOpen && (
-        <TableModal title="Add Bank Account" onClose={() => setIsBankModalOpen(false)}>
-          <BankAccountModalForm  onSubmit={() => setIsBankModalOpen(false)} />
+        <TableModal
+          title="Add Bank Account"
+          onClose={() => setIsBankModalOpen(false)}
+        >
+          <BankAccountModalForm onSubmit={() => setIsBankModalOpen(false)} />
         </TableModal>
       )}
     </div>

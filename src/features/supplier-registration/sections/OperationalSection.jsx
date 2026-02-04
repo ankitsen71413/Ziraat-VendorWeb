@@ -20,9 +20,9 @@ export default function OperationalSection({ control, errors }) {
     }
   }, [deliveryServiceAvailable, setValue]);
 
-return (
-  <section
-    className="
+  return (
+    <section
+      className="
       w-full
       rounded-2xl
       bg-[var(--color-white)]
@@ -36,97 +36,95 @@ return (
       md:px-6 md:py-6
       lg:px-8 lg:py-8
     "
-  >
-    {/* Section Header */}
-    <div className="mb-6 md:mb-8 border-b border-[var(--color-gray)] pb-3 md:pb-4">
-      <div className="flex flex-row items-start gap-4">
-        {/* Icon */}
-        <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
-          <TrendingUp className="h-5 w-5 md:h-6 md:w-6 text-[var(--color-white)]" />
+    >
+      {/* Section Header */}
+      <div className="mb-6 md:mb-8 border-b border-[var(--color-gray)] pb-3 md:pb-4">
+        <div className="flex flex-row items-start gap-4">
+          {/* Icon */}
+          <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
+            <TrendingUp className="h-5 w-5 md:h-6 md:w-6 text-[var(--color-white)]" />
+          </div>
+
+          {/* Text */}
+          <div>
+            <h2 className="text-base md:text-lg  text-[var(--color-black)]">
+              Business Metrics & Logistics
+            </h2>
+            <p className="mt-1 text-xs md:text-sm text-[var(--color-black)] leading-snug md:leading-normal">
+              Define your operational capacity and service reach.
+            </p>
+          </div>
         </div>
-
-        {/* Text */}
-        <div>
-          <h2 className="text-base md:text-lg font-bold text-[var(--color-black)]">
-            Business Metrics & Logistics
-          </h2>
-          <p className="mt-1 text-xs md:text-sm text-[var(--color-black)] leading-snug md:leading-normal">
-            Define your operational capacity and service reach.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    {/* Form Grid */}
-    <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2">
-      
-      {/* Business Experience */}
-      <div className="col-span-1">
-        <FormInput
-          control={control}
-          name="yearsInBusiness"
-          label="Years in Business"
-          type="number"
-          errors={errors?.yearsInBusiness?.message}
-        />
       </div>
 
-      {/* Sales Volume */}
-      <div className="col-span-1">
-        <FormInput
-          control={control}
-          name="avgMonthlySalesVolume"
-          label="Avg. Monthly Sales Volume"
-          type="number"
-          errors={errors?.avgMonthlySalesVolume?.message}
-          optional
-        />
-      </div>
-
-      {/* Company Tie-ups */}
-      <div className="col-span-1 sm:col-span-2">
-        <ChipInput
-          control={control}
-          name="companyTieups"
-          label="Company Associations / Tie-ups"
-          placeholder="Type company name and press Enter..."
-          error={errors?.companyTieups}
-        />
-      </div>
-
-      {/* Divider */}
-      <div className="col-span-1 sm:col-span-2 my-2 border-t border-[var(--color-gray)] border-dashed opacity-60" />
-
-      {/* Delivery Toggle */}
-      <div className="col-span-1">
-        <SingleSelectInput
-          control={control}
-          name="deliveryServiceAvailable"
-          label="Delivery Service Available?"
-          modalLabel="Delivery Service"
-          options={[
-            { value: "yes", label: "Yes, Available" },
-            { value: "no", label: "No" },
-          ]}
-          error={errors?.deliveryServiceAvailable}
-        />
-      </div>
-
-      {/* Service Areas */}
-      {deliveryServiceAvailable === "yes" && (
-        <div className="col-span-1 sm:col-span-2 animate-in fade-in slide-in-from-top-2 duration-300">
-          <ChipInput
+      {/* Form Grid */}
+      <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2">
+        {/* Business Experience */}
+        <div className="col-span-1">
+          <FormInput
             control={control}
-            name="serviceArea"
-            label="Service Delivery Areas"
-            placeholder="Type area name (e.g. Downtown) and press Enter..."
-            error={errors?.serviceArea}
-            required
+            name="yearsInBusiness"
+            label="Years in Business"
+            type="number"
+            errors={errors?.yearsInBusiness?.message}
           />
         </div>
-      )}
-    </div>
-  </section>
-);
 
+        {/* Sales Volume */}
+        <div className="col-span-1">
+          <FormInput
+            control={control}
+            name="avgMonthlySalesVolume"
+            label="Avg. Monthly Sales Volume"
+            type="number"
+            errors={errors?.avgMonthlySalesVolume?.message}
+            optional
+          />
+        </div>
+
+        {/* Company Tie-ups */}
+        <div className="col-span-1 sm:col-span-2">
+          <ChipInput
+            control={control}
+            name="companyTieups"
+            label="Company Associations / Tie-ups"
+            placeholder="Type company name and press Enter..."
+            error={errors?.companyTieups}
+          />
+        </div>
+
+        {/* Divider */}
+        <div className="col-span-1 sm:col-span-2 my-2 border-t border-[var(--color-gray)] border-dashed opacity-60" />
+
+        {/* Delivery Toggle */}
+        <div className="col-span-1">
+          <SingleSelectInput
+            control={control}
+            name="deliveryServiceAvailable"
+            label="Delivery Service Available?"
+            modalLabel="Delivery Service"
+            options={[
+              { value: "yes", label: "Yes, Available" },
+              { value: "no", label: "No" },
+            ]}
+            error={errors?.deliveryServiceAvailable}
+          />
+        </div>
+
+        {/* Service Areas */}
+        {deliveryServiceAvailable === "yes" && (
+          <div className="col-span-1 sm:col-span-2 animate-in fade-in slide-in-from-top-2 duration-300">
+            <ChipInput
+              control={control}
+              name="serviceArea"
+              label="Service Delivery Areas"
+              placeholder="Type area name (e.g. Downtown) and press Enter..."
+              error={errors?.serviceArea}
+              required
+            />
+          </div>
+        )}
+      </div>
+    </section>
+  );
 }
