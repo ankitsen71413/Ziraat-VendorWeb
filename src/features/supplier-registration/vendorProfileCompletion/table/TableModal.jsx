@@ -22,18 +22,13 @@ export default function TableModal({ title, onClose, children }) {
     "
   >
     {/* Header */}
-    <div className="flex justify-between items-center md:px-8 py-4 border-b border-[var(--color-gray)] bg-[var(--color-white)] sticky top-0 z-10">
+    <div className="flex justify-between items-center md:px-8 py-4  bg-[var(--color-white)] sticky top-0 z-10">
       <h3 className="text-xl font-bold text-[var(--color-black)]">
         {title}
       </h3>
 
-      <button
-        onClick={onClose}
-        className="p-2 rounded-full text-[var(--color-black)] opacity-60 hover:opacity-100 hover:bg-[var(--color-black-hover)] transition-all flex items-center gap-2"
-      >
-        <span className="hidden sm:inline text-sm font-medium">Close</span>
-        <X size={24} />
-      </button>
+      
+       
     </div>
 
     {/* Scrollable Body */}

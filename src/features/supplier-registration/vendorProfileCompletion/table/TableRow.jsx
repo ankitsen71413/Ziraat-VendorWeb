@@ -82,7 +82,21 @@ export default function BankTableRow({
 
       {/* Toggle Button */}
 
+
       <td className="py-5 px-4 text-center">
+  <div className="flex justify-center">
+    <ToggleInput
+      control={control}
+      name={`bankDetails.${index}.isActive`}
+      optional
+      onValueChange={(val) => {
+        handleToggleChange(val);
+      }}
+    />
+  </div>
+</td>
+
+      {/* <td className="py-5 px-4 text-center">
         {totalAccounts > 1 && (
           <div
             className={`
@@ -100,7 +114,7 @@ export default function BankTableRow({
             />
           </div>
         )}
-      </td>
+      </td> */}
 
       {/* Actions */}
 

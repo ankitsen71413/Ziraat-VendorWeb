@@ -85,6 +85,7 @@ export default function SupportSection({ control, errors }) {
             label="After-Sales Service Policy"
             placeholder="e.g. 7-day replacement guarantee"
             errors={errors?.afterSalesService?.message}
+            required={true}
           />
 
           <FormInput
@@ -94,6 +95,8 @@ export default function SupportSection({ control, errors }) {
             type="number"
             placeholder="e.g. 50"
             errors={errors?.deliveryRange?.message}
+                        required={true}
+
           />
         </div>
       </section>

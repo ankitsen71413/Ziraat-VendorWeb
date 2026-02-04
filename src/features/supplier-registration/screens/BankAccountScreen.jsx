@@ -16,13 +16,16 @@ import {
 import ContentWrapper from "@/components/shared/ContentWrapper";
 
 export default function BankAccountScreen({ onClose, onSave, initialData }) {
-  // console.log(initialData,"initial data");
-  
-  const { mutateAsync: save, isPending: isSaving } =
-    useSaveBankDetailsMutation();
+  const { userId } = useAuth();
 
-  const { mutateAsync: updateBankAccout, isPending } =
-    useUpdateBankDetailsMutation();
+  // ✅ QUERY MUST COME FIRST
+  const { data } = useVendorFinancialQuery(userId);
+
+  const existingBanks = data?.bankDetails || [];
+  const isFirstAccount = existingBanks.length === 0;
+
+  const { mutateAsync: save } = useSaveBankDetailsMutation();
+  const { mutateAsync: updateBankAccout } = useUpdateBankDetailsMutation();
 
   const form = useZodForm(bankAccountSchema, {
     accountHolderName: "",
@@ -40,36 +43,30 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
     control,
   } = form;
 
-  // Prefill form if editing
+  // ✅ Prefill form (EDIT MODE)
   useEffect(() => {
-    if (initialData) {
-      setValue("accountHolderName", initialData.accountHolderName);
-      setValue("accountNumber", initialData.accountNumber);
-      setValue("confirmAccountNumber", initialData.accountNumber);
-      setValue("ifscCode", initialData.ifscCode); // Ensure backend key maps to form key
-      setValue("bankName", initialData.bankName);
-      setValue("branchName", initialData.branchName);
+    if (!initialData) return;
+
+    setValue("accountHolderName", initialData.accountHolderName);
+    setValue("accountNumber", initialData.accountNumber);
+    setValue("confirmAccountNumber", initialData.accountNumber);
+    setValue("ifscCode", initialData.ifscCode);
+    setValue("bankName", initialData.bankName);
+    setValue("branchName", initialData.branchName);
+
+    // 🔐 If only one account exists, it MUST be active
+    if (existingBanks.length === 1) {
+      setValue("isActive", true);
+    } else {
       setValue("isActive", initialData.isActive ?? false);
     }
-  }, [initialData, setValue]);
+  }, [initialData, existingBanks.length, setValue]);
 
-  const { userId } = useAuth();
-
-  const { data } = useVendorFinancialQuery(userId);
-
-
-  const existingBanks = data?.bankDetails || [];
-
+  // ✅ SUBMIT HANDLER
   const onSubmit = async (values) => {
     try {
-      const existingBanks = data?.bankDetails || [];
-
       const isDuplicate = existingBanks.some((bank) => {
-        // If updating, skip the same record
-        if (initialData && bank.id === initialData.id) {
-          return false;
-        }
-
+        if (initialData && bank.id === initialData.id) return false;
         return bank.accountNumber === values.accountNumber;
       });
 
@@ -78,19 +75,28 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
         return;
       }
 
-      // ✅ payload construction
+      let isActive;
+
+      if (isFirstAccount) {
+        isActive = true; // first account always active
+      } else if (initialData) {
+        isActive = values.isActive ?? false; // edit mode
+      } else {
+        isActive = false; // new additional accounts
+      }
+
       const apiBody = {
         accountHolder: values.accountHolderName,
         accountNumber: values.accountNumber,
         ifsc: values.ifscCode,
         bankName: values.bankName,
         branchName: values.branchName,
-        IsActive: values.isActive ?? false,
+        IsActive: isActive,
       };
 
       if (initialData && data?.id) {
         await updateBankAccout({
-          id: data?.id,
+          id: data.id,
           bankDetailsId: initialData.id,
           payload: apiBody,
         });
@@ -113,12 +119,11 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
   };
 
   return (
-    <ContentWrapper>
-      <div className="">
+    <div>
       <FormProvider {...form}>
         <BankAccountSection control={control} errors={errors} />
 
-        <div className="flex justify-end">
+        <div className="flex justify-end pt-5">
           <div className="w-full sm:w-auto">
             <FormActions
               cancelLabel="Cancel"
@@ -132,6 +137,6 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
         </div>
       </FormProvider>
     </div>
-    </ContentWrapper>
   );
 }
+
