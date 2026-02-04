@@ -6,10 +6,20 @@ import SingleSelectDropdown from "@/components/shared/form/inputs/SearchableDrop
 
 export default function BankAccountSection({ control, errors }) {
 return (
-  <div>
+  <div
+    className="
+      bg-[var(--color-white)]
+      rounded-2xl
+      overflow-hidden
+      border-0 shadow-none
+      md:border md:border-[var(--color-gray)]
+      md:shadow-sm
+    pb-1
+    "
+  >
     {/* ---------------- Bank Info Section ---------------- */}
-    <div className="py-6 lg:py-10">
-      <div className="flex items-start gap-4 mb-6">
+    <div className="md:px-6 md:py-6 lg:px-10 lg:py-10">
+      <div className="flex flex-row items-start gap-4 mb-6">
         <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
           <Landmark className="h-4 w-4 md:h-6 md:w-6 text-[var(--color-white)]" />
         </div>
@@ -25,6 +35,7 @@ return (
         </div>
       </div>
 
+      {/* Inputs Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
         <div className="md:col-span-2">
           <FormInput
@@ -32,6 +43,7 @@ return (
             label="Account Holder Name"
             placeholder="e.g. John Doe"
             errors={errors?.accountHolderName?.message}
+            required = {true}
           />
         </div>
 
@@ -41,6 +53,8 @@ return (
           placeholder="e.g. 1234567890"
           errors={errors?.accountNumber?.message}
           icon={<CreditCard size={16} />}
+                      required = {true}
+
         />
 
         <FormInput
@@ -49,6 +63,8 @@ return (
           placeholder="e.g. 1234567890"
           errors={errors?.confirmAccountNumber?.message}
           icon={<CreditCard size={16} />}
+                      required = {true}
+
         />
 
         <FormInput
@@ -56,6 +72,8 @@ return (
           label="IFSC Code"
           placeholder="e.g. SBIN0001234"
           errors={errors?.ifscCode?.message}
+                      required = {true}
+
         />
 
         <SingleSelectInput
@@ -76,13 +94,13 @@ return (
           placeholder="e.g. Main Street Branch"
           errors={errors?.branchName?.message}
           icon={<MapPin size={16} />}
+                      required = {true}
+
         />
       </div>
     </div>
   </div>
 );
-
-
 
 
 

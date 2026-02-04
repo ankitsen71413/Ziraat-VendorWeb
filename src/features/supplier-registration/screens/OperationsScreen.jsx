@@ -102,7 +102,7 @@ return (
         </div>
 
         <FormProvider {...form}>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+          {/* <form onSubmit={handleSubmit(onSubmit)} className="space-y-8"> */}
             
             <OperationalSection control={control} errors={errors} />
 
@@ -120,7 +120,7 @@ return (
               </div>
             </div>
 
-          </form>
+          {/* </form> */}
         </FormProvider>
       </div>
     </div>

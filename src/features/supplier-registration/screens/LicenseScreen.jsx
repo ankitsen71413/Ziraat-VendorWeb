@@ -60,63 +60,69 @@ export default function LicenseScreen() {
   }, [data, setValue]);
 
   const onSubmit = async (values) => {
-    let uploadedFileUrl = null;
+  let uploadedFileUrl = null;
 
-    try {
-      let licenseCopyUrl = data?.licenseCopyUrl; // Default to existing URL
+  try {
+    let licenseCopyUrl = data?.licenseCopyUrl; // existing URL fallback
 
-      // 1. Upload file ONLY if it's a new local file selection
-      // On Web, a new file selection is usually a File object or an object containing one
-      if (values.licenseCopyUrl && !values.licenseCopyUrl.isRemote) {
-        
-        // Extract the actual File object if your input wraps it
-        const fileToUpload = values.licenseCopyUrl.file || values.licenseCopyUrl;
+    if (values.licenseCopyUrl && !values.licenseCopyUrl.isRemote) {
+      const fileToUpload =
+        values.licenseCopyUrl.file || values.licenseCopyUrl;
 
-        const uploadRes = await uploadFileAsync({
-          file: fileToUpload, 
-          UserType: "supplier",
-          UserId: userId,
-          FileCategory: "documents",
-        });
+      // ✅ PDF VALIDATION
+      const isPdf =
+        fileToUpload?.type === "application/pdf" ||
+        fileToUpload?.name?.toLowerCase().endsWith(".pdf");
 
-        licenseCopyUrl = uploadRes.data.fileUrl;
-        uploadedFileUrl = licenseCopyUrl; 
+      if (!isPdf) {
+        toast.error("Only PDF files are allowed");
+        return;
       }
 
-      // 2. Prepare Payload
-      const payload = {
-        ...values,
-        supplierProfileId: userId,
-        licenseCopyUrl: licenseCopyUrl,
-      };
+      const uploadRes = await uploadFileAsync({
+        file: fileToUpload,
+        UserType: "supplier",
+        UserId: userId,
+        FileCategory: "documents",
+      });
 
-      // 3. Save or Update
-      if (data?.id) {
-        await update({
-          licensingId: data.id,
-          ...payload,
-        });
-        toast.success("License Updated");
-      } else {
-        await save(payload);
-        toast.success("License Saved!");
-      }
-
-      navigate("/supplier-profile"); 
-
-    } catch (err) {
-      console.error("Save Error:", err);
-      
-      if (uploadedFileUrl) {
-        try {
-          await deleteFileAsync({ blobName: uploadedFileUrl });
-        } catch (deleteErr) {
-          console.error("Failed to rollback file:", deleteErr);
-        }
-      }
-      toast.error("Error saving license information");
+      licenseCopyUrl = uploadRes.data.fileUrl;
+      uploadedFileUrl = licenseCopyUrl;
     }
-  };
+
+    const payload = {
+      ...values,
+      supplierProfileId: userId,
+      licenseCopyUrl,
+    };
+
+    if (data?.id) {
+      await update({
+        licensingId: data.id,
+        ...payload,
+      });
+      toast.success("License Updated");
+    } else {
+      await save(payload);
+      toast.success("License Saved!");
+    }
+
+    navigate("/supplier-profile");
+  } catch (err) {
+    console.error("Save Error:", err);
+
+    if (uploadedFileUrl) {
+      try {
+        await deleteFileAsync({ blobName: uploadedFileUrl });
+      } catch (deleteErr) {
+        console.error("Rollback failed:", deleteErr);
+      }
+    }
+
+    toast.error("Error saving license information");
+  }
+};
+
 
  return (
     <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">
