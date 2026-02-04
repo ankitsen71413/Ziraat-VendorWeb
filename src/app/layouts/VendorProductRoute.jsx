@@ -49,7 +49,7 @@ export default function VendorProductRoute() {
     supportData: support.data,
   });
 
-  if (!status.allowed) {
+  if (status.allowed) {
     return (
       <ProfileGatePage
         completedCount={status.completedCount}

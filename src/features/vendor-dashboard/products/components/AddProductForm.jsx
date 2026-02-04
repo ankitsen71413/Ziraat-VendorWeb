@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { Loader2 } from "lucide-react";
 
 export default function AddProductForm({ onSubmit, initialData }) {
-  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [showPriceModal, setShowPriceModal] = useState(false);
   const [showQtyModal, setShowQtyModal] = useState(false);
   const [showDiscountModal, setShowDiscountModal] = useState(false);
 
@@ -45,11 +47,14 @@ export default function AddProductForm({ onSubmit, initialData }) {
   const handleToggle = () =>
     setForm({ ...form, isActive: !form.isActive });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
-    if (!form.productId) return setError("Product missing!");
-    if (!form.assignedPrice) return setError("Price is required");
+    if (!form.assignedPrice) {
+      setShowPriceModal(true);
+      return;
+    }
 
     if (!form.stockQuantity) {
       setShowQtyModal(true);
@@ -64,15 +69,19 @@ export default function AddProductForm({ onSubmit, initialData }) {
       return;
     }
 
-    setError("");
+    setLoading(true);
 
-    onSubmit({
-      productId: Number(form.productId),
-      assignedPrice: Number(form.assignedPrice),
-      discountPrice: form.discountPrice ? Number(form.discountPrice) : 0,
-      stockQuantity: Number(form.stockQuantity),
-      isActive: form.isActive,
-    });
+    try {
+      await onSubmit({
+        productId: Number(form.productId),
+        assignedPrice: Number(form.assignedPrice),
+        discountPrice: form.discountPrice ? Number(form.discountPrice) : 0,
+        stockQuantity: Number(form.stockQuantity),
+        isActive: form.isActive,
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -91,8 +100,9 @@ export default function AddProductForm({ onSubmit, initialData }) {
             type="number"
             value={form.assignedPrice}
             onChange={handleChange}
+            disabled={loading}
             placeholder="Original Price"
-            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none"
+            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
           />
 
           <input
@@ -100,8 +110,9 @@ export default function AddProductForm({ onSubmit, initialData }) {
             type="number"
             value={form.discountPrice}
             onChange={handleChange}
+            disabled={loading}
             placeholder="Discount Price"
-            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none"
+            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
           />
         </div>
 
@@ -110,8 +121,9 @@ export default function AddProductForm({ onSubmit, initialData }) {
           type="number"
           value={form.stockQuantity}
           onChange={handleChange}
+          disabled={loading}
           placeholder="Stock Quantity"
-          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none"
+          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
         />
 
         {/* Toggle */}
@@ -123,8 +135,10 @@ export default function AddProductForm({ onSubmit, initialData }) {
           <button
             type="button"
             onClick={handleToggle}
+            disabled={loading}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition
-            ${form.isActive ? "bg-[var(--color-primary)]" : "bg-[var(--color-gray)]"}`}
+            ${form.isActive ? "bg-[var(--color-primary)]" : "bg-[var(--color-gray)]"}
+            disabled:opacity-50`}
           >
             <span
               className={`inline-block h-4 w-4 transform rounded-full bg-[var(--color-white)] transition
@@ -135,11 +149,29 @@ export default function AddProductForm({ onSubmit, initialData }) {
 
         <button
           type="submit"
-          className="w-full bg-[var(--color-primary)] text-[var(--color-white)] py-2 rounded-lg font-semibold transition"
+          disabled={loading}
+          className="w-full bg-[var(--color-primary)] text-[var(--color-white)] py-2 rounded-lg font-semibold
+                     transition flex items-center justify-center gap-2 disabled:opacity-60"
         >
-          Assign Product
+          {loading ? (
+            <>
+              <Loader2 className="animate-spin" size={18} />
+              Assigning...
+            </>
+          ) : (
+            "Assign Product"
+          )}
         </button>
       </form>
+
+      {/* Price Modal */}
+      {showPriceModal && (
+        <Modal
+          title="Price Required"
+          message="Please enter product price before assigning."
+          onClose={() => setShowPriceModal(false)}
+        />
+      )}
 
       {/* Quantity Modal */}
       {showQtyModal && (
@@ -168,9 +200,13 @@ function Modal({ title, message, onClose }) {
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div className="bg-[var(--color-white)] rounded-xl p-6 w-[90%] max-w-sm shadow-lg">
 
-        <h3 className="text-lg font-semibold text-[var(--color-white)]">{title}</h3>
+        <h3 className="text-lg font-semibold text-[var(--color-black)]">
+          {title}
+        </h3>
 
-        <p className="text-sm text-[var(--color-black)] mt-2">{message}</p>
+        <p className="text-sm text-[var(--color-black)] mt-2">
+          {message}
+        </p>
 
         <div className="flex justify-end mt-6">
           <button

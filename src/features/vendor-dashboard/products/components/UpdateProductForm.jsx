@@ -1,10 +1,11 @@
-
 import { useEffect, useState } from "react";
-import { PackagePlus, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 export default function UpdateProductForm({ onSubmit, initialData }) {
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPriceModal, setShowPriceModal] = useState(false);
+  const [showQtyModal, setShowQtyModal] = useState(false);
+  const [showDiscountModal, setShowDiscountModal] = useState(false);
 
   const [form, setForm] = useState({
     id: "",
@@ -38,16 +39,26 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
 
-    if (!form.assignedPrice) return setError("Price is required");
-    if (!form.stockQuantity) return setError("Quantity is required");
+    if (!form.assignedPrice) {
+      setShowPriceModal(true);
+      return;
+    }
+
+    if (!form.stockQuantity) {
+      setShowQtyModal(true);
+      return;
+    }
+
     if (
       form.discountPrice &&
       Number(form.discountPrice) > Number(form.assignedPrice)
-    )
-      return setError("Discount cannot exceed price");
+    ) {
+      setShowDiscountModal(true);
+      return;
+    }
 
-    setError("");
     setLoading(true);
 
     try {
@@ -65,91 +76,138 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <>
+      <form onSubmit={handleSubmit} className="space-y-4">
 
-      <p className="text-sm text-[var(--color-black)]">{form.productName}</p>
+        <p className="text-sm text-[var(--color-black)]">
+          {form.productName}
+        </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input
-          name="assignedPrice"
-          type="number"
-          value={form.assignedPrice}
-          onChange={handleChange}
-          placeholder="Original Price"
-          disabled={loading}
-          className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
-        />
-
-        <input
-          name="discountPrice"
-          type="number"
-          value={form.discountPrice}
-          onChange={handleChange}
-          placeholder="Discount Price"
-          disabled={loading}
-          className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
-        />
-      </div>
-
-      <input
-        name="stockQuantity"
-        type="number"
-        value={form.stockQuantity}
-        onChange={handleChange}
-        placeholder="Stock Quantity"
-        disabled={loading}
-        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
-      />
-
-      {/* Toggle */}
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-[var(--color-black)]">
-          Product Status
-        </span>
-
-        <button
-          type="button"
-          onClick={handleToggle}
-          disabled={loading}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition
-          ${form.isActive ? "bg-[var(--color-primary)]" : "bg-[var(--color-gray)]"}
-          disabled:opacity-50`}
-        >
-          <span
-            className={`inline-block h-4 w-4 transform rounded-full bg-[var(--color-white)] transition
-            ${form.isActive ? "translate-x-6" : "translate-x-1"}`}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input
+            name="assignedPrice"
+            type="number"
+            value={form.assignedPrice}
+            onChange={handleChange}
+            disabled={loading}
+            placeholder="Original Price"
+            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
           />
+
+          <input
+            name="discountPrice"
+            type="number"
+            value={form.discountPrice}
+            onChange={handleChange}
+            disabled={loading}
+            placeholder="Discount Price"
+            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+          />
+        </div>
+
+        <input
+          name="stockQuantity"
+          type="number"
+          value={form.stockQuantity}
+          onChange={handleChange}
+          disabled={loading}
+          placeholder="Stock Quantity"
+          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+        />
+
+        {/* Toggle */}
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-medium text-[var(--color-black)]">
+            Product Status
+          </span>
+
+          <button
+            type="button"
+            onClick={handleToggle}
+            disabled={loading}
+            className={`relative inline-flex h-6 w-11 items-center rounded-full transition
+            ${form.isActive ? "bg-[var(--color-primary)]" : "bg-[var(--color-gray)]"}
+            disabled:opacity-50`}
+          >
+            <span
+              className={`inline-block h-4 w-4 transform rounded-full bg-[var(--color-white)] transition
+              ${form.isActive ? "translate-x-6" : "translate-x-1"}`}
+            />
+          </button>
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-[var(--color-primary)] text-[var(--color-white)] py-2 rounded-lg font-semibold
+                     transition flex items-center justify-center gap-2 disabled:opacity-60"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="animate-spin" size={18} />
+              Updating...
+            </>
+          ) : (
+            "Update Product"
+          )}
         </button>
+      </form>
+
+      {/* Price Modal */}
+      {showPriceModal && (
+        <Modal
+          title="Price Required"
+          message="Please enter product price before updating."
+          onClose={() => setShowPriceModal(false)}
+        />
+      )}
+
+      {/* Quantity Modal */}
+      {showQtyModal && (
+        <Modal
+          title="Quantity Required"
+          message="Please enter stock quantity before updating this product."
+          onClose={() => setShowQtyModal(false)}
+        />
+      )}
+
+      {/* Discount Modal */}
+      {showDiscountModal && (
+        <Modal
+          title="Invalid Discount"
+          message="Discount price cannot be greater than original price."
+          onClose={() => setShowDiscountModal(false)}
+        />
+      )}
+    </>
+  );
+}
+
+/* Reusable Modal */
+function Modal({ title, message, onClose }) {
+  return (
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+      <div className="bg-[var(--color-white)] rounded-xl p-6 w-[90%] max-w-sm shadow-lg">
+
+        <h3 className="text-lg font-semibold text-[var(--color-black)]">
+          {title}
+        </h3>
+
+        <p className="text-sm text-[var(--color-black)] mt-2">
+          {message}
+        </p>
+
+        <div className="flex justify-end mt-6">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 bg-[var(--color-primary)] text-[var(--color-white)] rounded-lg"
+          >
+            OK
+          </button>
+        </div>
+
       </div>
-
-      <p className="text-xs text-[var(--color-black)]">
-        Status:{" "}
-        <span className={form.isActive ? "text-[var(--color-primary)]" : "text-[var(--color-error)]"}>
-          {form.isActive ? "Active" : "Inactive"}
-        </span>
-      </p>
-
-      {error && <p className="text-[var(--color-error)] text-sm">{error}</p>}
-
-      {/* Submit Button with Loader */}
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full bg-[var(--color-primary)] text-[var(--color-white)] py-2 rounded-lg font-semibold
-                   transition flex items-center justify-center gap-2 disabled:opacity-60"
-      >
-        {loading ? (
-          <>
-            <Loader2 className="animate-spin" size={18} />
-            Updating...
-          </>
-        ) : (
-          <>
-          Update Product
-          </>
-        )}
-      </button>
-
-    </form>
+    </div>
   );
 }
