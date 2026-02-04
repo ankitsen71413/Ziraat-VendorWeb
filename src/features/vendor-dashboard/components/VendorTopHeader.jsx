@@ -17,12 +17,12 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useAuth } from "@/providers/AuthContext";
 import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import SectionHeader from "./SectionHeader";
+import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
 export default function VendorTopHeader() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const { userId } = useAuth();
   const { data: userProfileData } = useProfileQuery(userId);
-  console.log(userProfileData, "user profile data...");
 
   const dropdownRef = useRef(null);
 
@@ -42,16 +42,27 @@ export default function VendorTopHeader() {
     };
   }, [open]);
 
-  const vendorLinks = [
-    { name: "Home", path: "/", icon: <Home size={16} /> },
-    { name: "Products", path: "/products", icon: <Package size={16} /> },
-    {
-      name: "Analytics",
-      path: "/analytics",
-      icon: <BarChart fontSize="small" />,
-    },
-    { name: "About", path: "/about-us", icon: <Info size={16} /> },
-  ];
+  function useVendorLinks() {
+    const { allowed } = useVendorProfileCompletion();
+
+    const vendorLinks = [
+      { name: "Home", path: "/", icon: <Home size={16} /> },
+      { name: "Products", path: "/products", icon: <Package size={16} /> },
+
+      // ✅ Show Analytics only if vendor profile is completed
+      allowed && {
+        name: "Analytics",
+        path: "/dashboard",
+        icon: <BarChart size={16} />,
+      },
+
+      { name: "About", path: "/about-us", icon: <Info size={16} /> },
+    ].filter(Boolean);
+
+    return vendorLinks;
+  }
+
+  const vendorLinks = useVendorLinks();
 
   const userName = userProfileData?.fullName || "Vendor";
   const userInitial = userName.charAt(0).toUpperCase();
@@ -72,7 +83,7 @@ export default function VendorTopHeader() {
 
           {/* CENTER — Navigation */}
           <nav className="hidden md:flex items-center gap-1">
-            {vendorLinks.map((link) => (
+            {vendorLinks?.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
