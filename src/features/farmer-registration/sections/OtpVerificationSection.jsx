@@ -3,7 +3,7 @@ import { ShieldCheck, Timer } from "lucide-react";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 
 export default function OtpVerificationSection({ errors, onResend }) {
-  const OTP_DURATION = 30; // 2 minutes
+  const OTP_DURATION = 60; // 2 minutes
   const [timeLeft, setTimeLeft] = useState(OTP_DURATION);
   const timerRef = useRef(null);
 
@@ -38,95 +38,55 @@ export default function OtpVerificationSection({ errors, onResend }) {
   };
 
   const isExpired = timeLeft === 0;
-
-
-  
-
   return (
-    <div className="flex flex-col items-center justify-center py-8 animate-in zoom-in-95 duration-300">
-      {/* Icon */}
-      <div
-        className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
-        style={{
-          backgroundColor: "rgba(199, 97, 31, 0.12)",
-          color: "var(--color-secondary)",
-        }}
-      >
-        <ShieldCheck size={32} />
-      </div>
-
+    <div className="flex flex-col items-center py-6">
       {/* Header */}
-      <div className="text-center max-w-sm mb-10">
-        <h3
-          className="text-xl font-bold"
-          style={{ color: "var(--color-black)" }}
-        >
+      <div className="text-center mb-6">
+        <h3 className="text-lg font-semibold text-gray-900">
           Security Verification
         </h3>
-        <p
-          className="mt-2 text-sm"
-          style={{ color: "var(--color-black)" }}
-        >
-          We've sent a 6-digit code to your mobile number.
+        <p className="mt-1 text-sm text-gray-600">
+          Enter the 6-digit code sent to your mobile number.
         </p>
       </div>
 
-      {/* OTP Input */}
-      <div className="w-full max-w-xs space-y-6">
+      <div className="w-full md:max-w-md lg:max-w-md space-y-4">
         <FormInput
           name="otp"
           label="Verification Code"
           type="text"
           placeholder="000000"
-          className="text-center text-2xl tracking-widest"
           errors={errors?.otp?.message}
+          required
         />
 
-        {/* Timer + Resend */}
-        <div className="flex flex-col items-center gap-4">
-          {/* Timer */}
-          <div
-            className="flex items-center gap-2 text-sm font-medium px-4 py-1.5 rounded-full"
-            style={{
-              backgroundColor: isExpired
-                ? "rgba(244, 67, 54, 0.12)"
-                : "rgba(199, 97, 31, 0.12)",
-              color: isExpired
-                ? "var(--color-error)"
-                : "var(--color-secondary)",
-            }}
-          >
-            <Timer size={14} />
-            {isExpired
-              ? "OTP expired"
-              : `Expires in ${formatTime(timeLeft)}`}
-          </div>
+        {/* Timer */}
+        <p
+          className={`text-sm text-center ${
+            isExpired ? "text-red-600" : "text-gray-700"
+          }`}
+        >
+          {isExpired ? "OTP has expired" : `Expires in ${formatTime(timeLeft)}`}
+        </p>
 
-          {/* Resend Button */}
-          <button
-            type="button"
-            disabled={!isExpired}
-            onClick={() => {
-              if (!isExpired) return;
-
-              onResend?.();
-
-              // 🔥 Reset & restart timer
-              setTimeLeft(OTP_DURATION);
-              startTimer();
-            }}
-            className="text-sm font-semibold underline underline-offset-4 transition-colors"
-            style={{
-              color: !isExpired
-                ? "var(--color-gray)"
-                : "var(--color-primary)",
-              cursor: !isExpired ? "not-allowed" : "pointer",
-              opacity: !isExpired ? 0.6 : 1,
-            }}
-          >
-            Didn’t get the code? Resend OTP
-          </button>
-        </div>
+        {/* Resend Button */}
+        <button
+          type="button"
+          disabled={!isExpired}
+          onClick={() => {
+            if (!isExpired) return;
+            onResend?.();
+            setTimeLeft(OTP_DURATION);
+            startTimer();
+          }}
+          className={`text-sm underline block mx-auto ${
+            isExpired
+              ? "text-blue-600 cursor-pointer"
+              : "text-gray-400 cursor-not-allowed"
+          }`}
+        >
+          Resend OTP
+        </button>
       </div>
     </div>
   );

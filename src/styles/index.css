@@ -129,6 +129,12 @@ button.social {
     transform: translateY(0);
   }
 }
+.cs-card {
+  /* border: 0px solid rgb(221, 221, 221); */
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 4px 8px;
+}
 
 :root {
   font-family: "Poppins", system-ui, Avenir, Helvetica, Arial, sans-serif;

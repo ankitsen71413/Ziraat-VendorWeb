@@ -13,6 +13,7 @@ import { useRoleContext } from "./providers/RoleContext";
 import UserRoutes from "./routes/user.routes";
 import VendorRoutes from "./routes/vendor.routes";
 import useScrollToTop from "./hooks/useScrollToTop";
+import CookieBanner from "./consent/cookieBanner";
 
 function App() {
   useScrollToTop();
@@ -33,6 +34,7 @@ function App() {
           {user.role === "vendor" && VendorRoutes}
         </Routes>
       </Suspense>
+      <CookieBanner />
       <ToastContainer autoClose={2000} transition={Slide} />
     </GoogleOAuthProvider>
   );

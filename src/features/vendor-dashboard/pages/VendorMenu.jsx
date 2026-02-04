@@ -17,32 +17,21 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useAuth } from "@/providers/AuthContext";
 import SectionHeader from "../components/SectionHeader";
 import { Dashboard } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
 
 export default function VendorMenu() {
   const { logoutAll } = useAuth();
+  const navigate = useNavigate();
   return (
     <ContentWrapper>
-      <div className="min-h-screen bg-[var(--color-white)] py-4 space-y-6 mb-20">
+      <div className="min-h-screen bg-[var(--color-white)] py-0 space-y-6 ] flex-row">
         <SectionHeader
           title="Vendor Menu"
           description="Quick access to support and settings"
-          icon={<Dashboard fontSize="small" />}
-          onIconClick={() => navigate("/dashboard/weather")}
+          // icon={<Dashboard fontSize="medium" />}
         />
 
         {/* ================= ACCOUNT ================= */}
-        <section>
-          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
-            Account
-          </p>
-          <div className="space-y-1">
-            <MenuItem
-              icon={ShieldCheck}
-              label="Change Password"
-              path="/vendor/change-password"
-            />
-          </div>
-        </section>
 
         {/* ================= STORE ================= */}
         <section>
@@ -109,11 +98,7 @@ export default function VendorMenu() {
               label="Terms & Conditions"
               path="/terms"
             />
-            <MenuItem
-              icon={FileText}
-              label="Vendor Dashboard"
-              path="/dashboard"
-            />
+            <MenuItem icon={FileText} label="Dashboard" path="/dashboard" />
             <MenuItem
               icon={ShieldCheck}
               label="Privacy Policy"
@@ -123,23 +108,19 @@ export default function VendorMenu() {
         </section>
 
         {/* ================= DANGER ZONE ================= */}
+
         <section>
-          <p className="px-2 pb-2 text-xs font-semibold text-red-600 uppercase">
-            Danger Zone
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Account
           </p>
-          <div className="space-y-0">
+          <div className="space-y-1">
             <MenuItem
-              icon={Trash2}
-              label="Delete Account"
-              path="/vendor/delete-account"
-              danger
+              icon={ShieldCheck}
+              label="Change Password"
+              path="/vendor/change-password"
             />
           </div>
-        </section>
-
-        {/* ================= LOGOUT ================= */}
-        <section>
-          <div className="space-y-0" onClick={() => logoutAll()}>
+          <div className="mb-0" onClick={() => logoutAll()}>
             <MenuItem icon={LogOut} label="Log Out" path="/login" danger />
           </div>
         </section>

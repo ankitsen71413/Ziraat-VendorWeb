@@ -20,6 +20,8 @@ import FormInput from "../../../components/shared/custom-inputs/FormInput";
 import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
 import { useLoginMutation } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import { useAuth } from "@/providers/AuthContext";
+import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -143,95 +145,62 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center px-4 bg-[var(--color-white)]">
-      <div className="w-full max-w-md rounded-xl p-6 overflow-y-auto">
+    <div className="flex items-center justify-center min-h-screen bg-[var(--color-white)]">
+      <div className="w-full max-w-md rounded-xl p-0 overflow-y-auto">
         <div className="flex items-center justify-center">
           <img
             src="/assets/images/ziraat.jpeg"
             alt="ziraat"
-            width={80}
-            height={80}
+            width={100}
+            height={100}
           />
         </div>
 
         <h1
-          className="text-xl font-semibold  my-4 text-center"
+          className="text-xl my-4 text-center"
           style={{ color: "var(--color-black)" }}
         >
           Log in to your account
         </h1>
 
-        {/* <Tabs
-          value={tab}
-          onChange={(e, val) => setTab(val)}
-          textColor="primary"
-          indicatorColor="primary"
-          centered
-        >
-          <Tab label="Phone" />
-          <Tab label="Email" />
-        </Tabs> */}
-
         <Box className="mt-6">
           <FormProvider {...methods}>
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="flex flex-col gap-4"
-            >
-              {tab === 0 ? (
-                <>
-                  <FormInput
-                    name="phone"
-                    label="Phone number"
-                    type="tel"
-                    errors={errors.phone?.message}
-                  />
-                  <FormInput
-                    name="password"
-                    label="Password"
-                    type="password"
-                    errors={errors.password?.message}
-                  />
-                </>
-              ) : (
-                <>
-                  <FormInput
-                    name="email"
-                    label="Email"
-                    type="email"
-                    errors={errors.email?.message}
-                  />
-                  <FormInput
-                    name="password"
-                    label="Password"
-                    type="password"
-                    errors={errors.password?.message}
-                  />
-                </>
-              )}
+            <div className="flex flex-col gap-4">
+              <FormInput
+                name="phone"
+                label="Phone number"
+                type="tel"
+                errors={errors.phone?.message}
+                required={true}
+              />
+              <FormInput
+                name="password"
+                label="Password"
+                type="password"
+                errors={errors.password?.message}
+              />
+            </div>
 
-              <Button
-                fullWidth
-                type="submit"
-                variant="contained"
-                disabled={isPending}
-                sx={{
-                  backgroundColor: "var(--color-primary)",
-                  "&:hover": { backgroundColor: "var(--color-primary-hover)" },
-                  textTransform: "none",
-                  fontWeight: "540",
-                  borderRadius: "12px",
-                  py: 1.5,
-                  color: "var(--color-white)",
-                }}
-              >
-                {isPending ? (
-                  <CircularProgress size={24} sx={{ color: "white" }} />
-                ) : (
-                  "Continue"
-                )}
-              </Button>
-            </form>
+            <button
+              type="button"
+              disabled={isPending}
+              onClick={handleSubmit(onSubmit)}
+              style={{
+                backgroundColor: "var(--color-primary)",
+                borderRadius: "12px",
+                padding: "12px",
+                fontWeight: 540,
+                color: "var(--color-white)",
+                width: "100%",
+                marginTop: "20px",
+              }}
+            >
+              {isPending ? (
+                <CircularProgress size={24} sx={{ color: "white" }} />
+              ) : (
+                "Continue"
+              )}
+            </button>
           </FormProvider>
         </Box>
 
@@ -245,13 +214,18 @@ const LoginPage = () => {
           or
         </Divider>
 
-        <div className="flex flex-col gap-3">
-          <GoogleLogin
-            onSuccess={(cred) => handleGoogleLogin(cred.credential)}
-            onError={() => console.log("Login failed")}
-            text="continue_with"
-            width="100%"
-          />
+        <div className="flex flex-col gap-3 relative">
+          <div className="pointer-events-none opacity-50">
+            <GoogleLogin
+              onSuccess={(cred) => handleGoogleLogin(cred.credential)}
+              onError={() => console.log("Login failed")}
+              text="continue_with"
+              width="100%"
+            />
+          </div>
+
+          {/* Optional: overlay for better UX */}
+          <div className="absolute inset-0 cursor-not-allowed" />
         </div>
 
         <p
