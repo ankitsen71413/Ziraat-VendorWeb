@@ -71,7 +71,7 @@ export default function WhyChooseZiraat() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
           {reasons.map((item) => {
             const Icon = item.icon;
             return (
@@ -79,9 +79,6 @@ export default function WhyChooseZiraat() {
                 key={item.title}
                 className="bg-[var(--color-white)]
                          rounded-2xl cs-card
-                         p-6
-                         border border-[var(--color-gray)]
-                         shadow-sm
                          text-center"
               >
                 {/* Centered Icon */}

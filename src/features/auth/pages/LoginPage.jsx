@@ -22,6 +22,7 @@ import { useLoginMutation } from "@/features/supplier-registration/hooks/vendorQ
 import { useAuth } from "@/providers/AuthContext";
 import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -145,9 +146,25 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[var(--color-white)]">
-      <div className="w-full max-w-md rounded-xl p-0 overflow-y-auto">
-        <div className="flex items-center justify-center">
+    <div
+      className="
+    fixed inset-0
+    flex items-center justify-center
+    bg-[var(--color-white)]
+    overflow-y-auto
+  "
+    >
+      <div
+        className="
+      w-full max-w-md
+      mx-4
+      rounded-xl
+      bg-[var(--color-white)]
+      p-6
+    "
+      >
+        {/* Logo */}
+        <div className="flex items-center justify-center mb-4">
           <img
             src="/assets/images/ziraat.jpeg"
             alt="ziraat"
@@ -156,8 +173,9 @@ const LoginPage = () => {
           />
         </div>
 
+        {/* Title */}
         <h1
-          className="text-xl my-4 text-center"
+          className="text-xl my-4 text-center font-medium"
           style={{ color: "var(--color-black)" }}
         >
           Log in to your account
@@ -166,37 +184,52 @@ const LoginPage = () => {
         <Box className="mt-6">
           <FormProvider {...methods}>
             <div className="flex flex-col gap-4">
-              <FormInput
+              {/* <FormInput
                 name="phone"
                 label="Phone number"
-                type="tel"
+                type="phone"
                 errors={errors.phone?.message}
-                required={true}
+                required
+              /> */}
+              <FormPhoneInput
+                name="phone"
+                label="Phone number"
+                required
+                errors={errors.phone?.message}
               />
+
               <FormInput
                 name="password"
                 label="Password"
                 type="password"
                 errors={errors.password?.message}
+                required
               />
             </div>
 
+            {/* Submit Button */}
             <button
               type="button"
               disabled={isPending}
               onClick={handleSubmit(onSubmit)}
+              className="
+            w-full mt-6
+            py-3
+            rounded-xl
+            font-medium
+            transition
+            disabled:opacity-60
+          "
               style={{
                 backgroundColor: "var(--color-primary)",
-                borderRadius: "12px",
-                padding: "12px",
-                fontWeight: 540,
                 color: "var(--color-white)",
-                width: "100%",
-                marginTop: "20px",
               }}
             >
               {isPending ? (
-                <CircularProgress size={24} sx={{ color: "white" }} />
+                <CircularProgress
+                  size={22}
+                  sx={{ color: "var(--color-white)" }}
+                />
               ) : (
                 "Continue"
               )}
@@ -204,17 +237,21 @@ const LoginPage = () => {
           </FormProvider>
         </Box>
 
+        {/* Divider */}
         <Divider
           sx={{
             my: 4,
             color: "var(--color-black)",
-            "&::before, &::after": { borderColor: "var(--color-black)" },
+            "&::before, &::after": {
+              borderColor: "var(--color-black)",
+            },
           }}
         >
           or
         </Divider>
 
-        <div className="flex flex-col gap-3 relative">
+        {/* Google Login (disabled visually) */}
+        <div className="relative">
           <div className="pointer-events-none opacity-50">
             <GoogleLogin
               onSuccess={(cred) => handleGoogleLogin(cred.credential)}
@@ -224,10 +261,10 @@ const LoginPage = () => {
             />
           </div>
 
-          {/* Optional: overlay for better UX */}
           <div className="absolute inset-0 cursor-not-allowed" />
         </div>
 
+        {/* Footer */}
         <p
           className="mt-6 text-center text-sm"
           style={{ color: "var(--color-black)" }}
@@ -235,11 +272,8 @@ const LoginPage = () => {
           Don’t have an account?{" "}
           <Link
             to="/sign-up"
-            style={{
-              fontWeight: "540",
-              textDecoration: "underline",
-              color: "var(--color-black)",
-            }}
+            className="font-medium underline"
+            style={{ color: "var(--color-black)" }}
           >
             Sign up
           </Link>

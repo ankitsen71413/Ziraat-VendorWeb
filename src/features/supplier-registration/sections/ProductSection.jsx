@@ -108,10 +108,8 @@ export default function ProductSection({ register, errors, control }) {
         </div>
       </div>
 
-      {/* Divider */}
-      <div className="my-6 md:my-8 border-t border-[var(--color-gray)] border-dashed opacity-50" />
+      {/* <div className="my-6 md:my-8 border-t border-[var(--color-gray)] border-dashed opacity-50" />
 
-      {/* Custom Inputs Section */}
       <div className="mb-4 md:mb-6">
         <h3 className="text-sm md:text-base  text-[var(--color-black)]">
           Additional Stock (Optional)
@@ -121,7 +119,6 @@ export default function ProductSection({ register, errors, control }) {
         </p>
       </div>
 
-      {/* Dynamic Custom Inputs */}
       <div className="space-y-4">
         {fields.map((item, index) => (
           <div
@@ -138,7 +135,6 @@ export default function ProductSection({ register, errors, control }) {
             hover:bg-white
           "
           >
-            {/* Product Name */}
             <div className="flex-1">
               <FormInput
                 register={register}
@@ -149,7 +145,6 @@ export default function ProductSection({ register, errors, control }) {
               />
             </div>
 
-            {/* Stock Quantity */}
             <div className="w-full sm:w-40">
               <FormInput
                 register={register}
@@ -161,7 +156,6 @@ export default function ProductSection({ register, errors, control }) {
               />
             </div>
 
-            {/* Remove Button */}
             <button
               type="button"
               onClick={() => remove(index)}
@@ -182,10 +176,10 @@ export default function ProductSection({ register, errors, control }) {
             </button>
           </div>
         ))}
-      </div>
+      </div> */}
 
       {/* Add Button */}
-      <button
+      {/* <button
         type="button"
         onClick={() =>
           append({ productName: "", stockQuantity: "", unit: null })
@@ -206,7 +200,7 @@ export default function ProductSection({ register, errors, control }) {
       >
         <PlusIcon size={16} />
         Add New Product
-      </button>
+      </button> */}
     </section>
   );
 }

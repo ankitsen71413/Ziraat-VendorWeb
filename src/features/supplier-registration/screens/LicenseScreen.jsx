@@ -48,19 +48,49 @@ export default function LicenseScreen() {
     if (data) {
       Object.entries(data).forEach(([key, value]) => {
         if (value !== null && value !== undefined) {
-          // If the key is the license URL, mark it as remote so we don't re-upload
+          // ✅ HANDLE DATE FIELDS
+          if (key === "licenseStartDate" || key === "licenseExpiryDate") {
+            const formattedDate = value
+              ? new Date(value).toISOString().split("T")[0]
+              : "";
+
+            setValue(key, formattedDate);
+            return;
+          }
+
+          // ✅ FILE FIELD
           if (key === "licenseCopyUrl" && typeof value === "string") {
             setValue("licenseCopyUrl", {
               uri: value,
               isRemote: true,
             });
-          } else {
-            setValue(key, value);
+            return;
           }
+
+          // ✅ DEFAULT
+          setValue(key, value);
         }
       });
     }
   }, [data, setValue]);
+
+  // useEffect(() => {
+  //   if (data) {
+  //     Object.entries(data).forEach(([key, value]) => {
+  //       if (value !== null && value !== undefined) {
+  //         // If the key is the license URL, mark it as remote so we don't re-upload
+  //         if (key === "licenseCopyUrl" && typeof value === "string") {
+  //           setValue("licenseCopyUrl", {
+  //             uri: value,
+  //             isRemote: true,
+  //           });
+  //         } else {
+  //           setValue(key, value);
+  //         }
+  //       }
+  //     });
+  //   }
+  // }, [data, setValue]);
 
   const onSubmit = async (values) => {
     let uploadedFileUrl = null;

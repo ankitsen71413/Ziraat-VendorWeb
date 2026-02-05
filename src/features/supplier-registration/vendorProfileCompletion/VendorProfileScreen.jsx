@@ -648,34 +648,49 @@ export default function VendorProfileScreen() {
               ? [
                   {
                     title: "After-Sales Support",
-                    value: supportData?.afterSalesService || "NA",
+                    value: supportData?.afterSalesService
+                      ? `Support available for ${supportData.afterSalesService} day${
+                          supportData.afterSalesService > 1 ? "s" : ""
+                        }`
+                      : "No after-sales support",
                     icon: <Headphones size={22} color="var(--color-white)" />,
                   },
                   {
                     title: "Delivery Coverage",
-                    value: supportData?.deliveryRange || "NA",
+                    value: supportData?.deliveryRange
+                      ? `Available within ${supportData.deliveryRange} kms`
+                      : "NA",
                     icon: <Truck size={22} color="var(--color-white)" />,
                   },
                   {
-                    title: "Field Staff Count",
-                    value: supportData?.fieldStaffCount || "NA",
+                    title: "Field Staff Availability",
+                    value: supportData?.fieldStaffCount
+                      ? `${supportData.fieldStaffCount} field staff available`
+                      : "No field staff available",
                     icon: <Users size={22} color="var(--color-white)" />,
                   },
+
                   {
                     title: "Advisory Support",
-                    value: supportData?.advisorySupport ? "Yes" : "No",
+                    value: supportData?.advisorySupport
+                      ? "Available"
+                      : "Not Available",
                     icon: (
                       <MessageCircle size={22} color="var(--color-white)" />
                     ),
                   },
                   {
-                    title: "Delivery Vehicle Available",
-                    value: supportData?.vehicleAvailable ? "Yes" : "No",
+                    title: "Delivery Vehicle",
+                    value: supportData?.vehicleAvailable
+                      ? "Available"
+                      : "Not Available",
                     icon: <Car size={22} color="var(--color-white)" />,
                   },
                   {
-                    title: "Computer System Available",
-                    value: supportData?.computerAvailable ? "Yes" : "No",
+                    title: "Computer System ",
+                    value: supportData?.computerAvailable
+                      ? "Available"
+                      : "Not Available",
                     icon: <Monitor size={22} color="var(--color-white)" />,
                   },
                 ]

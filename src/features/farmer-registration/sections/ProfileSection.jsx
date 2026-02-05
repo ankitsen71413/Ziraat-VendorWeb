@@ -8,6 +8,7 @@ import FormLayout from "@/components/shared/FormLayout";
 import { Controller } from "react-hook-form";
 import SelectField from "@/components/shared/custom-inputs/SelectField";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
+import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 
 export default function ProfileSection({
   register,
@@ -27,11 +28,24 @@ export default function ProfileSection({
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
 
-      <SelectField
+      {/* <SelectField
         name="gender"
         control={control}
         label="Gender"
         errors={errors.gender?.message}
+        options={[
+          { value: "", label: "Select Gender" },
+          { value: "male", label: "Male" },
+          { value: "female", label: "Female" },
+          { value: "other", label: "Other" },
+        ]}
+      /> */}
+
+      <SingleSelectInput
+        name="gender"
+        control={control}
+        label="Gender"
+        error={errors.gender?.message}
         options={[
           { value: "", label: "Select Gender" },
           { value: "male", label: "Male" },
@@ -103,6 +117,18 @@ export default function ProfileSection({
             optional
           />
         )}
+      /> */}
+      {/* <SingleSelectInput
+        name="gender"
+        control={control}
+        label="Gender"
+        error={errors.gender?.message}
+        options={[
+          { value: "", label: "Select Gender" },
+          { value: "male", label: "Male" },
+          { value: "female", label: "Female" },
+          { value: "other", label: "Other" },
+        ]}
       /> */}
     </FormLayout>
   );

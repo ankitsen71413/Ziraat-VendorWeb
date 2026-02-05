@@ -54,6 +54,7 @@ const VendorRoutes = [
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeRoute />} />
+
       <Route path="/analytics" element={<VendorHomeScreen />} />
       <Route path="vendor-products" element={<Products />} />
       <Route path="/products" element={<VendorProductRoute />} />

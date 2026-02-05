@@ -4,10 +4,10 @@ import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { FileText } from "lucide-react";
 
-export default function LicenseSection({  errors }) {
-return (
-  <section
-    className="
+export default function LicenseSection({ errors }) {
+  return (
+    <section
+      className="
       w-full
       rounded-2xl
       bg-[var(--color-white)]
@@ -21,88 +21,84 @@ return (
       md:px-6 md:py-6
       lg:px-8 lg:py-8
     "
-  >
-    {/* Section Header */}
-    <div className="mb-6 md:mb-8 border-b border-[var(--color-gray)] pb-3 md:pb-4">
-      <div className="flex flex-row items-start gap-4">
-        {/* Icon */}
-        <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
-          <FileText className="h-4 w-4 md:h-6 md:w-6 text-[var(--color-white)]" />
+    >
+      {/* Section Header */}
+      <div className="mb-6 md:mb-8 border-b border-[var(--color-gray)] pb-3 md:pb-4">
+        <div className="flex flex-row items-start gap-4">
+          {/* Icon */}
+          <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
+            <FileText className="h-4 w-4 md:h-6 md:w-6 text-[var(--color-white)]" />
+          </div>
+
+          {/* Text */}
+          <div>
+            <h2 className="text-base md:text-lg font-semibold text-[var(--color-black)]">
+              Legal Documents
+            </h2>
+            <p className="mt-1 text-xs md:text-sm text-[var(--color-black)] leading-snug md:leading-normal">
+              Ensure all dates and numbers match your official documents.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Form Grid */}
+      <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="col-span-1">
+          <FormInput
+            name="dealerLicenseNumber"
+            label="Dealer License Number"
+            type="text"
+            errors={errors?.dealerLicenseNumber?.message}
+            required={true}
+          />
         </div>
 
-        {/* Text */}
-        <div>
-          <h2 className="text-base md:text-lg font-semibold text-[var(--color-black)]">
-            Legal Documents
-          </h2>
-          <p className="mt-1 text-xs md:text-sm text-[var(--color-black)] leading-snug md:leading-normal">
-            Ensure all dates and numbers match your official documents.
-          </p>
+        <div className="col-span-1">
+          <FormInput
+            name="gstNumber"
+            label="GST Number (optional)"
+            type="text"
+            errors={errors?.gstNumber?.message}
+          />
+        </div>
+
+        <div className="col-span-1">
+          <FormInput
+            name="panNumber"
+            label="PAN Number (optional)"
+            type="text"
+            required={false}
+            errors={errors?.panNumber?.message}
+          />
+        </div>
+
+        <div className="col-span-1">
+          <FormDateInput
+            name="licenseStartDate"
+            label="License Start Date"
+            errors={errors?.licenseStartDate?.message}
+          />
+        </div>
+
+        <div className="col-span-1">
+          <FormDateInput
+            name="licenseExpiryDate"
+            label="License Expiry Date"
+            errors={errors?.licenseExpiryDate?.message}
+          />
+        </div>
+
+        <div className="col-span-1 sm:col-span-2 lg:col-span-1">
+          <FormFileInput
+            name="licenseCopyUrl"
+            label="Upload License Copy"
+            error={errors?.licenseCopyUrl?.message}
+            required={true}
+            accept="application/pdf"
+          />
         </div>
       </div>
-    </div>
-
-    {/* Form Grid */}
-    <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      
-      <div className="col-span-1">
-        <FormInput
-          name="dealerLicenseNumber"
-          label="Dealer License Number"
-          type="text"
-          errors={errors?.dealerLicenseNumber?.message}
-          required={true}
-        />
-      </div>
-
-      <div className="col-span-1">
-        <FormInput
-          name="gstNumber"
-          label="GST Number"
-          type="text"
-          errors={errors?.gstNumber?.message}
-        />
-      </div>
-
-      <div className="col-span-1">
-        <FormInput
-          name="panNumber"
-          label="PAN Number"
-          type="text"
-          required={false}
-          errors={errors?.panNumber?.message}
-        />
-      </div>
-
-      <div className="col-span-1">
-        <FormDateInput
-          name="licenseStartDate"
-          label="License Start Date"
-          errors={errors?.licenseStartDate?.message}
-        />
-      </div>
-
-      <div className="col-span-1">
-        <FormDateInput
-          name="licenseExpiryDate"
-          label="License Expiry Date"
-          errors={errors?.licenseExpiryDate?.message}
-        />
-      </div>
-
-      <div className="col-span-1 sm:col-span-2 lg:col-span-1">
-        <FormFileInput
-          name="licenseCopyUrl"
-          label="Upload License Copy"
-          error={errors?.licenseCopyUrl?.message}
-          required={true}
-          accept=".pdf"
-        />
-      </div>
-    </div>
-  </section>
-);
-
-
-
+    </section>
+  );
 }

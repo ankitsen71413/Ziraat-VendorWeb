@@ -45,7 +45,7 @@ export default function ProfileGatePage({
         <div
           className={`
             w-full max-w-lg
-            text-center
+            text-center px-4
             rounded-xl
             py-7 sm:py-8
             ${isMobile ? "" : "border border-[var(--color-gray)]"}

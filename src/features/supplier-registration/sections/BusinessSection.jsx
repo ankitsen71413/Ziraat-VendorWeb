@@ -61,15 +61,15 @@ export default function BusinessSection({ control, errors, data, register }) {
             required
           />
 
-          <FormInput
+          {/* <FormInput
             name="email"
             label="Email Address (optional)"
             placeholder="ziraat@example.com"
             type="email"
             required={false}
             errors={errors?.email?.message}
-          />
-
+          /> */}
+          {/* 
           {!data && (
             <FormInput
               name="contactNumberPrimary"
@@ -78,16 +78,16 @@ export default function BusinessSection({ control, errors, data, register }) {
               type="phone"
               errors={errors?.contactNumberPrimary?.message}
             />
-          )}
+          )} */}
 
-          <FormInput
+          {/* <FormInput
             name="contactNumberAlternate"
             label="Alternate Contact (optional)"
             placeholder="e.g. 9876543210"
             type="phone"
             required={false}
             errors={errors?.contactNumberAlternate?.message}
-          />
+          /> */}
         </div>
       </div>
 

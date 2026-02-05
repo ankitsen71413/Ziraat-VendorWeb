@@ -8,11 +8,13 @@ export const supportServicesSchema = z
       .enum(["yes", "no"])
       .transform((val) => val === "yes"),
 
-    fieldStaffCount: z.coerce.number().int().positive().optional(),
+    // fieldStaffCount: z.coerce.number().int().positive().optional(),
 
+    fieldStaffCount: z.string().min(1, "Required Field"),
     afterSalesService: z.string().min(1, "Required Field"),
+    deliveryRange: z.string().min(1, "Required Field"),
 
-    deliveryRange: z.coerce.number().int().positive(),
+    // deliveryRange: z.coerce.number().int().positive(),
 
     computerAvailable: z.enum(["yes", "no"]).transform((val) => val === "yes"),
 
@@ -21,12 +23,12 @@ export const supportServicesSchema = z
   .superRefine((data, ctx) => {
     if (
       data.fieldStaffAvailable &&
-      (!data.fieldStaffCount || data.fieldStaffCount <= 0)
+      (!data.fieldStaffCount || data.fieldStaffCount < 0)
     ) {
       ctx.addIssue({
         path: ["fieldStaffCount"],
         code: z.ZodIssueCode.custom,
-        message: "Number of Field Staff is required and must be positive",
+        message: "Number of Field Staff is Required",
       });
     }
   });

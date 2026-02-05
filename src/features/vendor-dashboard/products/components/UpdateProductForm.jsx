@@ -1,11 +1,41 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { TextField } from "@mui/material";
 
 export default function UpdateProductForm({ onSubmit, initialData }) {
   const [loading, setLoading] = useState(false);
   const [showPriceModal, setShowPriceModal] = useState(false);
   const [showQtyModal, setShowQtyModal] = useState(false);
   const [showDiscountModal, setShowDiscountModal] = useState(false);
+  const roundedInputSx = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: "10px",
+      backgroundColor: "var(--color-white)",
+
+      "& fieldset": {
+        borderColor: "var(--color-gray)",
+      },
+
+      "&:hover fieldset": {
+        borderColor: "var(--color-black)",
+      },
+
+      "&.Mui-focused fieldset": {
+        borderColor: "var(--color-black)",
+        borderWidth: "1px",
+      },
+    },
+
+    "& .MuiInputLabel-root": {
+      color: "var(--color-black)",
+      opacity: 0.6,
+
+      "&.Mui-focused": {
+        color: "var(--color-black)",
+        opacity: 1,
+      },
+    },
+  };
 
   const [form, setForm] = useState({
     id: "",
@@ -34,8 +64,7 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleToggle = () =>
-    setForm({ ...form, isActive: !form.isActive });
+  const handleToggle = () => setForm({ ...form, isActive: !form.isActive });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -78,41 +107,47 @@ export default function UpdateProductForm({ onSubmit, initialData }) {
   return (
     <>
       <form onSubmit={handleSubmit} className="space-y-4">
-
-        <p className="text-sm text-[var(--color-black)]">
-          {form.productName}
-        </p>
+        <p className="text-sm text-[var(--color-black)]">{form.productName}</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input
+          <TextField
             name="assignedPrice"
+            label="Original Price"
             type="number"
             value={form.assignedPrice}
             onChange={handleChange}
             disabled={loading}
-            placeholder="Original Price"
-            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+            fullWidth
+            size="small"
+            variant="outlined"
+            sx={roundedInputSx}
           />
 
-          <input
+          <TextField
             name="discountPrice"
+            label="Discount Price"
             type="number"
             value={form.discountPrice}
             onChange={handleChange}
             disabled={loading}
-            placeholder="Discount Price"
-            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+            fullWidth
+            size="small"
+            variant="outlined"
+            sx={roundedInputSx}
           />
         </div>
 
-        <input
+        <TextField
           name="stockQuantity"
+          label="Stock Quantity"
           type="number"
           value={form.stockQuantity}
           onChange={handleChange}
           disabled={loading}
-          placeholder="Stock Quantity"
-          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+          fullWidth
+          size="small"
+          variant="outlined"
+          sx={roundedInputSx}
         />
 
         {/* Toggle */}
@@ -189,14 +224,11 @@ function Modal({ title, message, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div className="bg-[var(--color-white)] rounded-xl p-6 w-[90%] max-w-sm shadow-lg">
-
         <h3 className="text-lg font-semibold text-[var(--color-black)]">
           {title}
         </h3>
 
-        <p className="text-sm text-[var(--color-black)] mt-2">
-          {message}
-        </p>
+        <p className="text-sm text-[var(--color-black)] mt-2">{message}</p>
 
         <div className="flex justify-end mt-6">
           <button
@@ -206,7 +238,6 @@ function Modal({ title, message, onClose }) {
             OK
           </button>
         </div>
-
       </div>
     </div>
   );
