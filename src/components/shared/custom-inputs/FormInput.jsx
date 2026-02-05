@@ -2,13 +2,15 @@ import { useState } from "react";
 import { TextField, InputAdornment, IconButton } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { Controller, useFormContext } from "react-hook-form";
+import { SX } from "@/utils/muiSx";
 
 export default function FormInput({
   name,
   label,
   type = "text",
   errors,
-  required = false, // ✅ add required prop
+  required = false,
+  showInputLabel = true,
   ...props
 }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -20,114 +22,62 @@ export default function FormInput({
       control={control}
       defaultValue=""
       render={({ field }) => (
-        <TextField
-          {...field}
-          value={field.value ?? ""}
-          fullWidth
-          label={label}
-          required={required} // ✅ enable default MUI asterisk
-          type={type === "password" && showPassword ? "text" : type}
-          error={!!errors}
-          helperText={errors}
-          {...props}
-          variant="outlined"
-          sx={{
-            "& .MuiOutlinedInput-root": {
-              backgroundColor: "var(--color-white)",
-              borderRadius: "10px",
-              transition: "all 0.2s ease-in-out",
+        <div className="flex flex-col gap-1.5">
+          {/* Top label */}
+          {showInputLabel && (
+            <label className="text-sm font-medium text-gray-800">
+              {label}
+              {required && <span className="ml-1 text-red-500">*</span>}
+            </label>
+          )}
 
-              // Default Border
-              "& fieldset": {
-                borderColor: "var(--color-gray)",
-                borderWidth: "1px",
-              },
-
-              // Hover Border
-              "&:hover fieldset": {
-                borderColor: "var(--color-black)",
-              },
-
-              // Focus Border
-              "&.Mui-focused fieldset": {
-                borderColor: "var(--color-black)",
-                borderWidth: "1px",
-              },
-
-              // Error Border
-              "&.Mui-error fieldset": {
-                borderColor: "var(--color-error)",
-              },
-
-              // Input Text
-              "& input": {
-                color: "var(--color-black)",
-                padding: "14px 14px",
-                fontSize: "0.95rem",
-              },
-            },
-
-            // Label Styling
-            "& .MuiInputLabel-root": {
-              color: "var(--color-black)",
-              opacity: 0.6,
-              fontSize: "0.95rem",
-
-              "&.Mui-focused": {
-                color: "var(--color-black)",
-                opacity: 1,
-              },
-
-              "&.Mui-error": {
-                color: "var(--color-error)",
-              },
-
-              // 🔴 REQUIRED ASTERISK STYLE
-              "& .MuiInputLabel-asterisk": {
-                color: "var(--color-error)",
-                fontSize: "1.1rem",
-                fontWeight: 600,
-              },
-            },
-
-            // Helper Text
-            "& .MuiFormHelperText-root": {
-              marginLeft: "4px",
-              marginTop: "6px",
-              fontSize: "0.75rem",
-
-              "&.Mui-error": {
-                color: "var(--color-error)",
-              },
-            },
-          }}
-          InputProps={{
-            endAdornment:
-              type === "password" ? (
-                <InputAdornment position="end">
-                  <IconButton
-                    onClick={() => setShowPassword((s) => !s)}
-                    edge="end"
-                    size="small"
-                    sx={{
-                      color: "var(--color-black)",
-                      opacity: 0.5,
-                      "&:hover": {
-                        opacity: 1,
-                        color: "var(--color-black)",
-                      },
-                    }}
-                  >
-                    {showPassword ? (
-                      <VisibilityOff fontSize="small" />
-                    ) : (
-                      <Visibility fontSize="small" />
-                    )}
-                  </IconButton>
-                </InputAdornment>
-              ) : null,
-          }}
-        />
+          {/* TextField without MUI label, using label as placeholder */}
+          <TextField
+            {...field}
+            value={field.value ?? ""}
+            fullWidth
+            variant="outlined"
+            error={!!errors}
+            helperText={errors}
+            type={
+              type === "password"
+                ? showPassword
+                  ? "text"
+                  : "password"
+                : type === "phone"
+                  ? "tel"
+                  : type
+            }
+            placeholder={label} // <-- use label as placeholder
+            onChange={(e) => {
+              if (type === "phone") {
+                field.onChange(e.target.value.replace(/\D/g, ""));
+              } else {
+                field.onChange(e.target.value);
+              }
+            }}
+            InputProps={{
+              startAdornment:
+                type === "phone" ? (
+                  <InputAdornment position="start">+91</InputAdornment>
+                ) : null,
+              endAdornment:
+                type === "password" ? (
+                  <InputAdornment position="end">
+                    <IconButton
+                      size="small"
+                      onClick={() => setShowPassword((p) => !p)}
+                      sx={{ color: "var(--color-black)" }}
+                    >
+                      {showPassword ? <VisibilityOff /> : <Visibility />}
+                    </IconButton>
+                  </InputAdornment>
+                ) : null,
+            }}
+            sx={SX}
+            {...props}
+          />
+        </div>
       )}
     />
   );

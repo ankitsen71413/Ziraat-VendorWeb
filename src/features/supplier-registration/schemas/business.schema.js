@@ -5,10 +5,16 @@ export const businessInformationSchema = z.object({
 
   ownerName: z.string().min(1, "Required Field"),
 
+  // contactNumberPrimary: z
+  //   .string()
+  //   .min(1, "Required Field")
+  //   .regex(/^[0-9]{10}$/, "Enter a valid 10-digit mobile number"),
+
   contactNumberPrimary: z
     .string()
-    .min(1, "Required Field")
-    .regex(/^[0-9]{10}$/, "Enter a valid 10-digit mobile number"),
+    .regex(/^[0-9]{10}$/, "Enter a valid 10-digit number")
+    .optional()
+    .or(z.literal("")),
 
   contactNumberAlternate: z
     .string()

@@ -40,7 +40,10 @@ export default function EditProfileScreen() {
   useEffect(() => {
     if (!data) return;
     setValue("fullName", data.fullName);
-    setValue("email", data.email);
+    if (!data.email.endsWith("@ziraat.codestrix.com")) {
+      setValue("email", data.email);
+    }
+
     setValue("age", data.age ? String(data.age) : ""); // Ensure age is handled as string/number correctly based on schema
     setValue("phone", data.phone);
 
@@ -61,7 +64,13 @@ export default function EditProfileScreen() {
       const payload = {
         id: data.id,
         fullName: val.fullName,
-        email: val.email,
+        email:
+          val.email?.trim() || // use user input if available
+          (data.email && data.email !== "ziraat.codestrix.com"
+            ? data.email.trim() // use backend email if valid
+            : data.phone
+              ? `${data.phone}@ziraat.codestrix.com` // fallback using phone
+              : ""), // fallback empty if phone missing
         phone: val.phone,
         age: val.age,
         gender: val.gender,

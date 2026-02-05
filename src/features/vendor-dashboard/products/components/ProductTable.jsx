@@ -40,67 +40,70 @@ export default function ProductTable({
   };
 
   return (
-    <div className="bg-[var(--color-white)] border border-[var(--color-gray)] rounded-sm shadow-sm overflow-hidden">
+    <div className="bg-[var(--color-white)] border border-[var(--color-gray)] rounded-sm shadow-sm overflow-hidden mb-10">
       <div className="relative overflow-x-auto">
         <div className="pointer-events-none absolute right-0 top-0 h-full w-8 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" />
 
-        <table className="w-full min-w-[900px] text-sm">
-          {/*  STICKY HEADER */}
-          <thead className="sticky top-0 z-10 bg-[var(--color-gray)]  border-b">
-            <tr className="text-[var(--color-black)] ">
-              <th className="px-4 md:px-6 py-3 md:py-4 text-left w-[30%]">
+        <table className="min-w-max w-full text-sm table-auto">
+          {/* STICKY HEADER */}
+          <thead className="sticky top-0 z-10 bg-[var(--color-gray)] border-b">
+            <tr className="text-[var(--color-black)]">
+              <th className="px-6 py-4 text-left whitespace-nowrap">
                 <SortHeader label="Product" sortKey="ProductName" />
               </th>
 
-              <th className="px-4 md:px-6 py-3 md:py-4 text-left w-[14%]">
+              <th className="px-6 py-4 text-left whitespace-nowrap">
                 <SortHeader label="Price" sortKey="AssignedPrice" />
               </th>
 
-              <th className="px-4 md:px-6 py-3 md:py-4 text-left w-[14%] text-[var(--color-black)]">
-                <SortHeader label="Discount" sortKey="discountPrice" />
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Our Price" sortKey="DiscountPrice" />
               </th>
 
-              <th className="px-4 md:px-6 py-3 md:py-4 text-left w-[14%]">
+              <th className="px-6 py-4 text-left whitespace-nowrap">
                 <SortHeader label="Stock" sortKey="StockQuantity" />
               </th>
 
-              <th className="px-4 md:px-6 py-3 md:py-4 text-left w-[15%]">
+              <th className="px-6 py-4 text-left whitespace-nowrap">
                 <SortHeader label="Date" sortKey="CreatedOn" />
               </th>
 
-              <th className="px-4 md:px-6 py-3 md:py-4 text-center w-[12%]">
+              <th className="px-6 py-4 text-center whitespace-nowrap">
                 Status
               </th>
 
-              <th className="px-4 md:px-6 py-3 md:py-4 text-right w-[15%]">
+              <th className="px-6 py-4 text-right whitespace-nowrap">
                 Actions
               </th>
             </tr>
           </thead>
 
-          {/* BODY */}
+          {/* TABLE BODY */}
           <tbody>
             {products.map((p) => (
-              <tr key={p.id} className="border-b last:border-b-0  transition">
+              <tr
+                key={p.id}
+                className="border-b last:border-b-0 hover:bg-[var(--color-gray)]/40 transition"
+              >
                 {/* PRODUCT */}
-                <td className="px-4 md:px-6 py-3 md:py-4">
-                  <span className="text-sm text-[var(--color-black)]">
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <span className="text-[var(--color-black)]">
                     {p.productName}
                   </span>
                 </td>
 
                 {/* PRICE */}
-                <td className="px-4 md:px-6 py-3 md:py-4 font-semibold text-[var(--color-black)]">
+                <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
                   ₹{p.assignedPrice}
                 </td>
 
-                {/* DISCOUNT */}
-                <td className="px-4 md:px-6 py-3 md:py-4 text-[var(--color-black)]">
-                  {p.discountPrice}
+                {/* OUR PRICE */}
+                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
+                  ₹{p.discountPrice}
                 </td>
 
                 {/* STOCK */}
-                <td className="px-4 md:px-6 py-3 md:py-4">
+                <td className="px-6 py-4 whitespace-nowrap">
                   <span
                     className={`font-medium ${
                       p.stockQuantity > 0
@@ -113,36 +116,36 @@ export default function ProductTable({
                 </td>
 
                 {/* DATE */}
-                <td className="px-4 md:px-6 py-3 md:py-4 text-[var(--color-black)]">
+                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
                   {new Date(p.createdOn).toLocaleDateString()}
                 </td>
 
                 {/* STATUS */}
-                <td className="px-4 md:px-6 py-3 md:py-4 text-center">
+                <td className="px-6 py-4 whitespace-nowrap text-center">
                   <span
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold"
-                    style={{
-                      backgroundColor: "rgba(45, 107, 6, 0.12)", // light brand green
-                      color: "var(--color-primary)", // dark green text
-                    }}
+                    className={`
+    inline-flex items-center px-3 py-1.5
+    rounded-full text-xs font-semibold
+    ${p.isActive ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}
+  `}
                   >
                     {p.isActive ? "Active" : "Inactive"}
                   </span>
                 </td>
 
                 {/* ACTIONS */}
-                <td className="px-4 md:px-6 py-3 md:py-4 text-right">
+                <td className="px-6 py-4 whitespace-nowrap text-right">
                   <div className="inline-flex gap-2">
                     <button
                       onClick={() => onEdit(p)}
-                      className="p-2  text-[var(--color-black)]  transition"
+                      className="p-2 text-[var(--color-black)] hover:opacity-80 transition"
                     >
                       <Pencil size={16} />
                     </button>
 
                     <button
                       onClick={() => onRemove(p)}
-                      className="p-2   text-[var(--color-error)]  transition"
+                      className="p-2 text-[var(--color-error)] hover:opacity-80 transition"
                     >
                       <RemoveCircle fontSize="small" />
                     </button>

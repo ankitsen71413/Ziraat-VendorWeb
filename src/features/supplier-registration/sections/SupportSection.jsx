@@ -49,20 +49,19 @@ export default function SupportSection({ control, errors }) {
               ]}
               error={errors?.fieldStaffAvailable}
             />
-
-            {fieldStaffAvailable === "yes" && (
-              <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-                <FormInput
-                  control={control}
-                  name="fieldStaffCount"
-                  label="Number of Field Staff"
-                  type="number"
-                  placeholder="e.g. 5"
-                  errors={errors?.fieldStaffCount?.message}
-                />
-              </div>
-            )}
           </div>
+          {fieldStaffAvailable === "yes" && (
+            <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+              <FormInput
+                control={control}
+                name="fieldStaffCount"
+                label="Number of Field Staff"
+                type="number"
+                placeholder="e.g. 5"
+                errors={errors?.fieldStaffCount?.message}
+              />
+            </div>
+          )}
         </div>
       </section>
 

@@ -658,24 +658,30 @@ export default function VendorProfileScreen() {
                   },
                   {
                     title: "Field Staff Count",
-                    value: supportData?.fieldStaffCount || "NA",
+                    value: supportData?.fieldStaffCount || "N/A",
                     icon: <Users size={22} color="var(--color-white)" />,
                   },
                   {
                     title: "Advisory Support",
-                    value: supportData?.advisorySupport ? "Yes" : "No",
+                    value: supportData?.advisorySupport
+                      ? "+Available"
+                      : "+Not Available",
                     icon: (
                       <MessageCircle size={22} color="var(--color-white)" />
                     ),
                   },
                   {
-                    title: "Delivery Vehicle Available",
-                    value: supportData?.vehicleAvailable ? "Yes" : "No",
+                    title: "Delivery Vehicle",
+                    value: supportData?.vehicleAvailable
+                      ? "Available"
+                      : "Not Available",
                     icon: <Car size={22} color="var(--color-white)" />,
                   },
                   {
-                    title: "Computer System Available",
-                    value: supportData?.computerAvailable ? "Yes" : "No",
+                    title: "Computer System ",
+                    value: supportData?.computerAvailable
+                      ? "Available"
+                      : "Not Available",
                     icon: <Monitor size={22} color="var(--color-white)" />,
                   },
                 ]

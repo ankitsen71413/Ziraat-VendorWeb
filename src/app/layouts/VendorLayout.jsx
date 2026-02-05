@@ -10,11 +10,11 @@ export default function VendorLayout() {
   return (
     <div className="min-h-screen flex bg-[var(--color-black-hover)]/20">
       {/* {!isMobile && <VendorSidebar />} */}
- 
+
       <div className="flex-1 flex flex-col">
         {!isMobile && <VendorTopHeader />}
 
-        <main className="mt-4">
+        <main className="flex-1 mt-4">
           <Outlet />
         </main>
         <footer>{!isMobile && <VendorFooter />}</footer>
@@ -24,4 +24,3 @@ export default function VendorLayout() {
     </div>
   );
 }
-

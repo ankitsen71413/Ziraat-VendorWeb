@@ -13,11 +13,33 @@ export default function CookieBanner() {
       sameSite="lax"
       cookieSecurity={true}
       overlay
-      onAccept={() => {
-        console.log("Cookies accepted");
+      style={{
+        background: "var(--color-white)",
+        color: "var(--color-black)",
+        boxShadow: "0 -4px 20px rgba(0,0,0,0.08)",
+        padding: "16px 20px",
+        borderTop: "1px solid var(--color-gray)",
       }}
-      onDecline={() => {
-        console.log("Cookies declined");
+      contentStyle={{
+        margin: 0,
+        fontSize: "0.85rem",
+        lineHeight: 1.5,
+      }}
+      buttonStyle={{
+        background: "var(--color-primary)",
+        color: "var(--color-white)",
+        fontSize: "0.85rem",
+        borderRadius: "8px",
+        padding: "8px 14px",
+        border: "none",
+      }}
+      declineButtonStyle={{
+        background: "transparent",
+        color: "var(--color-black)",
+        fontSize: "0.85rem",
+        borderRadius: "8px",
+        padding: "8px 14px",
+        border: "1px solid var(--color-gray)",
       }}
     >
       We use cookies to improve your experience, analyze traffic, and

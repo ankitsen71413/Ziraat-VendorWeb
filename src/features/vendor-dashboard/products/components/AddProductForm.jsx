@@ -1,11 +1,43 @@
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { toast } from "react-toastify";
+import { TextField } from "@mui/material";
 
 export default function AddProductForm({ onSubmit, initialData }) {
   const [loading, setLoading] = useState(false);
   const [showPriceModal, setShowPriceModal] = useState(false);
   const [showQtyModal, setShowQtyModal] = useState(false);
   const [showDiscountModal, setShowDiscountModal] = useState(false);
+
+  const roundedInputSx = {
+    "& .MuiOutlinedInput-root": {
+      borderRadius: "10px",
+      backgroundColor: "var(--color-white)",
+
+      "& fieldset": {
+        borderColor: "var(--color-gray)",
+      },
+
+      "&:hover fieldset": {
+        borderColor: "var(--color-black)",
+      },
+
+      "&.Mui-focused fieldset": {
+        borderColor: "var(--color-black)",
+        borderWidth: "1px",
+      },
+    },
+
+    "& .MuiInputLabel-root": {
+      color: "var(--color-black)",
+      opacity: 0.6,
+
+      "&.Mui-focused": {
+        color: "var(--color-black)",
+        opacity: 1,
+      },
+    },
+  };
 
   const [form, setForm] = useState({
     productId: "",
@@ -49,22 +81,13 @@ export default function AddProductForm({ onSubmit, initialData }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (loading) return;
-
-    if (!form.assignedPrice) {
-      setShowPriceModal(true);
+    if (!form.assignedPrice || !form.stockQuantity || !form.discountPrice) {
+      toast.error("Please fill all fields");
       return;
     }
 
-    if (!form.stockQuantity) {
-      setShowQtyModal(true);
-      return;
-    }
-
-    if (
-      form.discountPrice &&
-      Number(form.discountPrice) > Number(form.assignedPrice)
-    ) {
-      setShowDiscountModal(true);
+    if (Number(form.discountPrice) > Number(form.assignedPrice)) {
+      toast.error("Discount price cannot be greater than original price");
       return;
     }
 
@@ -86,42 +109,50 @@ export default function AddProductForm({ onSubmit, initialData }) {
   return (
     <>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <h2 className="text-lg  text-[var(--color-black)]">Assign Product</h2>
-
-        <p className="text-sm text-[var(--color-black)]">{form.name}</p>
-
+        {/* <h2 className="text-lg  text-[var(--color-black)]">Assign Product</h2> */}
+        <p className="text-sm text-[var(--color-black)]">
+          <span className="opacity-60">Product Name:</span>{" "}
+          <span className="font-medium">{form.name}</span>
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input
+          <TextField
             name="assignedPrice"
+            label="Original Price"
             type="number"
             value={form.assignedPrice}
             onChange={handleChange}
             disabled={loading}
-            placeholder="Original Price"
-            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+            fullWidth
+            size="small"
+            variant="outlined"
+            sx={roundedInputSx}
           />
 
-          <input
+          <TextField
             name="discountPrice"
+            label="Discount Price"
             type="number"
             value={form.discountPrice}
             onChange={handleChange}
             disabled={loading}
-            placeholder="Discount Price"
-            className="px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+            size="small"
+            fullWidth
+            variant="outlined"
+            sx={roundedInputSx}
           />
         </div>
-
-        <input
+        <TextField
           name="stockQuantity"
+          label="Stock Quantity"
           type="number"
           value={form.stockQuantity}
           onChange={handleChange}
           disabled={loading}
-          placeholder="Stock Quantity"
-          className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-[var(--color-primary)] outline-none disabled:opacity-50"
+          size="small"
+          fullWidth
+          variant="outlined"
+          sx={roundedInputSx}
         />
-
         {/* Toggle */}
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium text-[var(--color-black)]">
@@ -142,7 +173,6 @@ export default function AddProductForm({ onSubmit, initialData }) {
             />
           </button>
         </div>
-
         <button
           type="submit"
           disabled={loading}

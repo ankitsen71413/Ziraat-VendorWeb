@@ -20,7 +20,13 @@ export default function FormFileInput({
         const showError = !optional && (fieldState.error || error);
 
         return (
-          <div className="w-full">
+          <div className="w-full flex flex-col gap-1.5">
+            {/* Top Label */}
+            <label className="text-sm font-medium text-gray-800">
+              {label}
+              {!optional && <span className="ml-1 text-red-500">*</span>}
+            </label>
+
             {/* Hidden file input */}
             <input
               ref={fileInputRef}
@@ -42,9 +48,9 @@ export default function FormFileInput({
               className={`
                 relative flex items-center justify-between w-full
                 bg-[var(--color-white)] 
-                rounded-[10px] 
+                rounded-lg
                 border transition-all duration-200 ease-in-out
-                px-3 py-3
+                px-3 min-h-[52px] text-sm
                 ${
                   showError
                     ? "border-[var(--color-error)]"
@@ -57,18 +63,10 @@ export default function FormFileInput({
                 onClick={() => {
                   if (!hasFile) fileInputRef.current?.click();
                 }}
-                className={`
-                  flex-1 flex items-center gap-3 overflow-hidden cursor-pointer
-                  ${hasFile ? "cursor-default" : "cursor-pointer"}
-                `}
+                className={`flex-1 flex items-center gap-3 overflow-hidden cursor-pointer ${hasFile ? "cursor-default" : "cursor-pointer"}`}
               >
                 {/* Icon based on state */}
-                <div
-                  className={`
-                   flex items-center justify-center p-2 rounded-lg transition-colors
-                  
-                `}
-                >
+                <div className="flex items-center justify-center p-2 rounded-lg transition-colors">
                   {hasFile ? (
                     <FileText
                       size={20}
@@ -106,12 +104,9 @@ export default function FormFileInput({
                       onClick={() => {
                         let src = null;
 
-                        // 1. Handle Existing Remote File (e.g. { uri: "https://...", isRemote: true })
                         if (value.isRemote && value.uri) {
                           src = value.uri;
-                        }
-                        // 2. Handle New Local File (File object)
-                        else if (value instanceof File) {
+                        } else if (value instanceof File) {
                           src = URL.createObjectURL(value);
                         }
 

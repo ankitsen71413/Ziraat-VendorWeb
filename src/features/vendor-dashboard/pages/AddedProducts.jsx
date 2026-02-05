@@ -226,7 +226,7 @@ export default function AddedProducts() {
                 <button
                   onClick={() => setFiltersOpen(true)}
                   className="
-    fixed bottom-20 right-9
+    fixed bottom-20 right-12
     w-12 h-12
     flex items-center justify-center
     bg-[var(--color-primary)]

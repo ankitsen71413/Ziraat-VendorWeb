@@ -24,6 +24,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import StepHeader from "../components/StepHeader";
 import { DEFAULT_EMAIL } from "@/constants/constants";
+import { getErrorMessage } from "@/utils/getErrorMessage";
 
 export default function SignUp() {
   const [step, setStep] = useState(0);
@@ -61,118 +62,107 @@ export default function SignUp() {
     isSigningUp ||
     isLoggingIn;
 
+  const sendOtpHandler = async (phone) => {
+    try {
+      const otpRes = await sendOtp(phone);
 
-    const sendOtpHandler = async (phone) => {
-  try {
-    const otpRes = await sendOtp(phone);
-
-    if (!otpRes?.success) {
-      throw new Error(otpRes?.message || "Failed to send OTP");
-    }
-
-    return otpRes;
-  } catch (error) {
-    throw error;
-  }
-};
-
-
- const onSubmit = async (data) => {
-  const normalizedData = {
-    ...data,
-    email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
-  };
-
-  try {
-    /* ================= STEP 0 ================= */
-    if (step === 0) {
-      const existsRes = await verifyUserExists({
-
-        phone: normalizedData.phone,
-        email: normalizedData.email,
-      });
-
-      if (!existsRes?.success) {
-        console.log();
-        
-        toast.error(existsRes?.message || "User verification failed");
-        return;
+      if (!otpRes?.success) {
+        throw new Error(otpRes?.message || "Failed to send OTP");
       }
 
-      await sendOtpHandler(normalizedData.phone);
-
-      setProfileData(normalizedData);
-      setStep(1);
-      toast.success("OTP sent successfully");
+      return otpRes;
+    } catch (error) {
+      throw error;
     }
+  };
 
-    /* ================= STEP 1 ================= */
-    if (step === 1) {
-  try {
-    const otpVerifyRes = await verifyOtp({
-      phoneNumber: profileData.phone,
-      otp: data.otp,
-    });
+  const onSubmit = async (data) => {
+    const normalizedData = {
+      ...data,
+      email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
+    };
 
-    if (!otpVerifyRes?.success) {
-      toast.error(otpVerifyRes?.message || "Invalid OTP");
+    try {
+      /* ================= STEP 0 ================= */
+      if (step === 0) {
+        const existsRes = await verifyUserExists({
+          phone: normalizedData.phone,
+          email: normalizedData.email,
+        });
+        console.log(existsRes, "exists res....");
+
+        if (!existsRes?.success) {
+          toast.error(existsRes?.message || "User verification failed");
+          return;
+        }
+
+        await sendOtpHandler(normalizedData.phone);
+
+        setProfileData(normalizedData);
+        setStep(1);
+        toast.success("OTP sent successfully");
+      }
+
+      /* ================= STEP 1 ================= */
+      if (step === 1) {
+        try {
+          const otpVerifyRes = await verifyOtp({
+            phoneNumber: profileData.phone,
+            otp: data.otp,
+          });
+
+          if (!otpVerifyRes?.success) {
+            toast.error(otpVerifyRes?.message || "Invalid OTP");
+            return;
+          }
+
+          const signupRes = await signup(profileData);
+          if (!signupRes?.success) {
+            toast.error(signupRes?.message || "Signup failed");
+            return;
+          }
+
+          const loginRes = await login({
+            mobileNumber: profileData.phone,
+            password: profileData.password,
+          });
+
+          if (!loginRes?.success) {
+            toast.error(loginRes?.message || "Login failed");
+            return;
+          }
+
+          await setUserToken(loginRes.token);
+          await setUserId(loginRes.user);
+
+          toast.success("Registered successfully");
+          navigate("/bussiness-screen");
+        } catch (error) {
+          // 🔥 THIS is the missing part
+          toast.error(error?.response?.data?.message || "Invalid OTP");
+        }
+      }
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (!profileData?.phone) {
+      toast.error("Phone number not found");
       return;
     }
 
-    const signupRes = await signup(profileData);
-    if (!signupRes?.success) {
-      toast.error(signupRes?.message || "Signup failed");
-      return;
+    try {
+      await sendOtpHandler(profileData.phone);
+
+      console.log(profileData?.phone);
+
+      toast.success("OTP resent successfully");
+    } catch (error) {
+      toast.error(getErrorMessage(error, "Failed to resend OTP"));
     }
-
-    const loginRes = await login({
-      mobileNumber: profileData.phone,
-      password: profileData.password,
-    });
-
-    if (!loginRes?.success) {
-      toast.error(loginRes?.message || "Login failed");
-      return;
-    }
-
-    await setUserToken(loginRes.token);
-    await setUserId(loginRes.user);
-
-    toast.success("Registered successfully");
-    navigate("/bussiness-screen");
-  } catch (error) {
-    // 🔥 THIS is the missing part
-    toast.error(
-      error?.response?.data?.message || "Invalid OTP"
-    );
-  }
-}
-
-  } catch (error) {
-    toast.error(getErrorMessage(error));
-  }
-};
-
-
- const handleResendOtp = async () => {
-  if (!profileData?.phone) {
-
-    
-    toast.error("Phone number not found");
-    return;
-  }
-
-  try {
-    await sendOtpHandler(profileData.phone);
-
-        console.log(profileData?.phone);
-
-    toast.success("OTP resent successfully");
-  } catch (error) {
-    toast.error(getErrorMessage(error, "Failed to resend OTP"));
-  }
-};
-
+  };
 
   return (
     <FormProvider {...methods}>
@@ -209,7 +199,7 @@ export default function SignUp() {
         )}
 
         <div className="flex justify-end">
-          <div className="w-auto">
+          <div className="w-auto mt-6 mb-4">
             <FormActions
               submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
               cancelLabel="Cancel"

@@ -1,111 +1,66 @@
-import { TextField, InputAdornment } from "@mui/material";
-import RequiredLabel from "@/components/ui/RequiredLabel";
-import OptionalLabel from "@/components/ui/OptionalLabel";
-import { useFormContext } from "react-hook-form";
+// FormDatePicker.jsx
+import { Controller } from "react-hook-form";
 
-export default function FormDateInput({
+export default function FormDatePicker({
+  control,
   name,
   label,
-  errors,
   optional = false,
-  size = "small",
-  icon = null,
-  onClick,
+  error,
 }) {
-  const { register } = useFormContext();
-
   return (
-    <TextField
-      fullWidth
-      type="date"
-      defaultValue={""}
-      label={
-        optional ? (
-          <OptionalLabel label={label} />
-        ) : (
-          <RequiredLabel label={label} />
-        )
-      }
-      variant="outlined"
-      // Note: We force 'medium' size style via sx if you want it to match FormInput exactly, 
-      // but keeping 'size' prop passed in is fine too.
-      size={size} 
-      error={!!errors}
-      helperText={errors}
-      InputLabelProps={{
-        shrink: true, 
+    <Controller
+      control={control}
+      name={name}
+      defaultValue=""
+      render={({
+        field: { onChange, value },
+        fieldState: { error: fieldError },
+      }) => {
+        const showError = !!(fieldError || error);
+
+        return (
+          <div className="flex flex-col gap-1.5 w-full">
+            {/* Label */}
+            <label className={`text-sm font-medium ${"text-gray-800"}`}>
+              {label}
+              {!optional && <span className="ml-1 text-red-500">*</span>}
+            </label>
+
+            {/* Input */}
+            <input
+              type="date"
+              value={value || ""}
+              onChange={(e) => onChange(e.target.value || "")}
+              className={`
+                w-full
+                min-h-[52px]
+                px-4
+                py-3
+                rounded-lg
+                border
+                bg-white
+                text-gray-400
+                text-sm
+                outline-none
+                transition
+                ${
+                  showError
+                    ? "border-red-500"
+                    : "border-gray-300 hover:border-gray-400 focus:border-black"
+                }
+              `}
+            />
+
+            {/* Error */}
+            {showError && (
+              <p className="text-xs text-[var(--color-error)] mt-1">
+                {(fieldError || error)?.message || "Required Field"}
+              </p>
+            )}
+          </div>
+        );
       }}
-      
-      // UI STYLING MATCHING FormInput
-      sx={{
-        "& .MuiOutlinedInput-root": {
-          backgroundColor: "var(--color-white)",
-          borderRadius: "10px",
-          transition: "all 0.2s ease-in-out",
-          
-          // 1. Default Border
-          "& fieldset": {
-            borderColor: "var(--color-gray)",
-            borderWidth: "1px",
-          },
-
-          // 2. Hover Border
-          "&:hover fieldset": {
-            borderColor: "var(--color-black)", 
-          },
-
-          // 3. Focus/Click Border (Black, No Glow)
-          "&.Mui-focused fieldset": {
-            borderColor: "var(--color-black)",
-            borderWidth: "1px",
-          },
-
-          // 4. Error Border
-          "&.Mui-error fieldset": {
-            borderColor: "var(--color-error)",
-          },
-          
-          // Input Text Styling
-          "& input": {
-            color: "var(--color-black)", 
-            padding: "14px 14px", // Matches FormInput comfortable padding
-            fontSize: "0.95rem",
-          },
-        },
-        
-        // Label Styling
-        "& .MuiInputLabel-root": {
-          color: "var(--color-black)",
-          opacity: 0.6,
-          fontSize: "0.95rem",
-          
-          "&.Mui-focused": {
-            color: "var(--color-black)", 
-            opacity: 1,
-          },
-          "&.Mui-error": {
-            color: "var(--color-error)",
-          },
-        },
-
-        // Helper Text Styling
-        "& .MuiFormHelperText-root": {
-          marginLeft: "4px",
-          marginTop: "6px",
-          fontSize: "0.75rem",
-          color: "var(--color-error)", // Enforce error color
-        },
-      }}
-
-      InputProps={{
-        endAdornment: icon ? (
-          <InputAdornment position="end" onClick={onClick} sx={{ cursor: 'pointer' }}>
-            {icon}
-          </InputAdornment>
-        ) : null,
-      }}
-      
-      {...register(name)}
     />
   );
 }
