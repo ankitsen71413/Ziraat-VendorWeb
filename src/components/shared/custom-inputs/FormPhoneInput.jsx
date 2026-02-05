@@ -92,7 +92,7 @@ export default function FormPhoneInput({
             <label
               className="text-sm font-medium"
               style={{
-                color: hasError ? "var(--color-error)" : "var(--color-black)",
+                color: "var(--color-black)",
               }}
             >
               {label}
@@ -107,9 +107,10 @@ export default function FormPhoneInput({
               className="flex w-full rounded-[10px] overflow-hidden"
               style={{
                 minHeight: 52,
+
                 backgroundColor: "var(--color-white)",
                 border: `1px solid ${
-                  hasError ? "var(--color-error)" : "var(--color-black)"
+                  hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"
                 }`,
               }}
             >
@@ -117,7 +118,7 @@ export default function FormPhoneInput({
               <span
                 className="flex items-center px-3 font-medium"
                 style={{
-                  borderRight: `1px solid ${hasError ? "var(--color-error)" : "var(--color-black)"}`,
+                  borderRight: `1px solid ${hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"}`,
                   color: "var(--color-black)",
                 }}
               >
