@@ -73,8 +73,8 @@ export default function ProfileProgressBar({
               border transition-all
               ${
                 isCompleted
-                  ? "bg-green-50/50 border-green-100 text-green-700"
-                  : "bg-white border-gray-100 text-gray-400 opacity-75"
+                  ? "bg-green-50 border-green-100 text-[var(--color-primary)] font-semibold"
+                  : "bg-white border-gray-100 text-[var(--color-black)] opacity-75"
               }
             `}
             >
