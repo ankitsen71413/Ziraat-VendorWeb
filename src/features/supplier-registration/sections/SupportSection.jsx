@@ -80,8 +80,8 @@ export default function SupportSection({ control, errors }) {
           <FormInput
             control={control}
             name="afterSalesService"
-            label="After-Sales Service Policy"
-            placeholder="e.g. 7-day replacement guarantee"
+            label="After-Sales Service Policy (in days)"
+            placeholder="e.g. 7-days replacement guarantee"
             errors={errors?.afterSalesService?.message}
             required={true}
           />

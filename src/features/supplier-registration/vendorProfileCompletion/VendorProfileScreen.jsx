@@ -648,24 +648,33 @@ export default function VendorProfileScreen() {
               ? [
                   {
                     title: "After-Sales Support",
-                    value: supportData?.afterSalesService || "NA",
+                    value: supportData?.afterSalesService
+                      ? `Support available for ${supportData.afterSalesService} day${
+                          supportData.afterSalesService > 1 ? "s" : ""
+                        }`
+                      : "No after-sales support",
                     icon: <Headphones size={22} color="var(--color-white)" />,
                   },
                   {
                     title: "Delivery Coverage",
-                    value: supportData?.deliveryRange || "NA",
+                    value: supportData?.deliveryRange
+                      ? `Available within ${supportData.deliveryRange} kms`
+                      : "NA",
                     icon: <Truck size={22} color="var(--color-white)" />,
                   },
                   {
-                    title: "Field Staff Count",
-                    value: supportData?.fieldStaffCount || "N/A",
+                    title: "Field Staff Availability",
+                    value: supportData?.fieldStaffCount
+                      ? `${supportData.fieldStaffCount} field staff available`
+                      : "No field staff available",
                     icon: <Users size={22} color="var(--color-white)" />,
                   },
+
                   {
                     title: "Advisory Support",
                     value: supportData?.advisorySupport
-                      ? "+Available"
-                      : "+Not Available",
+                      ? "Available"
+                      : "Not Available",
                     icon: (
                       <MessageCircle size={22} color="var(--color-white)" />
                     ),
