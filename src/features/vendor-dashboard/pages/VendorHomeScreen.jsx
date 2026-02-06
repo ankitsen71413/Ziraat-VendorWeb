@@ -145,7 +145,7 @@ export default function VendorDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-medium text-[var(--color-black)] mb-1">
-              Monthly Pesticide Revenue (₹)
+              Monthly product Revenue (₹)
             </h2>
             <p className="text-sm text-[var(--color-black)] mb-4">
               Revenue from pesticide & crop-protection products
@@ -170,7 +170,7 @@ export default function VendorDashboard() {
           </div>
 
           <div className="bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
-            <h2 className="text-lg font-medium mb-4">Low Stock – Pesticides</h2>
+            <h2 className="text-lg font-medium mb-4">Low Stock – Products</h2>
 
             <ul className="space-y-4">
               {lowStock.map((item) => (

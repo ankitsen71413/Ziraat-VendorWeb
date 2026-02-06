@@ -87,7 +87,7 @@ export default function AddProductForm({ onSubmit, initialData }) {
     }
 
     if (Number(form.discountPrice) > Number(form.assignedPrice)) {
-      toast.error("Discount price cannot be greater than original price");
+      toast.error("Discount can’t exceed price");
       return;
     }
 
