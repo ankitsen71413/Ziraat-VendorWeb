@@ -68,9 +68,10 @@ export default function ProductTable({
                 <SortHeader label="Date" sortKey="CreatedOn" />
               </th>
 
-              <th className="px-6 py-4 text-center whitespace-nowrap">
-                Status
-              </th>
+             <th className="px-6 py-4 text-center whitespace-nowrap">
+  <SortHeader label="Status" sortKey="IsActive" />
+</th>
+
 
               <th className="px-6 py-4 text-right whitespace-nowrap">
                 Actions
