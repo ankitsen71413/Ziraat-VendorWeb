@@ -27,8 +27,8 @@ export default function BankTableRow({
         relative transition-all duration-300 ease-in-out border-b group
         ${
           isActive
-            ? "bg-[var(--color-white)] z-10 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)]" // Active: White bg + Shadow
-            : "bg-[var(--color-black-hover)] hover:bg-[var(--color-white)]" // Inactive: Hover Black bg (light grey)
+            ? "bg-[var(--color-white)] z-10 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)]" 
+            : "opacity-6 hover:bg-[var(--color-white)]" // Inactive: Hover Black bg (light grey)
         }
         border-[var(--color-gray)] 
       `}
@@ -63,13 +63,13 @@ export default function BankTableRow({
       </td>
 
       {/* Bank Name */}
-      <td className="py-5 px-4">
-        <span
-          className={`text-sm font-medium ${isActive ? "text-[var(--color-black)]" : "text-[var(--color-black)] opacity-50"}`}
-        >
-          {bank.bankName}
-        </span>
-      </td>
+ <td className="py-5 px-4 whitespace-nowrap">
+  <span
+    className={`text-sm font-medium ${isActive ? "text-[var(--color-black)]" : "text-[var(--color-black)] opacity-50"}`}
+  >
+    {bank.bankName}
+  </span>
+</td>
 
       {/* IFSC Code */}
       <td className="py-5 px-4">
@@ -95,27 +95,7 @@ export default function BankTableRow({
         </div>
       </td>
 
-      {/* <td className="py-5 px-4 text-center">
-        {totalAccounts > 1 && (
-          <div
-            className={`
-        flex justify-center transition-opacity duration-300
-        ${isActive ? "opacity-100" : "opacity-50 group-hover:opacity-100"}
-      `}
-          >
-            <ToggleInput
-              control={control}
-              name={`bankDetails.${index}.isActive`}
-              optional
-              onValueChange={(val) => {
-                handleToggleChange(val);
-              }}
-            />
-          </div>
-        )}
-      </td> */}
-
-      {/* Actions */}
+      
 
       <td className="py-5 px-4 text-right">
         <div className="flex justify-end gap-2 opacity-100">

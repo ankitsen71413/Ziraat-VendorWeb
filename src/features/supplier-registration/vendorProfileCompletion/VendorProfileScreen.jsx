@@ -108,9 +108,12 @@ export default function VendorProfileScreen() {
 
   const { data: profileData } = useVendorProfileQuery(userId);
 
+    console.log(profileData, "profileData in vendor profile screen");
+
+
   const { data: licenseData } = useVendorLicenseQuery(userId);
 
-  // console.log(licenseData, "licenseData in vendor profile screen");
+  console.log(licenseData, "licenseData in vendor profile screen");
 
   const { data: productsData } = useVendorProductsQuery(userId);
 
@@ -282,6 +285,7 @@ export default function VendorProfileScreen() {
       )}
     </div>
   );
+  
 
   return (
     <ContentWrapper>
@@ -330,26 +334,26 @@ export default function VendorProfileScreen() {
                   value: profileData?.ownerName,
                   icon: <UserCheck size={16} color="var(--color-white)" />,
                 },
-                {
-                  title: "Primary Contact",
-                  value: profileData?.contactNumberPrimary,
-                  icon: <Phone size={16} color="var(--color-white)" />,
-                },
+                // {
+                //   title: "Primary Contact",
+                //   value: userProfileData?.phone,
+                //   icon: <Phone size={16} color="var(--color-white)" />,
+                // },
                 {
                   title: "Alternate Contact",
-                  value: profileData?.contactNumberAlternate || "NA",
+                  value: profileData?.contactNumberAlternate || "N/A",
                   icon: <PhoneCall size={16} color="var(--color-white)" />,
                 },
                 {
                   title: "Email",
-                  value: profileData?.email,
+                  value: profileData?.email || "N/A",
                   icon: <Mail size={16} color="var(--color-white)" />,
                 },
               ]
             : []
         }
-        // onEdit={profileData ? () => navigate("/editBussiness-screen") : undefined}
-        // onAdd={() => navigate("/bussiness-screen")}
+        onEdit={profileData ? () => navigate("/editBussiness-screen") : undefined}
+        onAdd={() => navigate("/bussiness-screen")}
       />
 
       <DetailsCard
@@ -385,10 +389,10 @@ export default function VendorProfileScreen() {
               ]
             : []
         }
-        onEdit={
-          profileData ? () => navigate("/editBussiness-screen") : undefined
-        }
-        onAdd={() => navigate("/bussiness-screen")}
+        // onEdit={
+        //   profileData ? () => navigate("/editBussiness-screen") : undefined
+        // }
+        // onAdd={() => navigate("/bussiness-screen")}
       />
 
       <DetailsCard
@@ -398,7 +402,7 @@ export default function VendorProfileScreen() {
             ? [
                 {
                   title: "Licence Number",
-                  value: maskValue(licenseData?.panNumber, 3),
+                  value: maskValue(licenseData?.dealerLicenseNumber, 3),
                   icon: <Workflow size={16} color="var(--color-white)" />,
                 },
                 {
@@ -414,7 +418,7 @@ export default function VendorProfileScreen() {
                 },
                 {
                   title: "GST Number",
-                  value: maskValue(licenseData?.panNumber, 3),
+                  value: maskValue(licenseData?.gstNumber, 3),
                   icon: <PhoneCall size={16} color="var(--color-white)" />,
                 },
 
@@ -586,45 +590,78 @@ export default function VendorProfileScreen() {
         emptyActionLabel="Add Financial Details"
       />
 
-      {financialData?.sellingViaZiraat && (
-        <TableDetailsCard
-          heading="Account Information"
-          hasData={financialData?.bankDetails?.length > 0}
-          count={financialData?.bankDetails?.length || 0}
-          onAdd={() => {
-            setSelectedBankToEdit(null); // Clear data for ADD mode
-            setIsBankModalOpen(true);
-          }}
-        >
+        {financialData?.sellingViaZiraat && (
+          <TableDetailsCard
+            heading="Account Information"
+            hasData={financialData?.bankDetails?.length > 0}
+            count={financialData?.bankDetails?.length || 0}
+            onAdd={() => {
+              setSelectedBankToEdit(null); // Clear data for ADD mode
+              setIsBankModalOpen(true);
+            }}>
+           
+           
           {financialData?.bankDetails?.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                {/* ... thead ... */}
-                <tbody className="divide-y divide-gray-100">
-                  {financialData.bankDetails.map((bank, i) => (
-                    <BankTableRow
-                      key={bank.id}
-                      index={i}
-                      bank={bank}
-                      control={control}
-                      totalAccounts={financialData.bankDetails.length} // 👈 REQUIRED
-                      handleToggleChange={(val) =>
-                        handleToggleBankStatus(bank.id, val)
-                      }
-                      onEdit={() => handleEditBank(bank)}
-                      onDelete={() => onClickDeleteIcon(bank.id)}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="p-8 text-center text-gray-500">
-              <p>No bank accounts added yet.</p>
-            </div>
-          )}
-        </TableDetailsCard>
-      )}
+  <div className="overflow-x-auto">
+    <table className="w-full text-left border-collapse">
+      {/* ---------- TABLE HEADER ---------- */}
+    <thead>
+  <tr className="bg-[var(--color-gray)] border-b border-gray-500">
+    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+      Account Holder
+    </th>
+
+    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+      Account Number
+    </th>
+
+    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+      Bank Name
+    </th>
+
+    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+      IFSC Code
+    </th>
+
+    <th className="py-4 px-4 text-center text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+      Active
+    </th>
+
+    <th className="py-4 px-4 text-right text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+      Actions
+    </th>
+  </tr>
+</thead>
+
+
+
+      {/* ---------- TABLE BODY ---------- */}
+      <tbody className="divide-y divide-gray-100">
+        {financialData.bankDetails.map((bank, i) => (
+          <BankTableRow
+            key={bank.id}
+            index={i}
+            bank={bank}
+            control={control}
+            totalAccounts={financialData.bankDetails.length}
+            handleToggleChange={(val) =>
+              handleToggleBankStatus(bank.id, val)
+            }
+            onEdit={() => handleEditBank(bank)}
+            onDelete={() => onClickDeleteIcon(bank.id)}
+          />
+        ))}
+      </tbody>
+    </table>
+  </div>
+) : (
+  <div className="p-8 text-center text-gray-500">
+    <p>No bank accounts added yet.</p>
+  </div>
+)}
+
+          </TableDetailsCard>
+        )}
 
       {/* 3. Pass data to the Screen */}
       {isBankModalOpen && (

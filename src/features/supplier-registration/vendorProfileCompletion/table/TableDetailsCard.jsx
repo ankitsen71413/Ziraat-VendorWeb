@@ -11,8 +11,7 @@ export default function TableDetailsCard({
 }) {
   return (
     <CsCard paddingVertical={0.5} paddingHorizontal={1}>
-      {/* HEADER */}
-      {/* Responsive Flex: Column on mobile, Row on sm+ */}
+     
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 border-b pb-4 border-gray-100 gap-4 sm:gap-0">
         {/* Title & Badge Wrapper */}
         <div className="flex items-center justify-between w-full sm:w-auto gap-3">
@@ -51,9 +50,7 @@ export default function TableDetailsCard({
           </button>
         </div>
       ) : (
-        /* Responsive Scroll Wrapper for Table */
         <div className="w-full overflow-x-auto pb-2">
-          {/* Ensure table container has min-width to force scroll on small devices */}
           <div className="min-w-full inline-block align-middle">{children}</div>
         </div>
       )}

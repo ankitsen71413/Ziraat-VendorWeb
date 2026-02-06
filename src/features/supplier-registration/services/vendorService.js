@@ -31,7 +31,7 @@ export const login = async (credentials) => {
   );
   return data;
 };
-// ----------------------------------------------------
+// -----------------------User Profile-----------------------------
 
 export const saveProfileSection = async (data) => {
   const response = await axiosInstance.post("/api/core/userProfile", data);
