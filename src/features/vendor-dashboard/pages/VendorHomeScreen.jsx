@@ -49,42 +49,34 @@ const monthlyData = [
 ];
 
 const lowStock = [
-  { name: "Chlorpyrifos 20% EC", qty: 0 },
-  { name: "Neem Oil Concentrate", qty: 0 },
-  { name: "Imidacloprid 17.8% SL", qty: 0 },
-  { name: "Neem Oil Concentrate", qty: 0 },
+  { name: "N/A", qty: 0 },
+  { name: "N/A", qty: 0 },
+  { name: "N/A", qty: 0 },
+  { name: "N/A", qty: 0 },
 ];
 
 const recentOrders = [
   {
-    id: "#ZR-8829",
-    customer: "Farmer – Rahul Patil",
-    status: "Processing",
+    id: "N/A",
+    customer: "N/A",
+    status: "N/A",
     amount: "₹0",
   },
-  {
-    id: "#ZR-8827",
-    customer: "Agro Store – GreenGrow",
-    status: "Shipped",
-    amount: "₹0",
-  },
+ 
 ];
 
 const pendingOrders = [
-  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: "N/A", amount: "₹0" },
+  { id: "N/A",
+     buyer: "N/A",
+      days: "N/A", 
+      amount: "₹0" },
   {
-    id: "#ZR-8830",
-    buyer: "Agro Store – KisanMart",
+    id: "N/A",
+     buyer: "N/A",
     days: "N/A",
     amount: "₹0",
   },
-  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: "N/A", amount: "₹0" },
-  {
-    id: "#ZR-8830",
-    buyer: "Agro Store – KisanMart",
-    days: "N/A",
-    amount: "₹0",
-  },
+  
 ];
 
 const dispatchStats = [

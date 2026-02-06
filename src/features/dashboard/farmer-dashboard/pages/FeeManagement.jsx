@@ -80,7 +80,7 @@ export default function FeeManagement() {
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[800px] text-xs sm:text-sm">
-              <thead className="bg-[var(--color-black-hover)] sticky top-0 z-10">
+              <thead className="bg-[var(--color-black-hover)] sticky top-0 z-10 p-4">
                 <tr>
                   {[
                     "Order ID",
@@ -106,7 +106,7 @@ export default function FeeManagement() {
                     className="border-t border-[var(--color-gray)]
                                hover:bg-[var(--color-black-hover)] transition"
                   >
-                    <td className="py-3 whitespace-nowrap">{o.orderId}</td>
+                    <td className="p-5 whitespace-nowrap">{o.orderId}</td>
 
                     <td className="py-3 whitespace-nowrap">
                       <span className="px-2 py-0.5 rounded-full text-[10px]

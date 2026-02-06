@@ -32,7 +32,7 @@ const SalesManagement = () => {
 
   return (
     <ContentWrapper>
-      {/* ⬇️ px removed here */}
+    
       <div className="space-y-6 pt-4 pb-4">
         <VendorDashboardHeader
           title="Sales Management Dashboard (Cash + Credit)"

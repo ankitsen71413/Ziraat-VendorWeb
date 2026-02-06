@@ -101,15 +101,15 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
                 className={
                   isDesktopSidebar
                     ? `flex items-center justify-center px-3 py-2 rounded-full
-                       ${isActive ? "text-primary" : "text-gray-600"}`
+                       ${isActive ? "text-[var(--color-secondary)]" : "text-gray-600"}`
                     : `flex flex-col items-center justify-center min-w-[64px]
-                       ${isActive ? "text-primary" : "text-gray-600"}`
+                       ${isActive ? "text-[var(--color-secondary)]" : "text-gray-600"}`
                 }
               >
                 <span className="text-xl">{item.icon}</span>
 
                 {!isDesktopSidebar && isActive && (
-                  <span className="h-[2px] w-10 bg-primary mt-1 rounded-full" />
+                  <span className="h-[2px] w-10 bg-[var(--color-secondary)] mt-1 rounded-full" />
                 )}
               </button>
             );

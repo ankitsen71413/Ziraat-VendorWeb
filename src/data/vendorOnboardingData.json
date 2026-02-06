@@ -36,13 +36,13 @@
 
   "vendors": [
     {
-      "vendorCode": "VND-001",
-      "vendorName": "Ziraat Supplies Pvt Ltd",
-      "territory": "North Zone",
+      "vendorCode": "N/A",
+      "vendorName": "N/A",
+      "territory": "N/A",
       "kyc": {
-        "gst": "Verified",
-        "pan": "Verified",
-        "bankDetails": "Verified"
+         "gst": "N/A",
+        "pan": "N/A",
+        "bankDetails": "N/A"
       },
       "warehouses": [
         {
@@ -56,13 +56,13 @@
       }
     },
     {
-      "vendorCode": "VND-002",
-      "vendorName": "Agro Logistics",
-      "territory": "South Zone",
+      "vendorCode": "N/A",
+      "vendorName": "N/A",
+      "territory": "N/A",
       "kyc": {
-        "gst": "Verified",
-        "pan": "Pending",
-        "bankDetails": "Verified"
+         "gst": "N/A",
+        "pan": "N/A",
+        "bankDetails": "N/A"
       },
       "warehouses": [
         {
@@ -80,13 +80,13 @@
       }
     },
     {
-      "vendorCode": "VND-003",
-      "vendorName": "GreenGrow Traders",
-      "territory": "West Zone",
+      "vendorCode": "N/A",
+      "vendorName": "N/A",
+      "territory": "N/A",
       "kyc": {
-        "gst": "Pending",
-        "pan": "Verified",
-        "bankDetails": "Pending"
+        "gst": " ",
+        "pan": " ",
+        "bankDetails": " "
       },
       "warehouses": [
         {

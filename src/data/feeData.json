@@ -15,42 +15,42 @@
   },
   "orders": [
     {
-      "orderId": "#ORD-1021",
-      "paymentType": "Cash",
+      "orderId": "N/A",
+      "paymentType": "N/A",
       "orderAmount": 0,
       "feeRate": "0%",
       "feeCharged": 0
     },
     {
-      "orderId": "#ORD-1022",
-      "paymentType": "Credit",
+      "orderId": "N/A",
+      "paymentType": "N/A",
       "orderAmount": 0,
       "feeRate": "0%",
       "feeCharged": 0
     },
     {
-      "orderId": "#ORD-1023",
-      "paymentType": "Cash",
+     "orderId": "N/A",
+      "paymentType": "N/A",
       "orderAmount": 0,
-      "feeRate": "2%",
+      "feeRate": "0%",
       "feeCharged": 0
     }
   ],
   "weeklyStatements": [
     {
-      "week": "01 Jan – 07 Jan",
+      "week": "N/A",
       "totalOrders":0,
       "totalFee": "₹0",
       "settled": true
     },
     {
-      "week": "08 Jan – 14 Jan",
+      "week": "N/A",
       "totalOrders": 0,
       "totalFee": "₹0",
       "settled": true
     },
     {
-      "week": "15 Jan – 21 Jan",
+      "week": "N/A",
       "totalOrders": 0,
       "totalFee": "₹0",
       "settled": false
