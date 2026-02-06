@@ -10,7 +10,7 @@ export default function TableDetailsCard({
   children,
 }) {
   return (
-    <CsCard paddingVertical={0.5} paddingHorizontal={1}>
+    <div className="">
      
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 border-b pb-4 border-gray-100 gap-4 sm:gap-0">
         {/* Title & Badge Wrapper */}
@@ -54,6 +54,6 @@ export default function TableDetailsCard({
           <div className="min-w-full inline-block align-middle">{children}</div>
         </div>
       )}
-    </CsCard>
+    </div>
   );
 }

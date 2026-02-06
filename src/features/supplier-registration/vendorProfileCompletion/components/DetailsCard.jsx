@@ -12,7 +12,7 @@ export default function DetailsCard({
   const isEmpty = items.length === 0;
 
   return (
-    <div className="cs-card my-10">
+    <div className="">
       {/* MAIN HEADER */}
       <div className="flex items-center justify-between mb-5">
         <h3 className="text-base font-semibold text-[var(--color-black)]">
