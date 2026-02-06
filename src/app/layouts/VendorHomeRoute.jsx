@@ -12,17 +12,17 @@ export default function VendorHomeRoute() {
     if (allowed === false) setShowModal(true);
   }, [allowed]);
 
-  useLayoutEffect(() => {
-    if (showModal) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+  // useLayoutEffect(() => {
+  //   if (showModal) {
+  //     document.body.style.overflow = "hidden";
+  //   } else {
+  //     document.body.style.overflow = "";
+  //   }
 
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [showModal]);
+  //   return () => {
+  //     document.body.style.overflow = "";
+  //   };
+  // }, [showModal]);
 
   if (isLoading || !status) {
     return (

@@ -1,6 +1,7 @@
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import useIsMobile from "@/hooks/useInMobile";
 import { ArrowRight } from "lucide-react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function ProfileGatePage({
@@ -10,6 +11,16 @@ export default function ProfileGatePage({
 }) {
   const completionPercent = Math.round((completedCount / 6) * 100);
   const isMobile = useIsMobile();
+  useEffect(() => {
+    if (!isModal) return;
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = originalOverflow || "";
+    };
+  }, [isModal]);
 
   const Wrapper = isModal ? "div" : ContentWrapper;
 

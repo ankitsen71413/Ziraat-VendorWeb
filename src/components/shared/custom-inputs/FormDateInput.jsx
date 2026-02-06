@@ -43,8 +43,8 @@ export default function FormDatePicker({
                   text-sm
                   outline-none
                   transition
-                  text-gray-800
                   appearance-none
+                  ${value ? "text-gray-800" : "text-transparent"}
                   ${
                     showError
                       ? "border-red-500"
@@ -53,10 +53,10 @@ export default function FormDatePicker({
                 `}
               />
 
-              {/* Fake Placeholder */}
+              {/* Custom Placeholder (used everywhere) */}
               {!value && (
                 <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray-400">
-                  DD / MM / YYYY
+                  dd / mm / yyyy
                 </span>
               )}
             </div>
