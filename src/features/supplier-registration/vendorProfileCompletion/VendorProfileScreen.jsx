@@ -288,7 +288,7 @@ export default function VendorProfileScreen() {
   return (
     <ContentWrapper>
       {/* MAIN FLEX CONTAINER */}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch mt-8">
         {/* LEFT: PROFILE HEADER */}
         <div className="w-full lg:w-1/3">
           <VendorProfileHeader
@@ -687,7 +687,7 @@ export default function VendorProfileScreen() {
         </TableModal>
       )}
 
-      <div className="cs-card">
+      <div className="cs-card mb-4 lg:mb-10">
         <DetailsCard
           heading="Support Services"
           items={

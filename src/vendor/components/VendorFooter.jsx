@@ -50,7 +50,7 @@ const VendorFooter = () => {
               Privacy
             </a>
             <a href="/faq" className="hover:underline">
-              Faq
+              FAQs
             </a>
           </nav>
         </div>

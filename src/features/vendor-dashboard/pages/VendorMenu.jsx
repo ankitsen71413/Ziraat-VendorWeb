@@ -99,7 +99,7 @@ export default function VendorMenu() {
               label="Terms & Conditions"
               path="/terms"
             />
-            <MenuItem icon={FileText} label="Dashboard" path="/dashboard" />
+            <MenuItem icon={FileText} label="Analytics" path="/dashboard" />
             <MenuItem
               icon={ShieldCheck}
               label="Privacy Policy"

@@ -56,11 +56,11 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
       path: "/menu",
       icon: <UserCheck size={16} />,
     },
-    {
-      label: "Help Center",
-      path: "/vendor/help",
-      icon: <HelpCircle size={16} />,
-    },
+    // {
+    //   label: "Help Center",
+    //   path: "/vendor/help",
+    //   icon: <HelpCircle size={16} />,
+    // },
   ];
 
   return (
@@ -72,19 +72,19 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
       }`}
     >
       <div className="flex flex-col py-2">
-        <Link
+        {/* <Link
           to="/dashboard"
           onClick={onClose}
           className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
         >
           <LucideLayoutDashboard size={16} />
-          <span>Dashboard</span>
-        </Link>
+          <span>Analytics</span>
+        </Link> */}
 
         <Link
           to="/help-center"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+          className="flex items-center gap-3 px-4 py-4 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
         >
           <HelpCircle size={16} />
           <span>Help Center</span>

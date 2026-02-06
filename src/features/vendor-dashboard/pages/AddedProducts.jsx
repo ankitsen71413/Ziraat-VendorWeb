@@ -175,11 +175,11 @@ export default function AddedProducts() {
         </div>
 
         {/* LOADER */}
-        {isVendorFetching && (
+        {/* {isVendorFetching && (
           <div className="flex justify-center py-4">
             <Spinner />
           </div>
-        )}
+        )} */}
 
         {/* CONTENT */}
         {!isVendorFetching &&
