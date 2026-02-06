@@ -191,11 +191,11 @@ export default function VendorOnboarding() {
                           className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
                             ${
                               isVerified
-                                ? "bg-[var(--color-primary)] text-white"
-                                : "bg-[var(--color-secondary)] text-white"
+                                ? " "
+                                : " "
                             }`}
                         >
-                          {isVerified ? "Verified" : "Pending"}
+                          {isVerified ? "N/A" : "N/A "}
                         </span>
                       </td>
                     </tr>

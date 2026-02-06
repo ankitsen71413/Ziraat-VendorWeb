@@ -102,11 +102,11 @@ export default function ProductManagement() {
                       <span
                         className={`px-2 py-1 rounded text-xs ${
                           p.published
-                            ? "bg-green-100 text-green-700"
-                            : "bg-gray-100 text-gray-600"
+                            ? " text-[var(--color-secondary)]"
+                            : "text-[var(--color-secondary)]"
                         }`}
                       >
-                        {p.published ? "Published" : "Draft"}
+                        {p.published ? "N/A" : "N/A"}
                       </span>
                     </td>
                   </tr>

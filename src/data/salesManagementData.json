@@ -49,21 +49,21 @@
 
   "creditClients": [
     {
-      "client": "Green Growers",
+      "client": "N/A",
       "limit": 0,
       "outstanding": 0,
       "overdue": 0,
       "reminders": 0
     },
     {
-      "client": "AgroMart",
+      "client": "N/A",
       "limit": 0,
       "outstanding": 0,
       "overdue": 0,
       "reminders": 0
     },
     {
-      "client": "FarmFresh Ltd",
+      "client": "N/A",
       "limit": 0,
       "outstanding": 0,
       "overdue": 0,
