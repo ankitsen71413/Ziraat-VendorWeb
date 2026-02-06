@@ -30,6 +30,15 @@ export default function ProfileSection({
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
 
+      <FormPhoneInput
+        name="phone"
+        label="Mobile Number (OTP Linked)"
+        type="tel"
+        required={true}
+        errors={errors.phone?.message}
+        icon={<PhoneIcon sx={iconStyle} />}
+      />
+
       {/* <SelectField
         name="gender"
         control={control}
@@ -89,15 +98,6 @@ export default function ProfileSection({
         required={true}
         errors={errors.confirmPassword?.message}
         icon={<LockIcon sx={iconStyle} />}
-      />
-
-      <FormPhoneInput
-        name="phone"
-        label="Mobile Number (OTP Linked)"
-        type="tel"
-        required={true}
-        errors={errors.phone?.message}
-        icon={<PhoneIcon sx={iconStyle} />}
       />
 
       {/* <FormFileInput

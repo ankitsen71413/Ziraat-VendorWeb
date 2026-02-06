@@ -55,7 +55,7 @@ export default function BusinessSection({ control, errors, data, register }) {
           <FormInput
             name="ownerName"
             label="Owner Name"
-            placeholder="e.g. John Doe"
+            placeholder="Your Name"
             errors={errors?.ownerName?.message}
             required
           />
@@ -73,7 +73,7 @@ export default function BusinessSection({ control, errors, data, register }) {
             <FormInput
               name="contactNumberPrimary"
               label="Primary Contact Number"
-              placeholder="e.g. 9876543210"
+              placeholder="9876543210"
               type="phone"
               errors={errors?.contactNumberPrimary?.message}
             />
@@ -82,7 +82,7 @@ export default function BusinessSection({ control, errors, data, register }) {
           <FormInput
             name="contactNumberAlternate"
             label="Alternate Contact (optional)"
-            placeholder="e.g. 9876543210"
+            placeholder="000 000 0000"
             type="phone"
             required={false}
             errors={errors?.contactNumberAlternate?.message}
@@ -155,7 +155,7 @@ export default function BusinessSection({ control, errors, data, register }) {
             <FormInput
               name="village"
               label="Street Address / Village"
-              placeholder="e.g. Main Market, Near Bus Stand"
+              placeholder="Main Market, Near Bus Stand"
               errors={errors?.village?.message}
               required
             />
@@ -165,7 +165,7 @@ export default function BusinessSection({ control, errors, data, register }) {
             <FormInput
               name="pincode"
               label="Pincode"
-              placeholder="e.g. 190001"
+              placeholder="190001"
               type="number"
               errors={errors?.pincode?.message}
               required
