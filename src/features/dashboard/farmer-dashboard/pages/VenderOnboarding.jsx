@@ -189,11 +189,7 @@ export default function VendorOnboarding() {
                       <td className="py-3 sm:py-4 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
-                            ${
-                              isVerified
-                                ? " "
-                                : " "
-                            }`}
+                            ${isVerified ? " " : " "}`}
                         >
                           {isVerified ? "N/A" : "N/A "}
                         </span>

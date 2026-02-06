@@ -323,12 +323,12 @@ export default function VendorProfileScreen() {
             profileData
               ? [
                   {
-                    title: "Shop Name",
+                    title: "FIRM/Shop Name",
                     value: profileData?.shopName,
                     icon: <Workflow size={16} color="var(--color-white)" />,
                   },
                   {
-                    title: "Owner Name",
+                    title: "Business Owner Name",
                     value: profileData?.ownerName,
                     icon: <UserCheck size={16} color="var(--color-white)" />,
                   },
@@ -343,7 +343,7 @@ export default function VendorProfileScreen() {
                     icon: <PhoneCall size={16} color="var(--color-white)" />,
                   },
                   {
-                    title: "Email",
+                    title: "Business Email",
                     value: profileData?.email || "N/A",
                     icon: <Mail size={16} color="var(--color-white)" />,
                   },
@@ -378,7 +378,7 @@ export default function VendorProfileScreen() {
                     icon: <Navigation size={16} color="var(--color-white)" />,
                   },
                   {
-                    title: "Shop Address",
+                    title: "FIRM/Shop Address",
                     value: profileData?.village,
                     icon: <Building2 size={16} color="var(--color-white)" />,
                   },
@@ -441,7 +441,7 @@ export default function VendorProfileScreen() {
                         View License
                       </a>
                     ) : (
-                      "NA"
+                      "N/A"
                     ),
                     icon: <Mail size={16} color="var(--color-white)" />,
                   },
@@ -463,8 +463,8 @@ export default function VendorProfileScreen() {
                   {
                     title: "Storage Capacity",
                     value: productsData?.storageCapacityValue
-                      ? `${productsData?.storageCapacityValue} / Liter`
-                      : "NA",
+                      ? `${productsData?.storageCapacityValue}/Liter`
+                      : "N/A",
                     icon: <Container size={16} color="var(--color-white)" />,
                   },
                   {
@@ -473,7 +473,7 @@ export default function VendorProfileScreen() {
                       ? productsData?.inputTypes
                           .map((i) => i.inputType)
                           .join(", ")
-                      : "NA",
+                      : "N/A",
                     icon: <Layers size={16} color="var(--color-white)" />,
                   },
                   {
@@ -482,7 +482,7 @@ export default function VendorProfileScreen() {
                       ? productsData?.majorBrands
                           .map((b) => b.brandName)
                           .join(", ")
-                      : "NA",
+                      : "N/A",
                     icon: <BadgeCheck size={16} color="var(--color-white)" />,
                   },
                   {
@@ -491,7 +491,7 @@ export default function VendorProfileScreen() {
                       ? productsData?.customInputs
                           .map((c) => c.productName)
                           .join(", ")
-                      : "NA",
+                      : "N/A",
                     icon: <Boxes size={16} color="var(--color-white)" />,
                   },
                 ]
@@ -513,12 +513,12 @@ export default function VendorProfileScreen() {
               ? [
                   {
                     title: "Average Monthly Sales",
-                    value: operationsData?.avgMonthlySalesVolume || "NA",
+                    value: operationsData?.avgMonthlySalesVolume || "N/A",
                     icon: <TrendingUp size={16} color="var(--color-white)" />,
                   },
                   {
                     title: "Years in Business",
-                    value: operationsData?.yearsInBusiness || "NA",
+                    value: operationsData?.yearsInBusiness || "N/A",
                     icon: (
                       <CalendarClock size={16} color="var(--color-white)" />
                     ),
@@ -529,7 +529,7 @@ export default function VendorProfileScreen() {
                       ? operationsData?.companyTieups
                           .map((i) => i.name)
                           .join(", ")
-                      : "NA",
+                      : "N/A",
                     icon: (
                       <HeartHandshake size={16} color="var(--color-white)" />
                     ),
@@ -540,7 +540,7 @@ export default function VendorProfileScreen() {
                       ? operationsData?.serviceAreas
                           .map((b) => b.placeName)
                           .join(", ")
-                      : "NA",
+                      : "N/A",
                     icon: <MapPinIcon size={16} color="var(--color-white)" />,
                   },
                 ]
@@ -602,76 +602,74 @@ export default function VendorProfileScreen() {
         />
       </div>
       <div className="cs-card my-10">
+        {financialData?.sellingViaZiraat && (
+          <TableDetailsCard
+            heading="Account Information"
+            hasData={financialData?.bankDetails?.length > 0}
+            count={financialData?.bankDetails?.length || 0}
+            onAdd={() => {
+              setSelectedBankToEdit(null); // Clear data for ADD mode
+              setIsBankModalOpen(true);
+            }}
+          >
+            {financialData?.bankDetails?.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  {/* ---------- TABLE HEADER ---------- */}
+                  <thead>
+                    <tr className="bg-[var(--color-gray)] border-b border-gray-500">
+                      <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+                        Account Holder
+                      </th>
 
-      {financialData?.sellingViaZiraat && (
-        <TableDetailsCard
-          heading="Account Information"
-          hasData={financialData?.bankDetails?.length > 0}
-          count={financialData?.bankDetails?.length || 0}
-          onAdd={() => {
-            setSelectedBankToEdit(null); // Clear data for ADD mode
-            setIsBankModalOpen(true);
-          }}
-        >
-          {financialData?.bankDetails?.length > 0 ? (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                {/* ---------- TABLE HEADER ---------- */}
-                <thead>
-                  <tr className="bg-[var(--color-gray)] border-b border-gray-500">
-                    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                      Account Holder
-                    </th>
+                      <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+                        Account Number
+                      </th>
 
-                    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                      Account Number
-                    </th>
+                      <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+                        Bank Name
+                      </th>
 
-                    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                      Bank Name
-                    </th>
+                      <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+                        IFSC Code
+                      </th>
 
-                    <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                      IFSC Code
-                    </th>
+                      <th className="py-4 px-4 text-center text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+                        Active
+                      </th>
 
-                    <th className="py-4 px-4 text-center text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                      Active
-                    </th>
+                      <th className="py-4 px-4 text-right text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
+                        Actions
+                      </th>
+                    </tr>
+                  </thead>
 
-                    <th className="py-4 px-4 text-right text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                      Actions
-                    </th>
-                  </tr>
-                </thead>
-
-                {/* ---------- TABLE BODY ---------- */}
-                <tbody className="divide-y divide-gray-100">
-                  {financialData.bankDetails.map((bank, i) => (
-                    <BankTableRow
-                      key={bank.id}
-                      index={i}
-                      bank={bank}
-                      control={control}
-                      totalAccounts={financialData.bankDetails.length}
-                      handleToggleChange={(val) =>
-                        handleToggleBankStatus(bank.id, val)
-                      }
-                      onEdit={() => handleEditBank(bank)}
-                      onDelete={() => onClickDeleteIcon(bank.id)}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <div className="p-8 text-center text-gray-500">
-              <p>No bank accounts added yet.</p>
-            </div>
-          )}
-        </TableDetailsCard>
-      )}
-
+                  {/* ---------- TABLE BODY ---------- */}
+                  <tbody className="divide-y divide-gray-100">
+                    {financialData.bankDetails.map((bank, i) => (
+                      <BankTableRow
+                        key={bank.id}
+                        index={i}
+                        bank={bank}
+                        control={control}
+                        totalAccounts={financialData.bankDetails.length}
+                        handleToggleChange={(val) =>
+                          handleToggleBankStatus(bank.id, val)
+                        }
+                        onEdit={() => handleEditBank(bank)}
+                        onDelete={() => onClickDeleteIcon(bank.id)}
+                      />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <div className="p-8 text-center text-gray-500">
+                <p>No bank accounts added yet.</p>
+              </div>
+            )}
+          </TableDetailsCard>
+        )}
       </div>
 
       {/* 3. Pass data to the Screen */}
@@ -708,7 +706,7 @@ export default function VendorProfileScreen() {
                     title: "Delivery Coverage",
                     value: supportData?.deliveryRange
                       ? `Available within ${supportData.deliveryRange} kms`
-                      : "NA",
+                      : "N/A",
                     icon: <Truck size={22} color="var(--color-white)" />,
                   },
                   {
@@ -752,7 +750,6 @@ export default function VendorProfileScreen() {
         />
       </div>
 
-      {/* ✅ 6. MODAL: DELETE BANK ACCOUNT */}
       <ConfirmDeleteModal
         visible={!!bankToDelete}
         title="Delete Bank Account"

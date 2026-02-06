@@ -10,7 +10,7 @@ const VendorDashboardHeader = ({ title = "Back", description, onBack }) => {
   };
 
   return (
-    <header className="sticky top-0 z-20 bg-white pt-4 pb-2">
+    <header className="sticky top-0 z-20 bg-white pt-0 pb-2">
       <div className="flex items-start h-auto">
         {/* ⬅ Back + Title */}
         <button

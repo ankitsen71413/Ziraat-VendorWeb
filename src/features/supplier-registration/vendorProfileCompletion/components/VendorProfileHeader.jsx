@@ -6,6 +6,11 @@ import {
   Pencil,
   X,
   Loader2,
+  Phone,
+  Mail,
+  CheckCircle2Icon,
+  Cake,
+  Calendar,
 } from "lucide-react";
 import { useRef, useState, useEffect } from "react";
 import { toast } from "react-toastify";
@@ -220,28 +225,50 @@ export default function VendorProfileHeader({ data, onEdit }) {
       </div>
 
       {/* Name & Details */}
-      <div className="text-center space-y-1 md:space-y-2">
+      <div className="mx-auto w-full py-0 md:py-6">
+        {/* Name & Verified */}
         <div className="flex items-center justify-center gap-2">
-          <h2 className="text-xl md:text-3xl lg:text-4xl capitalize text-gray-900">
-            {name}
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-gray-900 capitalize">
+            {name || "N/A"}
           </h2>
-          <CheckCircle2 className="h-5 w-5 md:h-6 md:w-6 text-blue-500 fill-blue-50" />
+          <CheckCircle2Icon className="h-5 w-5 md:h-6 md:w-6 text-blue-500" />
         </div>
-        <p className="text-xs md:text-sm font-semibold text-gray-500 uppercase tracking-widest">
-         {"+91-"}
-          {phone || "N/A"}
-        </p>
+
+        {/* Divider */}
+        <div className="my-3 h-px w-full" />
+
+        {/* Details */}
+        <div className="space-y-2 text-center">
+          {/* Phone */}
+          <p className="text-sm md:text-base font-medium text-gray-700 flex items-center justify-center gap-1 mb-2">
+            <Phone className="h-4 w-4 text-gray-400" />
+            +91 {phone || "N/A"}
+          </p>
+
+          {/* Email + Age (same line) */}
+          <div className="flex items-center justify-center gap-4 ">
+            <p className="text-xs md:text-sm text-gray-600 flex items-center gap-1 break-all">
+              <Mail className="h-4 w-4 text-gray-400" />
+              {data?.email || "N/A"}
+            </p>
+
+            <p className="text-xs md:text-sm text-gray-600 flex items-center gap-1 whitespace-nowrap">
+              <Calendar className="h-4 w-4 text-gray-400" />
+              Age: {data?.age || "N/A"}
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Edit Details Button */}
       {onEdit && (
-        <div className="mt-6 md:mt-8">
+        <div className="mt-6 md:mt-2">
           <button
             onClick={onEdit}
             disabled={isLoading}
             className="flex items-center gap-2 px-5 py-2 md:px-8 md:py-2.5 rounded-full border border-gray-300 text-sm md:text-base text-gray-700 hover:bg-black/5 hover:border-gray-400 transition-all active:scale-95 disabled:opacity-50"
           >
-            <Feather className="h-4 w-4 md:h-5 md:w-5 text-[var(--color-secondary)]" />
+            <Pencil className="h-4 w-4 md:h-5 md:w-5 text-[var(--color-secondary)]" />
             Edit Details
           </button>
         </div>

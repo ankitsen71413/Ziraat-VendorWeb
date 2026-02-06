@@ -161,20 +161,18 @@ export default function AddedProducts() {
           />
         </div> */}
 
-        {vendorProducts.length > 0 && (
-          <div className="w-full flex items-center justify-end">
-            <ProductSearch
-              search={vendorSearch}
-              onSearch={setVendorSearch}
-              sortBy={vendorSortBy}
-              onSortChange={setVendorSortBy}
-              reverse={vendorReverse}
-              onReverseToggle={() => setVendorReverse(!vendorReverse)}
-              isFetching={isVendorFetching}
-              nameSortKey="ProductName"
-            />
-          </div>
-        )}
+        <div className="w-full flex items-center justify-end">
+          <ProductSearch
+            search={vendorSearch}
+            onSearch={setVendorSearch}
+            sortBy={vendorSortBy}
+            onSortChange={setVendorSortBy}
+            reverse={vendorReverse}
+            onReverseToggle={() => setVendorReverse(!vendorReverse)}
+            isFetching={isVendorFetching}
+            nameSortKey="ProductName"
+          />
+        </div>
 
         {/* LOADER */}
         {isVendorFetching && (

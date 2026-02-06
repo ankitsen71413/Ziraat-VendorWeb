@@ -96,7 +96,7 @@ export default function EditProfileScreen() {
 
   return (
     <ContentWrapper compactScreen>
-      <div className="min-h-screen sm:p-6 lg:p-8">
+      <div className="sm:p-6 lg:p-8">
         <div className="max-w-3xl mx-auto space-y-6">
           {/* Page Header */}
           <div className="mb-2">

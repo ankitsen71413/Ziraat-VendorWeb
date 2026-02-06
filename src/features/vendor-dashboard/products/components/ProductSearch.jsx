@@ -44,13 +44,13 @@ export default function ProductSearch({ search, onSearch, onAddProduct }) {
             }}
             placeholder="Search products…"
             className={`
-      w-full py-2.5 text-sm rounded-xl
-      border border-[var(--color-gray)]
-      focus:border-[var(--color-black)]
-      focus:ring-0 focus:ring-[var(--color-black)]
-      outline-none transition
-      ${inputValue ? "pl-2 pr-11" : "pl-8 pr-4"}
-    `}
+    w-full py-2.5 text-sm rounded-xl
+    border border-[var(--color-gray)]
+    focus:border-black/50
+    focus:ring-0
+    outline-none transition
+    ${inputValue ? "pl-2 pr-11" : "pl-8 pr-4"}
+  `}
           />
         </div>
       </div>
