@@ -148,7 +148,7 @@ export default function AddedProducts() {
         />
 
         {/* FILTER BAR */}
-        <div className="w-full flex items-center justify-end">
+        {/* <div className="w-full flex items-center justify-end">
           <ProductSearch
             search={vendorSearch}
             onSearch={setVendorSearch}
@@ -159,7 +159,22 @@ export default function AddedProducts() {
             isFetching={isVendorFetching}
             nameSortKey="ProductName"
           />
-        </div>
+        </div> */}
+
+        {vendorProducts.length > 0 && (
+          <div className="w-full flex items-center justify-end">
+            <ProductSearch
+              search={vendorSearch}
+              onSearch={setVendorSearch}
+              sortBy={vendorSortBy}
+              onSortChange={setVendorSortBy}
+              reverse={vendorReverse}
+              onReverseToggle={() => setVendorReverse(!vendorReverse)}
+              isFetching={isVendorFetching}
+              nameSortKey="ProductName"
+            />
+          </div>
+        )}
 
         {/* LOADER */}
         {isVendorFetching && (
@@ -226,7 +241,7 @@ export default function AddedProducts() {
                 <button
                   onClick={() => setFiltersOpen(true)}
                   className="
-    fixed bottom-20 right-12
+    fixed bottom-20 right-4 lg:right-12
     w-12 h-12
     flex items-center justify-center
     bg-[var(--color-primary)]

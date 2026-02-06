@@ -114,18 +114,23 @@ export default function FormPhoneInput({
                 }`,
               }}
             >
-              {/* Country code with right border */}
               <span
-                className="flex items-center px-3 font-medium"
+                className="flex items-center pl-3 font-medium"
                 style={{
-                  borderRight: `1px solid ${hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"}`,
-                  color: "var(--color-black)",
+                  borderRight: ` ${hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"}`,
+                  color: "rgba(0,0,0,0.4",
                 }}
               >
                 {countryCode}
+                {/* <span
+                  style={{
+                    color: "rgba(0,0,0,0.2",
+                  }}
+                >
+                  |
+                </span> */}
               </span>
 
-              {/* Phone input */}
               <input
                 type="tel"
                 value={phoneValue}
@@ -134,7 +139,7 @@ export default function FormPhoneInput({
                   const digits = e.target.value.replace(/\D/g, "");
                   field.onChange(digits);
                 }}
-                className="flex-1 outline-none px-3"
+                className="flex-1 outline-none px-2"
                 style={{
                   color: "var(--color-black)",
                   fontSize: "0.95rem",

@@ -143,10 +143,9 @@ export default function FormFileInput({
               </div>
             </div>
 
-            {/* Error Message */}
             {showError && (
               <p className="mt-1 ml-1 text-xs text-[var(--color-error)]">
-                {"Required Field"}
+                {fieldState.error?.message}
               </p>
             )}
           </div>

@@ -9,6 +9,8 @@ import { Controller } from "react-hook-form";
 import SelectField from "@/components/shared/custom-inputs/SelectField";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 
 export default function ProfileSection({
   register,
@@ -89,7 +91,7 @@ export default function ProfileSection({
         icon={<LockIcon sx={iconStyle} />}
       />
 
-      <FormInput
+      <FormPhoneInput
         name="phone"
         label="Mobile Number (OTP Linked)"
         type="tel"

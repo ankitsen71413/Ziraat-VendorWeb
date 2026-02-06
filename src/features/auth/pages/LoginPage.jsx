@@ -146,73 +146,74 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div
-      className="
+    <ContentWrapper>
+      <div
+        className="
     fixed inset-0
     flex items-center justify-center
     bg-[var(--color-white)]
     overflow-y-auto
   "
-    >
-      <div
-        className="
+      >
+        <div
+          className="
       w-full max-w-md
-      mx-4
+      mx-0
       rounded-xl
       bg-[var(--color-white)]
-      p-6
+      p-3
     "
-      >
-        {/* Logo */}
-        <div className="flex items-center justify-center mb-4">
-          <img
-            src="/assets/images/ziraat.jpeg"
-            alt="ziraat"
-            width={100}
-            height={100}
-          />
-        </div>
-
-        {/* Title */}
-        <h1
-          className="text-xl my-4 text-center font-medium"
-          style={{ color: "var(--color-black)" }}
         >
-          Log in to your account
-        </h1>
+          {/* Logo */}
+          <div className="flex items-center justify-center mb-4">
+            <img
+              src="/assets/images/ziraat.jpeg"
+              alt="ziraat"
+              width={100}
+              height={100}
+            />
+          </div>
 
-        <Box className="mt-6">
-          <FormProvider {...methods}>
-            <div className="flex flex-col gap-4">
-              {/* <FormInput
+          {/* Title */}
+          <h1
+            className="text-xl my-4 text-center font-medium"
+            style={{ color: "var(--color-black)" }}
+          >
+            Log in to your account
+          </h1>
+
+          <Box className="mt-6">
+            <FormProvider {...methods}>
+              <div className="flex flex-col gap-4">
+                {/* <FormInput
                 name="phone"
                 label="Phone number"
                 type="phone"
                 errors={errors.phone?.message}
                 required
               /> */}
-              <FormPhoneInput
-                name="phone"
-                label="Phone number"
-                required
-                errors={errors.phone?.message}
-              />
+                <FormPhoneInput
+                  name="phone"
+                  label="Phone number"
+                  required
+                  errors={errors.phone?.message}
+                />
 
-              <FormInput
-                name="password"
-                label="Password"
-                type="password"
-                errors={errors.password?.message}
-                required
-              />
-            </div>
+                <FormInput
+                  name="password"
+                  label="Password"
+                  type="password"
+                  errors={errors.password?.message}
+                  required
+                />
+              </div>
 
-            {/* Submit Button */}
-            <button
-              type="button"
-              disabled={isPending}
-              onClick={handleSubmit(onSubmit)}
-              className="
+              {/* Submit Button */}
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={handleSubmit(onSubmit)}
+                className="
             w-full mt-6
             py-3
             rounded-xl
@@ -220,66 +221,67 @@ const LoginPage = () => {
             transition
             disabled:opacity-60
           "
-              style={{
-                backgroundColor: "var(--color-primary)",
-                color: "var(--color-white)",
-              }}
-            >
-              {isPending ? (
-                <CircularProgress
-                  size={22}
-                  sx={{ color: "var(--color-white)" }}
-                />
-              ) : (
-                "Continue"
-              )}
-            </button>
-          </FormProvider>
-        </Box>
+                style={{
+                  backgroundColor: "var(--color-primary)",
+                  color: "var(--color-white)",
+                }}
+              >
+                {isPending ? (
+                  <CircularProgress
+                    size={22}
+                    sx={{ color: "var(--color-white)" }}
+                  />
+                ) : (
+                  "Continue"
+                )}
+              </button>
+            </FormProvider>
+          </Box>
 
-        {/* Divider */}
-        <Divider
-          sx={{
-            my: 4,
-            color: "var(--color-black)",
-            "&::before, &::after": {
-              borderColor: "var(--color-black)",
-            },
-          }}
-        >
-          or
-        </Divider>
+          {/* Divider */}
+          <Divider
+            sx={{
+              my: 4,
+              color: "var(--color-black)",
+              "&::before, &::after": {
+                borderColor: "var(--color-black)",
+              },
+            }}
+          >
+            or
+          </Divider>
 
-        {/* Google Login (disabled visually) */}
-        <div className="relative">
-          <div className="pointer-events-none opacity-50">
-            <GoogleLogin
-              onSuccess={(cred) => handleGoogleLogin(cred.credential)}
-              onError={() => console.log("Login failed")}
-              text="continue_with"
-              width="100%"
-            />
+          {/* Google Login (disabled visually) */}
+          <div className="relative">
+            <div className="pointer-events-none opacity-50">
+              <GoogleLogin
+                onSuccess={(cred) => handleGoogleLogin(cred.credential)}
+                onError={() => console.log("Login failed")}
+                text="continue_with"
+                width="100%"
+              />
+            </div>
+
+            <div className="absolute inset-0 cursor-not-allowed" />
           </div>
 
-          <div className="absolute inset-0 cursor-not-allowed" />
-        </div>
-
-        {/* Footer */}
-        <p
-          className="mt-6 text-center text-sm"
-          style={{ color: "var(--color-black)" }}
-        >
-          Don’t have an account?{" "}
-          <Link
-            to="/sign-up"
-            className="font-medium underline"
+          {/* Footer */}
+          <p
+            className="mt-6 text-center text-sm"
             style={{ color: "var(--color-black)" }}
           >
-            Sign up
-          </Link>
-        </p>
+            Don’t have an account?{" "}
+            <Link
+              to="/sign-up"
+              className="font-semi-bold underline"
+              style={{ color: "var(--color-black)" }}
+            >
+              Sign up
+            </Link>
+          </p>
+        </div>
       </div>
-    </div>
+    </ContentWrapper>
   );
 };
 

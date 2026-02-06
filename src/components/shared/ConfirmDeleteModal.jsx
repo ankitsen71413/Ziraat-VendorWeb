@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Modal from "@/components/shared/Modal";
 
 export default function ConfirmDeleteModal({
@@ -12,6 +12,11 @@ export default function ConfirmDeleteModal({
   loading = false,
 }) {
   const [confirmed, setConfirmed] = useState(false);
+  useEffect(() => {
+    if (!open) {
+      setConfirmed(false);
+    }
+  }, [open]);
 
   const handleConfirm = () => {
     if (!confirmed) return;
@@ -58,9 +63,7 @@ export default function ConfirmDeleteModal({
           htmlFor="confirm-delete"
           className="text-sm text-[var(--color-black)] leading-relaxed cursor-pointer"
         >
-          I understand that this action will permanently delete the product and
-          all its associated data, and I accept full responsibility for this
-          irreversible change.
+          I understand this action is permanent and cannot be undone.
         </label>
       </div>
 

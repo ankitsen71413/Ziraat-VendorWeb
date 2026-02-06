@@ -18,24 +18,25 @@ export const licensingComplianceSchema = z.object({
   //     (file) => file.size <= 5 * 1024 * 1024,
   //     "File size must be less than 5MB",
   //   ),
-  licenseCopyUrl: z
-    .union([
-      // Case 1: New file upload
-      z
-        .instanceof(File)
-        .refine(
-          (file) => file.type === "application/pdf",
-          "Only PDF files are allowed",
-        )
-        .refine(
-          (file) => file.size <= 5 * 1024 * 1024,
-          "File size must be less than 5MB",
-        ),
+  licenseCopyUrl: z.union([
+    // ✅ New file upload (PDF only)
+    z
+      .instanceof(File, { message: "Required Field" })
+      .refine(
+        (file) => file.type === "application/pdf",
+        "Only PDF files are allowed",
+      )
+      .refine(
+        (file) => file.size <= MAX_FILE_SIZE,
+        "File size must be less than 5MB",
+      ),
 
-      // Case 2: Existing remote file
-      z.object({ uri: z.string().url(), isRemote: z.literal(true) }),
-    ])
-    .refine((val) => val !== null && val !== undefined, "Required Field"),
+    // ✅ Existing remote PDF
+    z.object({
+      uri: z.string().url(),
+      isRemote: z.literal(true),
+    }),
+  ]),
 
   gstNumber: z.string().optional().or(z.literal("")),
   panNumber: z.string().optional().or(z.literal("")),

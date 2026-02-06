@@ -2,7 +2,7 @@ import Spinner from "@/components/ui/Spinner";
 import VendorDashboard from "@/features/vendor-dashboard/pages/VendorHomeScreen";
 import ProfileGatePage from "@/features/vendor/pages/ProfileGatePage";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 export default function VendorHomeRoute() {
   const { isLoading, allowed, status } = useVendorProfileCompletion();
@@ -12,9 +12,16 @@ export default function VendorHomeRoute() {
     if (allowed === false) setShowModal(true);
   }, [allowed]);
 
-  useEffect(() => {
-    document.body.style.overflow = showModal ? "hidden" : "";
-    return () => (document.body.style.overflow = "");
+  useLayoutEffect(() => {
+    if (showModal) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [showModal]);
 
   if (isLoading || !status) {

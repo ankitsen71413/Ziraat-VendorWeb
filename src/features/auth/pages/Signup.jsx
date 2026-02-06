@@ -166,51 +166,51 @@ export default function SignUp() {
 
   return (
     <FormProvider {...methods}>
-      <Box component="form" onSubmit={handleSubmit(onSubmit)} mb={3}>
-        <div className="w-full">
-          <div className="flex items-center">
-            <img
-              src="/assets/images/ziraat.jpeg"
-              alt="ziraat"
-              width={80}
-              height={80}
-            />
-          </div>
-
-          {step == 0 && (
-            <div className="flex justify-center mt-8 -mb-10">
-              <SectionTitle title="Sign Up for Ziraat" centered />
-            </div>
-          )}
-        </div>
-
-        {/* <FormStepper activeStep={step} steps={labels} /> */}
-        <div className=" pb-2 mt-16">
-          <StepHeader
-            activeStep={step}
-            labels={labels}
-            descriptions={descriptions}
+      {/* <Box component="form" onSubmit={handleSubmit(onSubmit)} mb={3}> */}
+      <div className="w-full">
+        <div className="flex items-center">
+          <img
+            src="/assets/images/ziraat.jpeg"
+            alt="ziraat"
+            width={80}
+            height={80}
           />
         </div>
 
-        {step === 0 && <ProfileSection errors={errors} />}
-        {step === 1 && (
-          <OtpVerificationSection errors={errors} onResend={handleResendOtp} />
-        )}
-
-        <div className="flex justify-end">
-          <div className="w-auto mt-6 mb-4">
-            <FormActions
-              submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
-              cancelLabel="Cancel"
-              onCancel={() => navigate(-1)}
-              onSubmit={handleSubmit(onSubmit)}
-              loading={isLoading}
-              disabled={isLoading}
-            />
+        {step == 0 && (
+          <div className="flex justify-center mt-8 -mb-10">
+            <SectionTitle title="Sign Up for Ziraat" centered />
           </div>
+        )}
+      </div>
+
+      {/* <FormStepper activeStep={step} steps={labels} /> */}
+      <div className=" pb-2 mt-16">
+        <StepHeader
+          activeStep={step}
+          labels={labels}
+          descriptions={descriptions}
+        />
+      </div>
+
+      {step === 0 && <ProfileSection errors={errors} />}
+      {step === 1 && (
+        <OtpVerificationSection errors={errors} onResend={handleResendOtp} />
+      )}
+
+      <div className="flex justify-end">
+        <div className="w-auto mt-6 mb-4">
+          <FormActions
+            submitLabel={step === 0 ? "Send OTP" : "Verify & Register"}
+            cancelLabel="Cancel"
+            onCancel={() => navigate(-1)}
+            onSubmit={handleSubmit(onSubmit)}
+            loading={isLoading}
+            disabled={isLoading}
+          />
         </div>
-      </Box>
+      </div>
+      {/* </Box> */}
     </FormProvider>
   );
 }

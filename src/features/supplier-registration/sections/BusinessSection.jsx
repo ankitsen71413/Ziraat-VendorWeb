@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-import { Briefcase, Building2, MapPin, UserCircle } from "lucide-react";
+import { Briefcase, MapPin } from "lucide-react";
 
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { useCascadingLocation } from "../hooks/useCascadingLocation";
-import ContentWrapper from "@/components/shared/ContentWrapper";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 
 export default function BusinessSection({ control, errors, data, register }) {
@@ -80,14 +79,14 @@ export default function BusinessSection({ control, errors, data, register }) {
             />
           )} */}
 
-          {/* <FormInput
+          <FormInput
             name="contactNumberAlternate"
             label="Alternate Contact (optional)"
             placeholder="e.g. 9876543210"
             type="phone"
             required={false}
             errors={errors?.contactNumberAlternate?.message}
-          /> */}
+          />
         </div>
       </div>
 
