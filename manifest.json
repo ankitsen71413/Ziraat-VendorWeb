@@ -8,14 +8,12 @@
   "start_url": "/",
 
   "icons": [
-    
-  {
-    "purpose": "maskable",
-    "sizes": "192x192",
-    "src": "maskable_icon_x192.png",
-    "type": "image/png"
-  },
-
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "pwa192.png",
+      "type": "image/png"
+    },
 
     {
       "src": "pwa192.png",
