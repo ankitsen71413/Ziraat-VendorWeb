@@ -19,10 +19,35 @@ import { useAuth } from "@/providers/AuthContext";
 import SectionHeader from "../components/SectionHeader";
 import { Dashboard } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
+import { useLogoutMutation } from "@/features/auth/hooks/useAuthQuery";
+import { toast } from "react-toastify";
 
 export default function VendorMenu() {
   const { logoutAll } = useAuth();
   const navigate = useNavigate();
+
+  const { mutate: logout } = useLogoutMutation();
+
+  // const handleLogout = () => {
+  //   logoutAll();
+  //   toast.success("Logged out successfully!");
+  //   navigate("/login");
+  //   onClose();
+  // };
+
+  const handleLogout = () => {
+    logout(undefined, {
+      onSuccess: () => {
+        logoutAll(); // clear local storage / tokens
+        toast.success("Logged out successfully!");
+        navigate("/login");
+        // onClose();
+      },
+      onError: () => {
+        toast.error("Logout failed. Please try again.");
+      },
+    });
+  };
   return (
     <ContentWrapper>
       <div className="min-h-screen bg-[var(--color-white)] py-0 space-y-6 ] flex-row">
@@ -130,8 +155,8 @@ export default function VendorMenu() {
           </div>
 
           {/* Log Out */}
-          <div className="mb-0" onClick={() => logoutAll()}>
-            <MenuItem icon={LogOut} label="Log Out" path="/login" danger />
+          <div className="mb-0" onClick={handleLogout}>
+            <MenuItem icon={LogOut} label="Log Out" danger />
           </div>
         </section>
       </div>

@@ -7,7 +7,6 @@ import UserHome from "@/features/home/UserHome";
 import PublicRoute from "@/components/shared/PublicRoute";
 import PublicLayout from "@/app/layouts/PublicLayout";
 import LoginPage from "@/features/auth/pages/LoginPage";
-import SupplierRegistration from "@/features/supplier-registration/SupplierRegistration";
 
 /* ===== Lazy Pages ===== */
 const CompanyDetails = lazy(
@@ -111,7 +110,6 @@ const UserRoutes = [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/sign-up" element={<SupplierRegistration />} />
     </Route>
   </Route>,
   <Route element={<ProtectedRoute />} key="user-protected">

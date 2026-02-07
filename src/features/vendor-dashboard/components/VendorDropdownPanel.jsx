@@ -1,3 +1,4 @@
+import { useLogoutMutation } from "@/features/auth/hooks/useAuthQuery";
 import useIsMobile from "@/hooks/useInMobile";
 import { useAuth } from "@/providers/AuthContext";
 import { removeItemFromLocalStorage } from "@/utils/localStorage";
@@ -32,12 +33,27 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
   const { logoutAll } = useAuth();
   const navigate = useNavigate();
   const isLoggedIn = !!localStorage.getItem("vendor_token");
+  const { mutate: logout } = useLogoutMutation();
+
+  // const handleLogout = () => {
+  //   logoutAll();
+  //   toast.success("Logged out successfully!");
+  //   navigate("/login");
+  //   onClose();
+  // };
 
   const handleLogout = () => {
-    logoutAll();
-    toast.success("Logged out successfully!");
-    navigate("/login");
-    onClose();
+    logout(undefined, {
+      onSuccess: () => {
+        logoutAll(); // clear local storage / tokens
+        toast.success("Logged out successfully!");
+        navigate("/login");
+        onClose();
+      },
+      onError: () => {
+        toast.error("Logout failed. Please try again.");
+      },
+    });
   };
 
   const vendorLinks = [

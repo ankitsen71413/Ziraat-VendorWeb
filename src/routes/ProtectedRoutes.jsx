@@ -6,9 +6,7 @@ import OrderDetailsPage from "@/features/orders/orderDetails/pages/OrderDetailsP
 import DashboardLayout from "@/app/layouts/DashboardLayout";
 import ProtectedLayout from "@/app/layouts/ProtectedLayout";
 
-
 import OrchardRegistration from "@/features/orchard-registration/OrchardRegistration";
-
 
 import SupplierProfileCompletion from "@/features/suppliers/pages/SupplierProfileCompletion";
 import FarmerProfileCompletion from "@/features/farmers/pages/FarmerProfileCompletion";
@@ -29,71 +27,66 @@ import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/Fina
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
 
-// const SupplierRegistration = lazy(
-//   () => import("@/features/supplier-registration/SupplierRegistration")
-// );
 const IndexPage = lazy(() => import("@/features/IndexPage"));
 const CompanyDetails = lazy(
-  () => import("@/features/privacy-policies/pages/CompanyDetails")
+  () => import("@/features/privacy-policies/pages/CompanyDetails"),
 );
 const CropInformation = lazy(
-  () => import("@/features/crop-information/pages/CropInformation")
+  () => import("@/features/crop-information/pages/CropInformation"),
 );
 const Products = lazy(() => import("@/features/add-products/pages/Products"));
 const AgricultureHelpCenter = lazy(
-  () => import("@/features/help-center/pages/HelpCenter")
+  () => import("@/features/help-center/pages/HelpCenter"),
 );
 const AboutUs = lazy(() => import("@/features/about-us/pages/AboutUs"));
 const Privacy = lazy(() => import("@/features/privacy-policies/pages/Privacy"));
 const Sitemap = lazy(() => import("@/features/privacy-policies/pages/Sitemap"));
 const Terms = lazy(() => import("@/features/privacy-policies/pages/Terms"));
 const WeatherPage = lazy(
-  () => import("@/features/weather-info/pages/WeatherPage")
+  () => import("@/features/weather-info/pages/WeatherPage"),
 );
 const PlacesPage = lazy(() => import("@/features/places/pages/PlacesPage"));
 const PlacesFormPage = lazy(
-  () => import("@/features/places/pages/PlacesFormPage")
+  () => import("@/features/places/pages/PlacesFormPage"),
 );
 const PlacePage = lazy(() => import("@/features/places/pages/PlacePage"));
 const BookingsPage = lazy(
-  () => import("@/features/bookings/pages/BookingsPage")
+  () => import("@/features/bookings/pages/BookingsPage"),
 );
 const Wishlist = lazy(() => import("@/features/wishlist/pages/WishListPage"));
 const TalkWithExpert = lazy(
-  () => import("@/features/talk-with-expert/pages/TalkWithExpert")
+  () => import("@/features/talk-with-expert/pages/TalkWithExpert"),
 );
 const CartPage = lazy(() => import("@/features/cart/pages/CartPage"));
 const SupplierProfilePage = lazy(
-  () => import("@/features/suppliers/pages/SupplierProfilePage")
+  () => import("@/features/suppliers/pages/SupplierProfilePage"),
 );
 const SingleBookedPlace = lazy(
-  () => import("@/features/bookings/pages/SingleBookedPlace")
+  () => import("@/features/bookings/pages/SingleBookedPlace"),
 );
 const NotFoundPage = lazy(() => import("@/features/errors/NotFoundPage"));
-const SupplierLogin = lazy(() => import("@/features/auth/pages/SupplierLogin"));
 const FarmerProfilePage = lazy(
-  () => import("@/features/farmers/pages/FarmerProfilePage")
+  () => import("@/features/farmers/pages/FarmerProfilePage"),
 );
 const OrchardsPage = lazy(
-  () => import("@/features/orchards/pages/OrchardsPage")
+  () => import("@/features/orchards/pages/OrchardsPage"),
 );
 const SingleOrchardDetails = lazy(
-  () => import("@/features/orchards/pages/SingleOrchardDetails")
+  () => import("@/features/orchards/pages/SingleOrchardDetails"),
 );
 const SprayPage = lazy(() => import("@/features/spray/pages/SprayPage"));
 const Harvest = lazy(() => import("@/features/Harvest/Pages/Harvest"));
 const SupplierProductPage = lazy(
-  () => import("@/features/suppliers/pages/SupplierProductPage")
+  () => import("@/features/suppliers/pages/SupplierProductPage"),
 );
 
 const OrderHistoryPage = lazy(
-  () => import("../features/orders/orderHistory/pages/orderHistoryPage")
+  () => import("../features/orders/orderHistory/pages/orderHistoryPage"),
 );
 
 export default [
   <Route element={<ProtectedRoute />} key="protected">
     <Route path="/" element={<ProtectedLayout />}>
-      {/* <Route path="/supplier-register" element={<SupplierRegistration />} /> */}
       <Route path="/FAQ" element={<Faq />} />
       <Route
         path="/resources/farming-techniques"
@@ -116,7 +109,6 @@ export default [
       <Route path="/orchard-registration" element={<OrchardRegistration />} />
       <Route path="/orchards" element={<OrchardsPage />} />
       <Route path="/orchards/:id" element={<SingleOrchardDetails />} />
-      <Route path="/supplier-login" element={<SupplierLogin />} />
 
       {/* <Route path="/about-us" element={<AboutUs />} /> */}
       <Route path="/about-us" element={<AboutUs />} />
@@ -161,18 +153,17 @@ export default [
     </Route>
   </Route>,
   <Route path="/dashboard" element={<DashboardLayout />}>
-    
     <Route path="orchard" element={<VendorOnboarding />} />
-    <Route path="weather" element={<ProductManagement/>} />
-    <Route path="soil" element={<SalesManagement/>} />
-    <Route path="pest" element={<CreditManagement/>} />
-    <Route path="resources" element={<FeeManagement/>} />
+    <Route path="weather" element={<ProductManagement />} />
+    <Route path="soil" element={<SalesManagement />} />
+    <Route path="pest" element={<CreditManagement />} />
+    <Route path="resources" element={<FeeManagement />} />
     <Route path="financial" element={<LogisticManagement />} />
     <Route path="knowledge" element={<Notifications />} />
     <Route path="alerts" element={<ReportAnalystic />} />
     <Route path="offers" element={<OffersPromotion />} />
     <Route path="vendor-financialdashboard" element={<FinancialDashboard />} />
- 
-    <Route path="user-management" element={<UserManagementPanel />} />  
+
+    <Route path="user-management" element={<UserManagementPanel />} />
   </Route>,
 ];
