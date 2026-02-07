@@ -26,7 +26,7 @@ const stats = [
     color: "var(--color-secondary)",
   },
   {
-    label: "Pesticide Products",
+    label: "Products",
     value: "0",
     icon: Package,
     color: "var(--color-primary)",
@@ -62,21 +62,16 @@ const recentOrders = [
     status: "N/A",
     amount: "₹0",
   },
- 
 ];
 
 const pendingOrders = [
-  { id: "N/A",
-     buyer: "N/A",
-      days: "N/A", 
-      amount: "₹0" },
+  { id: "N/A", buyer: "N/A", days: "N/A", amount: "₹0" },
   {
     id: "N/A",
-     buyer: "N/A",
+    buyer: "N/A",
     days: "N/A",
     amount: "₹0",
   },
-  
 ];
 
 const dispatchStats = [
@@ -97,7 +92,7 @@ export default function VendorDashboard() {
             Ziraat Vendor Dashboard
           </h1>
           <p className="text-sm text-[var(--color-black)]">
-            Pesticide sales, inventory & agricultural performance overview
+            Products sales, inventory & agricultural performance overview
           </p>
         </div>
 
@@ -148,7 +143,7 @@ export default function VendorDashboard() {
               Monthly product Revenue (₹)
             </h2>
             <p className="text-sm text-[var(--color-black)] mb-4">
-              Revenue from pesticide & crop-protection products
+              Revenue from Products
             </p>
 
             <div className="h-56 sm:h-64">
@@ -277,7 +272,7 @@ export default function VendorDashboard() {
                     </td>
                     <td className="block sm:table-cell py-1">{o.buyer}</td>
                     <td className="block sm:table-cell py-1 text-[var(--color-secondary)]">
-                      {o.days} 
+                      {o.days}
                     </td>
                     <td className="block sm:table-cell py-1">{o.amount}</td>
                   </tr>

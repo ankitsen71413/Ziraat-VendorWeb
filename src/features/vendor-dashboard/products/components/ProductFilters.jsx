@@ -20,7 +20,7 @@ export default function ProductFilters({
   };
 
   return (
-    <div className="w-full bg-[var(--color-white)] md:p-4">
+    <div className="w-full bg-[var(--color-white)] md:py-4">
       <div
         className="
           grid
@@ -30,14 +30,13 @@ export default function ProductFilters({
           items-center
         "
       >
-        {/* Search */}
-        <div className="relative">
-
-          {/* Search Icon (only when empty) */}
+        <div className="relative w-full sm:w-80">
+          {/* Search Icon */}
           {!inputValue && (
             <Search
-              size={12}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-black)]"
+              size={16}
+              className="absolute left-2 top-1/2 -translate-y-1/2 
+                    text-[var(--color-black)]"
             />
           )}
 
@@ -46,10 +45,10 @@ export default function ProductFilters({
             <button
               type="button"
               onClick={handleClear}
-              className="absolute right-3 top-1/2 -translate-y-1/2
-                         text-[var(--color-black)]  transition"
+              className="absolute right-4 top-1/2 -translate-y-1/2
+                    text-[var(--color-black)] transition"
             >
-              <X size={14} />
+              <X size={16} />
             </button>
           )}
 
@@ -60,19 +59,15 @@ export default function ProductFilters({
               setInputValue(e.target.value);
               onSearch(e.target.value);
             }}
-            placeholder="Search products..."
-            className="
-              w-full
-              pl-9 pr-9 py-2
-              text-xs
-              border border-[var(--color-gray)]
-              rounded-xl
-              outline-none
-              focus:ring-2
-              focus:ring-[var(--color-primary)]/20
-              focus:border-[var(--color-primary)]
-              transition
-            "
+            placeholder="Search products…"
+            className={`
+       w-full py-2.5 text-sm rounded-xl
+       border border-[var(--color-gray)]
+       focus:border-black/50
+       focus:ring-0
+       outline-none transition
+       ${inputValue ? "pl-2 pr-11" : "pl-8 pr-4"}
+     `}
           />
         </div>
 
@@ -82,7 +77,7 @@ export default function ProductFilters({
           onChange={(e) => onSortChange(e.target.value)}
           className="
             w-[110px] md:w-full
-            px-2 py-2
+            px-2 py-2.5
             text-sm
             border border-[var(--color-gray)]
             rounded-xl
@@ -104,7 +99,7 @@ export default function ProductFilters({
           title="Toggle order"
           className="
             flex items-center justify-center
-            w-10 h-10
+            w-12 h-11
             border border-[var(--color-gray)]
             rounded-xl
             text-[var(--color-black)]
@@ -114,9 +109,7 @@ export default function ProductFilters({
         >
           <ArrowUpDown
             size={16}
-            className={`transition-transform ${
-              reverse ? "rotate-180" : ""
-            }`}
+            className={`transition-transform ${reverse ? "rotate-180" : ""}`}
           />
         </button>
       </div>

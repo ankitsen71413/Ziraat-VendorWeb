@@ -17,9 +17,12 @@ import { toast } from "react-toastify";
 import { useFileUploadMutation } from "../../hooks/useFileUpload";
 import { useUpdateProfileMutation } from "../../hooks/vendorQueryHooks";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
+import useIsMobile from "@/hooks/useInMobile";
 
 export default function VendorProfileHeader({ data, onEdit }) {
   const fileInputRef = useRef(null);
+
+  const isMobile = useIsMobile(1024);
 
   const [showMenu, setShowMenu] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -121,7 +124,17 @@ export default function VendorProfileHeader({ data, onEdit }) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 md:p-6 transition-all duration-300 border-0 shadow-none lg:border lg:border-gray-100 lg:shadow-sm h-full rounded-2xl">
+    <div
+      style={
+        !isMobile
+          ? {
+              boxShadow:
+                "0px 0px 0px 1px rgba(0, 0, 0, 0.02), 0px 8px 24px 0px rgba(0, 0, 0, 0.1)",
+            }
+          : {}
+      }
+      className="flex flex-col items-center justify-start p-6 lg:p-8 border border-gray-100 rounded-2xl bg-white transition-shadow duration-300"
+    >
       {/* --- AVATAR GROUP --- */}
       <div className="relative mb-4 md:mb-6 group">
         {/* Profile Circle */}
