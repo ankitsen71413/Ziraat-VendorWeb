@@ -514,7 +514,24 @@ export default function AddedProducts() {
         </div>
 
         {/* ---------------- CONTENT ---------------- */}
-        {vendorProducts.length === 0 && !isVendorSearchActive ? (
+        {isFetching ? (
+          <>
+            {/* Keep table mounted */}
+            <ProductTable
+              products={vendorProducts}
+              sortBy={vendorSortBy}
+              setSortBy={setVendorSortBy}
+              reverse={vendorReverse}
+              setReverse={setVendorReverse}
+              onEdit={openUpdateForm}
+              onRemove={openDeleteModal}
+            />
+
+            {/* <div className="flex justify-center py-6">
+              <Spinner />
+            </div> */}
+          </>
+        ) : vendorProducts.length === 0 && !isVendorSearchActive ? (
           <VendorNoProducts onAddProduct={() => setFiltersOpen(true)} />
         ) : vendorProducts.length === 0 && isVendorSearchActive ? (
           <div className="flex flex-col items-center justify-center py-24">
@@ -541,25 +558,6 @@ export default function AddedProducts() {
               onPageChange={setPage}
               show={vendorProducts.length > 0}
             />
-
-            {/* ---------------- ADD BUTTON ---------------- */}
-            <button
-              onClick={() => setFiltersOpen(true)}
-              className="
-                fixed bottom-20 right-4 lg:right-12
-                w-12 h-12
-                flex items-center justify-center
-                bg-[var(--color-primary)]
-                text-[var(--color-white)]
-                rounded-full
-                shadow-xl
-                z-50
-                active:scale-95
-                transition
-              "
-            >
-              <Plus size={26} />
-            </button>
           </>
         )}
 

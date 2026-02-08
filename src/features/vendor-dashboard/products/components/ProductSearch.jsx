@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Search, X } from "lucide-react";
 
-export default function ProductSearch({ search, onSearch, onAddProduct }) {
+export default function ProductSearch({ search, onSearch }) {
   const [inputValue, setInputValue] = useState(search || "");
 
   const handleClear = () => {
@@ -11,30 +11,25 @@ export default function ProductSearch({ search, onSearch, onAddProduct }) {
 
   return (
     <div className="w-full bg-[var(--color-white)] py-3 mb-4">
-      <div className="flex items-center justify-end">
-        {/* SEARCH INPUT */}
-        <div className="relative w-full sm:w-80">
-          {/* Search Icon */}
+      <div className="flex justify-end">
+        <div
+          className="
+            flex items-center w-full sm:w-80
+            border border-[var(--color-gray)]
+            rounded-xl px-3 py-2.5
+            focus-within:border-black/50
+            transition
+          "
+        >
+          {/* Left Search Icon */}
           {!inputValue && (
             <Search
               size={16}
-              className="absolute left-2 top-1/2 -translate-y-1/2 
-                 text-[var(--color-black)]"
+              className="mr-2 text-[var(--color-black)] shrink-0"
             />
           )}
 
-          {/* Clear Icon */}
-          {inputValue && (
-            <button
-              type="button"
-              onClick={handleClear}
-              className="absolute right-4 top-1/2 -translate-y-1/2
-                 text-[var(--color-black)] transition"
-            >
-              <X size={16} />
-            </button>
-          )}
-
+          {/* Input */}
           <input
             type="text"
             value={inputValue}
@@ -43,15 +38,21 @@ export default function ProductSearch({ search, onSearch, onAddProduct }) {
               onSearch(e.target.value);
             }}
             placeholder="Search products…"
-            className={`
-    w-full py-2.5 text-sm rounded-xl
-    border border-[var(--color-gray)]
-    focus:border-black/50
-    focus:ring-0
-    outline-none transition
-    ${inputValue ? "pl-2 pr-11" : "pl-8 pr-4"}
-  `}
+            className="
+              flex-1 text-sm outline-none bg-transparent
+            "
           />
+
+          {/* Clear Icon */}
+          {inputValue && (
+            <button
+              type="button"
+              onClick={handleClear}
+              className="ml-2 text-[var(--color-black)] transition"
+            >
+              <X size={16} />
+            </button>
+          )}
         </div>
       </div>
     </div>
