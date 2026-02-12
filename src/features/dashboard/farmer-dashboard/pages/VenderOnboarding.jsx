@@ -48,7 +48,7 @@ export default function VendorOnboarding() {
             <div
               key={index}
               className="rounded-xl border bg-white p-4 sm:p-5 shadow-sm
-                         hover:shadow-lg hover:-translate-y-0.5 transition-all"
+                         transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="p-3 rounded-lg bg-[var(--color-secondary)/10] shrink-0">
@@ -78,7 +78,7 @@ export default function VendorOnboarding() {
               valueLabel: "vendors",
             },
             {
-              title: "KYC Completion Rate",
+              title: "KYC Completion Rate (Monthly)",
               data: kycCompletionTrend,
               keyLabel: "month",
               valueLabel: "rate",
@@ -99,7 +99,7 @@ export default function VendorOnboarding() {
           ].map((card, index) => (
             <div
               key={index}
-              className="rounded-xl border bg-white p-4 sm:p-6 shadow-sm hover:shadow-md transition overflow-hidden"
+              className="rounded-xl border bg-white p-4 sm:p-6 shadow-sm transition overflow-hidden"
             >
               <h3 className="font-semibold text-sm mb-4 truncate">
                 {card.title}
@@ -166,10 +166,7 @@ export default function VendorOnboarding() {
                   );
 
                   return (
-                    <tr
-                      key={index}
-                      className="border-t hover:bg-[var(--color-gray)]/40 transition"
-                    >
+                    <tr key={index} className="border-t /40 transition">
                       <td className="py-3 sm:py-4 whitespace-nowrap">
                         {vendor.vendorCode}
                       </td>

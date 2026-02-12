@@ -9,7 +9,7 @@ function StatCard({ title, value }) {
   return (
     <div
       className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                 rounded-xl p-4 sm:p-5 shadow-sm hover:shadow-md transition
+                 rounded-xl p-4 sm:p-5 transition
                  min-w-0"
     >
       <div className="flex items-center justify-between gap-3">
