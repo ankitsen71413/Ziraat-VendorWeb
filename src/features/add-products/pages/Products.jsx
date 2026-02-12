@@ -9,7 +9,6 @@ import {
 } from "@/hooks/useProductsQuery";
 
 import Sidebar from "@/features/vendor-dashboard/components/Sidebar";
-import TopHeader from "@/features/vendor-dashboard/components/DashboardHeader";
 import ProductTable from "@/features/vendor-dashboard/products/components/ProductTable";
 
 export default function Products() {
@@ -27,7 +26,6 @@ export default function Products() {
     .map((p) => p.productId);
 
   const handleSubmit = (data) => {
-    // EDIT
     if (editingIndex !== null) {
       const productId = items[editingIndex].productId;
 
@@ -49,7 +47,6 @@ export default function Products() {
       return;
     }
 
-    // ADD
     setItems((prev) => [...prev, data]);
     setShowModal(false);
   };
@@ -67,15 +64,9 @@ export default function Products() {
   return (
     <ContentWrapper>
       <div className="min-h-screen flex bg-[var(--color-white)]">
-        {/* Sidebar */}
         <Sidebar open={sidebarOpen} setOpen={setSidebarOpen} />
 
-        {/* Right content */}
         <div className="flex-1 flex flex-col">
-          {/* Header */}
-          {/* <TopHeader onMenuClick={() => setSidebarOpen(true)} /> */}
-
-          {/* Main */}
           <main className="flex-1 ml-0 lg:ml-60 overflow-y-auto">
             <div className="min-h-screen px-6 py-8">
               <div className="max-w-7xl mx-auto">
@@ -97,7 +88,6 @@ export default function Products() {
                 )}
               </div>
 
-              {/* Modal */}
               {showModal && (
                 <ProductsFormModal onClose={() => setShowModal(false)}>
                   <ProductForm

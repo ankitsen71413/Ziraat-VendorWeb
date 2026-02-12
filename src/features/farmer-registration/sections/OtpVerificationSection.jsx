@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ShieldCheck, Timer } from "lucide-react";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 export default function OtpVerificationSection({ errors, onResend }) {
   const OTP_DURATION = 60; // 2 minutes
@@ -41,20 +42,20 @@ export default function OtpVerificationSection({ errors, onResend }) {
   return (
     <div className="flex flex-col items-center py-6">
       {/* Header */}
-      <div className="text-center mb-6">
+      {/* <div className="text-center mb-6">
         <h3 className="text-lg font-semibold text-gray-900">
           Security Verification
         </h3>
         <p className="mt-1 text-sm text-gray-600">
           Enter the 6-digit code sent to your mobile number.
         </p>
-      </div>
+      </div> */}
 
       <div className="w-full md:max-w-md lg:max-w-md space-y-4">
-        <FormInput
+        <FormPhoneInput
           name="otp"
           label="Verification Code"
-          type="text"
+          type="otp"
           placeholder="000000"
           errors={errors?.otp?.message}
           required

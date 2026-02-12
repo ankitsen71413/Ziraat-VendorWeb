@@ -1,5 +1,5 @@
 import { RemoveCircle } from "@mui/icons-material";
-import { Pencil, ArrowUpDown } from "lucide-react";
+import { Pencil, ArrowUpDown, Trash, Trash2 } from "lucide-react";
 
 export default function ProductTable({
   products = [],
@@ -45,7 +45,6 @@ export default function ProductTable({
         <div className="pointer-events-none h-full w-8 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" />
 
         <table className="min-w-max w-full text-sm table-auto">
-          {/* STICKY HEADER */}
           <thead className="sticky top-0 z-10 bg-[var(--color-gray)] border-b">
             <tr className="text-[var(--color-black)]">
               <th className="px-6 py-4 text-left whitespace-nowrap">
@@ -140,14 +139,14 @@ export default function ProductTable({
                       onClick={() => onEdit(p)}
                       className="p-2 text-[var(--color-black)] hover:opacity-80 transition"
                     >
-                      <Pencil size={16} />
+                      <Pencil size={18} />
                     </button>
 
                     <button
                       onClick={() => onRemove(p)}
                       className="p-2 text-[var(--color-error)] hover:opacity-80 transition"
                     >
-                      <RemoveCircle fontSize="small" />
+                      <Trash2 size={18} />
                     </button>
                   </div>
                 </td>

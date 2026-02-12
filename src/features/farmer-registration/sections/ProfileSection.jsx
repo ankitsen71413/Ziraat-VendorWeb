@@ -22,40 +22,29 @@ export default function ProfileSection({
 
   return (
     <FormLayout>
-      <FormInput
+      <FormPhoneInput
         name="fullName"
         label="Full Name"
         errors={errors.fullName?.message}
         required={true}
+        type="name"
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
 
       <FormPhoneInput
         name="phone"
         label="Mobile Number (OTP Linked)"
-        type="tel"
+        type="phone"
         required={true}
         errors={errors.phone?.message}
         icon={<PhoneIcon sx={iconStyle} />}
       />
 
-      {/* <SelectField
-        name="gender"
-        control={control}
-        label="Gender"
-        errors={errors.gender?.message}
-        options={[
-          { value: "", label: "Select Gender" },
-          { value: "male", label: "Male" },
-          { value: "female", label: "Female" },
-          { value: "other", label: "Other" },
-        ]}
-      /> */}
-
       <SingleSelectInput
         name="gender"
         control={control}
         label="Gender"
+        showRefreshIcon={false}
         error={errors.gender?.message}
         options={[
           { value: "", label: "Select Gender" },
@@ -65,15 +54,15 @@ export default function ProfileSection({
         ]}
       />
 
-      <FormInput
+      <FormPhoneInput
         name="age"
         label="Age"
-        type="number"
+        type="age"
         required={true}
         errors={errors.age?.message}
       />
 
-      <FormInput
+      <FormPhoneInput
         name="email"
         label="Email (optional)"
         type="email"
@@ -82,7 +71,7 @@ export default function ProfileSection({
         icon={<EmailIcon sx={iconStyle} />}
       />
 
-      <FormInput
+      <FormPhoneInput
         name="password"
         label="Password"
         type="password"
@@ -91,7 +80,7 @@ export default function ProfileSection({
         icon={<LockIcon sx={iconStyle} />}
       />
 
-      <FormInput
+      <FormPhoneInput
         name="confirmPassword"
         label="Confirm Password"
         type="password"
@@ -99,39 +88,6 @@ export default function ProfileSection({
         errors={errors.confirmPassword?.message}
         icon={<LockIcon sx={iconStyle} />}
       />
-
-      {/* <FormFileInput
-        name="profilePic"
-        control={control}
-        errors={errors?.profilePic?.message}
-        onChange={onProfilePicChange}
-      /> */}
-      {/* <Controller
-        name="profilePic"
-        control={control}
-        render={({ field, fieldState }) => (
-          <FileUploadField
-            {...field}
-            label="Upload Profile"
-            errors={fieldState.error ? { profilePic: fieldState.error } : {}}
-            onFilesChange={(files) => field.onChange(files)}
-            // showPreview
-            optional
-          />
-        )}
-      /> */}
-      {/* <SingleSelectInput
-        name="gender"
-        control={control}
-        label="Gender"
-        error={errors.gender?.message}
-        options={[
-          { value: "", label: "Select Gender" },
-          { value: "male", label: "Male" },
-          { value: "female", label: "Female" },
-          { value: "other", label: "Other" },
-        ]}
-      /> */}
     </FormLayout>
   );
 }

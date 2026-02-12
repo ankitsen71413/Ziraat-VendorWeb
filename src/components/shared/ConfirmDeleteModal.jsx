@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import Modal from "@/components/shared/Modal";
+import { CheckSquare, Square } from "lucide-react";
+import ModalWrapper from "@/components/shared/Modal";
 
 export default function ConfirmDeleteModal({
   open,
@@ -12,11 +13,12 @@ export default function ConfirmDeleteModal({
   loading = false,
 }) {
   const [confirmed, setConfirmed] = useState(false);
+
   useEffect(() => {
-    if (!open) {
-      setConfirmed(false);
-    }
+    if (!open) setConfirmed(false);
   }, [open]);
+
+  const handleToggle = () => setConfirmed((prev) => !prev);
 
   const handleConfirm = () => {
     if (!confirmed) return;
@@ -24,20 +26,28 @@ export default function ConfirmDeleteModal({
   };
 
   return (
-    <Modal open={open} onClose={onClose} title={title}>
+    <ModalWrapper open={open} onClose={onClose} title={title}>
       {/* Danger Alert */}
-      <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4">
-        <p className="text-sm text-[var(--color-error)] font-medium">
-          This action is <span className="">permanent and irreversible.</span>
-        </p>
-        <p className="mt-1 text-sm text-[var(--color-error)]">
-          Deleting this product will permanently remove:
-        </p>
-        <ul className="mt-2 list-disc pl-5 text-sm text-[var(--color-error)] space-y-1">
-          <li>The product from your vendor profile</li>
-          <li>All associated data, history, and records</li>
-          <li>Any future recovery options</li>
-        </ul>
+      <div className="mb-4 rounded-xl py-4">
+        {/* Danger Alert - simplified professional */}
+        <div className="mb-4 rounded-lg bg-red-50 p-3 flex flex-col gap-2">
+          <p className="text-sm font-medium text-[var(--color-error)]">
+            This action is{" "}
+            <span className="font-semibold">permanent and irreversible</span>.
+          </p>
+
+          <p className="text-sm text-[var(--color-error)]">
+            Deleting this product will permanently remove the product from your
+            vendor profile, all associated data, history, and records, and
+            cannot be recovered in the future.
+          </p>
+
+          {itemName && (
+            <p className="text-sm text-[var(--color-error)]">
+              Product: <span className="font-semibold">{itemName}</span>
+            </p>
+          )}
+        </div>
 
         {itemName && (
           <p className="mt-2 text-sm text-[var(--color-error)]">
@@ -49,22 +59,36 @@ export default function ConfirmDeleteModal({
         )}
       </div>
 
-      {/* Confirmation Checkbox */}
-      <div className="flex items-start gap-3 mt-4">
-        <input
-          type="checkbox"
-          id="confirm-delete"
-          checked={confirmed}
-          onChange={(e) => setConfirmed(e.target.checked)}
-          disabled={loading}
-          className="mt-1 h-4 w-4 rounded border-gray-300 text-red-600 focus:ring-red-500"
-        />
-        <label
-          htmlFor="confirm-delete"
-          className="text-sm text-[var(--color-black)] leading-relaxed cursor-pointer"
-        >
+      {/* Confirmation Checkbox styled like UpdateProductForm */}
+      <div className="space-y-1">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggle}
+            disabled={loading}
+            className="disabled:opacity-50"
+            aria-label="Confirm delete"
+          >
+            {confirmed ? (
+              <CheckSquare size={20} className="text-red-600" />
+            ) : (
+              <Square size={20} className="text-gray-400" />
+            )}
+          </button>
+
+          <span className="text-sm text-[var(--color-black)]">
+            Confirm Deletion{" "}
+            <span
+              className={`font-semibold ${confirmed ? "text-red-600" : "text-gray-500"}`}
+            >
+              {/* ({confirmed ? "Checked" : "Unchecked"}) */}
+            </span>
+          </span>
+        </div>
+
+        <p className="text-xs text-[var(--color-overlay)] pl-7">
           I understand this action is permanent and cannot be undone.
-        </label>
+        </p>
       </div>
 
       {/* Actions */}
@@ -80,12 +104,12 @@ export default function ConfirmDeleteModal({
         <button
           onClick={handleConfirm}
           disabled={loading || !confirmed}
-          className="px-4 py-2 rounded-lg bg-[var(--color-error)] text-white hover:bg-[var(--color-error)]
+          className="px-4 py-2 rounded-lg bg-[var(--color-error)] text-white hover:bg-red-700
                      disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? "Processing..." : confirmText}
         </button>
       </div>
-    </Modal>
+    </ModalWrapper>
   );
 }

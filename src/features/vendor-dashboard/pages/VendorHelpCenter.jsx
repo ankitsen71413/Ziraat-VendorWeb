@@ -39,21 +39,20 @@ export default function VendorHelpCenter() {
         "Enable low stock alerts",
       ],
     },
-    {
-      title: "Fix common upload errors",
-      content: [
-        "Use JPG/PNG format only",
-        "Compress image size before upload",
-        "Try again with stable internet",
-        "Contact support if issue continues",
-      ],
-    },
+    // {
+    //   title: "Fix common upload errors",
+    //   content: [
+    //     "Use JPG/PNG format only",
+    //     "Compress image size before upload",
+    //     "Try again with stable internet",
+    //     "Contact support if issue continues",
+    //   ],
+    // },
   ];
 
   return (
     <div className="min-h-screen bg-[var(--color-white)]">
       <ContentWrapper>
-
         <div className="block lg:hidden">
           <VendorDashboardHeader
             title="Help Center"
@@ -61,13 +60,10 @@ export default function VendorHelpCenter() {
           />
         </div>
 
-        <main className="py-6">
-
+        <main className="pt-6 lg:pb-20">
           {/* HERO */}
           <section className="text-center mb-12">
-            <h1 className="text-3xl lg:text-4xl mb-3">
-              How can we help you?
-            </h1>
+            <h1 className="text-3xl lg:text-4xl mb-3">How can we help you?</h1>
 
             <p className="text-sm sm:text-base max-w-xl mx-auto text-gray-500">
               Search for guides, FAQs, or common vendor issues and get quick
@@ -82,7 +78,6 @@ export default function VendorHelpCenter() {
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 ">
-
               {[
                 {
                   title: "Getting Started",
@@ -115,13 +110,11 @@ export default function VendorHelpCenter() {
                   <HelpCategoryCard {...item} />
                 </div>
               ))}
-
             </div>
           </section>
 
           {/* ARTICLES */}
           <section className="mb-16">
-
             <div className="text-center mb-10">
               <h2 className="text-2xl sm:text-3xl font-semibold mb-2">
                 Popular Help Articles
@@ -133,7 +126,6 @@ export default function VendorHelpCenter() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-
               {articles.map((article, index) => (
                 <div
                   key={index}
@@ -151,7 +143,6 @@ export default function VendorHelpCenter() {
                   />
                 </div>
               ))}
-
             </div>
           </section>
 
@@ -162,11 +153,8 @@ export default function VendorHelpCenter() {
 
           {/* SUPPORT */}
           <section className="mb-10">
-
             <div className="text-center mb-8">
-              <h3 className="text-2xl sm:text-3xl mb-2">
-                Still need help?
-              </h3>
+              <h3 className="text-2xl sm:text-3xl mb-2">Still need help?</h3>
 
               <p className="text-sm text-gray-500">
                 Our support team is available 24/7.
@@ -174,11 +162,14 @@ export default function VendorHelpCenter() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
               {[
                 { title: "Live Chat", button: "Start Chat", primary: true },
                 { title: "Email Support", button: "Send Email" },
-                { title: "Personalized Help", button: "Get Help Now", primary: true },
+                {
+                  title: "Personalized Help",
+                  button: "Get Help Now",
+                  primary: true,
+                },
               ].map((item, index) => (
                 <div
                   key={index}
@@ -188,9 +179,7 @@ export default function VendorHelpCenter() {
                     p-6
                   "
                 >
-                  <h4 className="font-semibold text-lg mb-2">
-                    {item.title}
-                  </h4>
+                  <h4 className="font-semibold text-lg mb-2">{item.title}</h4>
 
                   <p className="text-sm mb-4 text-gray-500">
                     Get fast assistance from our team.
@@ -207,7 +196,6 @@ export default function VendorHelpCenter() {
                   </button>
                 </div>
               ))}
-
             </div>
           </section>
 
@@ -216,7 +204,6 @@ export default function VendorHelpCenter() {
             onClose={() => setOpenModal(false)}
             article={selectedArticle}
           />
-
         </main>
       </ContentWrapper>
     </div>

@@ -76,17 +76,15 @@ export default function ProductFilters({
           value={sortBy}
           onChange={(e) => onSortChange(e.target.value)}
           className="
-            w-[110px] md:w-full
-            px-2 py-2.5
-            text-sm
-            border border-[var(--color-gray)]
-            rounded-xl
-            bg-[var(--color-white)]
-            focus:ring-2
-            focus:ring-[var(--color-primary)]/20
-            focus:border-[var(--color-primary)]
-            transition
-          "
+    w-[110px] md:w-full
+    px-2 py-2.5
+    text-sm
+    border border-[var(--color-gray)]
+    rounded-xl
+    bg-[var(--color-white)]
+    outline-none
+    transition
+  "
         >
           <option value={nameSortKey}>Name</option>
           <option value="CreatedOn">Date</option>

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { CheckSquare, Loader2, Square } from "lucide-react";
 import { toast } from "react-toastify";
 import { TextField } from "@mui/material";
+import ProductFormInput from "@/features/vendor/products/form-inputs/ProductFormInput";
 
 export default function AddProductForm({ onSubmit, initialData }) {
   const [loading, setLoading] = useState(false);
@@ -73,8 +74,12 @@ export default function AddProductForm({ onSubmit, initialData }) {
     }
   }, [initialData]);
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (name, value) => {
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
 
   const handleToggle = () => setForm({ ...form, isActive: !form.isActive });
 
@@ -115,64 +120,71 @@ export default function AddProductForm({ onSubmit, initialData }) {
           <span className="font-medium">{form.name}</span>
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <TextField
+          <ProductFormInput
             name="assignedPrice"
             label="Original Price"
-            type="number"
+            type="price"
             value={form.assignedPrice}
             onChange={handleChange}
-            disabled={loading}
-            fullWidth
-            size="small"
-            variant="outlined"
-            sx={roundedInputSx}
+            required
           />
 
-          <TextField
+          <ProductFormInput
             name="discountPrice"
             label="Discount Price"
-            type="number"
+            type="discountPrice"
             value={form.discountPrice}
             onChange={handleChange}
-            disabled={loading}
-            size="small"
-            fullWidth
-            variant="outlined"
-            sx={roundedInputSx}
+            required
           />
         </div>
-        <TextField
+
+        <ProductFormInput
           name="stockQuantity"
           label="Stock Quantity"
-          type="number"
+          type="quantity"
           value={form.stockQuantity}
           onChange={handleChange}
-          disabled={loading}
-          size="small"
-          fullWidth
-          variant="outlined"
-          sx={roundedInputSx}
+          required
         />
-        {/* Toggle */}
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-medium text-[var(--color-black)]">
-            Product Status
-          </span>
 
-          <button
-            type="button"
-            onClick={handleToggle}
-            disabled={loading}
-            className={`relative inline-flex h-6 w-11 items-center rounded-full transition
-            ${form.isActive ? "bg-[var(--color-primary)]" : "bg-[var(--color-gray)]"}
-            disabled:opacity-50`}
-          >
-            <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-[var(--color-white)] transition
-              ${form.isActive ? "translate-x-6" : "translate-x-1"}`}
-            />
-          </button>
+        <div className="space-y-1">
+          {/* Title + Checkbox */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleToggle}
+              disabled={loading}
+              className="disabled:opacity-50"
+              aria-label="Toggle product status"
+            >
+              {form.isActive ? (
+                <CheckSquare size={20} className="text-green-600" />
+              ) : (
+                <Square size={20} className="text-gray-400" />
+              )}
+            </button>
+
+            <span className="text-sm font-medium text-[var(--color-black)]">
+              Product Status{" "}
+              <span
+                className={`font-semibold ${
+                  form.isActive ? "text-green-600" : "text-red-600"
+                }`}
+              >
+                ({form.isActive ? "Active" : "Inactive"})
+              </span>
+            </span>
+          </div>
+
+          {/* Description */}
+          <p className="text-xs text-[var(--color-overlay)] pl-7">
+            {form.isActive
+              ? "This product is visible and can be ordered."
+              : "This product is hidden and cannot be ordered."}
+          </p>
         </div>
+
         <button
           type="submit"
           disabled={loading}

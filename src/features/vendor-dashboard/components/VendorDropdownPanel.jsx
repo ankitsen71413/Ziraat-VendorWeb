@@ -67,11 +67,11 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
     //   path: "/dashboard",
     //   icon: <LayoutDashboard size={16} />,
     // },
-    {
-      label: "Settings",
-      path: "/menu",
-      icon: <UserCheck size={16} />,
-    },
+    // {
+    //   label: "Settings",
+    //   path: "/menu",
+    //   icon: <UserCheck size={16} />,
+    // },
     // {
     //   label: "Help Center",
     //   path: "/vendor/help",
@@ -152,7 +152,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
 
             <div
               onClick={handleLogout}
-              className="flex items-center gap-3 px-4 py-2 text-sm cursor-pointer text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+              className="flex items-center gap-3 px-4 py-2 text-sm cursor-pointer text-[var(--color-error)] hover:bg-[var(--color-black-hover)] transition"
             >
               <LogOut size={16} />
               <span>Logout</span>

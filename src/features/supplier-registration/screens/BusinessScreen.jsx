@@ -26,6 +26,7 @@ export default function BusinessScreen() {
     setRoleMode,
     setVendorProfileId,
     userId,
+    logoutAll,
   } = useAuth();
 
   const { data } = useVendorProfileQuery(userId);
@@ -181,7 +182,10 @@ export default function BusinessScreen() {
             <div className="w-full sm:w-auto">
               <FormActions
                 cancelLabel="Cancel"
-                onCancel={() => navigate("/login")}
+                onCancel={() => {
+                  logoutAll();
+                  navigate("/login");
+                }}
                 submitLabel={data ? "Update Profile" : "Save & Continue"}
                 disabled={isSaving || isUpdating}
                 loading={isSaving || isUpdating}

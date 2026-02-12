@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Briefcase, MapPin } from "lucide-react";
 
-import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { useCascadingLocation } from "../hooks/useCascadingLocation";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 export default function BusinessSection({ control, errors, data, register }) {
   const { states, districts, tehsils, setSelectedState, setSelectedDistrict } =
@@ -44,42 +44,25 @@ export default function BusinessSection({ control, errors, data, register }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
-          <FormInput
+          <FormPhoneInput
             name="shopName"
             label="Shop / Business Name"
             placeholder="e.g. Green Valley Agro"
+            type="name"
             errors={errors?.shopName?.message}
             required
           />
 
-          <FormInput
+          <FormPhoneInput
             name="ownerName"
             label="Owner Name"
             placeholder="Your Name"
             errors={errors?.ownerName?.message}
+            type="name"
             required
           />
 
-          {/* <FormInput
-            name="email"
-            label="Email Address (optional)"
-            placeholder="ziraat@example.com"
-            type="email"
-            required={false}
-            errors={errors?.email?.message}
-          /> */}
-          {/* 
-          {!data && (
-            <FormInput
-              name="contactNumberPrimary"
-              label="Primary Contact Number"
-              placeholder="9876543210"
-              type="phone"
-              errors={errors?.contactNumberPrimary?.message}
-            />
-          )} */}
-
-          <FormInput
+          <FormPhoneInput
             name="contactNumberAlternate"
             label="Alternate Contact (optional)"
             placeholder="000 000 0000"
@@ -152,9 +135,10 @@ export default function BusinessSection({ control, errors, data, register }) {
           />
 
           <div className="md:col-span-2">
-            <FormInput
+            <FormPhoneInput
               name="village"
-              label="Street Address / Village"
+              type="address"
+              label="Street Address / Village / Landmark"
               placeholder="Main Market, Near Bus Stand"
               errors={errors?.village?.message}
               required
@@ -162,11 +146,11 @@ export default function BusinessSection({ control, errors, data, register }) {
           </div>
 
           <div className="md:col-span-1">
-            <FormInput
+            <FormPhoneInput
               name="pincode"
               label="Pincode"
               placeholder="190001"
-              type="number"
+              type="pincode"
               errors={errors?.pincode?.message}
               required
             />
