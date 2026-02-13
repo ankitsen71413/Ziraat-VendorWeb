@@ -93,10 +93,8 @@ export default function FinancialScreen() {
         </div>
 
         <FormProvider {...form}>
-          {/* Section Inputs */}
           <FinancialPaymentSection errors={errors} control={control} />
 
-          {/* Actions - Right Aligned for standard web forms, or maintain your design */}
           <div className="flex justify-end pt-4">
             <div className="w-full sm:w-auto">
               <FormActions

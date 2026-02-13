@@ -60,16 +60,8 @@ export default function EditBusinessScreen() {
         const payload = { id: data.id, ...val, userId };
         await update(payload);
         toast.success("Profile Updated");
-      } else {
-        const payload = { userId, ...val };
-        const res = await save(payload);
-        console.log(res, "res from business profile...");
-
-        // setVendorProfileId(res.id);
-        toast.success("Now you become a vendor you need to login again");
-        logoutUser();
+        navigate("/supplier-profile", { replace: true });
       }
-      navigate("/login");
     } catch (err) {
       toast.error("Something went wrong");
       console.error(err);

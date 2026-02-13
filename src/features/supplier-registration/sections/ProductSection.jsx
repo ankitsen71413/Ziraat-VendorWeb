@@ -108,7 +108,7 @@ export default function ProductSection({ register, errors, control }) {
         </div>
       </div>
 
-      {/* <div className="my-6 md:my-8 border-t border-[var(--color-gray)] border-dashed opacity-50" />
+      <div className="my-6 md:my-8 border-t border-[var(--color-gray)] border-dashed opacity-50" />
 
       <div className="mb-4 md:mb-6">
         <h3 className="text-sm md:text-base  text-[var(--color-black)]">
@@ -176,10 +176,9 @@ export default function ProductSection({ register, errors, control }) {
             </button>
           </div>
         ))}
-      </div> */}
+      </div>
 
-      {/* Add Button */}
-      {/* <button
+      <button
         type="button"
         onClick={() =>
           append({ productName: "", stockQuantity: "", unit: null })
@@ -200,7 +199,7 @@ export default function ProductSection({ register, errors, control }) {
       >
         <PlusIcon size={16} />
         Add New Product
-      </button> */}
+      </button>
     </section>
   );
 }

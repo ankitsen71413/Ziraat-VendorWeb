@@ -4,6 +4,7 @@ import { Briefcase, MapPin } from "lucide-react";
 import { useCascadingLocation } from "../hooks/useCascadingLocation";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import { useFormContext } from "react-hook-form";
 
 export default function BusinessSection({ control, errors, data, register }) {
   const { states, districts, tehsils, setSelectedState, setSelectedDistrict } =
@@ -13,6 +14,8 @@ export default function BusinessSection({ control, errors, data, register }) {
     if (data?.state) setSelectedState(data.state);
     if (data?.district) setSelectedDistrict(data.district);
   }, [data, setSelectedState, setSelectedDistrict]);
+
+  const { setValue, watch } = useFormContext();
 
   return (
     <div
@@ -26,7 +29,6 @@ export default function BusinessSection({ control, errors, data, register }) {
       md:shadow-sm
     "
     >
-      {/* ---------------- Business Info Section ---------------- */}
       <div className=" md:px-6 md:py-6 lg:px-10 lg:py-10">
         <div className="flex flex-row items-start gap-4 mb-6">
           <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
@@ -100,6 +102,7 @@ export default function BusinessSection({ control, errors, data, register }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <SingleSelectInput
             control={control}
+            // showRefreshIcon={false}
             name="state"
             label="State"
             placeholder="Select State"
@@ -107,24 +110,31 @@ export default function BusinessSection({ control, errors, data, register }) {
             onValueChange={(value) => {
               setSelectedState(value);
               setSelectedDistrict(null);
+              setValue("district", "");
+              setValue("tehsil", "");
             }}
             error={errors?.state}
           />
 
           <SingleSelectInput
             control={control}
+            showRefreshIcon={false}
             name="district"
             label="District"
             placeholder="Select District"
             searchable
             options={districts.map((d) => ({ label: d, value: d }))}
-            onValueChange={(value) => setSelectedDistrict(value)}
-            disabled={!districts.length && !data?.district}
+            onValueChange={(value) => {
+              setSelectedDistrict(value);
+              setValue("tehsil", "");
+            }}
+            disabled={!districts.length}
             error={errors?.district}
           />
 
           <SingleSelectInput
             control={control}
+            showRefreshIcon={false}
             name="tehsil"
             label="Tehsil"
             placeholder="Select Tehsil"

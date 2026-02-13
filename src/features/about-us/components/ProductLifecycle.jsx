@@ -5,7 +5,7 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 const steps = [
   {
     title: "Certified Manufacturing",
-    desc: "Products are sourced only from government-licensed and audited manufacturers.",
+    desc: "Products are sourced only from government-licenced and audited manufacturers.",
 
     icon: Factory,
   },

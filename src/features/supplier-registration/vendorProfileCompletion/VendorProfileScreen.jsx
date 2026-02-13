@@ -196,12 +196,9 @@ export default function VendorProfileScreen() {
   const handleToggleBankStatus = async (bankDetailsId, newValue) => {
     const banks = financialData.bankDetails;
 
-    // console.log("Toggle attempt:", { bankDetailsId, newValue });
-
     if (newValue === false) {
       toast.info("Please activate a different account to switch.");
 
-      // Revert this toggle back ON immediately
       const bankIndex = banks.findIndex((b) => b.id === bankDetailsId);
       if (bankIndex !== -1) {
         setValue(`bankDetails.${bankIndex}.isActive`, true);
@@ -211,7 +208,6 @@ export default function VendorProfileScreen() {
     }
 
     try {
-      // OPTIMISTIC UI UPDATE
       banks.forEach((bank, index) => {
         setValue(`bankDetails.${index}.isActive`, bank.id === bankDetailsId);
       });
@@ -238,13 +234,9 @@ export default function VendorProfileScreen() {
 
     const banks = financialData.bankDetails;
 
-    // Find active account from backend
     const activeIndex = banks.findIndex((b) => b.isActive === true);
 
-    // If backend sent NO active account → fallback to first
     const finalActiveIndex = activeIndex !== -1 ? activeIndex : 0;
-
-    // console.log("Syncing toggles. Active index:", finalActiveIndex);
 
     banks.forEach((bank, index) => {
       setValue(`bankDetails.${index}.isActive`, index === finalActiveIndex, {
@@ -305,7 +297,7 @@ export default function VendorProfileScreen() {
             missingSections={missingSections}
             completedSections={[
               "Business",
-              "License",
+              "Licence",
               "Products",
               "Operations",
               "Financial",
@@ -342,10 +334,35 @@ export default function VendorProfileScreen() {
                     value: profileData?.contactNumberAlternate || "N/A",
                     icon: <PhoneCall size={16} color="var(--color-white)" />,
                   },
+                  // {
+                  //   title: "Business Email",
+                  //   value: profileData?.email || "N/A",
+                  //   icon: <Mail size={16} color="var(--color-white)" />,
+                  // },
                   {
-                    title: "Business Email",
-                    value: profileData?.email || "N/A",
-                    icon: <Mail size={16} color="var(--color-white)" />,
+                    title: "State",
+                    value: profileData?.state,
+                    icon: <MapPin size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "District",
+                    value: profileData?.district,
+                    icon: <Building size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "Tehsil",
+                    value: profileData?.tehsil,
+                    icon: <Navigation size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "FIRM/Shop Address",
+                    value: profileData?.village,
+                    icon: <Building2 size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "Pincode",
+                    value: profileData?.pincode,
+                    icon: <MapPin size={16} color="var(--color-white)" />,
                   },
                 ]
               : []
@@ -356,7 +373,7 @@ export default function VendorProfileScreen() {
           onAdd={() => navigate("/bussiness-screen")}
         />
       </div>
-      <div className="cs-card my-7">
+      {/* <div className="cs-card my-7">
         <DetailsCard
           heading="Business Location"
           items={
@@ -395,10 +412,10 @@ export default function VendorProfileScreen() {
           // }
           // onAdd={() => navigate("/bussiness-screen")}
         />
-      </div>
+      </div> */}
       <div className="cs-card my-10">
         <DetailsCard
-          heading="License & Compliance"
+          heading="Licence & Compliance"
           items={
             licenseData
               ? [
@@ -413,7 +430,7 @@ export default function VendorProfileScreen() {
                     icon: <UserCheck size={16} color="var(--color-white)" />,
                   },
                   {
-                    title: "Licenec Expiry Date",
+                    title: "Licence Expiry Date",
                     value: licenseData?.licenseExpiryDate.split("T")[0],
 
                     icon: <Phone size={16} color="var(--color-white)" />,
@@ -430,7 +447,7 @@ export default function VendorProfileScreen() {
                     icon: <Mail size={16} color="var(--color-white)" />,
                   },
                   {
-                    title: "License File",
+                    title: "Licence File",
                     value: licenseData?.licenseCopyUrl ? (
                       <a
                         href={licenseData.licenseCopyUrl}
@@ -438,7 +455,7 @@ export default function VendorProfileScreen() {
                         rel="noopener noreferrer"
                         className="text-blue-700 underline"
                       >
-                        View License
+                        View Licence
                       </a>
                     ) : (
                       "N/A"
@@ -601,8 +618,8 @@ export default function VendorProfileScreen() {
           emptyActionLabel="Add Financial Details"
         />
       </div>
-      <div className="cs-card my-10">
-        {financialData?.sellingViaZiraat && (
+      {financialData?.sellingViaZiraat && financialData?.upiAvailable && (
+        <div className="cs-card my-10">
           <TableDetailsCard
             heading="Account Information"
             hasData={financialData?.bankDetails?.length > 0}
@@ -669,8 +686,8 @@ export default function VendorProfileScreen() {
               </div>
             )}
           </TableDetailsCard>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* 3. Pass data to the Screen */}
       {isBankModalOpen && (

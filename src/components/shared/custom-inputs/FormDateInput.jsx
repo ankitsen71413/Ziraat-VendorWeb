@@ -26,40 +26,33 @@ export default function FormDatePicker({
               {!optional && <span className="ml-1 text-red-500">*</span>}
             </label>
 
-            {/* Date Input */}
-            <div className="relative w-full">
-              <input
-                type="date"
-                value={value || ""}
-                onChange={(e) => onChange(e.target.value || "")}
-                className={`
-                  w-full
-                  min-h-[52px]
-                  px-4
-                  py-3
-                  rounded-lg
-                  border
-                  bg-white
-                  text-sm
-                  outline-none
-                  transition
-                  appearance-none
-                  ${value ? "text-gray-800" : "text-transparent"}
-                  ${
-                    showError
-                      ? "border-red-500"
-                      : "border-gray-300 hover:border-gray-400 focus:border-black"
-                  }
-                `}
-              />
-
-              {/* Custom Placeholder (used everywhere) */}
-              {!value && (
-                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray-400">
-                  dd / mm / yyyy
-                </span>
-              )}
-            </div>
+            <input
+              type="date"
+              value={value || ""}
+              onChange={(e) => onChange(e.target.value || "")}
+              onKeyDown={(e) => e.preventDefault()} // ✅ block typing
+              onPaste={(e) => e.preventDefault()} // ✅ block paste
+              className={`
+    w-full
+    min-h-[52px]
+    px-4
+    py-3
+    rounded-lg
+    border
+    bg-white
+    text-sm
+    outline-none
+    transition
+    appearance-none
+    cursor-pointer
+    ${value ? "text-gray-800" : "text-transparent"}
+    ${
+      showError
+        ? "border-red-500"
+        : "border-gray-300 hover:border-gray-400 focus:border-black"
+    }
+  `}
+            />
 
             {/* Error */}
             {showError && (

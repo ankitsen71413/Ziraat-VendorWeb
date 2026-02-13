@@ -134,10 +134,10 @@ export default function LicenseScreen() {
           licensingId: data.id,
           ...payload,
         });
-        toast.success("License Updated");
+        toast.success("Licence Updated");
       } else {
         await save(payload);
-        toast.success("License Saved!");
+        toast.success("Licence Saved!");
       }
 
       navigate("/supplier-profile");
@@ -159,7 +159,6 @@ export default function LicenseScreen() {
   return (
     <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto space-y-8">
-        {/* Page Header */}
         <div>
           <h1 className="text-2xl  text-[var(--color-black)]">
             License & Compliance
@@ -173,7 +172,6 @@ export default function LicenseScreen() {
         <FormProvider {...form}>
           <LicenseSection errors={errors} />
 
-          {/* Actions - Right Aligned (End) */}
           <div className="flex justify-end w-full">
             <div className="w-full sm:w-auto">
               <FormActions

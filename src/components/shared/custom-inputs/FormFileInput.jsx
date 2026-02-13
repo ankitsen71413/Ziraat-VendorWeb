@@ -4,9 +4,10 @@ import { Eye, UploadCloud, X, FileText } from "lucide-react";
 
 export default function FormFileInput({
   name,
-  label = "Upload License Copy",
+  label = "Upload Licence Copy",
   optional = false,
   error,
+  accept = ".pdf,application/pdf",
 }) {
   const fileInputRef = useRef(null);
   const { control, clearErrors } = useFormContext();
@@ -28,7 +29,7 @@ export default function FormFileInput({
             </label>
 
             {/* Hidden file input */}
-            <input
+            {/* <input
               ref={fileInputRef}
               type="file"
               className="hidden"
@@ -37,6 +38,31 @@ export default function FormFileInput({
                 if (!file) return;
 
                 // Add a flag to identify new files easily if needed
+                file.__isNew = true;
+                onChange(file);
+                clearErrors(name);
+              }}
+            /> */}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept={accept} // ✅ THIS enforces PDF filter in system dialog
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                // ✅ Strict PDF validation
+                const isPdf =
+                  file.type === "application/pdf" ||
+                  file.name.toLowerCase().endsWith(".pdf");
+
+                if (!isPdf) {
+                  alert("Only PDF files are allowed.");
+                  e.target.value = "";
+                  return;
+                }
+
                 file.__isNew = true;
                 onChange(file);
                 clearErrors(name);

@@ -47,7 +47,7 @@ export default function LicenseSection({ errors }) {
         <div className="col-span-1">
           <FormInput
             name="dealerLicenseNumber"
-            label="Dealer License Number"
+            label="Dealer Licence Number"
             type="text"
             errors={errors?.dealerLicenseNumber?.message}
             required={true}
@@ -76,7 +76,7 @@ export default function LicenseSection({ errors }) {
         <div className="col-span-1">
           <FormDateInput
             name="licenseStartDate"
-            label="License Start Date"
+            label="Licence Start Date"
             errors={errors?.licenseStartDate?.message}
           />
         </div>
@@ -84,7 +84,7 @@ export default function LicenseSection({ errors }) {
         <div className="col-span-1">
           <FormDateInput
             name="licenseExpiryDate"
-            label="License Expiry Date"
+            label="Licence Expiry Date"
             errors={errors?.licenseExpiryDate?.message}
           />
         </div>
@@ -92,11 +92,14 @@ export default function LicenseSection({ errors }) {
         <div className="col-span-1 sm:col-span-2 lg:col-span-1">
           <FormFileInput
             name="licenseCopyUrl"
-            label="Upload License Copy"
+            label="Upload Licence Copy"
             error={errors?.licenseCopyUrl?.message}
             required={true}
-            accept="application/pdf"
+            accept=".pdf,application/pdf"
           />
+          <p className="mt-1 text-xs text-gray-500">
+            Only PDF files are allowed. Maximum file size: 5MB.
+          </p>
         </div>
       </div>
     </section>

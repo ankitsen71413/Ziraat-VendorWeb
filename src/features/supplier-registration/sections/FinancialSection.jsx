@@ -65,7 +65,7 @@ export default function FinancialPaymentSection({ control, errors }) {
           ]}
           error={errors?.creditFacility?.message}
         />
-
+        {/* 
         <SingleSelectInput
           control={control}
           name="sellingViaZiraat"
@@ -77,8 +77,24 @@ export default function FinancialPaymentSection({ control, errors }) {
             { value: "no", label: "No" },
           ]}
           error={errors?.sellingViaZiraat?.message}
+        /> */}
+        <SingleSelectInput
+          control={control}
+          name="sellingViaZiraat"
+          modalLabel="Selling Via Ziraat?"
+          label="Selling Via Ziraat?"
+          placeholder="Select Option"
+          options={[
+            { value: "yes", label: "Yes" },
+            { value: "no", label: "No" },
+          ]}
+          error={errors?.sellingViaZiraat?.message}
         />
       </div>
+      <p className="text-sm text-gray-500 mt-2">
+        Accounts will only be visible if you are selling via Ziraat and have UPI
+        payment enabled.
+      </p>
     </div>
   );
 }
