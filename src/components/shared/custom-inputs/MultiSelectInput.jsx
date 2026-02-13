@@ -196,7 +196,7 @@ export default function MultiSelectInput({
                           border: `1px solid ${
                             selected
                               ? "var(--color-primary)"
-                              : "var(--color-border)"
+                              : "var(--color-black)"
                           }`,
                           background: selected
                             ? "var(--color-primary-light)"

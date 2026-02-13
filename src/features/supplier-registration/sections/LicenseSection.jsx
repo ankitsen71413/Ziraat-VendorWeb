@@ -3,8 +3,13 @@ import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { FileText } from "lucide-react";
+import { useFormContext, useWatch } from "react-hook-form";
 
 export default function LicenseSection({ errors }) {
+  const { control } = useFormContext();
+  const startDate = useWatch({ control, name: "licenseStartDate" });
+
+  const today = new Date().toISOString().split("T")[0];
   return (
     <section
       className="
@@ -22,15 +27,12 @@ export default function LicenseSection({ errors }) {
       lg:px-8 lg:py-8
     "
     >
-      {/* Section Header */}
       <div className="mb-6 md:mb-8 border-b border-[var(--color-gray)] pb-3 md:pb-4">
         <div className="flex flex-row items-start gap-4">
-          {/* Icon */}
           <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
             <FileText className="h-4 w-4 md:h-6 md:w-6 text-[var(--color-white)]" />
           </div>
 
-          {/* Text */}
           <div>
             <h2 className="text-base md:text-lg font-semibold text-[var(--color-black)]">
               Legal Documents
@@ -42,7 +44,6 @@ export default function LicenseSection({ errors }) {
         </div>
       </div>
 
-      {/* Form Grid */}
       <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <div className="col-span-1">
           <FormInput
@@ -86,6 +87,7 @@ export default function LicenseSection({ errors }) {
             name="licenseExpiryDate"
             label="Licence Expiry Date"
             errors={errors?.licenseExpiryDate?.message}
+            min={startDate || today}
           />
         </div>
 

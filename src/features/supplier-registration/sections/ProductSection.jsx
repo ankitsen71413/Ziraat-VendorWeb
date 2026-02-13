@@ -4,6 +4,8 @@ import { useFieldArray, useWatch } from "react-hook-form";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { Boxes, PlusCircle, PlusIcon, Trash2 } from "lucide-react";
+import CreatableMultiSelectInput from "@/components/shared/custom-inputs/CreatableMultiSelectInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 export default function ProductSection({ register, errors, control }) {
   // Static fallback options
@@ -17,7 +19,7 @@ export default function ProductSection({ register, errors, control }) {
     "Equipment",
   ].map((x) => ({ label: x, value: x }));
 
-  const STATIC_BRANDS = ["Bayer", "UPL", "FIL", "BASF"].map((x) => ({
+  const STATIC_BRANDS = ["BAYER", "UPL", "FIL", "BASF"].map((x) => ({
     label: x,
     value: x,
   }));
@@ -67,12 +69,11 @@ export default function ProductSection({ register, errors, control }) {
           </div>
         </div>
       </div>
-
       {/* Main Form Grid */}
       <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2">
         {/* Inputs Sold */}
         <div className="col-span-1">
-          <MultiSelectInput
+          <CreatableMultiSelectInput
             name="inputTypes"
             control={control}
             label="Type of Inputs Sold"
@@ -83,7 +84,7 @@ export default function ProductSection({ register, errors, control }) {
 
         {/* Major Brands */}
         <div className="col-span-1">
-          <MultiSelectInput
+          <CreatableMultiSelectInput
             name="majorBrands"
             control={control}
             label="Major Brands Stocked"
@@ -96,110 +97,16 @@ export default function ProductSection({ register, errors, control }) {
           />
         </div>
 
-        {/* Storage Capacity */}
         <div className="col-span-1">
-          <FormInput
-            register={register}
+          <FormPhoneInput
             optional
             name="storageCapacityValue"
-            label="Storage Capacity (MT / Litres)"
+            label="Storage Capacity (in litres)"
             errors={errors?.storageCapacityValue?.message}
+            type="pincode"
           />
         </div>
       </div>
-
-      <div className="my-6 md:my-8 border-t border-[var(--color-gray)] border-dashed opacity-50" />
-
-      <div className="mb-4 md:mb-6">
-        <h3 className="text-sm md:text-base  text-[var(--color-black)]">
-          Additional Stock (Optional)
-        </h3>
-        <p className="mt-1 text-xs md:text-sm text-[var(--color-black)] opacity-60">
-          Manually add specific products if they aren't covered above.
-        </p>
-      </div>
-
-      <div className="space-y-4">
-        {fields.map((item, index) => (
-          <div
-            key={item.id}
-            className="
-            group relative flex flex-col gap-4
-            rounded-xl
-            border border-[var(--color-gray)]
-            bg-[var(--color-black-hover)] bg-opacity-30
-            p-4
-            sm:flex-row sm:items-start
-            transition-all
-            hover:border-[var(--color-black)]
-            hover:bg-white
-          "
-          >
-            <div className="flex-1">
-              <FormInput
-                register={register}
-                name={`customInputs[${index}].productName`}
-                label="Product Name"
-                placeholder="e.g. Urea 46%"
-                errors={errors.customInputs?.[index]?.productName?.message}
-              />
-            </div>
-
-            <div className="w-full sm:w-40">
-              <FormInput
-                register={register}
-                name={`customInputs[${index}].stockQuantity`}
-                label="Stock Qty"
-                type="number"
-                placeholder="0"
-                errors={errors.customInputs?.[index]?.stockQuantity?.message}
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => remove(index)}
-              className="
-              mt-1 sm:mt-1
-              p-2.5
-              rounded-lg
-              text-[var(--color-error)]
-              opacity-60
-              hover:opacity-100
-              hover:bg-red-50
-              transition-all
-              self-end sm:self-auto
-            "
-              title="Remove Item"
-            >
-              <Trash2 size={18} />
-            </button>
-          </div>
-        ))}
-      </div>
-
-      <button
-        type="button"
-        onClick={() =>
-          append({ productName: "", stockQuantity: "", unit: null })
-        }
-        className="
-        mt-6
-        inline-flex items-center gap-2
-        rounded-lg
-        bg-[var(--color-primary)]
-        px-5 py-2.5
-        text-sm font-semibold
-        text-[var(--color-white)]
-        transition-all
-        hover:bg-[var(--color-primary-hover)]
-        active:scale-95
-        shadow-sm
-      "
-      >
-        <PlusIcon size={16} />
-        Add New Product
-      </button>
     </section>
   );
 }

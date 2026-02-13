@@ -6,6 +6,7 @@ export default function FormDatePicker({
   label,
   optional = false,
   error,
+  min,
 }) {
   return (
     <Controller
@@ -30,8 +31,9 @@ export default function FormDatePicker({
               type="date"
               value={value || ""}
               onChange={(e) => onChange(e.target.value || "")}
-              onKeyDown={(e) => e.preventDefault()} // ✅ block typing
-              onPaste={(e) => e.preventDefault()} // ✅ block paste
+              onKeyDown={(e) => e.preventDefault()}
+              onPaste={(e) => e.preventDefault()}
+              min={min}
               className={`
     w-full
     min-h-[52px]
@@ -45,7 +47,7 @@ export default function FormDatePicker({
     transition
     appearance-none
     cursor-pointer
-    ${value ? "text-gray-800" : "text-transparent"}
+    ${value ? "text-gray-800" : "text-gray-400"}
     ${
       showError
         ? "border-red-500"

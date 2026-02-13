@@ -623,6 +623,7 @@ export default function FormNumberInput({
   errors,
   required = false,
   countryCode = "+91",
+  placeholder = label,
 }) {
   const { control } = useFormContext();
   const [showPassword, setShowPassword] = useState(false);
@@ -755,7 +756,7 @@ export default function FormNumberInput({
                 <input
                   type={inputType}
                   value={value}
-                  placeholder={label}
+                  placeholder={placeholder}
                   onChange={handleChange}
                   className="flex-1 px-2 outline-none bg-transparent"
                 />

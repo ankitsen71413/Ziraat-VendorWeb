@@ -479,9 +479,15 @@ export default function VendorProfileScreen() {
               ? [
                   {
                     title: "Storage Capacity",
-                    value: productsData?.storageCapacityValue
-                      ? `${productsData?.storageCapacityValue}/Liter`
-                      : "N/A",
+                    value:
+                      productsData?.storageCapacityValue &&
+                      Number(productsData.storageCapacityValue) > 0
+                        ? `${productsData.storageCapacityValue} ${
+                            Number(productsData.storageCapacityValue) === 1
+                              ? "litre"
+                              : "litres"
+                          } storage capacity`
+                        : "Storage capacity not available",
                     icon: <Container size={16} color="var(--color-white)" />,
                   },
                   {
@@ -501,15 +507,6 @@ export default function VendorProfileScreen() {
                           .join(", ")
                       : "N/A",
                     icon: <BadgeCheck size={16} color="var(--color-white)" />,
-                  },
-                  {
-                    title: "Other Products",
-                    value: productsData?.customInputs?.length
-                      ? productsData?.customInputs
-                          .map((c) => c.productName)
-                          .join(", ")
-                      : "N/A",
-                    icon: <Boxes size={16} color="var(--color-white)" />,
                   },
                 ]
               : []
