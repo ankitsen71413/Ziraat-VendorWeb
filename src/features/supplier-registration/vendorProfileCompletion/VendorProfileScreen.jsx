@@ -615,7 +615,8 @@ export default function VendorProfileScreen() {
           emptyActionLabel="Add Financial Details"
         />
       </div>
-      {financialData?.sellingViaZiraat && financialData?.upiAvailable && (
+
+      {financialData?.sellingViaZiraat && financialData?.upiAvailable ? (
         <div className="cs-card my-10">
           <TableDetailsCard
             heading="Account Information"
@@ -683,6 +684,13 @@ export default function VendorProfileScreen() {
               </div>
             )}
           </TableDetailsCard>
+        </div>
+      ) : (
+        <div className="cs-card mb-10 -mt-6">
+          <p className="text-sm text-red-600">
+            To receive payments digitally, please ensure both Digital Payments
+            and Selling via Ziraat are enabled in your financial settings.
+          </p>
         </div>
       )}
 

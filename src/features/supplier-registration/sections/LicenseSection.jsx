@@ -3,11 +3,25 @@ import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { FileText } from "lucide-react";
+import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 
 export default function LicenseSection({ errors }) {
-  const { control } = useFormContext();
+  const { control, setValue } = useFormContext();
+
   const startDate = useWatch({ control, name: "licenseStartDate" });
+  const expiryDate = useWatch({ control, name: "licenseExpiryDate" });
+
+  useEffect(() => {
+    if (!startDate || !expiryDate) return;
+
+    if (new Date(startDate) > new Date(expiryDate)) {
+      setValue("licenseExpiryDate", "", {
+        shouldValidate: true,
+        shouldDirty: true,
+      });
+    }
+  }, [startDate, expiryDate, setValue]);
 
   const today = new Date().toISOString().split("T")[0];
   return (

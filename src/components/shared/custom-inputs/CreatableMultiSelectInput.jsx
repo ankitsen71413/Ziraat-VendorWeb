@@ -22,26 +22,38 @@ export default function CreatableMultiSelectInput({
       setSelectedOptions(value);
     }
   }, [value]);
+  const toggleOption = (val, onChange) => {
+    setSelectedOptions((prev) => {
+      const updated = prev.includes(val)
+        ? prev.filter((x) => x !== val)
+        : [...prev, val];
 
-  const toggleOption = (val) => {
-    setSelectedOptions((prev) =>
-      prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val],
-    );
+      onChange(updated);
+      return updated;
+    });
   };
 
-  const removeOption = (val) => {
-    setSelectedOptions((prev) => prev.filter((x) => x !== val));
+  const removeOption = (val, onChange) => {
+    setSelectedOptions((prev) => {
+      const updated = prev.filter((x) => x !== val);
+      onChange(updated);
+      return updated;
+    });
   };
 
-  const addCustomOption = () => {
+  const addCustomOption = (onChange) => {
     const trimmed = search.trim();
 
     if (trimmed.length < 3 || trimmed.length > 30) return;
     if (!/^[a-zA-Z0-9]+$/.test(trimmed)) return;
 
-    if (!selectedOptions.includes(trimmed)) {
-      setSelectedOptions((prev) => [...prev, trimmed]);
-    }
+    setSelectedOptions((prev) => {
+      if (prev.includes(trimmed)) return prev;
+
+      const updated = [...prev, trimmed];
+      onChange(updated);
+      return updated;
+    });
 
     setSearch("");
   };
@@ -114,9 +126,9 @@ export default function CreatableMultiSelectInput({
                 >
                   {options.find((o) => o.value === v)?.label || v}
                   <X
-                    size={12}
+                    size={14}
                     style={{ cursor: "pointer" }}
-                    onClick={() => removeOption(v)}
+                    onClick={() => removeOption(v, onChange)}
                   />
                 </span>
               ))
@@ -208,7 +220,7 @@ export default function CreatableMultiSelectInput({
                     <input
                       type="text"
                       value={search}
-                      placeholder={`${label} (3-30 characters)`}
+                      placeholder={`Add ${label} (if not listed)`}
                       onChange={(e) => {
                         const value = e.target.value;
                         const cleanValue = value.replace(/[^a-zA-Z0-9]/g, "");
@@ -234,13 +246,13 @@ export default function CreatableMultiSelectInput({
                     {/* Simple + Button */}
                     <button
                       type="button"
-                      onClick={addCustomOption}
+                      onClick={() => addCustomOption(onChange)}
                       style={{
                         height: 44,
                         width: 44,
                         borderRadius: 8,
                         border: "1px solid var(--color-border)",
-                        background: "var(--color-primary)",
+                        background: "var(--color-secondary)",
                         color: "var(--color-white)",
                         display: "flex",
                         alignItems: "center",
@@ -266,7 +278,7 @@ export default function CreatableMultiSelectInput({
                     return (
                       <div
                         key={item.value}
-                        onClick={() => toggleOption(item.value)}
+                        onClick={() => toggleOption(item.value, onChange)}
                         style={{
                           display: "flex",
                           alignItems: "center",
@@ -295,37 +307,6 @@ export default function CreatableMultiSelectInput({
                     );
                   })}
                 </div>
-
-                {/* Footer */}
-                {showAddBtn && (
-                  <div
-                    style={{
-                      padding: 16,
-                      borderTop: "1px solid var(--color-border)",
-                    }}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onChange(selectedOptions);
-                        setOpen(false);
-                      }}
-                      style={{
-                        width: "100%",
-                        height: 46,
-                        background: "var(--color-primary)",
-                        color: "var(--color-white)",
-                        border: "none",
-                        borderRadius: 8,
-                        fontSize: 15,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                      }}
-                    >
-                      Add Selected
-                    </button>
-                  </div>
-                )}
               </div>
             </div>
           )}
