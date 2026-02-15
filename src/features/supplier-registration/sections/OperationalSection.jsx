@@ -68,6 +68,7 @@ export default function OperationalSection({ control, errors }) {
             label="Years in Business"
             type="age"
             errors={errors?.yearsInBusiness?.message}
+            required
           />
         </div>
 

@@ -81,17 +81,17 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
 
   return (
     <div
-      className={`absolute z-50 right-0 mt-4 w-64 rounded-lg bg-[var(--color-white)] shadow-lg transition-all duration-200 ease-out ${
+      className={`absolute z-50 right-0 mt-4 w-64 rounded-lg bg-[var(--color-white)] cs-card transition-all duration-200 ease-out ${
         open
           ? "translate-y-0 scale-100 opacity-100"
           : "pointer-events-none -translate-y-1 scale-95 opacity-0"
       }`}
     >
-      <div className="flex flex-col py-2">
+      <div className="flex flex-col">
         {/* <Link
           to="/dashboard"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+          className="flex items-center gap-3  py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
         >
           <LucideLayoutDashboard size={16} />
           <span>Analytics</span>
@@ -100,7 +100,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
         <Link
           to="/help-center"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-4 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+          className="flex items-center gap-3 py-4 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
         >
           <HelpCircle size={16} />
           <span>Help Center</span>
@@ -117,7 +117,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
             key={link.path}
             to={link.path}
             onClick={onClose}
-            className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+            className="flex items-center gap-3  py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
           >
             {link.icon}
             <span>{link.label}</span>
@@ -130,7 +130,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
         <Link
           to="/orders"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+          className="flex items-center gap-3  py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
         >
           <Package size={16} />
           <span>My Orders</span>
@@ -144,7 +144,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
             <Link
               to="/supplier-profile"
               onClick={onClose}
-              className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+              className="flex items-center gap-3  py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
             >
               <User size={16} />
               <span>Profile</span>
@@ -152,7 +152,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
 
             <div
               onClick={handleLogout}
-              className="flex items-center gap-3 px-4 py-2 text-sm cursor-pointer text-[var(--color-error)] hover:bg-[var(--color-black-hover)] transition"
+              className="flex items-center gap-3  py-2 text-sm cursor-pointer text-[var(--color-error)] hover:bg-[var(--color-black-hover)] transition"
             >
               <LogOut size={16} />
               <span>Logout</span>
@@ -162,7 +162,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
           <Link
             to="/login"
             onClick={onClose}
-            className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+            className="flex items-center gap-3  py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
           >
             <User size={16} />
             <span>Log in / Sign up</span>

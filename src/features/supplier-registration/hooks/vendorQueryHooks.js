@@ -573,8 +573,29 @@ export const useSaveBankDetailsMutation = () => {
   });
 };
 
-export const useUpdateBankDetailsMutation = () =>
-  useMutation({ mutationFn: updateBankDetails });
+export const useUpdateBankDetailsMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: updateBankDetails,
+
+    onSuccess: (_, variables) => {
+      // invalidate financial data
+      queryClient.invalidateQueries(["vendorFinancial"]);
+
+      // invalidate vendor related queries
+      invalidateVendorQueries(queryClient, variables.vendorId);
+
+      // toast.success("Bank details updated successfully");
+    },
+
+    // onError: (error) => {
+    //   toast.error(
+    //     error?.response?.data?.message || "Failed to update bank details",
+    //   );
+    // },
+  });
+};
 
 export const useBankAccountDeleteMutation = () => {
   const queryClient = useQueryClient();

@@ -1,96 +1,85 @@
-import { CheckCircle2, Circle, LayoutDashboard } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 
-export default function ProfileProgressBar({
-  progress,
-  missingSections,
-  completedSections,
+export default function VendorProfileProgressBar({
+  progress = 0,
+  missingSections = [],
+  completedSections = [],
 }) {
   const [animatedProgress, setAnimatedProgress] = useState(0);
 
   useEffect(() => {
-    const t = setTimeout(() => setAnimatedProgress(progress), 50);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setAnimatedProgress(progress), 150);
+    return () => clearTimeout(timer);
   }, [progress]);
 
   const allSections = [...completedSections, ...missingSections];
+  const isComplete = missingSections.length === 0;
 
   return (
-    <div
-      className="
-    w-full bg-white rounded-2xl h-full
-     md:p-6 lg:p-8
-  "
-    >
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4 md:mb-6">
-        <div>
-          <h3 className="text-base md:text-lg lg:text-xl  text-gray-800">
-            Setup Progress
-          </h3>
-          <p className="text-xs md:text-sm text-gray-500">
-            Complete your profile to unlock features
+    <div className="w-full h-full bg-[var(--color-white)] rounded-xl border border-[var(--color-border)] p-5 md:p-10 shadow-sm">
+      <div className="flex flex-row md:flex-row md:items-start justify-between gap-4 mb-8 md:mb-12">
+        <div className="space-y-1">
+          <h2 className="text-lg md:text-2xl font-semibold text-[var(--color-black)] tracking-tight">
+            Finish your profile
+          </h2>
+          <p className="text-xs md:text-base text-[var(--color-muted-text)] font-light">
+            {isComplete
+              ? "Your shop is ready."
+              : "Complete your profile to unlock all vendor dashboard features."}
           </p>
         </div>
 
-        <div className="text-right">
-          <span className="text-xl md:text-3xl lg:text-3xl font-black text-green-600">
-            {progress}%
+        {/* Numeric Pill: Compact on mobile, Large on Desktop */}
+        <div className="flex flex-col items-end shrink-0">
+          <span className="text-2xl md:text-4xl font-bold text-[var(--color-black)] tabular-nums leading-none md:leading-normal">
+            {Math.round(animatedProgress)}%
           </span>
+          <div className="h-1 md:h-1.5 w-16 md:w-24 bg-[var(--color-muted)] rounded-full mt-2 overflow-hidden">
+            <div
+              className="h-full bg-[var(--color-primary)] transition-all duration-[1200ms] ease-in-out"
+              style={{ width: `${animatedProgress}%` }}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <div
-        className="
-      h-2 md:h-2.5 lg:h-3
-      w-full bg-gray-100 rounded-full overflow-hidden
-      mb-6 md:mb-8 shadow-inner
-    "
-      >
-        <div
-          className="
-          h-full bg-gradient-to-r from-green-400 to-emerald-600
-          transition-all duration-1000 ease-out
-          shadow-[0_0_10px_rgba(34,197,94,0.2)]
-        "
-          style={{ width: `${animatedProgress}%` }}
-        />
-      </div>
+      <hr className="border-[var(--color-border)] mb-6 md:mb-10" />
 
-      {/* Checklist Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
+      {/* Checklist: Always 2 columns on mobile, 2 columns with larger gap on Desktop */}
+      <div className="grid grid-cols-2 md:grid-cols-2 gap-x-4 md:gap-x-12 gap-y-4 md:gap-y-6">
         {allSections.map((section) => {
-          const isCompleted = completedSections.includes(section);
+          const isDone = completedSections.includes(section);
 
           return (
             <div
               key={section}
-              className={`
-              flex items-center gap-2 md:gap-3
-              p-2 md:p-3
-              rounded-lg md:rounded-xl
-              border transition-all
-              ${
-                isCompleted
-                  ? "bg-green-50 border-green-100 text-[var(--color-primary)] font-semibold"
-                  : "bg-white border-gray-100 text-[var(--color-black)] opacity-75"
-              }
-            `}
+              className="flex items-center gap-2 md:gap-4 py-1"
             >
-              {isCompleted ? (
-                <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-green-600" />
-              ) : (
-                <Circle className="w-4 h-4 md:w-5 md:h-5 text-gray-200" />
-              )}
-
+              <div className="shrink-0">
+                {isDone ? (
+                  <CheckCircle2
+                    className="w-4 h-4 md:w-6 md:h-6 text-[var(--color-primary)]"
+                    strokeWidth={2.5}
+                  />
+                ) : (
+                  <XCircle
+                    className="w-4 h-4 md:w-6 md:h-6 text-[var(--color-secondary)]"
+                    strokeWidth={2}
+                  />
+                )}
+              </div>
               <span
-                className="
-              text-[10px] md:text-xs
-               uppercase tracking-wide
-            "
+                className={`text-[12px] md:text-[15px] font-medium truncate transition-colors ${
+                  isDone
+                    ? "text-[var(--color-black)]"
+                    : "text-[var(--color-muted-text)]"
+                }`}
               >
-                {section}
+                {section
+                  .toLowerCase()
+                  .replace(/_/g, " ")
+                  .replace(/\b\w/g, (c) => c.toUpperCase())}
               </span>
             </div>
           );

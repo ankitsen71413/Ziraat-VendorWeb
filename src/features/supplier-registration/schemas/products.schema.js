@@ -6,12 +6,12 @@ export const productPortfolioSchema = z.object({
 
   inputTypes: z.preprocess(
     (val) => val ?? [],
-    z.array(z.string()).nonempty("Select at least one input type")
+    z.array(z.string()).nonempty("Required Field"),
   ),
 
   majorBrands: z.preprocess(
     (val) => val ?? [],
-    z.array(z.string()).nonempty("Select at least one brand")
+    z.array(z.string()).nonempty("Required Field"),
   ),
 
   customInputs: z.preprocess(
@@ -21,7 +21,7 @@ export const productPortfolioSchema = z.object({
         (item) =>
           item &&
           (item.productName?.trim()?.length ||
-            item.stockQuantity?.toString()?.length)
+            item.stockQuantity?.toString()?.length),
       );
     },
     z.array(
@@ -29,7 +29,7 @@ export const productPortfolioSchema = z.object({
         productName: z.string().min(1, "Product name is required"),
         stockQuantity: z.string().min(0).optional(),
         unit: z.string().nullable().optional(),
-      })
-    )
+      }),
+    ),
   ),
 });

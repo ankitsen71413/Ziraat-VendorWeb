@@ -133,12 +133,11 @@ export default function VendorProfileHeader({ data, onEdit }) {
             }
           : {}
       }
-      className="flex flex-col items-center justify-start p-6 lg:p-8 border border-gray-100 rounded-2xl bg-white transition-shadow duration-300"
+      className="flex flex-col items-center justify-start py-6 lg:py-8 border border-gray-100 rounded-2xl bg-white transition-shadow duration-300 w-full"
     >
-      {/* --- AVATAR GROUP --- */}
       <div className="relative mb-4 md:mb-6 group">
         {/* Profile Circle */}
-        <div className="h-28 w-28 md:h-36 md:w-36 lg:h-44 lg:w-44 rounded-full overflow-hidden border-4 border-white shadow-xl ring-2 ring-[var(--color-secondary)] bg-gray-100 relative z-20 transition-all duration-500">
+        <div className="h-28 w-28 md:h-36 md:w-36 rounded-full overflow-hidden border-4 border-white shadow-xl ring-2 ring-[var(--color-secondary)] bg-gray-100 relative z-20 transition-all duration-500">
           {isLoading && (
             <div className="absolute inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px]">
               <Loader2 className="h-8 w-8 md:h-10 md:w-10 text-white animate-spin" />
@@ -160,8 +159,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
           )}
         </div>
 
-        {/* --- ACTION AREA --- */}
-        <div className="absolute bottom-1 right-1 md:bottom-2 md:right-2 z-30 flex items-center">
+        <div className="absolute bottom-1 right-1 md:bottom-2 md:right-0 z-30 flex items-center">
           {/* Main Icon Button */}
           <button
             type="button"
@@ -238,13 +236,13 @@ export default function VendorProfileHeader({ data, onEdit }) {
       </div>
 
       {/* Name & Details */}
-      <div className="mx-auto w-full py-0 md:py-6">
-        {/* Name & Verified */}
-        <div className="flex items-center justify-center gap-2">
-          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-gray-900 capitalize">
+      <div className="w-full py-0 md:py-6">
+        <div className="flex items-center justify-center gap-2 min-w-0 w-full">
+          <h2 className="text-md md:text-xl lg:text-2xl font-semibold text-gray-900 capitalize break-words text-center min-w-0">
             {name || "N/A"}
           </h2>
-          <CheckCircle2Icon className="h-5 w-5 md:h-6 md:w-6 text-blue-500" />
+
+          <CheckCircle2Icon className="h-5 w-5 md:h-6 md:w-6 text-blue-500 flex-shrink-0" />
         </div>
 
         {/* Divider */}

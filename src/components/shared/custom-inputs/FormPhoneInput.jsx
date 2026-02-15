@@ -666,6 +666,13 @@ export default function FormNumberInput({
           if (type === "phone") input = input.replace(/\D/g, "").slice(0, 10);
           if (type === "age") input = input.replace(/\D/g, "").slice(0, 3);
           if (type === "pincode") input = input.replace(/\D/g, "").slice(0, 6);
+          if (type === "bankaccount") {
+            // digits only
+            input = input.replace(/\D/g, "");
+
+            // max length 18 digits (safe global standard)
+            input = input.slice(0, 18);
+          }
 
           if (type === "number") {
             input = input.replace(/[^0-9.]/g, "");
@@ -678,11 +685,35 @@ export default function FormNumberInput({
             input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
           }
 
-          if (type === "email") input = input.replace(/[^a-zA-Z0-9@._-]/g, "");
+          if (type === "email")
+            input = input.replace(/[^a-zA-Z0-9@._-]/g, "").slice(0, 32);
           if (type === "address") {
             input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
             input = input.slice(0, 24);
           }
+
+          if (type === "branchname") {
+            // allow letters, numbers, space, comma, dot, dash, slash
+            input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
+
+            // remove multiple spaces
+            input = input.replace(/\s+/g, " ");
+
+            // max length 40
+            input = input.slice(0, 40);
+          }
+
+          if (type === "ifsc") {
+            // uppercase only
+            input = input.toUpperCase();
+
+            // allow letters and numbers only
+            input = input.replace(/[^A-Z0-9]/g, "");
+
+            // max length 11
+            input = input.slice(0, 11);
+          }
+
           if (type === "name") {
             // allow alphabets and spaces only
             input = input.replace(/[^a-zA-Z\s]/g, "");

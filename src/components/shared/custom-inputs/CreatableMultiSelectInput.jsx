@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import { Asterisk, Check, Plus, X } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function CreatableMultiSelectInput({
   control,
@@ -14,8 +15,17 @@ export default function CreatableMultiSelectInput({
   const [open, setOpen] = useState(false);
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [search, setSearch] = useState("");
+  const inputRef = useRef(null);
 
   const value = useWatch({ control, name });
+  useEffect(() => {
+    if (open && inputRef.current) {
+      // small timeout ensures DOM fully painted
+      setTimeout(() => {
+        inputRef.current.focus();
+      }, 0);
+    }
+  }, [open]);
 
   useEffect(() => {
     if (Array.isArray(value)) {
@@ -44,16 +54,35 @@ export default function CreatableMultiSelectInput({
   const addCustomOption = (onChange) => {
     const trimmed = search.trim();
 
-    if (trimmed.length < 3 || trimmed.length > 30) return;
-    if (!/^[a-zA-Z0-9]+$/.test(trimmed)) return;
+    // Length check
+    if (trimmed.length < 3) {
+      toast.error(`${label} must be at least 3 characters`);
+      return;
+    }
 
-    setSelectedOptions((prev) => {
-      if (prev.includes(trimmed)) return prev;
+    if (trimmed.length > 30) {
+      toast.error(`${label} cannot exceed 30 characters`);
+      return;
+    }
 
-      const updated = [...prev, trimmed];
-      onChange(updated);
-      return updated;
-    });
+    // Character validation
+    if (!/^[a-zA-Z0-9\s]+$/.test(trimmed)) {
+      toast.error(`Only letters and numbers are allowed`);
+      return;
+    }
+
+    // Duplicate check
+    if (selectedOptions.includes(trimmed)) {
+      toast.warning(`"${trimmed}" already added`);
+      return;
+    }
+
+    // Add option
+    const updated = [...selectedOptions, trimmed];
+    setSelectedOptions(updated);
+    onChange(updated);
+
+    toast.success(`"${trimmed}" added`);
 
     setSearch("");
   };
@@ -218,9 +247,10 @@ export default function CreatableMultiSelectInput({
                   {/* Search + Add */}
                   <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
                     <input
+                      ref={inputRef}
                       type="text"
                       value={search}
-                      placeholder={`Add ${label} (if not listed)`}
+                      placeholder={`Add ${label}${options?.length ? " (if not listed)" : ""}`}
                       onChange={(e) => {
                         const value = e.target.value;
                         const cleanValue = value.replace(/[^a-zA-Z0-9]/g, "");

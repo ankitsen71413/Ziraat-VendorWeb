@@ -14,6 +14,7 @@ import {
   useVendorFinancialQuery,
 } from "../hooks/vendorQueryHooks";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 
 export default function BankAccountScreen({ onClose, onSave, initialData }) {
   const { userId } = useAuth();
@@ -119,24 +120,26 @@ export default function BankAccountScreen({ onClose, onSave, initialData }) {
   };
 
   return (
-    <div>
-      <FormProvider {...form}>
-        <BankAccountSection control={control} errors={errors} />
+    <FormProvider {...form}>
+      {/* <VendorDashboardHeader /> */}
+      <BankAccountSection
+        control={control}
+        errors={errors}
+        data={initialData}
+      />
 
-        <div className="flex justify-end pt-5">
-          <div className="w-full sm:w-auto">
-            <FormActions
-              cancelLabel="Cancel"
-              submitLabel={initialData ? "Update Account" : "Add Account"}
-              onSubmit={handleSubmit(onSubmit)}
-              onCancel={onClose}
-              disabled={isSubmitting}
-              loading={isSubmitting}
-            />
-          </div>
+      <div className="flex justify-end pt-5">
+        <div className="w-full sm:w-auto">
+          <FormActions
+            cancelLabel="Cancel"
+            submitLabel={initialData ? "Update Account" : "Add Account"}
+            onSubmit={handleSubmit(onSubmit)}
+            onCancel={onClose}
+            disabled={isSubmitting}
+            loading={isSubmitting}
+          />
         </div>
-      </FormProvider>
-    </div>
+      </div>
+    </FormProvider>
   );
 }
-

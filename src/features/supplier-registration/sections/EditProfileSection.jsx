@@ -33,15 +33,14 @@ export default function EditProfileSection({ errors }) {
           </div>
         </div>
 
-        {/* Inputs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
-          {/* Full Name - Spans full width on mobile, half on desktop */}
           <div className="col-span-1 md:col-span-2">
             <FormPhoneInput
               name="fullName"
               label="Full Name"
               placeholder="e.g. John Doe"
               errors={errors.fullName?.message}
+              required
             />
           </div>
 
@@ -59,6 +58,7 @@ export default function EditProfileSection({ errors }) {
               type="age"
               placeholder="Enter age (18–120)"
               errors={errors.age?.message}
+              required
             />
           </div>
         </div>
