@@ -691,7 +691,7 @@ export default function VendorProfileScreen() {
                       </th>
 
                       <th className="py-4 px-4 text-center text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                        Active
+                        Status
                       </th>
 
                       <th className="py-4 px-4 text-right text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
