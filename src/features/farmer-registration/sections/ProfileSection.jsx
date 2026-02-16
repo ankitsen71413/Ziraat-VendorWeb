@@ -58,6 +58,7 @@ export default function ProfileSection({
         name="age"
         label="Age"
         type="age"
+        placeholder={"Enter age (18-120)"}
         required={true}
         errors={errors.age?.message}
       />

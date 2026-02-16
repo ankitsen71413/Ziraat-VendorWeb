@@ -240,9 +240,26 @@ export default function SignUp() {
     reset,
   } = methods;
 
+  // useEffect(() => {
+  //   if (location.state?.profileData) {
+  //     reset(location.state.profileData);
+  //   }
+  // }, [location.state, reset]);
   useEffect(() => {
     if (location.state?.profileData) {
-      reset(location.state.profileData);
+      const data = { ...location.state.profileData };
+
+      // check if email is auto-generated
+      if (data.email?.endsWith("@ziraat.codestrix.com")) {
+        const phoneFromEmail = data.email.split("@")[0];
+
+        // optional safety check: ensure matches phone
+        if (phoneFromEmail === data.phone) {
+          data.email = ""; // remove prefill email
+        }
+      }
+
+      reset(data);
     }
   }, [location.state, reset]);
 

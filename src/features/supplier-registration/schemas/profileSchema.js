@@ -1,12 +1,17 @@
-import { ageValidator, phoneValidator } from "@/utils/validators";
+import {
+  ageValidator,
+  emailValidator,
+  nameValidator,
+  phoneValidator,
+} from "@/utils/validators";
 import { z } from "zod";
 
 export const profileSchema = z
   .object({
-    fullName: z.string().min(1, "Required Field"),
+    fullName: nameValidator,
 
     phone: phoneValidator,
-    email: z.string().email("Enter a valid email").optional().or(z.literal("")),
+    email: emailValidator,
 
     age: ageValidator,
 

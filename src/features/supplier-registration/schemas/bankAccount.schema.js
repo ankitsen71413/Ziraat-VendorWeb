@@ -1,8 +1,9 @@
+import { nameValidator } from "@/utils/validators";
 import { z } from "zod";
 
 export const bankAccountSchema = z
   .object({
-    accountHolderName: z.string().min(1, "Required Field"),
+    accountHolderName: nameValidator,
 
     accountNumber: z
       .string()
@@ -19,9 +20,9 @@ export const bankAccountSchema = z
       .min(1, "Required Field")
       .regex(/^[A-Z]{4}0[A-Z0-9]{6}$/, "Enter a valid IFSC Code"),
 
-    bankName: z.string().min(1, "Required Field"),
+    bankName: nameValidator,
 
-    branchName: z.string().min(1, "Required Field"),
+    branchName: nameValidator,
 
     isActive: z.boolean().optional(),
   })

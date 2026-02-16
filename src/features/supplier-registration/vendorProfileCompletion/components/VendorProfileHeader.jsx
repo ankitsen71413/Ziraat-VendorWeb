@@ -260,7 +260,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
           <div className="flex items-center justify-center gap-4 ">
             <p className="text-xs md:text-sm text-gray-600 flex items-center gap-1 break-all">
               <Mail className="h-4 w-4 text-gray-400" />
-              {data?.email && !data.email.endsWith("@ziraat.codestrix.in")
+              {data?.email && !data.email.endsWith("@ziraat.codestrix.com")
                 ? data.email
                 : "N/A"}
             </p>

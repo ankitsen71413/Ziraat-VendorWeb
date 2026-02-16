@@ -176,7 +176,7 @@ export default function LicenseScreen() {
             <div className="w-full sm:w-auto">
               <FormActions
                 cancelLabel="Cancel"
-                submitLabel={data ? "Update License" : "Add License"}
+                submitLabel={data ? "Update Licence" : "Add Licence"}
                 onSubmit={handleSubmit(onSubmit)}
                 disabled={isSaving || isUpdating}
                 loading={isSaving || isUpdating}

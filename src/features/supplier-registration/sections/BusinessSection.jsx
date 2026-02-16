@@ -104,8 +104,8 @@ export default function BusinessSection({ control, errors, data, register }) {
             control={control}
             // showRefreshIcon={false}
             name="state"
-            label="State"
-            placeholder="Select State"
+            label="State/UT"
+            placeholder="Select State/UT"
             options={states.map((s) => ({ label: s, value: s }))}
             onValueChange={(value) => {
               setSelectedState(value);

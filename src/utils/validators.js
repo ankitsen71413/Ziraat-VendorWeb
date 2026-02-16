@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const emailValidator = z
-  .string({ required_error: "Email is required" })
-  .nonempty("Email is required")
-  .refine((val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
-    message: "Invalid email",
-  });
+  .string()
+  .trim()
+  .email("Invalid email")
+  .optional()
+  .or(z.literal(""));
 
 export const passwordValidator = z
   .string()
@@ -19,7 +19,11 @@ export const phoneValidator = z
   .min(1, "Required Field")
   .regex(/^[0-9]{10}$/, "Enter a valid 10-digit mobile number");
 
-export const nameValidator = z.string().min(2, "Name is required");
+export const nameValidator = z
+  .string()
+  .trim()
+  .min(1, "Required Field")
+  .min(3, "Minimum 3 characters required");
 
 export const ageValidator = z
   .string()

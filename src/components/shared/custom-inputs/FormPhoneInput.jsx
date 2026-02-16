@@ -82,9 +82,13 @@ export default function FormNumberInput({
             input = input.slice(0, 16);
             input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
           }
+          if (type === "email") {
+            input = input
+              .replace(/[^a-zA-Z0-9@._-]/g, "") // allow valid chars only
+              .replace(/@(?=.*@)/g, "") // remove duplicate @, keep only last one
+              .slice(0, 32);
+          }
 
-          if (type === "email")
-            input = input.replace(/[^a-zA-Z0-9@._-]/g, "").slice(0, 32);
           if (type === "address") {
             input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
             input = input.slice(0, 24);
@@ -98,18 +102,21 @@ export default function FormNumberInput({
             input = input.replace(/\s+/g, " ");
 
             // max length 40
-            input = input.slice(0, 40);
+            input = input.slice(0, 32);
           }
           /* ================= LICENCE NUMBER ================= */
           if (type === "licence") {
             // convert to uppercase
             input = input.toUpperCase();
 
-            // allow letters and numbers only
-            input = input.replace(/[^A-Z0-9]/g, "");
+            // allow letters, numbers, slash, dash
+            input = input.replace(/[^A-Z0-9/-]/g, "");
 
-            // max length 16 (DL numbers vary by state)
-            input = input.slice(0, 16);
+            // prevent multiple dashes or slashes together
+            input = input.replace(/[-/]{2,}/g, (match) => match[0]);
+
+            // max length 30
+            input = input.slice(0, 24);
           }
 
           /* ================= PAN NUMBER ================= */
@@ -135,6 +142,11 @@ export default function FormNumberInput({
             input = input.slice(0, 11);
           }
 
+          if (type === "password") {
+            // limit length 24
+            input = input.slice(0, 24);
+          }
+
           if (type === "name") {
             // allow alphabets and spaces only
             input = input.replace(/[^a-zA-Z\s]/g, "");
@@ -143,7 +155,7 @@ export default function FormNumberInput({
             input = input.replace(/\s+/g, " ");
 
             // max length 30
-            input = input.slice(0, 30);
+            input = input.slice(0, 18);
           }
           field.onChange(input);
         };
@@ -167,7 +179,7 @@ export default function FormNumberInput({
 
             {/* ================= OTP UI ================= */}
             {type === "otp" ? (
-              <div className="flex gap-2 justify-between">
+              <div className="flex justify-between">
                 {[...Array(6)].map((_, index) => (
                   <input
                     key={index}
@@ -219,7 +231,7 @@ export default function FormNumberInput({
                     onClick={() => setShowPassword(!showPassword)}
                     className="px-3 text-gray-500"
                   >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {!showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 )}
               </div>

@@ -36,12 +36,18 @@ export default function ProductFormInput({
       }
     }
 
+    // ✅ remove leading zeros
+    if (input.length > 1) {
+      input = input.replace(/^0+(?=\d)/, "");
+    }
+
     if (input === "") {
       onChange(name, "");
       return;
     }
 
     const num = Number(input);
+
     if (Number.isNaN(num)) return;
 
     if (num > max) return;

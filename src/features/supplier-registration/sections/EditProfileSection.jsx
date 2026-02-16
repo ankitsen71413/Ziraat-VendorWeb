@@ -41,6 +41,7 @@ export default function EditProfileSection({ errors }) {
               placeholder="e.g. John Doe"
               errors={errors.fullName?.message}
               required
+              type="name"
             />
           </div>
 
