@@ -3,7 +3,7 @@ import { z } from "zod";
 export const emailValidator = z
   .string()
   .trim()
-  .email("Invalid email")
+  .email("Enter valid email")
   .optional()
   .or(z.literal(""));
 

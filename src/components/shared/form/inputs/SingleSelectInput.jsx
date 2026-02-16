@@ -86,7 +86,7 @@ export default function SingleSelectInput({
 
             {/* Error */}
             {liveError && (
-              <p className="text-xs text-red-500 mt-1">Required field</p>
+              <p className="text-xs text-red-500 mt-1">Required Field</p>
             )}
 
             {/* Modal */}
