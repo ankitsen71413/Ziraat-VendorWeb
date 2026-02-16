@@ -1,11 +1,9 @@
 import { Landmark, CreditCard, MapPin } from "lucide-react";
-import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { BANKS } from "../Data/Banks";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
-import SingleSelectDropdown from "@/components/shared/form/inputs/SearchableDropdown";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
-export default function BankAccountSection({ control, errors, data }) {
+export default function BankAccountSection({ errors, data }) {
   return (
     <div
       className="
@@ -18,7 +16,6 @@ export default function BankAccountSection({ control, errors, data }) {
     pb-1
     "
     >
-      {/* ---------------- Bank Info Section ---------------- */}
       <div className="md:px-6 md:py-6 lg:px-10 lg:py-10">
         <div className="flex flex-row items-start gap-4 mb-6">
           <div className="p-2.5 md:p-3 bg-[var(--color-secondary)] bg-opacity-10 rounded-xl w-fit">
@@ -36,7 +33,6 @@ export default function BankAccountSection({ control, errors, data }) {
           </div>
         </div>
 
-        {/* Inputs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
           <FormPhoneInput
             name="accountHolderName"

@@ -149,6 +149,8 @@ export default function VendorProfileScreen() {
   const { data: licenseData, isLoading: licenseLoading } =
     useVendorLicenseQuery(userId);
 
+  console.log(licenseData, "license data...");
+
   const { data: productsData, isLoading: productsLoading } =
     useVendorProductsQuery(userId);
 
@@ -163,7 +165,7 @@ export default function VendorProfileScreen() {
 
   const { progress, missingSections } = useProfileProgress({
     business: profileData,
-    license: licenseData,
+    licence: licenseData,
     products: productsData,
     operations: operationsData,
     financial: financialData,
@@ -317,7 +319,7 @@ export default function VendorProfileScreen() {
 
   return (
     <ContentWrapper>
-      <div className="flex flex-col lg:flex-row gap-6 items-stretch mt-10">
+      <div className="flex flex-col lg:flex-row gap-6 items-stretch lg:mt-10">
         <div className="w-full lg:w-1/3 flex">
           <VendorProfileHeader
             data={userProfileData}
@@ -486,11 +488,9 @@ export default function VendorProfileScreen() {
                     value: licenseData?.licenseCopyUrl ? (
                       <a
                         href={licenseData.licenseCopyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="text-blue-700 underline"
                       >
-                        View Licence
+                        Download Licence
                       </a>
                     ) : (
                       "N/A"

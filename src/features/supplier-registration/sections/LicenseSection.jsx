@@ -5,6 +5,7 @@ import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { FileText } from "lucide-react";
 import { useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 export default function LicenseSection({ errors }) {
   const { control, setValue } = useFormContext();
@@ -60,29 +61,29 @@ export default function LicenseSection({ errors }) {
 
       <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <div className="col-span-1">
-          <FormInput
+          <FormPhoneInput
             name="dealerLicenseNumber"
             label="Dealer Licence Number"
-            type="text"
+            type="licence"
             errors={errors?.dealerLicenseNumber?.message}
             required={true}
           />
         </div>
 
         <div className="col-span-1">
-          <FormInput
+          <FormPhoneInput
             name="gstNumber"
             label="GST Number (optional)"
-            type="text"
+            type="gst"
             errors={errors?.gstNumber?.message}
           />
         </div>
 
         <div className="col-span-1">
-          <FormInput
+          <FormPhoneInput
             name="panNumber"
             label="PAN Number (optional)"
-            type="text"
+            type="pan"
             required={false}
             errors={errors?.panNumber?.message}
           />

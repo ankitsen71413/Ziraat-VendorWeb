@@ -34,12 +34,11 @@ export default function CreditManagement() {
   };
 
   const cardBase =
-    "bg-white border border-[var(--color-gray)] rounded-xl shadow-sm hover:shadow-md hover:-translate-y-[2px] transition-all";
+    "bg-white border border-[var(--color-gray)] rounded-xl  transition-all";
 
   return (
     <ContentWrapper>
       <div className="space-y-8 pt-4 pb-6">
-
         <VendorDashboardHeader
           title="Credit Management Dashboard"
           description="Manage credit clients, billing, payment reminders, and settlement discounts"
@@ -52,7 +51,6 @@ export default function CreditManagement() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {creditClientList.map((client) => (
               <div key={client.id} className={`${cardBase} p-4`}>
-
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="font-semibold">{client.buyerName}</p>
@@ -63,10 +61,10 @@ export default function CreditManagement() {
 
                   <span
                     className={`py-0.5 px-2 rounded-full text-xs font-semibold ${riskBadge(
-                      client.riskCategory
+                      client.riskCategory,
                     )}`}
                   >
-                    {client.riskCategory} 
+                    {client.riskCategory}
                   </span>
                 </div>
 
@@ -90,7 +88,6 @@ export default function CreditManagement() {
                     {client.status}
                   </span>
                 </p>
-
               </div>
             ))}
           </div>
@@ -98,17 +95,23 @@ export default function CreditManagement() {
 
         {/* BILLING */}
         <section className={`${cardBase}`}>
-
           <div className="p-4 border-b border-[var(--color-gray)]">
             <h3 className="text-lg font-semibold">Billing & Statements</h3>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-sm">
-
               <thead className="bg-[var(--color-black-hover)]">
                 <tr>
-                  {["Buyer", "Invoice", "Dates", "Amount", "Status", "Settlement", "Actions"].map((h) => (
+                  {[
+                    "Buyer",
+                    "Invoice",
+                    "Dates",
+                    "Amount",
+                    "Status",
+                    "Settlement",
+                    "Actions",
+                  ].map((h) => (
                     <th key={h} className="px-4 py-3 text-left font-semibold">
                       {h}
                     </th>
@@ -120,7 +123,7 @@ export default function CreditManagement() {
                 {billingAndStatements.individualBills.map((bill) => (
                   <tr
                     key={bill.invoiceId}
-                    className="border-t border-[var(--color-gray)] hover:bg-[var(--color-black-hover)] transition"
+                    className="border-t border-[var(--color-gray)]"
                   >
                     <td className="px-4 py-3">{bill.buyerName}</td>
                     <td className="px-4 py-3 font-medium">{bill.invoiceId}</td>
@@ -137,7 +140,7 @@ export default function CreditManagement() {
                     <td className="px-4 py-3">
                       <span
                         className={`py-0.5 px-2 rounded-full text-xs font-semibold ${paymentStatusBadge(
-                          bill.paymentStatus
+                          bill.paymentStatus,
                         )}`}
                       >
                         {bill.paymentStatus}
@@ -159,14 +162,11 @@ export default function CreditManagement() {
                           WhatsApp
                         </button>
                       )}
-                      {bill.actions?.shareViaSMS && (
-                        <button>SMS</button>
-                      )}
+                      {bill.actions?.shareViaSMS && <button>SMS</button>}
                     </td>
                   </tr>
                 ))}
               </tbody>
-
             </table>
           </div>
         </section>
@@ -178,7 +178,6 @@ export default function CreditManagement() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {paymentReminderSystem.reminderRules.map((rule, i) => (
               <div key={i} className={`${cardBase} p-4`}>
-
                 <div className="flex justify-between mb-2">
                   <p className="font-semibold text-sm">
                     {rule.trigger.replaceAll("_", " ")}
@@ -209,7 +208,6 @@ export default function CreditManagement() {
                     </span>
                   ))}
                 </div>
-
               </div>
             ))}
           </div>
@@ -222,7 +220,6 @@ export default function CreditManagement() {
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-
             {[
               {
                 label: "Discount Enabled",
@@ -240,13 +237,14 @@ export default function CreditManagement() {
                 label: "Validity Window",
                 value: `${settlementDiscountControls.discountValidityDays ?? 0} Days`,
                 extra: `Auto Deduction: ${
-                  settlementDiscountControls.autoDeduction ? "Enabled" : "Disabled"
+                  settlementDiscountControls.autoDeduction
+                    ? "Enabled"
+                    : "Disabled"
                 }`,
                 color: "text-[var(--color-primary)]",
               },
             ].map((item, i) => (
               <div key={i} className={`${cardBase} p-4`}>
-
                 <p className="text-xs text-[var(--color-secondary)]">
                   {item.label}
                 </p>
@@ -260,13 +258,10 @@ export default function CreditManagement() {
                     {item.extra}
                   </p>
                 )}
-
               </div>
             ))}
-
           </div>
         </section>
-
       </div>
     </ContentWrapper>
   );
