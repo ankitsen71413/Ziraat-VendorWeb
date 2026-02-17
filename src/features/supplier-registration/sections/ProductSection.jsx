@@ -101,7 +101,8 @@ export default function ProductSection({ register, errors, control }) {
           <FormPhoneInput
             optional
             name="storageCapacityValue"
-            label="Storage Capacity (in litres)"
+            label="Storage Capacity (optional)"
+            placeholder="Storage Capacity"
             errors={errors?.storageCapacityValue?.message}
             type="pincode"
           />

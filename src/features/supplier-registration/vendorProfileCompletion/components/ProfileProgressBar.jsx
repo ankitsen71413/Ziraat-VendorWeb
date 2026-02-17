@@ -30,7 +30,7 @@ export default function VendorProfileProgressBar({
     circumference - (animatedProgress / 100) * circumference;
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+    <div className="w-full bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition-shadow duration-300">
       <div className="p-6 md:p-8">
         <div className="flex flex-row items-center justify-between gap-4 mb-6 md:mb-10">
           <div className="space-y-1">

@@ -222,14 +222,14 @@ export default function FormNumberInput({
                   value={value}
                   placeholder={placeholder}
                   onChange={handleChange}
-                  className="flex-1 px-2 outline-none bg-transparent"
+                  className="flex-1 px-2 outline-none bg-transparent text-[16px] placeholder:text-[16px] placeholder:text-gray-400"
                 />
 
                 {type === "password" && (
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="px-3 text-gray-500"
+                    className="pr-4 text-gray-500"
                   >
                     {!showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>

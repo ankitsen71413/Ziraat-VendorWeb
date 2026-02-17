@@ -132,6 +132,7 @@ export default function OtpScreen() {
   const methods = useZodForm(otpSchema);
   const {
     handleSubmit,
+    setValue,
     formState: { errors },
   } = methods;
 
@@ -210,9 +211,12 @@ export default function OtpScreen() {
       </div>
 
       {/* OTP Form */}
-      <OtpVerificationSection errors={errors} onResend={handleResendOtp} />
+      <OtpVerificationSection
+        errors={errors}
+        onResend={handleResendOtp}
+        setValue={setValue}
+      />
 
-      {/* Actions */}
       <div className="flex justify-end">
         <div className="w-auto mt-6 mb-4">
           <FormActions

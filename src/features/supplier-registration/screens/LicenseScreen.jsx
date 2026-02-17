@@ -161,10 +161,10 @@ export default function LicenseScreen() {
       <div className="max-w-6xl mx-auto space-y-8">
         <div>
           <h1 className="text-2xl  text-[var(--color-black)]">
-            License & Compliance
+            Licence & Compliance
           </h1>
           <p className="text-[var(--color-black)] text-sm mt-1">
-            Provide your official dealer license and tax-related details to
+            Provide your official dealer licence and tax-related details to
             verify your business.
           </p>
         </div>

@@ -70,7 +70,7 @@ export default function SingleSelectInput({
               `}
             >
               <span
-                className={`${
+                className={`text-[16px] ${
                   selectedLabel ? "text-gray-900" : "text-gray-400"
                 }`}
               >
@@ -150,7 +150,7 @@ export default function SingleSelectInput({
                           value={searchText}
                           onChange={(e) => setSearchText(e.target.value)}
                           placeholder={`Search ${label}`}
-                          className="flex-1 text-sm outline-none"
+                          className="flex-1 text-sm outline-none "
                         />
                       </div>
                     </div>

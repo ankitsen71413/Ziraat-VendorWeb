@@ -377,7 +377,7 @@ export default function VendorProfileScreen() {
                   //   icon: <Mail size={16} color="var(--color-white)" />,
                   // },
                   {
-                    title: "State",
+                    title: "State/UT",
                     value: profileData?.state,
                     icon: <MapPin size={16} color="var(--color-white)" />,
                   },
@@ -503,7 +503,7 @@ export default function VendorProfileScreen() {
           onEdit={licenseData ? () => navigate("/license-screen") : undefined}
           onDelete={licenseData ? () => setDeleteSection("license") : undefined}
           onAdd={() => navigate("/license-screen")}
-          emptyActionLabel="Add License Details"
+          emptyActionLabel="Add Licence Details"
         />
       </div>
       <div className="cs-card my-10">
@@ -631,7 +631,7 @@ export default function VendorProfileScreen() {
                   },
 
                   {
-                    title: "Selling at Ziraat",
+                    title: "Selling via Ziraat",
                     icon: <Store size={16} color="var(--color-white)" />,
                     value: statusValue(
                       financialData?.sellingViaZiraat,

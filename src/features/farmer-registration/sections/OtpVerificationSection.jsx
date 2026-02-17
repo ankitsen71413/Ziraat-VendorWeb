@@ -3,7 +3,7 @@ import { ShieldCheck, Timer } from "lucide-react";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
-export default function OtpVerificationSection({ errors, onResend }) {
+export default function OtpVerificationSection({ errors, onResend, setValue }) {
   const OTP_DURATION = 60; // 2 minutes
   const [timeLeft, setTimeLeft] = useState(OTP_DURATION);
   const timerRef = useRef(null);
@@ -77,6 +77,7 @@ export default function OtpVerificationSection({ errors, onResend }) {
           onClick={() => {
             if (!isExpired) return;
             onResend?.();
+            setValue("otp", "");
             setTimeLeft(OTP_DURATION);
             startTimer();
           }}

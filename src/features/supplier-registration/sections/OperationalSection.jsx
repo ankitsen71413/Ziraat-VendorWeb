@@ -77,7 +77,8 @@ export default function OperationalSection({ control, errors }) {
           <FormPhoneInput
             control={control}
             name="avgMonthlySalesVolume"
-            label="Avg. Monthly Sales Volume"
+            label="Avg. Monthly Sales (optional)"
+            placeholder="Avg. Monthly Sales"
             type="pincode"
             errors={errors?.avgMonthlySalesVolume?.message}
             optional

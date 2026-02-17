@@ -47,8 +47,8 @@ export default function EditProfileSection({ errors }) {
 
           <FormPhoneInput
             name="email"
-            label="Email Address"
-            // placeholder="john@example.com"
+            label="Email Address (optional)"
+            placeholder="john@example.com"
             type="email"
             errors={errors.email?.message}
           />

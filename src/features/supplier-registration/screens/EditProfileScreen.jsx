@@ -15,6 +15,7 @@ import EditProfileSection from "../sections/EditProfileSection";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { profileUpdateSchema } from "../schemas/editProfile.schema";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import Spinner from "@/components/ui/Spinner";
 
 export default function EditProfileScreen() {
   const navigate = useNavigate();
@@ -75,7 +76,8 @@ export default function EditProfileScreen() {
     }
   };
 
-  if (!data) return <div>Loading...</div>; // Optional: Add a loading state
+  // if (!data) return <div>Loading...</div>; // Optional: Add a loading state
+  // if (isPending) return <Spinner />;
 
   return (
     <ContentWrapper compactScreen>
