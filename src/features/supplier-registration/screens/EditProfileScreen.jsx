@@ -15,8 +15,7 @@ import EditProfileSection from "../sections/EditProfileSection";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { profileUpdateSchema } from "../schemas/editProfile.schema";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-
-// ❌ REMOVED: import { Schema } from "@mui/icons-material"; (This was causing your weird log)
+import Spinner from "@/components/ui/Spinner";
 
 export default function EditProfileScreen() {
   const navigate = useNavigate();
@@ -28,35 +27,27 @@ export default function EditProfileScreen() {
 
   const form = useZodForm(profileUpdateSchema);
 
-  // ❌ REMOVED: console.log(Schema, "scmeghjk");
-
   const {
     setValue,
     handleSubmit,
     formState: { errors },
   } = form;
 
-  // ✅ FIX 1: Populate ALL fields found in your schema/payload
   useEffect(() => {
     if (!data) return;
     setValue("fullName", data.fullName);
-    if (!data.email.endsWith("@ziraat.codestrix.in")) {
+    if (!data.email.endsWith("@ziraat.codestrix.com")) {
       setValue("email", data.email);
     }
 
-    setValue("age", data.age ? String(data.age) : ""); // Ensure age is handled as string/number correctly based on schema
+    setValue("age", data.age ? String(data.age) : "");
     setValue("phone", data.phone);
-
-    // You were missing these in your original code,
-    // so submitting would have sent them as 'undefined'
     setValue("gender", data.gender);
     setValue("profilePic", data.profilePic);
   }, [data, setValue]);
 
   const onSubmit = async (val) => {
-    // ✅ FIX 2: Guard clause to ensure 'data' exists before accessing 'data.id'
     if (!data?.id) {
-      toast.error("User data not loaded");
       return;
     }
 
@@ -64,15 +55,14 @@ export default function EditProfileScreen() {
       const payload = {
         id: data.id,
         fullName: val.fullName,
-        email: val.email?.trim() || `${data.phone}@ziraat.codestrix.in`,
+        email: val.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
         phone: val.phone,
         age: val.age,
         gender: val.gender,
-        // ✅ FIX 3: Fallback. If form value is empty/undefined, keep the existing picture
         profilePic: val.profilePic || data.profilePic,
       };
 
-      console.log("Sending Payload:", payload); // Debugging: Check the actual data being sent
+      console.log("Sending Payload:", payload);
 
       await update(payload);
 
@@ -86,7 +76,8 @@ export default function EditProfileScreen() {
     }
   };
 
-  if (!data) return <div>Loading...</div>; // Optional: Add a loading state
+  // if (!data) return <div>Loading...</div>; // Optional: Add a loading state
+  // if (isPending) return <Spinner />;
 
   return (
     <ContentWrapper compactScreen>

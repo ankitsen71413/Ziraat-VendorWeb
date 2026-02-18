@@ -5,6 +5,8 @@ import ChipInput from "@/components/shared/form/inputs/ChipInput";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import { TrendingUp } from "lucide-react";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import CreatableMultiSelectInput from "@/components/shared/custom-inputs/CreatableMultiSelectInput";
 
 export default function OperationalSection({ control, errors }) {
   const { setValue } = useFormContext();
@@ -58,45 +60,31 @@ export default function OperationalSection({ control, errors }) {
       </div>
 
       {/* Form Grid */}
-      <div className="grid grid-cols-1 gap-5 md:gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
         {/* Business Experience */}
         <div className="col-span-1">
-          <FormInput
-            control={control}
+          <FormPhoneInput
             name="yearsInBusiness"
             label="Years in Business"
-            type="number"
+            type="age"
             errors={errors?.yearsInBusiness?.message}
+            required
           />
         </div>
 
         {/* Sales Volume */}
         <div className="col-span-1">
-          <FormInput
+          <FormPhoneInput
             control={control}
             name="avgMonthlySalesVolume"
-            label="Avg. Monthly Sales Volume"
-            type="number"
+            label="Avg. Monthly Sales (optional)"
+            placeholder="Avg. Monthly Sales"
+            type="pincode"
             errors={errors?.avgMonthlySalesVolume?.message}
             optional
           />
         </div>
 
-        {/* Company Tie-ups */}
-        <div className="col-span-1 sm:col-span-2">
-          <ChipInput
-            control={control}
-            name="companyTieups"
-            label="Company Associations / Tie-ups"
-            placeholder="Type company name and press Enter..."
-            error={errors?.companyTieups}
-          />
-        </div>
-
-        {/* Divider */}
-        <div className="col-span-1 sm:col-span-2 my-2 border-t border-[var(--color-gray)] border-dashed opacity-60" />
-
-        {/* Delivery Toggle */}
         <div className="col-span-1">
           <SingleSelectInput
             control={control}
@@ -111,19 +99,36 @@ export default function OperationalSection({ control, errors }) {
           />
         </div>
 
-        {/* Service Areas */}
+        {/* Company Tie-ups */}
+        <div className="col-span-1">
+          <CreatableMultiSelectInput
+            control={control}
+            name="companyTieups"
+            label="Company Tie-ups"
+            placeholder="Type company name (e.g. Ziraat)"
+            error={errors?.companyTieups}
+          />
+        </div>
+
+        {/* Divider */}
+        <div className="col-span-1 sm:col-span-2 my-2 border-t border-[var(--color-gray)] border-dashed opacity-60" />
+
+        {/* Delivery Toggle */}
+
         {deliveryServiceAvailable === "yes" && (
           <div className="col-span-1 sm:col-span-2 animate-in fade-in slide-in-from-top-2 duration-300">
-            <ChipInput
+            <CreatableMultiSelectInput
               control={control}
               name="serviceArea"
               label="Service Delivery Areas"
-              placeholder="Type area name (e.g. Downtown) and press Enter..."
+              placeholder="Type area name (e.g. Downtown)"
               error={errors?.serviceArea}
               required
             />
           </div>
         )}
+
+        {/* Service Areas */}
       </div>
     </section>
   );

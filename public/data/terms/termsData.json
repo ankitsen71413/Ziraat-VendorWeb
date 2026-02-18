@@ -1,9 +1,9 @@
 {
   "subtitle": "Legal Terms",
   "title": "Terms of Service",
-  "intro": "Welcome to Zirat (“we,” “our,” or “us”). These Terms of Service (“Terms”) govern your use of our farm management platform, mobile application, and website (collectively, the “Services”). By accessing or using our Services, you agree to these Terms. If you do not agree, please do not use our Services.",
-  "description": "Zirat provides digital tools to help farmers and agricultural professionals: Record and track crop, soil, and farm data; Manage income and expenses; Receive weather or farming insights; Analyze productivity and generate reports. The information and insights provided are for guidance only and should not replace professional agricultural advice.",
-  
+  "intro": "Welcome to Ziraat (“we,” “our,” or “us”). These Terms of Service (“Terms”) govern your use of our farm management platform, mobile application, and website (collectively, the “Services”). By accessing or using our Services, you agree to these Terms. If you do not agree, please do not use our Services.",
+  "description": "Ziraat provides digital tools to help farmers and agricultural professionals: Record and track crop, soil, and farm data; Manage income and expenses; Receive weather or farming insights; Analyze productivity and generate reports. The information and insights provided are for guidance only and should not replace professional agricultural advice.",
+
   "conditions": [
     "Provide accurate farm and personal information.",
     "Use the app only for lawful agricultural purposes.",
@@ -11,9 +11,9 @@
     "Not upload harmful or misleading content."
   ],
   "conditionsNotice": "We reserve the right to suspend or terminate accounts that violate these terms.",
-  
-  "ownershipNotice": "All app content, including text, logos, graphics, software, and design, is owned by Zirat or its licensors. You may not reproduce, distribute, or create derivative works from our materials without written permission.",
-  
+
+  "ownershipNotice": "All app content, including text, logos, graphics, software, and design, is owned by Ziraat or its licensors. You may not reproduce, distribute, or create derivative works from our materials without written permission.",
+
   "sections": [
     {
       "heading": "User Accounts",
@@ -25,7 +25,7 @@
     },
     {
       "heading": "Limitation of Liability",
-      "text": "Zirat and its affiliates will not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your use of the Services. Our Services are provided “as is,” and we make no warranties regarding their accuracy, reliability, or availability."
+      "text": "Ziraat and its affiliates will not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your use of the Services. Our Services are provided “as is,” and we make no warranties regarding their accuracy, reliability, or availability."
     },
     {
       "heading": "Governing Law",
@@ -43,6 +43,6 @@
 
   "footer": {
     "lastUpdated": "May 13, 2025",
-    "note": "Thank you for using Zirat!"
+    "note": "Thank you for using Ziraat!"
   }
 }

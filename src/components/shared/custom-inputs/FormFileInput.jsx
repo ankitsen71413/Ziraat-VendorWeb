@@ -1,12 +1,13 @@
 import { useRef } from "react";
 import { Controller, useFormContext } from "react-hook-form";
-import { Eye, UploadCloud, X, FileText } from "lucide-react";
+import { Eye, UploadCloud, X, FileText, Download } from "lucide-react";
 
 export default function FormFileInput({
   name,
-  label = "Upload License Copy",
+  label = "Upload Licence Copy",
   optional = false,
   error,
+  accept = ".pdf,application/pdf",
 }) {
   const fileInputRef = useRef(null);
   const { control, clearErrors } = useFormContext();
@@ -28,7 +29,7 @@ export default function FormFileInput({
             </label>
 
             {/* Hidden file input */}
-            <input
+            {/* <input
               ref={fileInputRef}
               type="file"
               className="hidden"
@@ -37,6 +38,36 @@ export default function FormFileInput({
                 if (!file) return;
 
                 // Add a flag to identify new files easily if needed
+                file.__isNew = true;
+                onChange(file);
+                clearErrors(name);
+              }}
+            /> */}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept={accept} // ✅ THIS enforces PDF filter in system dialog
+              className="hidden"
+              style={{
+                border: `1px solid ${
+                  showError ? "var(--color-error)" : "rgba(0,0,0,0.4)"
+                }`,
+              }}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                // ✅ Strict PDF validation
+                const isPdf =
+                  file.type === "application/pdf" ||
+                  file.name.toLowerCase().endsWith(".pdf");
+
+                if (!isPdf) {
+                  alert("Only PDF files are allowed.");
+                  e.target.value = "";
+                  return;
+                }
+
                 file.__isNew = true;
                 onChange(file);
                 clearErrors(name);
@@ -51,11 +82,7 @@ export default function FormFileInput({
                 rounded-lg
                 border transition-all duration-200 ease-in-out
                 px-3 min-h-[52px] text-sm
-                ${
-                  showError
-                    ? "border-[var(--color-error)]"
-                    : "border-[var(--color-gray)] hover:border-[var(--color-black)]"
-                }
+              
               `}
             >
               {/* Left Side: Label / File Name */}
@@ -85,7 +112,13 @@ export default function FormFileInput({
                   <span
                     className={`text-sm truncate ${hasFile ? "font-medium text-[var(--color-black)]" : "text-[var(--color-black)] opacity-60"}`}
                   >
-                    {hasFile ? value.name || "Uploaded Document" : label}
+                    {hasFile
+                      ? value instanceof File
+                        ? value.name
+                        : typeof value === "string"
+                          ? value.split("/").pop()
+                          : value?.name || "Uploaded Document"
+                      : label}
                   </span>
                   {!hasFile && (
                     <span className="text-[10px] text-[var(--color-black)] opacity-40">
@@ -96,7 +129,7 @@ export default function FormFileInput({
               </div>
 
               {/* Right Side: Actions */}
-              <div className="flex items-center gap-2 pl-2 border-l border-[var(--color-gray)] ml-2">
+              <div className="flex items-center gap-0 pl-2 border-l border-[var(--color-gray)] ml-2">
                 {hasFile ? (
                   <>
                     <button
@@ -104,22 +137,35 @@ export default function FormFileInput({
                       onClick={() => {
                         let src = null;
 
-                        if (value.isRemote && value.uri) {
+                        if (typeof value === "string") {
+                          src = value;
+                        } else if (value?.isRemote && value?.uri) {
                           src = value.uri;
                         } else if (value instanceof File) {
                           src = URL.createObjectURL(value);
                         }
 
                         if (src) {
-                          window.open(src, "_blank");
+                          const link = document.createElement("a");
+                          link.href = src;
+
+                          const fileName =
+                            value?.name ||
+                            src.split("/").pop()?.split("?")[0] ||
+                            "download";
+
+                          link.download = fileName;
+
+                          document.body.appendChild(link);
+                          link.click();
+                          document.body.removeChild(link);
                         } else {
-                          alert("Cannot preview this file.");
+                          alert("Cannot download file.");
                         }
                       }}
-                      className="p-1.5 rounded-md hover:bg-[var(--color-black-hover)] text-[var(--color-black)] opacity-60 hover:opacity-100 transition-all"
-                      title="Preview in new tab"
+                      className="p-1 text-[var(--color-secondary)] transition-all"
                     >
-                      <Eye size={18} />
+                      <Download size={18} />
                     </button>
 
                     <button

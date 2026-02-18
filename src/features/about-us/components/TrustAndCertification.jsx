@@ -35,7 +35,7 @@ export default function TrustAndCertification() {
     "Ministry of Agriculture",
     "ISO 9001 Quality Systems",
     "WHO Pesticide Safety Guidelines",
-    "Government Licensed Sellers",
+    "Government Licenced Sellers",
   ];
 
   return (
@@ -50,16 +50,15 @@ export default function TrustAndCertification() {
       <ContentWrapper>
         <div className="text-center">
           <div
-  className="
+            className="
     mb-5 w-16 h-16 mx-auto
     flex items-center justify-center
     bg-[var(--color-primary)]/10
     rounded-full
   "
->
-  <ShieldCheck size={28} className="text-[var(--color-primary)]" />
-</div>
-
+          >
+            <ShieldCheck size={28} className="text-[var(--color-primary)]" />
+          </div>
 
           <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--color-black)]">
             Certifications & Regulatory Compliance

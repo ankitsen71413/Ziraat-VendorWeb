@@ -1,7 +1,7 @@
 {
   "kpis": [
     {
-      "label": "Cash Sales (This Month)",
+      "label": "Cash Sales (Monthly)",
       "value": 0,
       "icon": "Wallet"
     },
@@ -11,7 +11,7 @@
       "icon": "IndianRupee"
     },
     {
-      "label": "Credit Sales (This Month)",
+      "label": "Credit Sales (Monthly)",
       "value": 0,
       "icon": "CreditCard"
     },

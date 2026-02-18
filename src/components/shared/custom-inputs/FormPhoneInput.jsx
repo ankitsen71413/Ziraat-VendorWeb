@@ -1,159 +1,245 @@
-// import { Controller, useFormContext } from "react-hook-form";
-// import { TextField } from "@mui/material";
-// import { SX } from "@/utils/muiSx";
-
-// export default function FormPhoneInput({
-//   name,
-//   label,
-//   errors,
-//   required = false,
-//   countryCode = "+91",
-// }) {
-//   const { control } = useFormContext();
-
-//   return (
-//     <Controller
-//       name={name}
-//       control={control}
-//       defaultValue=""
-//       render={({ field }) => {
-//         const phoneValue = field.value || "";
-
-//         return (
-//           <div className="flex flex-col gap-1.5">
-//             {/* Top label */}
-//             <label className="text-sm font-medium text-gray-800">
-//               {label}
-//               {required && <span className="ml-1 text-red-500">*</span>}
-//             </label>
-
-//             <div className="flex gap-2 w-full">
-//               {/* Country Code */}
-//               <div className="w-[56px]">
-//                 <TextField
-//                   value={countryCode}
-//                   fullWidth
-//                   variant="outlined"
-//                   sx={SX}
-//                   InputProps={{ readOnly: true }}
-//                 />
-//               </div>
-
-//               {/* Phone Input */}
-//               <div className="flex-1">
-//                 <TextField
-//                   fullWidth
-//                   required={required}
-//                   value={phoneValue}
-//                   error={!!errors}
-//                   helperText={errors}
-//                   variant="outlined"
-//                   inputMode="numeric"
-//                   InputLabelProps={{
-//                     shrink: Boolean(phoneValue),
-//                   }}
-//                   onChange={(e) => {
-//                     const digits = e.target.value.replace(/\D/g, "");
-//                     field.onChange(digits);
-//                   }}
-//                   sx={SX}
-//                 />
-//               </div>
-//             </div>
-//           </div>
-//         );
-//       }}
-//     />
-//   );
-// }
 import { Controller, useFormContext } from "react-hook-form";
+import { useState, useRef } from "react";
+import { Eye, EyeOff } from "lucide-react";
 
-export default function FormPhoneInput({
+export default function FormNumberInput({
   name,
   label,
+  type = "text", // phone | age | number | text | password | email | otp
   errors,
   required = false,
   countryCode = "+91",
+  placeholder = label,
 }) {
   const { control } = useFormContext();
+  const [showPassword, setShowPassword] = useState(false);
+  const otpRefs = useRef([]);
 
   return (
     <Controller
       name={name}
       control={control}
-      defaultValue=""
+      defaultValue={type === "otp" ? "" : ""}
       render={({ field }) => {
-        const phoneValue = field.value || "";
+        const value = field.value || "";
         const hasError = !!errors;
+
+        /* ================= OTP HANDLING ================= */
+        const handleOtpChange = (e, index) => {
+          const val = e.target.value.replace(/\D/g, "").slice(0, 1);
+
+          const otpArray = value.split("");
+          otpArray[index] = val;
+
+          const otpValue = otpArray.join("").slice(0, 6);
+          field.onChange(otpValue);
+
+          if (val && index < 5) {
+            otpRefs.current[index + 1]?.focus();
+          }
+        };
+
+        const handleOtpKeyDown = (e, index) => {
+          if (e.key === "Backspace" && !value[index] && index > 0) {
+            otpRefs.current[index - 1]?.focus();
+          }
+        };
+
+        /* ================= NORMAL INPUT ================= */
+        const handleChange = (e) => {
+          let input = e.target.value;
+
+          if (type === "phone") input = input.replace(/\D/g, "").slice(0, 10);
+          if (type === "age") input = input.replace(/\D/g, "").slice(0, 3);
+          if (type === "pincode") input = input.replace(/\D/g, "").slice(0, 6);
+          if (type === "bankaccount") {
+            // digits only
+            input = input.replace(/\D/g, "");
+
+            // max length 18 digits (safe global standard)
+            input = input.slice(0, 18);
+          }
+
+          /* ===== GST NUMBER ===== */
+          if (type === "gst") {
+            // uppercase
+            input = input.toUpperCase();
+
+            // allow alphanumeric only
+            input = input.replace(/[^A-Z0-9]/g, "");
+
+            // max length 15
+            input = input.slice(0, 15);
+          }
+
+          if (type === "number") {
+            input = input.replace(/[^0-9.]/g, "");
+            const parts = input.split(".");
+            if (parts.length > 2) input = parts[0] + "." + parts[1];
+          }
+
+          if (type === "text") {
+            input = input.slice(0, 16);
+            input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
+          }
+          if (type === "email") {
+            input = input
+              .replace(/[^a-zA-Z0-9@._-]/g, "") // allow valid chars only
+              .replace(/@(?=.*@)/g, "") // remove duplicate @, keep only last one
+              .slice(0, 32);
+          }
+
+          if (type === "address") {
+            input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
+            input = input.slice(0, 24);
+          }
+
+          if (type === "branchname") {
+            // allow letters, numbers, space, comma, dot, dash, slash
+            input = input.replace(/[^a-zA-Z0-9\s,./-]/g, "");
+
+            // remove multiple spaces
+            input = input.replace(/\s+/g, " ");
+
+            // max length 40
+            input = input.slice(0, 32);
+          }
+          /* ================= LICENCE NUMBER ================= */
+          if (type === "licence") {
+            // convert to uppercase
+            input = input.toUpperCase();
+
+            // allow letters, numbers, slash, dash
+            input = input.replace(/[^A-Z0-9/-]/g, "");
+
+            // prevent multiple dashes or slashes together
+            input = input.replace(/[-/]{2,}/g, (match) => match[0]);
+
+            // max length 30
+            input = input.slice(0, 24);
+          }
+
+          /* ================= PAN NUMBER ================= */
+          if (type === "pan") {
+            // convert to uppercase
+            input = input.toUpperCase();
+
+            // allow letters and numbers only
+            input = input.replace(/[^A-Z0-9]/g, "");
+
+            // max length 10
+            input = input.slice(0, 10);
+          }
+
+          if (type === "ifsc") {
+            // uppercase only
+            input = input.toUpperCase();
+
+            // allow letters and numbers only
+            input = input.replace(/[^A-Z0-9]/g, "");
+
+            // max length 11
+            input = input.slice(0, 11);
+          }
+
+          if (type === "password") {
+            // limit length 24
+            input = input.slice(0, 24);
+          }
+
+          if (type === "name") {
+            // allow alphabets and spaces only
+            input = input.replace(/[^a-zA-Z\s]/g, "");
+
+            // prevent multiple spaces
+            input = input.replace(/\s+/g, " ");
+
+            // max length 30
+            input = input.slice(0, 18);
+          }
+          field.onChange(input);
+        };
+
+        const inputType =
+          type === "password"
+            ? showPassword
+              ? "text"
+              : "password"
+            : type === "email"
+              ? "email"
+              : "text";
 
         return (
           <div className="flex flex-col gap-1.5 w-full">
             {/* Label */}
-            <label
-              className="text-sm font-medium"
-              style={{
-                color: "var(--color-black)",
-              }}
-            >
+            <label className="text-sm font-medium text-black">
               {label}
-              {required && (
-                <span className="ml-1" style={{ color: "var(--color-error)" }}>
-                  *
-                </span>
-              )}
+              {required && <span className="ml-1 text-red-500">*</span>}
             </label>
 
-            <div
-              className="flex w-full rounded-[10px] overflow-hidden"
-              style={{
-                minHeight: 52,
-
-                backgroundColor: "var(--color-white)",
-                border: `1px solid ${
-                  hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"
-                }`,
-              }}
-            >
-              <span
-                className="flex items-center pl-3 font-medium"
+            {/* ================= OTP UI ================= */}
+            {type === "otp" ? (
+              <div className="flex justify-between">
+                {[...Array(6)].map((_, index) => (
+                  <input
+                    key={index}
+                    ref={(el) => (otpRefs.current[index] = el)}
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={1}
+                    value={value[index] || ""}
+                    onChange={(e) => handleOtpChange(e, index)}
+                    onKeyDown={(e) => handleOtpKeyDown(e, index)}
+                    className="w-12 h-12 text-center text-lg rounded-lg outline-none"
+                    style={{
+                      border: `1px solid ${
+                        hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"
+                      }`,
+                    }}
+                  />
+                ))}
+              </div>
+            ) : (
+              /* ================= NORMAL INPUT UI ================= */
+              <div
+                className="flex items-center w-full rounded-[10px] overflow-hidden"
                 style={{
-                  borderRight: ` ${hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"}`,
-                  color: "rgba(0,0,0,0.4",
+                  minHeight: 52,
+                  backgroundColor: "var(--color-white)",
+                  border: `1px solid ${
+                    hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"
+                  }`,
                 }}
               >
-                {countryCode}
-                {/* <span
-                  style={{
-                    color: "rgba(0,0,0,0.2",
-                  }}
-                >
-                  |
-                </span> */}
-              </span>
+                {type === "phone" && (
+                  <span className="pl-2 text-gray-500 font-medium">
+                    {countryCode}
+                  </span>
+                )}
 
-              <input
-                type="tel"
-                value={phoneValue}
-                placeholder={label}
-                onChange={(e) => {
-                  const digits = e.target.value.replace(/\D/g, "");
-                  field.onChange(digits);
-                }}
-                className="flex-1 outline-none px-2"
-                style={{
-                  color: "var(--color-black)",
-                  fontSize: "0.95rem",
-                  backgroundColor: "transparent",
-                }}
-              />
-            </div>
+                <input
+                  type={inputType}
+                  value={value}
+                  placeholder={placeholder}
+                  onChange={handleChange}
+                  className="flex-1 px-2 outline-none bg-transparent text-[16px] placeholder:text-[16px] placeholder:text-gray-400"
+                />
 
-            {/* Error text */}
+                {type === "password" && (
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="pr-4 text-gray-500"
+                  >
+                    {!showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                )}
+              </div>
+            )}
+
+            {/* Error */}
             {hasError && (
-              <span
-                className="text-xs mt-1"
-                style={{ color: "var(--color-error)" }}
-              >
+              <span className="text-xs text-red-500">
                 {errors.message || errors}
               </span>
             )}

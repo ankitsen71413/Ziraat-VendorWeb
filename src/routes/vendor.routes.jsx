@@ -38,12 +38,14 @@ import Terms from "@/features/privacy-policies/pages/Terms";
 import Faq from "@/features/FAQ/Faq";
 import VendorProductRoute from "@/app/layouts/VendorProductRoute";
 import VendorHomeRoute from "@/app/layouts/VendorHomeRoute";
+import OtpScreen from "@/features/supplier-registration/screens/OtpScreen";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
+      <Route path="/sign-up/otp" element={<OtpScreen />} />
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">

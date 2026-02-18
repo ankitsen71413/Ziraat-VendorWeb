@@ -13,6 +13,7 @@ export default function SingleSelectInput({
   onValueChange,
   disabled = false,
   searchable = false,
+  showRefreshIcon = true,
 }) {
   const [visible, setVisible] = useState(false);
   const [selectedLabel, setSelectedLabel] = useState("");
@@ -58,6 +59,7 @@ export default function SingleSelectInput({
                 flex items-center justify-between
                 rounded-lg border px-4 min-h-[52px] text-sm
                 transition cursor-pointer bg-white
+                border-gray-400
                 ${
                   disabled
                     ? "bg-gray-100 text-gray-400 cursor-not-allowed border-gray-200"
@@ -68,7 +70,7 @@ export default function SingleSelectInput({
               `}
             >
               <span
-                className={`${
+                className={`text-[16px] ${
                   selectedLabel ? "text-gray-900" : "text-gray-400"
                 }`}
               >
@@ -84,7 +86,7 @@ export default function SingleSelectInput({
 
             {/* Error */}
             {liveError && (
-              <p className="text-xs text-red-500 mt-1">Required field</p>
+              <p className="text-xs text-red-500 mt-1">Required Field</p>
             )}
 
             {/* Modal */}
@@ -110,19 +112,21 @@ export default function SingleSelectInput({
                     </h4>
 
                     <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onChange("");
-                          onValueChange?.("");
-                          setSelectedLabel("");
-                          setVisible(false);
-                          setSearchText("");
-                        }}
-                        className="p-2 hover:bg-gray-100 rounded-md"
-                      >
-                        <RefreshCcw className="h-4 w-4 text-[var(--color-primary)]" />
-                      </button>
+                      {showRefreshIcon && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onChange("");
+                            onValueChange?.("");
+                            setSelectedLabel("");
+                            setVisible(false);
+                            setSearchText("");
+                          }}
+                          className="p-2 hover:bg-gray-100 rounded-md"
+                        >
+                          <RefreshCcw className="h-4 w-4 text-[var(--color-primary)]" />
+                        </button>
+                      )}
 
                       <button
                         type="button"
@@ -146,7 +150,7 @@ export default function SingleSelectInput({
                           value={searchText}
                           onChange={(e) => setSearchText(e.target.value)}
                           placeholder={`Search ${label}`}
-                          className="flex-1 text-sm outline-none"
+                          className="flex-1 text-sm outline-none "
                         />
                       </div>
                     </div>

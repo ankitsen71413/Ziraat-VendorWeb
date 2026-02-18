@@ -7,7 +7,14 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { IndianRupee, ShoppingCart, Package, Truck } from "lucide-react";
+import {
+  IndianRupee,
+  ShoppingCart,
+  Package,
+  Truck,
+  EarIcon,
+  TrendingUp,
+} from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 
 /* ===================== DATA ===================== */
@@ -16,7 +23,7 @@ const stats = [
   {
     label: "Total Agro Revenue",
     value: "₹0",
-    icon: IndianRupee,
+    icon: TrendingUp,
     color: "var(--color-primary)",
   },
   {
@@ -72,6 +79,18 @@ const pendingOrders = [
     days: "N/A",
     amount: "₹0",
   },
+  {
+    id: "N/A",
+    buyer: "N/A",
+    days: "N/A",
+    amount: "₹0",
+  },
+  {
+    id: "N/A",
+    buyer: "N/A",
+    days: "N/A",
+    amount: "₹0",
+  },
 ];
 
 const dispatchStats = [
@@ -107,7 +126,7 @@ export default function VendorDashboard() {
                 {/* Icon + Label */}
                 <div className="flex items-center  mb-3">
                   <div
-                    className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl shrink-0"
+                    className="w-9 h-9 sm:w-10 sm:h-10 flex items-center rounded-xl shrink-0"
                     style={{ backgroundColor: `${item.color}20` }}
                   >
                     <Icon size={20} style={{ color: item.color }} />
@@ -225,12 +244,14 @@ export default function VendorDashboard() {
                   key={o.id}
                   className="block sm:table-row border-b last:border-none mt-4 first:mt-0 sm:mt-0 "
                 >
-                  <td className="block sm:table-cell py-1 font-medium">
+                  <td className="block sm:table-cell pt-10 font-medium">
                     {o.id}
                   </td>
-                  <td className="block sm:table-cell py-1">{o.customer}</td>
+                  <td className="block sm:table-cell pt-10 py-1">
+                    {o.customer}
+                  </td>
                   <td
-                    className={`block sm:table-cell py-1 font-medium ${
+                    className={`block sm:table-cell pt-10 py-1 font-medium ${
                       o.status === "Processing"
                         ? "text-[var(--color-secondary)]"
                         : "text-[var(--color-primary)]"
@@ -238,7 +259,7 @@ export default function VendorDashboard() {
                   >
                     {o.status}
                   </td>
-                  <td className="block sm:table-cell py-1">{o.amount}</td>
+                  <td className="block sm:table-cell pt-10 py-1">{o.amount}</td>
                 </tr>
               ))}
             </tbody>
@@ -267,14 +288,16 @@ export default function VendorDashboard() {
                     key={o.id}
                     className="block sm:table-row border-b last:border-none mt-4 first:mt-0 sm:mt-0"
                   >
-                    <td className="block sm:table-cell py-1 font-medium">
+                    <td className="block sm:table-cell py-4 py-1 font-medium">
                       {o.id}
                     </td>
-                    <td className="block sm:table-cell py-1">{o.buyer}</td>
-                    <td className="block sm:table-cell py-1 text-[var(--color-secondary)]">
+                    <td className="block sm:table-cell py-4 py-1">{o.buyer}</td>
+                    <td className="block sm:table-cell py-4 py-1 text-[var(--color-secondary)]">
                       {o.days}
                     </td>
-                    <td className="block sm:table-cell py-1">{o.amount}</td>
+                    <td className="block sm:table-cell py-4 py-1">
+                      {o.amount}
+                    </td>
                   </tr>
                 ))}
               </tbody>

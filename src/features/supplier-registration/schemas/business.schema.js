@@ -1,14 +1,10 @@
+import { emailValidator, nameValidator } from "@/utils/validators";
 import { z } from "zod";
 
 export const businessInformationSchema = z.object({
-  shopName: z.string().min(1, "Required Field"),
+  shopName: nameValidator,
 
-  ownerName: z.string().min(1, "Required Field"),
-
-  // contactNumberPrimary: z
-  //   .string()
-  //   .min(1, "Required Field")
-  //   .regex(/^[0-9]{10}$/, "Enter a valid 10-digit mobile number"),
+  ownerName: nameValidator,
 
   contactNumberPrimary: z
     .string()
@@ -22,7 +18,7 @@ export const businessInformationSchema = z.object({
     .optional()
     .or(z.literal("")),
 
-  email: z.string().email("Enter a valid email").optional().or(z.literal("")),
+  email: emailValidator,
 
   village: z.string().min(1, "Required Field"),
   tehsil: z.string().min(1, "Required Field"),

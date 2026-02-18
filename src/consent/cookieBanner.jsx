@@ -43,7 +43,7 @@ export default function CookieBanner() {
       }}
     >
       We use cookies to improve your experience, analyze traffic, and
-      personalize content. You can accept or reject non-essential cookies.
+      personalize content. You can accept or reject all cookies.
     </CookieConsent>
   );
 }

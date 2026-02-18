@@ -172,13 +172,93 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { useAllVendorProductsQuery } from "@/hooks/useProductsQuery";
 import { useAuth } from "@/providers/AuthContext";
 
+// export function useVendorProducts() {
+//   const [search, setSearch] = useState("");
+//   const [sortBy, setSortBy] = useState("ProductName");
+//   const [reverse, setReverse] = useState(true);
+//   const [page, setPage] = useState(1);
+
+//   const [assignedProductIds, setAssignedProductIds] = useState(new Set());
+
+//   const rowsPerPage = 10;
+//   const debouncedSearch = useDebounce(search);
+//   const { vendorId } = useAuth();
+
+//   const payload = useMemo(
+//     () => ({
+//       pagination: {
+//         start: (page - 1) * rowsPerPage,
+//         number: rowsPerPage,
+//       },
+//       search: {
+//         predicateObject: {
+//           Name: debouncedSearch || null,
+//           IsPublished: true,
+//         },
+//       },
+//       sort: {
+//         predicate: sortBy || "",
+//         reverse,
+//       },
+//     }),
+//     [page, rowsPerPage, debouncedSearch, sortBy, reverse],
+//   );
+
+//   const { data, isFetching, isError } = useAllVendorProductsQuery(
+//     vendorId,
+//     payload,
+//   );
+
+//   const vendorProducts = data?.items || [];
+
+//   // ✅ Accumulate assigned product IDs across pages
+//   useEffect(() => {
+//     if (!vendorProducts.length) return;
+//     setAssignedProductIds((prev) => {
+//       const next = new Set(prev);
+//       vendorProducts.forEach((vp) => next.add(vp.productId));
+//       return next;
+//     });
+//   }, [vendorProducts]);
+
+//   // ✅ Reset when vendor changes
+//   useEffect(() => {
+//     setAssignedProductIds(new Set());
+//     setPage(1);
+//   }, [vendorId]);
+
+//   // ✅ Safety: page overflow
+//   useEffect(() => {
+//     if (data?.numberOfPages > 0 && page > data?.numberOfPages) {
+//       setPage(data.numberOfPages);
+//     }
+//   }, [data?.numberOfPages, page]);
+
+//   // ✅ Determine if we are actively searching
+//   const isSearching = debouncedSearch.trim().length > 0;
+
+//   return {
+//     vendorProducts,
+//     assignedProductIds,
+//     search,
+//     sortBy,
+//     reverse,
+//     setSearch,
+//     setSortBy,
+//     setReverse,
+//     isFetching,
+//     isSearching, // 👈 new flag for conditional loaders
+//     isError,
+//     page,
+//     setPage,
+//     totalPages: data?.numberOfPages,
+//   };
+// }
 export function useVendorProducts() {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("ProductName");
   const [reverse, setReverse] = useState(true);
   const [page, setPage] = useState(1);
-
-  const [assignedProductIds, setAssignedProductIds] = useState(new Set());
 
   const rowsPerPage = 10;
   const debouncedSearch = useDebounce(search);
@@ -211,30 +291,11 @@ export function useVendorProducts() {
 
   const vendorProducts = data?.items || [];
 
-  // ✅ Accumulate assigned product IDs across pages
-  useEffect(() => {
-    if (!vendorProducts.length) return;
-    setAssignedProductIds((prev) => {
-      const next = new Set(prev);
-      vendorProducts.forEach((vp) => next.add(vp.productId));
-      return next;
-    });
-  }, [vendorProducts]);
+  const assignedProductIds = useMemo(
+    () => new Set(vendorProducts.map((vp) => vp.productId)),
+    [vendorProducts],
+  );
 
-  // ✅ Reset when vendor changes
-  useEffect(() => {
-    setAssignedProductIds(new Set());
-    setPage(1);
-  }, [vendorId]);
-
-  // ✅ Safety: page overflow
-  useEffect(() => {
-    if (data?.numberOfPages > 0 && page > data?.numberOfPages) {
-      setPage(data.numberOfPages);
-    }
-  }, [data?.numberOfPages, page]);
-
-  // ✅ Determine if we are actively searching
   const isSearching = debouncedSearch.trim().length > 0;
 
   return {
@@ -247,7 +308,7 @@ export function useVendorProducts() {
     setSortBy,
     setReverse,
     isFetching,
-    isSearching, // 👈 new flag for conditional loaders
+    isSearching,
     isError,
     page,
     setPage,

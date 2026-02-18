@@ -32,7 +32,6 @@ const SalesManagement = () => {
 
   return (
     <ContentWrapper>
-    
       <div className="space-y-6 pt-4 pb-4">
         <VendorDashboardHeader
           title="Sales Management Dashboard (Cash + Credit)"
@@ -40,25 +39,23 @@ const SalesManagement = () => {
         />
 
         {/* KPI GRID */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3  md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
           {kpis.map((kpi, index) => {
             const Icon = iconMap[kpi.icon];
             return (
               <Card
                 key={index}
                 className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                           rounded-xl sm:rounded-2xl shadow-sm hover:shadow-md transition p-3 sm:p-4"
+                           rounded-xl sm:rounded-2xl transition p-2 sm:p-4"
               >
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="p-2 rounded-md bg-[var(--color-primary)/10]">
+                <div className="flex items-center gap-2">
+                  <div className="p-0 rounded-md bg-[var(--color-primary)/10]">
                     <Icon size={16} className="text-[var(--color-primary)]" />
                   </div>
-                  <span className="text-xs sm:text-sm font-semibold">
-                    {kpi.label}
-                  </span>
+                  <span className="text-sm font-semibold">{kpi.label}</span>
                 </div>
 
-                <p className="text-lg sm:text-xl  mt-2 text-[var(--color-secondary)]">
+                <p className="text-md sm:text-md  mt-2 text-[var(--color-secondary)]">
                   {kpi.value}
                 </p>
               </Card>
@@ -162,10 +159,7 @@ const SalesManagement = () => {
 
               <tbody>
                 {creditClients.map((c, i) => (
-                  <tr
-                    key={i}
-                    className="border-t hover:bg-[var(--color-black-hover)]"
-                  >
+                  <tr key={i} className="border-t ">
                     <td className="px-3 sm:px-4 py-3 font-semibold text-left">
                       {c.client}
                     </td>

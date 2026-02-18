@@ -33,7 +33,7 @@ function OffersPromotion() {
             {vendorOffers.offers.map((offer) => (
               <div
                 key={offer.id}
-                className="border border-[var(--color-gray)] rounded-lg sm:rounded-xl p-4 hover:bg-[var(--color-black-hover)] transition"
+                className="border border-[var(--color-gray)] rounded-lg sm:rounded-xl p-4 transition"
               >
                 <h3 className="text-sm font-semibold text-[var(--color-black)]">
                   {offer.title}

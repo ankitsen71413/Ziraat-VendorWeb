@@ -4,7 +4,13 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
 
 export const licensingComplianceSchema = z.object({
-  dealerLicenseNumber: z.string().min(1, "Required Field"),
+  dealerLicenseNumber: z
+    .string()
+    .trim()
+    .min(1, "Required Field")
+    .min(5, "Enter Valid Licence Number")
+    .regex(/^[A-Za-z0-9/-\s]+$/, "Invalid license number format"),
+
   licenseStartDate: z.string().min(1, "Required Field"),
   licenseExpiryDate: z.string().min(1, "Required Field"),
 
@@ -38,6 +44,28 @@ export const licensingComplianceSchema = z.object({
     }),
   ]),
 
-  gstNumber: z.string().optional().or(z.literal("")),
-  panNumber: z.string().optional().or(z.literal("")),
+  // gstNumber: z.string().optional().or(z.literal("")),
+  // panNumber: z.string().optional().or(z.literal("")),
+  gstNumber: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .refine(
+      (val) =>
+        !val || /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(val),
+      "Enter valid GST number",
+    )
+    .optional()
+    .or(z.literal("")),
+
+  panNumber: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .refine(
+      (val) => !val || /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val),
+      "Enter valid PAN number",
+    )
+    .optional()
+    .or(z.literal("")),
 });

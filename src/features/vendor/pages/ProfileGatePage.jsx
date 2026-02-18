@@ -69,7 +69,7 @@ export default function ProfileGatePage({
 
           <p className="mt-5 text-sm text-[var(--color-black)]">
             You're just a step away. Make sure your profile is{" "}
-            <strong>70% complete</strong> and a <strong>Valid License</strong>{" "}
+            <strong>70% complete</strong> and a <strong>Valid Licence</strong>{" "}
             is required to continue.
           </p>
 

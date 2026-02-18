@@ -40,7 +40,7 @@ const reasons = [
   },
   {
     title: "Verified Supply Chain",
-    desc: "Sourced directly from licensed manufacturers and distributed through approved storage & logistics channels.",
+    desc: "Sourced directly from licenced manufacturers and distributed through approved storage & logistics channels.",
     meta: "Manufacturer Verified",
     icon: Factory,
     color: "var(--color-primary)",

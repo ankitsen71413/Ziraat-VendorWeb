@@ -185,21 +185,15 @@ const LoginPage = () => {
           <Box className="mt-6">
             <FormProvider {...methods}>
               <div className="flex flex-col gap-4">
-                {/* <FormInput
-                name="phone"
-                label="Phone number"
-                type="phone"
-                errors={errors.phone?.message}
-                required
-              /> */}
                 <FormPhoneInput
                   name="phone"
                   label="Phone number"
                   required
+                  type="phone"
                   errors={errors.phone?.message}
                 />
 
-                <FormInput
+                <FormPhoneInput
                   name="password"
                   label="Password"
                   type="password"

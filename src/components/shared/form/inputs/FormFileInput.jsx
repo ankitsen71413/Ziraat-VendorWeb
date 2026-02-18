@@ -16,7 +16,7 @@ import { colors } from "@/src/constants/colors";
 export default function FormFileInput({
   control,
   name,
-  label = "Upload License Copy",
+  label = "Upload Licence Copy",
   optional = false,
   error,
 }) {
@@ -50,12 +50,7 @@ export default function FormFileInput({
     if (!fileUri) return;
 
     const ext = fileUri.split(".").pop()?.toLowerCase();
-    if (
-      ext === "jpg" ||
-      ext === "jpeg" ||
-      ext === "png" ||
-      ext === "gif"
-    ) {
+    if (ext === "jpg" || ext === "jpeg" || ext === "png" || ext === "gif") {
       setImageUri(fileUri);
       setIsModalVisible(true);
     } else {

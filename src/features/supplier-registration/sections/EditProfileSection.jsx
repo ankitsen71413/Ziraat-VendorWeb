@@ -1,6 +1,7 @@
 import FormLayout from "@/components/shared/FormLayout";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import { User } from "lucide-react";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 export default function EditProfileSection({ errors }) {
   return (
@@ -32,32 +33,33 @@ export default function EditProfileSection({ errors }) {
           </div>
         </div>
 
-        {/* Inputs Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6">
-          {/* Full Name - Spans full width on mobile, half on desktop */}
           <div className="col-span-1 md:col-span-2">
-            <FormInput
+            <FormPhoneInput
               name="fullName"
               label="Full Name"
               placeholder="e.g. John Doe"
               errors={errors.fullName?.message}
+              required
+              type="name"
             />
           </div>
 
-          <FormInput
+          <FormPhoneInput
             name="email"
-            label="Email Address"
+            label="Email Address (optional)"
             placeholder="john@example.com"
             type="email"
             errors={errors.email?.message}
           />
           <div className=" pb-1">
-            <FormInput
+            <FormPhoneInput
               name="age"
               label="Age"
-              placeholder="e.g. 35"
-              type="number"
+              type="age"
+              placeholder="Enter age (18–120)"
               errors={errors.age?.message}
+              required
             />
           </div>
         </div>

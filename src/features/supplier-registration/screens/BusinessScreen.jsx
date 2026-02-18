@@ -26,6 +26,7 @@ export default function BusinessScreen() {
     setRoleMode,
     setVendorProfileId,
     userId,
+    logoutAll,
   } = useAuth();
 
   const { data } = useVendorProfileQuery(userId);
@@ -75,92 +76,11 @@ export default function BusinessScreen() {
     }
   };
 
-  // const onSubmit = async (val) => {
-  //   try {
-  //     if (data) {
-  //       const payload = { id: data.id, ...val, userId };
-  //       await update(payload);
-  //       toast.success("Profile Updated");
-  //     } else {
-  //       const payload = { userId, ...val };
-  //       const res = await save(payload);
-  //       setShowReloginPopup(true);
-  //       // console.log(res, "res from business profile...");
-
-  //       // // setVendorProfileId(res.id);
-  //       // toast.success("Now you become a vendor you need to login again");
-  //       // logoutUser();
-  //     }
-  //     navigate("/login");
-  //   } catch (err) {
-  //     toast.error("Something went wrong");
-  //     console.error(err);
-  //   }
-  // };
-
   const handleConfirmRelogin = () => {
     setShowReloginPopup(false);
     logoutUser();
     navigate("/login");
   };
-
-  //   try {
-  //     // 🔄 UPDATE EXISTING SUPPLIER
-  //     if (data) {
-  //       const payload = { id: data.id, ...val, userId };
-  //       await update(payload);
-
-  //       toast.success("Profile Updated");
-  //       navigate("/supplier-profile");
-  //       return;
-  //     }
-
-  //     // 🆕 CREATE SUPPLIER / BUSINESS
-  //     const payload = { userId, ...val };
-  //     const res = await save(payload);
-  //     console.log(res, "res from business registration");
-
-  //     if (!res?.success || !res?.token) {
-  //       toast.error(res?.message || "Supplier registration failed");
-  //       return;
-  //     }
-
-  //     /**
-  //      * ✅ STEP 1: Store vendor auth FIRST
-  //      */
-  //     setVendorToken(res.token);
-  //     setVendorId(res.user); // vendor id
-  //     setVendorProfileId(res.id); // vendor profile id
-  //     setRoleMode("vendor");
-
-  //     /**
-  //      * ❌ STEP 2: Logout user (remove user_token)
-  //      */
-  //     logoutUser();
-
-  //     toast.success("Supplier registration successful");
-
-  //     const loginRes = await loginMutate({
-  //       // email: data.email,
-  //       mobileNumber: data.phone,
-  //       password: data.password,
-  //     });
-
-  //     console.log(loginRes, "res");
-
-  //     if (!loginRes?.success || !loginRes?.token) {
-  //       toast.error(loginRes?.message || "Login failed");
-  //       return;
-  //     }
-
-  //     await setUserToken(loginRes.token);
-  //     await setUserId(loginRes.user);
-  //     navigate("/"); // vendor dashboard
-  //   } catch (err) {
-  //     toast.error(err?.response?.data?.message || "Something went wrong");
-  //     console.error(err);
-  //   }
-  // };
 
   return (
     <div className="min-h-screen  p-4 sm:p-6 lg:p-8">
@@ -181,7 +101,10 @@ export default function BusinessScreen() {
             <div className="w-full sm:w-auto">
               <FormActions
                 cancelLabel="Cancel"
-                onCancel={() => navigate("/login")}
+                onCancel={() => {
+                  logoutAll();
+                  navigate("/login");
+                }}
                 submitLabel={data ? "Update Profile" : "Save & Continue"}
                 disabled={isSaving || isUpdating}
                 loading={isSaving || isUpdating}

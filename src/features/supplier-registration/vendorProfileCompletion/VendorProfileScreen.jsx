@@ -98,7 +98,7 @@ export default function VendorProfileScreen() {
   const [deleteSection, setDeleteSection] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
-  const { data: userProfileData } = useProfileQuery(userId);
+  // const { data: userProfileData } = useProfileQuery(userId);
 
   const handleProfilePicUploaded = async (fileUrl) => {
     if (!userProfileData) {
@@ -106,25 +106,25 @@ export default function VendorProfileScreen() {
     }
   };
 
-  const { data: profileData } = useVendorProfileQuery(userId);
+  // const { data: profileData } = useVendorProfileQuery(userId);
 
-  console.log(profileData, "profileData in vendor profile screen");
+  // console.log(profileData, "profileData in vendor profile screen");
 
-  const { data: licenseData } = useVendorLicenseQuery(userId);
+  // const { data: licenseData } = useVendorLicenseQuery(userId);
 
-  console.log(licenseData, "licenseData in vendor profile screen");
+  // console.log(licenseData, "licenseData in vendor profile screen");
 
-  const { data: productsData } = useVendorProductsQuery(userId);
+  // const { data: productsData } = useVendorProductsQuery(userId);
 
-  const { data: operationsData } = useVendorOperationsQuery(userId);
+  // const { data: operationsData } = useVendorOperationsQuery(userId);
 
-  const { data: financialData } = useVendorFinancialQuery(userId);
+  // const { data: financialData } = useVendorFinancialQuery(userId);
 
   // console.log(financialData, "financialData in vendor profile screen");
 
   const { mutateAsync: toggleStatus } = useToggleBankStatusMutation();
 
-  const { data: supportData } = useVendorSupportQuery(userId);
+  // const { data: supportData } = useVendorSupportQuery(userId);
 
   const { mutateAsync: deleteLicenseApi } = useVendorLicenseDeleteMutation();
 
@@ -140,10 +140,32 @@ export default function VendorProfileScreen() {
 
   const { mutateAsync: deleteBankAccount, isPending: isDeletingBank } =
     useBankAccountDeleteMutation();
+  const { data: userProfileData, isLoading: userLoading } =
+    useProfileQuery(userId);
+
+  const { data: profileData, isLoading: profileLoading } =
+    useVendorProfileQuery(userId);
+
+  const { data: licenseData, isLoading: licenseLoading } =
+    useVendorLicenseQuery(userId);
+
+  console.log(licenseData, "license data...");
+
+  const { data: productsData, isLoading: productsLoading } =
+    useVendorProductsQuery(userId);
+
+  const { data: operationsData, isLoading: operationsLoading } =
+    useVendorOperationsQuery(userId);
+
+  const { data: financialData, isLoading: financialLoading } =
+    useVendorFinancialQuery(userId);
+
+  const { data: supportData, isLoading: supportLoading } =
+    useVendorSupportQuery(userId);
 
   const { progress, missingSections } = useProfileProgress({
     business: profileData,
-    license: licenseData,
+    licence: licenseData,
     products: productsData,
     operations: operationsData,
     financial: financialData,
@@ -196,12 +218,9 @@ export default function VendorProfileScreen() {
   const handleToggleBankStatus = async (bankDetailsId, newValue) => {
     const banks = financialData.bankDetails;
 
-    // console.log("Toggle attempt:", { bankDetailsId, newValue });
-
     if (newValue === false) {
       toast.info("Please activate a different account to switch.");
 
-      // Revert this toggle back ON immediately
       const bankIndex = banks.findIndex((b) => b.id === bankDetailsId);
       if (bankIndex !== -1) {
         setValue(`bankDetails.${bankIndex}.isActive`, true);
@@ -211,7 +230,6 @@ export default function VendorProfileScreen() {
     }
 
     try {
-      // OPTIMISTIC UI UPDATE
       banks.forEach((bank, index) => {
         setValue(`bankDetails.${index}.isActive`, bank.id === bankDetailsId);
       });
@@ -238,13 +256,9 @@ export default function VendorProfileScreen() {
 
     const banks = financialData.bankDetails;
 
-    // Find active account from backend
     const activeIndex = banks.findIndex((b) => b.isActive === true);
 
-    // If backend sent NO active account → fallback to first
     const finalActiveIndex = activeIndex !== -1 ? activeIndex : 0;
-
-    // console.log("Syncing toggles. Active index:", finalActiveIndex);
 
     banks.forEach((bank, index) => {
       setValue(`bankDetails.${index}.isActive`, index === finalActiveIndex, {
@@ -285,12 +299,28 @@ export default function VendorProfileScreen() {
     </div>
   );
 
+  const isProfileLoading =
+    userLoading ||
+    profileLoading ||
+    licenseLoading ||
+    productsLoading ||
+    operationsLoading ||
+    financialLoading ||
+    supportLoading;
+  if (isProfileLoading) {
+    return (
+      <ContentWrapper>
+        <div className="flex justify-center items-center min-h-[60vh]">
+          <Spinner />
+        </div>
+      </ContentWrapper>
+    );
+  }
+
   return (
     <ContentWrapper>
-      {/* MAIN FLEX CONTAINER */}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-stretch mt-8">
-        {/* LEFT: PROFILE HEADER */}
-        <div className="w-full lg:w-1/3">
+      <div className="flex flex-col lg:flex-row gap-6 items-stretch lg:mt-10">
+        <div className="w-full lg:w-1/3 flex">
           <VendorProfileHeader
             data={userProfileData}
             onEdit={() => navigate("/profile-screen")}
@@ -298,14 +328,13 @@ export default function VendorProfileScreen() {
           />
         </div>
 
-        {/* RIGHT: PROGRESS BAR */}
-        <div className=" w-full lg:w-2/3">
+        <div className="w-full lg:w-2/3 flex">
           <ProfileProgressBar
             progress={progress}
             missingSections={missingSections}
             completedSections={[
               "Business",
-              "License",
+              "Licence",
               "Products",
               "Operations",
               "Financial",
@@ -342,10 +371,35 @@ export default function VendorProfileScreen() {
                     value: profileData?.contactNumberAlternate || "N/A",
                     icon: <PhoneCall size={16} color="var(--color-white)" />,
                   },
+                  // {
+                  //   title: "Business Email",
+                  //   value: profileData?.email || "N/A",
+                  //   icon: <Mail size={16} color="var(--color-white)" />,
+                  // },
                   {
-                    title: "Business Email",
-                    value: profileData?.email || "N/A",
-                    icon: <Mail size={16} color="var(--color-white)" />,
+                    title: "State/UT",
+                    value: profileData?.state,
+                    icon: <MapPin size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "District",
+                    value: profileData?.district,
+                    icon: <Building size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "Tehsil",
+                    value: profileData?.tehsil,
+                    icon: <Navigation size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "FIRM/Shop Address",
+                    value: profileData?.village,
+                    icon: <Building2 size={16} color="var(--color-white)" />,
+                  },
+                  {
+                    title: "Pincode",
+                    value: profileData?.pincode,
+                    icon: <MapPin size={16} color="var(--color-white)" />,
                   },
                 ]
               : []
@@ -356,7 +410,7 @@ export default function VendorProfileScreen() {
           onAdd={() => navigate("/bussiness-screen")}
         />
       </div>
-      <div className="cs-card my-7">
+      {/* <div className="cs-card my-7">
         <DetailsCard
           heading="Business Location"
           items={
@@ -395,10 +449,10 @@ export default function VendorProfileScreen() {
           // }
           // onAdd={() => navigate("/bussiness-screen")}
         />
-      </div>
+      </div> */}
       <div className="cs-card my-10">
         <DetailsCard
-          heading="License & Compliance"
+          heading="Licence & Compliance"
           items={
             licenseData
               ? [
@@ -413,7 +467,7 @@ export default function VendorProfileScreen() {
                     icon: <UserCheck size={16} color="var(--color-white)" />,
                   },
                   {
-                    title: "Licenec Expiry Date",
+                    title: "Licence Expiry Date",
                     value: licenseData?.licenseExpiryDate.split("T")[0],
 
                     icon: <Phone size={16} color="var(--color-white)" />,
@@ -430,15 +484,13 @@ export default function VendorProfileScreen() {
                     icon: <Mail size={16} color="var(--color-white)" />,
                   },
                   {
-                    title: "License File",
+                    title: "Licence File",
                     value: licenseData?.licenseCopyUrl ? (
                       <a
                         href={licenseData.licenseCopyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="text-blue-700 underline"
                       >
-                        View License
+                        Download Licence
                       </a>
                     ) : (
                       "N/A"
@@ -451,7 +503,7 @@ export default function VendorProfileScreen() {
           onEdit={licenseData ? () => navigate("/license-screen") : undefined}
           onDelete={licenseData ? () => setDeleteSection("license") : undefined}
           onAdd={() => navigate("/license-screen")}
-          emptyActionLabel="Add License Details"
+          emptyActionLabel="Add Licence Details"
         />
       </div>
       <div className="cs-card my-10">
@@ -462,9 +514,15 @@ export default function VendorProfileScreen() {
               ? [
                   {
                     title: "Storage Capacity",
-                    value: productsData?.storageCapacityValue
-                      ? `${productsData?.storageCapacityValue}/Liter`
-                      : "N/A",
+                    value:
+                      productsData?.storageCapacityValue &&
+                      Number(productsData.storageCapacityValue) > 0
+                        ? `${productsData.storageCapacityValue} ${
+                            Number(productsData.storageCapacityValue) === 1
+                              ? "litre"
+                              : "litres"
+                          } storage capacity`
+                        : "Storage capacity not available",
                     icon: <Container size={16} color="var(--color-white)" />,
                   },
                   {
@@ -484,15 +542,6 @@ export default function VendorProfileScreen() {
                           .join(", ")
                       : "N/A",
                     icon: <BadgeCheck size={16} color="var(--color-white)" />,
-                  },
-                  {
-                    title: "Other Products",
-                    value: productsData?.customInputs?.length
-                      ? productsData?.customInputs
-                          .map((c) => c.productName)
-                          .join(", ")
-                      : "N/A",
-                    icon: <Boxes size={16} color="var(--color-white)" />,
                   },
                 ]
               : []
@@ -582,7 +631,7 @@ export default function VendorProfileScreen() {
                   },
 
                   {
-                    title: "Selling at Ziraat",
+                    title: "Selling via Ziraat",
                     icon: <Store size={16} color="var(--color-white)" />,
                     value: statusValue(
                       financialData?.sellingViaZiraat,
@@ -600,9 +649,16 @@ export default function VendorProfileScreen() {
           onAdd={() => navigate("/finance-screen")}
           emptyActionLabel="Add Financial Details"
         />
+        <div className="mt-2">
+          <p className="text-sm text-[var(--color-black)]">
+            To receive payments digitally, please ensure both Digital Payments
+            and Selling via Ziraat are enabled in your financial settings.
+          </p>
+        </div>
       </div>
-      <div className="cs-card my-10">
-        {financialData?.sellingViaZiraat && (
+
+      {financialData?.sellingViaZiraat && financialData?.upiAvailable && (
+        <div className="cs-card my-10">
           <TableDetailsCard
             heading="Account Information"
             hasData={financialData?.bankDetails?.length > 0}
@@ -619,7 +675,7 @@ export default function VendorProfileScreen() {
                   <thead>
                     <tr className="bg-[var(--color-gray)] border-b border-gray-500">
                       <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                        Account Holder
+                        Account Holder Name
                       </th>
 
                       <th className="py-4 px-4 text-left text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
@@ -635,7 +691,7 @@ export default function VendorProfileScreen() {
                       </th>
 
                       <th className="py-4 px-4 text-center text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
-                        Active
+                        Status
                       </th>
 
                       <th className="py-4 px-4 text-right text-xs font-semibold uppercase tracking-wider text-black whitespace-nowrap">
@@ -669,15 +725,14 @@ export default function VendorProfileScreen() {
               </div>
             )}
           </TableDetailsCard>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* 3. Pass data to the Screen */}
       {isBankModalOpen && (
         <TableModal
-          title={
-            selectedBankToEdit ? "Update Bank Account" : "Add Bank Account"
-          }
+          // title={
+          //   selectedBankToEdit ? "Update Bank Account" : "Add Bank Account"
+          // }
           onClose={() => setIsBankModalOpen(false)}
         >
           <BankAccountScreen

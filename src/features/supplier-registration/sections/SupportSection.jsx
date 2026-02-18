@@ -3,6 +3,7 @@ import { useWatch } from "react-hook-form";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 export default function SupportSection({ control, errors }) {
   const fieldStaffAvailable = useWatch({
@@ -52,14 +53,21 @@ export default function SupportSection({ control, errors }) {
           </div>
           {fieldStaffAvailable === "yes" && (
             <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-              <FormInput
-                control={control}
+              <FormPhoneInput
                 name="fieldStaffCount"
                 label="Number of Field Staff"
-                type="number"
-                placeholder="e.g. 5"
+                type="pincode"
                 errors={errors?.fieldStaffCount?.message}
+                required
               />
+              {/* <FormPhoneInput
+                            name="village"
+                            type="address"
+                            label="Street Address / Village / Landmark"
+                            placeholder="Main Market, Near Bus Stand"
+                            errors={errors?.village?.message}
+                            required
+                          /> */}
             </div>
           )}
         </div>
@@ -77,21 +85,18 @@ export default function SupportSection({ control, errors }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <FormInput
-            control={control}
+          <FormPhoneInput
             name="afterSalesService"
             label="After-Sales Service Policy (in days)"
-            placeholder="e.g. 7-days replacement guarantee"
             errors={errors?.afterSalesService?.message}
             required={true}
+            type="pincode"
           />
 
-          <FormInput
-            control={control}
+          <FormPhoneInput
             name="deliveryRange"
             label="Delivery Range (Sq. KMs)"
-            type="number"
-            placeholder="e.g. 50"
+            type="pincode"
             errors={errors?.deliveryRange?.message}
             required={true}
           />
