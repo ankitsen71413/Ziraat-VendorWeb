@@ -32,6 +32,7 @@ import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
 import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
 import SignUp from "@/features/auth/pages/Signup";
 import BusinessRoute from "@/components/shared/BusinessRoute";
+import ChangePassword from "@/features/vendor-dashboard/pages/changePassword";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -54,7 +55,7 @@ const VendorRoutes = [
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
-
+<Route path="/change-password" element={<ChangePassword />} />
       {/* 📊 Dashboard */}
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />

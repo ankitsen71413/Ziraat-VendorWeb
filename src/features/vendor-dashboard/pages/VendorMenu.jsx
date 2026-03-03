@@ -39,7 +39,7 @@ export default function VendorMenu() {
             <MenuItem
               icon={ShieldCheck}
               label="Change Password"
-              path="/vendor/change-password"
+              path="/change-password"
             />
           </div>
         </section>
