@@ -58,6 +58,18 @@ export default function VendorMenu() {
         />
 
         {/* ================= ACCOUNT ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Account
+          </p>
+          <div className="space-y-1">
+            <MenuItem
+              icon={ShieldCheck}
+              label="Change Password"
+              path="/change-password"
+            />
+          </div>
+        </section>
 
         {/* ================= STORE ================= */}
         <section>

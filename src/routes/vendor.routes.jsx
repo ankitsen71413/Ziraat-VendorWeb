@@ -32,13 +32,10 @@ import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
 import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
 import SignUp from "@/features/auth/pages/Signup";
 import BusinessRoute from "@/components/shared/BusinessRoute";
-import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
-import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
-import Terms from "@/features/privacy-policies/pages/Terms";
-import Faq from "@/features/FAQ/Faq";
-import VendorProductRoute from "@/app/layouts/VendorProductRoute";
-import VendorHomeRoute from "@/app/layouts/VendorHomeRoute";
+import ChangePassword from "@/features/vendor-dashboard/pages/changePassword";
 import OtpScreen from "@/features/supplier-registration/screens/OtpScreen";
+import VendorHomeRoute from "@/app/layouts/VendorHomeRoute";
+import VendorProductRoute from "@/app/layouts/VendorProductRoute";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -64,12 +61,7 @@ const VendorRoutes = [
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
-      <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
-
-      <Route path="/privacy" element={<PrivacyPolicy />} />
-      <Route path="/faq" element={<Faq />} />
-      <Route path="/terms" element={<Terms />} />
-      <Route path="/help-center" element={<VendorHelpCenter />} />
+<Route path="/change-password" element={<ChangePassword />} />
 
       {/* 📊 Dashboard */}
       <Route path="dashboard" element={<DashboardLayout />}>

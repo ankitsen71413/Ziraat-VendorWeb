@@ -64,6 +64,11 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
       path: "/dashboard",
       icon: <LayoutDashboard size={16} />,
     },
+     {
+      label: "Change Password",
+      path: "/change-password",
+      icon: <LayoutDashboard size={16} />,
+    },
     {
       label: "Settings",
       path: "/menu",
