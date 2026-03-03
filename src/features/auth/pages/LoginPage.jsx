@@ -208,8 +208,21 @@ const LoginPage = () => {
                     errors={errors.password?.message}
                   />
                 </>
+                
               )}
-
+<div className="flex justify-end -mt-2">
+  <Link
+    to="/forgot-password"
+    style={{
+      fontSize: "12px",
+      textDecoration: "underline",
+      color: "var(--color-primary)",
+      fontWeight: "500",
+    }}
+  >
+    Forgot Password?
+  </Link>
+</div>
               <Button
                 fullWidth
                 type="submit"

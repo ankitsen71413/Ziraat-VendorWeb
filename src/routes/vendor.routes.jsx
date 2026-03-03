@@ -33,11 +33,13 @@ import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen
 import SignUp from "@/features/auth/pages/Signup";
 import BusinessRoute from "@/components/shared/BusinessRoute";
 
+
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
+    
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
