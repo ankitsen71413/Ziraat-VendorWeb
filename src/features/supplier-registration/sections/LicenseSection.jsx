@@ -73,19 +73,21 @@ export default function LicenseSection({ errors }) {
         <div className="col-span-1">
           <FormPhoneInput
             name="gstNumber"
-            label="GST Number (optional)"
+            label="GST Number"
             type="gst"
             errors={errors?.gstNumber?.message}
+            required
           />
         </div>
 
         <div className="col-span-1">
           <FormPhoneInput
             name="panNumber"
-            label="PAN Number (optional)"
+            label="PAN Number"
             type="pan"
             required={false}
             errors={errors?.panNumber?.message}
+            required
           />
         </div>
 
