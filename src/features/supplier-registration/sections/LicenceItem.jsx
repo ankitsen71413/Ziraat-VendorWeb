@@ -1,9 +1,8 @@
 import { useFormContext, useWatch } from "react-hook-form";
-import FormInput from "@/components/shared/custom-inputs/FormInput";
+import { X } from "lucide-react";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
-
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 const licenceOptions = [
   { label: "Pesticide Dealer Licence", value: "pesticide" },
@@ -18,50 +17,53 @@ const pesticideDocs = [
   { key: "sitePlan", label: "Site Plan" },
 ];
 
-export default function LicenseItem({ index, remove, total }) {
-  const { control, setValue, formState } = useFormContext();
+export default function LicenseItem({ index, remove, total, errors }) {
+  const { control } = useFormContext();
 
-  // ✅ Safe hook usage
   const licenseData = useWatch({
     control,
     name: `licenses.${index}`,
   });
 
-  const validateFile = (file) => {
-    if (!file) return "This document is mandatory";
-
-    // If your FormFileInput returns FileList
-    const actualFile = file?.[0] || file;
-
-    if (actualFile?.type !== "application/pdf")
-      return "Only PDF files are allowed";
-
-    if (actualFile?.size > MAX_FILE_SIZE) return "File size must be under 5MB";
-
-    return true;
-  };
+  const licenseErrors = errors?.licenses?.[index] || {};
 
   return (
-    <div className="border rounded-xl p-5 space-y-6">
+    <div className="relative border rounded-xl p-5 space-y-6">
+      {index !== 0 && (
+        <button
+          type="button"
+          onClick={() => remove(index)}
+          className="absolute top-3 right-3 text-red-500 hover:text-red-700 transition"
+        >
+          <X size={18} />
+        </button>
+      )}
+
       <div className="grid md:grid-cols-3 gap-5">
         <SingleSelectInput
           name={`licenses.${index}.type`}
           label="Licence Type"
           options={licenceOptions}
+          error={licenseErrors?.type?.message}
         />
 
-        <FormInput name={`licenses.${index}.number`} label="Licence Number" />
+        <FormPhoneInput
+          name={`licenses.${index}.number`}
+          label="Licence Number"
+          required
+          errors={licenseErrors?.number}
+          type="licence"
+        />
 
         <FormFileInput
           name={`licenses.${index}.file`}
           label="Upload Licence Copy"
           required
-          accept=".pdf,application/pdf"
-          validate={validateFile}
+          accept=".pdf"
+          error={licenseErrors?.file?.message}
         />
       </div>
 
-      {/* ================= PESTICIDE CONDITIONAL ================= */}
       {licenseData?.type === "pesticide" && (
         <div className="border-t pt-5 space-y-4">
           <h4 className="font-semibold text-sm">
@@ -69,40 +71,18 @@ export default function LicenseItem({ index, remove, total }) {
           </h4>
 
           <div className="grid md:grid-cols-2 gap-5">
-            {pesticideDocs.map((doc) => {
-              const fileValue = licenseData?.[doc.key];
-              const actualFile = fileValue?.[0] || fileValue;
-
-              return (
-                <div key={doc.key} className="space-y-2">
-                  <FormFileInput
-                    name={`licenses.${index}.${doc.key}`}
-                    label={doc.label}
-                    required
-                    accept=".pdf,application/pdf"
-                    validate={validateFile}
-                  />
-
-                  {formState.errors?.licenses?.[index]?.[doc.key] && (
-                    <p className="text-xs text-red-500">
-                      {formState.errors.licenses[index][doc.key]?.message}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+            {pesticideDocs.map((doc) => (
+              <FormFileInput
+                key={doc.key}
+                name={`licenses.${index}.${doc.key}`}
+                label={doc.label}
+                required
+                accept=".pdf"
+                error={licenseErrors?.[doc.key]?.message}
+              />
+            ))}
           </div>
         </div>
-      )}
-
-      {total > 1 && (
-        <button
-          type="button"
-          onClick={() => remove(index)}
-          className="text-red-500 text-sm"
-        >
-          Remove Licence
-        </button>
       )}
     </div>
   );

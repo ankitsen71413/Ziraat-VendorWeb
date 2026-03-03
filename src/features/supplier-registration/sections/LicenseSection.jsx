@@ -1,11 +1,10 @@
 import { useFormContext, useFieldArray, useWatch } from "react-hook-form";
 import { FileText } from "lucide-react";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
-import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
 import { useEffect } from "react";
 import LicenseItem from "./LicenceItem";
 
-export default function LicenseSection() {
+export default function LicenseSection({ errors }) {
   const { control, setValue } = useFormContext();
 
   const { fields, append, remove } = useFieldArray({
@@ -16,6 +15,16 @@ export default function LicenseSection() {
   const startDate = useWatch({ control, name: "licenseStartDate" });
   const expiryDate = useWatch({ control, name: "licenseExpiryDate" });
   const today = new Date().toISOString().split("T")[0];
+
+  useEffect(() => {
+    if (fields.length === 0) {
+      append({
+        type: "",
+        number: "",
+        file: "",
+      });
+    }
+  }, [fields, append]);
 
   useEffect(() => {
     if (!startDate || !expiryDate) return;
@@ -39,24 +48,28 @@ export default function LicenseSection() {
         </div>
       </div>
 
-      {/* Basic Info */}
       <div className="grid md:grid-cols-3 gap-5 mb-8">
-        <FormPhoneInput
-          name="dealerLicenseNumber"
-          label="Dealer Licence Number"
-          required
-        />
-        <FormPhoneInput name="gstNumber" label="GST Number" required />
-        <FormPhoneInput name="panNumber" label="PAN Number" required />
-        <FormDateInput name="licenseStartDate" label="Licence Start Date" />
-        <FormDateInput
-          name="licenseExpiryDate"
-          label="Licence Expiry Date"
-          min={startDate || today}
-        />
+        <div className="col-span-1">
+          <FormPhoneInput
+            name="gstNumber"
+            label="GST Number"
+            type="gst"
+            errors={errors?.gstNumber?.message}
+            required
+          />
+        </div>
+
+        <div className="col-span-1">
+          <FormPhoneInput
+            name="panNumber"
+            label="PAN Number"
+            type="pan"
+            required
+            errors={errors?.panNumber?.message}
+          />
+        </div>
       </div>
 
-      {/* Licenses */}
       <div className="space-y-6">
         {fields.map((item, index) => (
           <LicenseItem
@@ -64,6 +77,7 @@ export default function LicenseSection() {
             index={index}
             remove={remove}
             total={fields.length}
+            errors={errors}
           />
         ))}
 
