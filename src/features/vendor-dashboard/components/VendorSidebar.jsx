@@ -13,7 +13,7 @@ export default function VendorSidebar() {
   return (
     <aside className="w-64 bg-white border-r hidden lg:block">
       {/* Brand */}
-      <div className="p-5 font-bold text-xl text-[var(--color-primary)]">
+      <div className="p-5  text-xl text-[var(--color-primary)]">
         Vendor Panel
       </div>
 

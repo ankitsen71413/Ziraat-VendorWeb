@@ -8,9 +8,7 @@ import FilterDropdown from "@/components/shared/FilterDropDown";
 import { useOrchardsPageQuery } from "@/hooks/useOrchardsQuery";
 
 export default function OrchardsPage() {
-
- const { data: orchards = [] } = useOrchardsPageQuery();
-
+  const { data: orchards = [] } = useOrchardsPageQuery();
 
   // const sample = [
   //   {
@@ -71,7 +69,7 @@ export default function OrchardsPage() {
   // ];
 
   // const [orchards] = useState(data);
-  
+
   const [query, setQuery] = useState("");
   const [filterType, setFilterType] = useState("All");
 
@@ -105,9 +103,7 @@ export default function OrchardsPage() {
     <ContentWrapper topSpacing>
       <div className="min-h-screen text-[var(--color-black)]">
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold mb-3">
-            Orchard Overview
-          </h2>
+          <h2 className="text-3xl md:text-4xl  mb-3">Orchard Overview</h2>
           <p className="text-sm md:text-base max-w-2xl mx-auto">
             Our freshly harvested crops are carefully collected from the
             orchards, ensuring top quality and freshness in every batch.

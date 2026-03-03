@@ -100,12 +100,10 @@ export function SupplierProductPage() {
     Math.round(((price - discountPrice) / price) * 100);
 
   return (
-    <div>
-      hello
-    </div>
+    <div>hello</div>
     // <ContentWrapper compactScreen>
     //   <div className="md:mt-32 lg:py-6 ">
-    //     <h2 className="text-xl sm:text-2xl font-bold mb-6 text-[var(--color-black)]">
+    //     <h2 className="text-xl sm:text-2xl  mb-6 text-[var(--color-black)]">
     //       Supplier Products
     //     </h2>
 
@@ -159,7 +157,7 @@ export function SupplierProductPage() {
     //             <span className="text-xs sm:text-sm text-[var(--color-black)] line-through">
     //               ₹{product.price}
     //             </span>
-    //             <span className="text-sm sm:text-base font-bold text-[var(--color-primary)]">
+    //             <span className="text-sm sm:text-base  text-[var(--color-primary)]">
     //               ₹{product.discountPrice}
     //             </span>
     //             <span className="text-xs text-[var(--color-secondary)]">

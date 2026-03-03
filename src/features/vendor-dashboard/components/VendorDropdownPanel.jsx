@@ -1,7 +1,13 @@
+import { useLogoutMutation } from "@/features/auth/hooks/useAuthQuery";
 import useIsMobile from "@/hooks/useInMobile";
 import { useAuth } from "@/providers/AuthContext";
 import { removeItemFromLocalStorage } from "@/utils/localStorage";
-import { HandshakeOutlined } from "@mui/icons-material";
+import {
+  Dashboard,
+  DashboardCustomize,
+  DashboardSharp,
+  HandshakeOutlined,
+} from "@mui/icons-material";
 import {
   Info,
   User,
@@ -14,6 +20,13 @@ import {
   PackagePlus,
   FlaskRoundIcon,
   Home,
+  LineChart,
+  BarChart2,
+  BarChart4,
+  LineChartIcon,
+  LucideLayoutDashboard,
+  Shield,
+  Settings,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -22,113 +35,118 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
   const { logoutAll } = useAuth();
   const navigate = useNavigate();
   const isLoggedIn = !!localStorage.getItem("vendor_token");
+  const { mutate: logout } = useLogoutMutation();
+
+  // const handleLogout = () => {
+  //   logoutAll();
+  //   toast.success("Logged out successfully!");
+  //   navigate("/login");
+  //   onClose();
+  // };
 
   const handleLogout = () => {
-    logoutAll();
-    toast.success("Logged out successfully!");
-    navigate("/login");
-    onClose();
+    logout(undefined, {
+      onSuccess: () => {
+        logoutAll(); // clear local storage / tokens
+        toast.success("Logged out successfully!");
+        navigate("/login");
+        onClose();
+      },
+      onError: () => {
+        toast.error("Logout failed. Please try again.");
+      },
+    });
   };
 
   const vendorLinks = [
     {
-      label: "Products",
-      path: "/products",
-      icon: <Package size={16} />,
+      label: "Dashboard",
+      path: "/dashboard",
+      icon: <LayoutDashboard size={16} />,
     },
-    // {
-    //   label: "Dashboard",
-    //   path: "/dashboard",
-    //   icon: <LayoutDashboard size={16} />,
-    // },
+     {
+      label: "Change Password",
+      path: "/change-password",
+      icon: <LayoutDashboard size={16} />,
+    },
     {
       label: "Settings",
       path: "/menu",
-      icon: <UserCheck size={16} />,
-    },
-    {
-      label: "Help Center",
-      path: "/vendor/help",
-      icon: <HelpCircle size={16} />,
+      icon: <Settings size={16} />,
     },
   ];
 
   return (
     <div
-      className={`absolute z-50 right-0 mt-4 w-64 rounded-lg bg-[var(--color-white)] shadow-lg transition-all duration-200 ease-out ${
+      className={`absolute z-50 right-0 mt-3 w-64 rounded-2xl bg-white border border-slate-200 shadow-[0_8px_28px_rgba(0,0,0,0.12)] transition-all duration-300 ease-[cubic-bezier(0.2,0,0,1)] overflow-hidden ${
         open
-          ? "translate-y-0 scale-100 opacity-100"
-          : "pointer-events-none -translate-y-1 scale-95 opacity-0"
+          ? "translate-y-0 opacity-100 scale-100"
+          : "pointer-events-none -translate-y-2 opacity-0 scale-95"
       }`}
     >
       <div className="flex flex-col py-2">
-        <Link
-          to="/about-us"
-          onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
-        >
-          <Info size={16} />
-          <span>About Us</span>
-        </Link>
-
+        {/* HELP CENTER - High priority positioning */}
         <Link
           to="/help-center"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+          className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors"
         >
-          <HelpCircle size={16} />
+          <HelpCircle size={18} className="text-slate-500" />
           <span>Help Center</span>
         </Link>
 
-        <hr className="my-1 border-[var(--color-black-hover)]" />
+        <div className="h-[1px] bg-slate-100 my-1" />
 
-        <p className="px-4 py-1 text-xs uppercase tracking-wide opacity-60">
-          Vendor
-        </p>
+        {/* VENDOR SECTION */}
+        <div className="px-4 pt-3 pb-1">
+          <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400">
+            Vendor
+          </p>
+        </div>
 
         {vendorLinks.map((link) => (
           <Link
             key={link.path}
-            to={link.path}
+            // to={link.path}
             onClick={onClose}
-            className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+            className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
           >
-            {link.icon}
-            <span>{link.label}</span>
+            <span className="text-slate-400">{link.icon}</span>
+            <span className="font-normal">{link.label}</span>
           </Link>
         ))}
 
-        <hr className="my-1 border-[var(--color-black-hover)]" />
+        <div className="h-[1px] bg-slate-100 my-1" />
 
         {/* ORDERS */}
-        <Link
+        {/* <Link
           to="/orders"
           onClick={onClose}
-          className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+          className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
         >
-          <Package size={16} />
+          <Package size={18} className="text-slate-500" />
           <span>My Orders</span>
-        </Link>
+        </Link> */}
 
-        <hr className="my-1 border-[var(--color-black-hover)]" />
+        {/* <div className="h-[1px] bg-slate-100 my-1" /> */}
 
-        {/* ACCOUNT */}
+        {/* ACCOUNT LOGIC */}
         {isLoggedIn ? (
           <>
             <Link
               to="/supplier-profile"
               onClick={onClose}
-              className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+              className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
             >
-              <User size={16} />
+              <User size={18} className="text-slate-500" />
               <span>Profile</span>
             </Link>
 
             <div
               onClick={handleLogout}
-              className="flex items-center gap-3 px-4 py-2 text-sm cursor-pointer text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+              className="flex items-center gap-3 px-4 py-3 text-sm cursor-pointer text-rose-600 font-semibold hover:bg-rose-50 transition-colors"
             >
-              <LogOut size={16} />
+              <LogOut size={18} />
               <span>Logout</span>
             </div>
           </>
@@ -136,9 +154,9 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
           <Link
             to="/login"
             onClick={onClose}
-            className="flex items-center gap-3 px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-black-hover)] transition"
+            className="flex items-center gap-3 px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 transition-colors"
           >
-            <User size={16} />
+            <User size={18} className="text-slate-500" />
             <span>Log in / Sign up</span>
           </Link>
         )}

@@ -4,14 +4,16 @@ export const operationalDetailsSchema = z
   .object({
     yearsInBusiness: z.coerce
       .number({ invalid_type_error: "Enter a number" })
-      .min(1, "Years in business is required"),
+      .min(1, "Required Field"),
 
     deliveryServiceAvailable: z.enum([" ", "yes", "no"], {
       required_error: "Delivery Service selection is required",
       invalid_type_error: "Delivery Service selection is required",
     }),
 
-    avgMonthlySalesVolume: z.coerce.number({ invalid_type_error: "Enter a number" }).optional(),
+    avgMonthlySalesVolume: z.coerce
+      .number({ invalid_type_error: "Enter a number" })
+      .optional(),
 
     serviceArea: z.array(z.string()).optional(), // will validate conditionally
     companyTieups: z.array(z.string()).optional(),
@@ -22,7 +24,8 @@ export const operationalDetailsSchema = z
         ctx.addIssue({
           path: ["serviceArea"],
           code: "custom",
-          message: "Service Area is required when delivery service is available",
+          message:
+            "Service Area is required when delivery service is available",
         });
       }
     }

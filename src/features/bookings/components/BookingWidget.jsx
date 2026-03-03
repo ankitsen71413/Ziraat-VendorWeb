@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { toast } from "react-toastify";
 import { Tag } from "lucide-react";
 import { useCartList } from "@/providers/CartListProvider";
-import QuantitySelector from "@/components/shared/QuantitySelector"; 
+import QuantitySelector from "@/components/shared/QuantitySelector";
 
 const BookingWidget = ({ place }) => {
   const [quantity, setQuantity] = useState(1);
@@ -15,7 +15,7 @@ const BookingWidget = ({ place }) => {
     toast.info(
       isCartListed
         ? `${place.title} removed from your cart`
-        : `${place.title} added to your cart`
+        : `${place.title} added to your cart`,
     );
   };
 
@@ -36,7 +36,7 @@ const BookingWidget = ({ place }) => {
       {/* Desktop widget */}
       <div className="hidden md:flex flex-col border rounded-xl p-5 bg-[var(--color-white)] shadow-lg max-w-xl mx-auto">
         <div className="flex px-2 items-center">
-          <span className="font-bold text-[var(--color-black)] text-xl">
+          <span className=" text-[var(--color-black)] text-xl">
             ₹{place.price}
           </span>
           <span className="px-1 text-[var(--color-black)] text-sm font-semibold">
@@ -80,9 +80,7 @@ const BookingWidget = ({ place }) => {
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 border-t bg-[var(--color-white)] p-4 shadow-lg max-h-[80vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
           <div>
-            <p className="text-lg font-bold text-[var(--color-black)]">
-              ₹{totalPrice}
-            </p>
+            <p className="text-lg  text-[var(--color-black)]">₹{totalPrice}</p>
             <p className="text-xs text-[var(--color-black)]">
               {quantity} × ₹{place.price} per unit
             </p>

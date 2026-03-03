@@ -22,7 +22,7 @@ export default function VendorCustomerList() {
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                   {/* Title */}
                   <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-[var(--color-black)]">
+                    <h1 className="text-2xl sm:text-3xl  text-[var(--color-black)]">
                       Customers’ List
                     </h1>
                     <p className="text-sm text-[var(--color-black)]/70 mt-1">

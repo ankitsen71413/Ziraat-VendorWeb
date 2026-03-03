@@ -1,82 +1,160 @@
-import { Remove, RemoveCircle } from "@mui/icons-material";
-import { Trash2, Pencil, Slash, Cross } from "lucide-react";
+import { RemoveCircle } from "@mui/icons-material";
+import { Pencil, ArrowUpDown, Trash, Trash2 } from "lucide-react";
 
-const FALLBACK_IMAGE = "/assets/images/no-image.png";
+export default function ProductTable({
+  products = [],
+  onRemove,
+  onEdit,
+  sortBy,
+  setSortBy,
+  reverse,
+  setReverse,
+}) {
+  const handleSort = (key) => {
+    if (sortBy === key) {
+      setReverse(!reverse);
+    } else {
+      setSortBy(key);
+      setReverse(true);
+    }
+  };
 
-export default function ProductTable({ products = [], onRemove, onEdit }) {
+  const SortHeader = ({ label, sortKey }) => {
+    const active = sortBy === sortKey;
+
+    return (
+      <button
+        onClick={() => handleSort(sortKey)}
+        className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-black)] transition"
+      >
+        {label}
+        <ArrowUpDown
+          size={14}
+          className={`transition-transform duration-200
+            ${active ? "text-[var(--color-black)]" : ""}
+            ${active && reverse ? "rotate-180" : ""}
+          `}
+        />
+      </button>
+    );
+  };
+
   return (
-    <div className="hidden lg:block bg-white border rounded-2xl overflow-hidden">
-      <table className="w-full text-sm">
-        <thead className="bg-[#fafafa] border-b">
-          <tr className="text-left text-gray-500">
-            <th className="px-5 py-3">Product</th>
-            <th className="px-5 py-3">Price</th>
-            <th className="px-5 py-3">Stock</th>
-            <th className="px-5 py-3">Status</th>
-            <th className="px-5 py-3 text-right">Actions</th>
-          </tr>
-        </thead>
+    <div className="bg-[var(--color-white)] border border-[var(--color-gray)] rounded-sm shadow-sm overflow-hidden mb-10">
+      <div className="overflow-x-auto">
+        <div className="pointer-events-none h-full w-8 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" />
 
-        <tbody>
-          {products.map((p) => (
-            <tr key={p.id} className="border-b last:border-b-0">
-              <td className="px-5 py-4">
-                <div className="flex items-center gap-4">
-                  <img
-                    src={p.image || FALLBACK_IMAGE}
-                    className="h-10 w-10 rounded-lg border object-cover"
-                  />
-                  <div>
-                    <p className="font-medium">{p.productName}</p>
-                    <p className="text-xs text-gray-500">
-                      Product ID #{p.productId}
-                    </p>
-                  </div>
-                </div>
-              </td>
+        <table className="min-w-max w-full text-sm table-auto">
+          <thead className="sticky top-0 z-10 bg-[var(--color-gray)] border-b">
+            <tr className="text-[var(--color-black)]">
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Product" sortKey="ProductName" />
+              </th>
 
-              <td className="px-5 py-4">₹{p.assignedPrice}</td>
-              <td className="px-5 py-4">{p.stockQuantity}</td>
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Price" sortKey="AssignedPrice" />
+              </th>
 
-              {/* STATUS BADGE */}
-              <td className="px-5 py-4">
-                <span
-                  className={`inline-flex px-2.5 py-1 rounded-full text-xs font-semibold
-                    ${
-                      p.isActive
-                        ? "bg-green-100 text-green-700"
-                        : "bg-red-100 text-red-600"
-                    }
-                  `}
-                >
-                  {p.isActive ? "Active" : "Inactive"}
-                </span>
-              </td>
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Our Price" sortKey="DiscountPrice" />
+              </th>
 
-              {/* ACTIONS */}
-              <td className="px-5 py-4 text-right">
-                <div className="inline-flex gap-2">
-                  <button
-                    onClick={() => onEdit(p)}
-                    className="p-2 border rounded-lg hover:bg-gray-50"
-                    title="Edit"
-                  >
-                    <Pencil size={16} />
-                  </button>
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Stock" sortKey="StockQuantity" />
+              </th>
 
-                  <button
-                    onClick={() => onRemove(p)}
-                    className="p-2 border border-red-500 text-red-600 rounded-lg hover:bg-red-50"
-                    title="Remove"
-                  >
-                    <RemoveCircle size={16} />
-                  </button>
-                </div>
-              </td>
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Date" sortKey="CreatedOn" />
+              </th>
+
+              <th className="px-6 py-4 text-center whitespace-nowrap">
+                <SortHeader label="Status" sortKey="IsActive" />
+              </th>
+
+              <th className="px-6 py-4 text-right whitespace-nowrap">
+                Actions
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          {/* TABLE BODY */}
+          <tbody>
+            {products.map((p) => (
+              <tr
+                key={p.id}
+                className="border-b last:border-b-0 hover:bg-[var(--color-gray)]/40 transition"
+              >
+                {/* PRODUCT */}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <span className="text-[var(--color-black)]">
+                    {p.productName}
+                  </span>
+                </td>
+
+                {/* PRICE */}
+                <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                  ₹{p.assignedPrice}
+                </td>
+
+                {/* OUR PRICE */}
+                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
+                  ₹{p.discountPrice}
+                </td>
+
+                {/* STOCK */}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <span
+                    className={`font-medium ${
+                      p.stockQuantity > 0
+                        ? "text-[var(--color-black)]"
+                        : "text-[var(--color-error)]"
+                    }`}
+                  >
+                    {p.stockQuantity}
+                  </span>
+                </td>
+
+                {/* DATE */}
+                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
+                  {new Date(p.createdOn).toLocaleDateString()}
+                </td>
+
+                {/* STATUS */}
+                <td className="px-6 py-4 whitespace-nowrap text-center">
+                  <span
+                    className={`
+    inline-flex items-center px-3 py-1.5
+    rounded-full text-xs font-semibold
+    ${p.isActive ? "bg-green-100 text-green-700" : "bg-red-100 text-red-600"}
+  `}
+                  >
+                    {p.isActive ? "Active" : "Inactive"}
+                  </span>
+                </td>
+
+                {/* ACTIONS */}
+                <td className="px-6 py-4 whitespace-nowrap text-right">
+                  <div className="inline-flex gap-2">
+                    <button
+                      onClick={() => onEdit(p)}
+                      className="p-2 text-[var(--color-black)] hover:opacity-80 transition"
+                    >
+                      <Pencil size={18} />
+                    </button>
+
+                    <button
+                      onClick={() => onRemove(p)}
+                      className="p-2 text-[var(--color-error)] hover:opacity-80 transition"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

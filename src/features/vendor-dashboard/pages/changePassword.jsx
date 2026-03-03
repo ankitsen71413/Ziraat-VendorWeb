@@ -1,193 +1,214 @@
-import React, { useState } from "react";
-import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  TextField,
-  Typography,
-  CircularProgress,
-  IconButton,
-  InputAdornment,
-} from "@mui/material";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
+import React, { useState, useEffect } from "react";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { CircularProgress } from "@mui/material";
+import { FormProvider, useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useChangePassword } from "@/hooks/useChangePassword";
-import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 const ChangePassword = () => {
-  const { mutate, isPending } = useChangePassword();
+  const { mutateAsync, isPending } = useChangePassword();
+  const navigate = useNavigate();
+
+  const methods = useForm({
+    mode: "onChange",
+  });
+
+  const {
+    handleSubmit,
+    watch,
+    formState: { errors },
+    reset,
+  } = methods;
 
   const [showCurrent, setShowCurrent] = useState(false);
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    watch,
-    formState: { errors },
-    reset,
-  } = useForm();
+  const [message, setMessage] = useState(null);
+  const [isError, setIsError] = useState(false);
 
   const newPassword = watch("newPassword");
 
-  const onSubmit = (data) => {
-    mutate(data, {
-      onSuccess: (res) => {
-        toast.success(res?.message || "Password changed successfully");
-        reset();
-      },
-      onError: (err) => {
-        toast.error(
-          err?.response?.data?.message || "Something went wrong"
-        );
-      },
+  // Clear message when typing
+  useEffect(() => {
+    const subscription = watch(() => {
+      if (message) {
+        setMessage(null);
+        setIsError(false);
+      }
     });
+    return () => subscription.unsubscribe();
+  }, [watch, message]);
+
+  const onSubmit = async (data) => {
+    setMessage(null);
+    setIsError(false);
+
+    try {
+      await mutateAsync(data);
+      reset();
+      navigate("/"); // redirect to home
+    } catch (error) {
+      const backendError =
+        error?.response?.data?.[0]?.description ||
+        error?.response?.data?.message ||
+        "Something went wrong";
+
+      setMessage(backendError);
+      setIsError(true);
+    }
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        backgroundColor: "var(--color-black-hover)",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        px: 2,
-        fontFamily: "Poppins, system-ui, Avenir, Helvetica, Arial, sans-serif",
-      }}
-    >
-      <Card
-        sx={{
-          width: "100%",
-          maxWidth: 420,
-          borderRadius: 4,
-          boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
-        }}
+    <ContentWrapper>
+      <div
+        className="
+          w-full
+          min-h-[calc(100vh-80px)]
+          flex
+          items-center
+          justify-center
+         
+          lg:overflow-hidden
+        "
       >
-        <CardContent sx={{ p: 4 }}>
-          <Typography
-            variant="h5"
-            sx={{
-              textAlign: "center",
-              fontWeight: 600,
-              color: "var(--color-black)",
-              mb: 4,
-            }}
-          >
-            Change Password
-          </Typography>
-
-          <form onSubmit={handleSubmit(onSubmit)}>
-            {/* Current Password */}
-            <TextField
-              label="Current Password"
-              type={showCurrent ? "text" : "password"}
-              fullWidth
-              margin="normal"
-              {...register("currentPassword", {
-                required: "Current password is required",
-              })}
-              error={!!errors.currentPassword}
-              helperText={errors.currentPassword?.message}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      onClick={() => setShowCurrent(!showCurrent)}
-                      edge="end"
-                    >
-                      {showCurrent ? <VisibilityOff /> : <Visibility />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
+        <div className="w-full max-w-md sm:max-w-lg py-8">
+          
+          {/* Header */}
+          <div className="flex flex-col items-center mb-12">
+            <img
+              src="/assets/images/ziraat.jpeg"
+              alt="ziraat"
+              className="w-20 sm:w-24 object-contain"
             />
 
-            {/* New Password */}
-            <TextField
-              label="New Password"
-              type={showNew ? "text" : "password"}
-              fullWidth
-              margin="normal"
-              {...register("newPassword", {
-                required: "New password is required",
-                minLength: {
-                  value: 6,
-                  message: "Minimum 6 characters required",
-                },
-              })}
-              error={!!errors.newPassword}
-              helperText={errors.newPassword?.message}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      onClick={() => setShowNew(!showNew)}
-                      edge="end"
-                    >
-                      {showNew ? <VisibilityOff /> : <Visibility />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
+            <h1 className="text-xl sm:text-2xl font-semibold mt-4 text-center text-[var(--color-black)]">
+              Change Password
+            </h1>
 
-            {/* Confirm Password */}
-            <TextField
-              label="Confirm Password"
-              type={showConfirm ? "text" : "password"}
-              fullWidth
-              margin="normal"
-              {...register("confirmPassword", {
-                required: "Confirm password is required",
-                validate: (value) =>
-                  value === newPassword || "Passwords do not match",
-              })}
-              error={!!errors.confirmPassword}
-              helperText={errors.confirmPassword?.message}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      onClick={() => setShowConfirm(!showConfirm)}
-                      edge="end"
-                    >
-                      {showConfirm ? <VisibilityOff /> : <Visibility />}
-                    </IconButton>
-                  </InputAdornment>
-                ),
-              }}
-            />
+            <p className="text-sm text-[var(--color-black)] mt-2 text-center max-w-sm leading-relaxed">
+              Keep your account secure by updating your password.
+            </p>
 
-            <Button
-              type="submit"
-              fullWidth
-              size="large"
-              disabled={isPending}
-              sx={{
-                mt: 3,
-                py: 1.5,
-                borderRadius: 3,
-                backgroundColor: "var(--color-primary)",
-                fontWeight: 600,
-                textTransform: "none",
-                "&:hover": {
-                  backgroundColor: "var(--color-primary-hover)",
-                },
-              }}
-            >
-              {isPending ? (
-                <CircularProgress size={22} sx={{ color: "#fff" }} />
-              ) : (
-                "Update Password"
+            <div className="w-20 h-[2px] bg-[var(--color-primary)] mt-4 rounded-full" />
+          </div>
+
+          <FormProvider {...methods}>
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+
+              <FormPhoneInput
+                name="currentPassword"
+                label="Current Password"
+                type={showCurrent ? "text" : "password"}
+                required
+                errors={errors.currentPassword?.message}
+                rightIcon={
+                  <button
+                    type="button"
+                    onClick={() => setShowCurrent(!showCurrent)}
+                    className="text-[var(--color-primary)] transition"
+                  >
+                    {showCurrent ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                }
+              />
+
+              <FormPhoneInput
+                name="newPassword"
+                label="New Password"
+                type={showNew ? "text" : "password"}
+                required
+                errors={errors.newPassword?.message}
+                validation={{
+                  minLength: {
+                    value: 6,
+                    message: "Minimum 6 characters required",
+                  },
+                }}
+                rightIcon={
+                  <button
+                    type="button"
+                    onClick={() => setShowNew(!showNew)}
+                    className="text-[var(--color-primary)] transition"
+                  >
+                    {showNew ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                }
+              />
+
+              <FormPhoneInput
+                name="confirmPassword"
+                label="Confirm Password"
+                type={showConfirm ? "text" : "password"}
+                required
+                errors={errors.confirmPassword?.message}
+                validation={{
+                  validate: (value) =>
+                    value === newPassword || "Passwords do not match",
+                }}
+                rightIcon={
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirm(!showConfirm)}
+                    className="text-[var(--color-primary)] transition"
+                  >
+                    {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                }
+              />
+
+              {/* Inline Message */}
+              {message && (
+                <div
+                  className={`text-sm text-center ${
+                    isError
+                      ? "text-[var(--color-error)]"
+                      : "text-[var(--color-primary)]"
+                  }`}
+                >
+                  {message}
+                </div>
               )}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </Box>
+
+              <button
+                type="submit"
+                disabled={isPending}
+                className="
+                  w-full py-3 rounded-xl font-medium
+                  text-[var(--color-white)]
+                  bg-[var(--color-primary)]
+                 
+                "
+              >
+                {isPending ? (
+                  <div className="flex justify-center">
+                    <CircularProgress size={22} sx={{ color: "#fff" }} />
+                  </div>
+                ) : (
+                  "Update Password"
+                )}
+              </button>
+
+            </form>
+          </FormProvider>
+
+          {/* Back Button */}
+          <div className="mt-4 text-center text-sm">
+            <button
+              type="button"
+              onClick={() => window.history.back()}
+              className="inline-flex items-center gap-2 text-[var(--color-primary)] hover:underline transition"
+            >
+              <ArrowLeft size={16} />
+              Back to Profile
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </ContentWrapper>
   );
 };
 

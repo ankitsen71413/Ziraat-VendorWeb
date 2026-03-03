@@ -13,7 +13,7 @@ export default function SalesAdvisoryPanel({
 
   return (
     <div className="bg-[var(--color-white)]  rounded-2xl shadow-sm p-6 mt-6 transition-all hover:shadow-md">
-      <h2 className="text-xl font-bold text-[var(--color-primary)] mb-4 flex items-center gap-2">
+      <h2 className="text-xl  text-[var(--color-primary)] mb-4 flex items-center gap-2">
         <AlertTriangle
           className="text-[var(--color-primary)] opacity-80"
           size={20}
@@ -32,7 +32,7 @@ export default function SalesAdvisoryPanel({
         <div className="rounded-xl border border-[var(--color-error)]/30 bg-[var(--color-white)] p-4 hover:shadow transition-all">
           <div className="flex items-center gap-2 mb-3">
             <AlertTriangle className="text-[var(--color-error)]" size={18} />
-            <h3 className="text-sm font-bold text-[var(--color-error)] uppercase tracking-wide">
+            <h3 className="text-sm  text-[var(--color-error)] uppercase tracking-wide">
               Immediate Action Alerts
             </h3>
           </div>
@@ -52,7 +52,7 @@ export default function SalesAdvisoryPanel({
         <div className="rounded-xl border border-[var(--color-secondary)]/30 bg-[var(--color-white)] p-4 hover:shadow transition-all">
           <div className="flex items-center gap-2 mb-3">
             <Bug className="text-[var(--color-secondary)]" size={18} />
-            <h3 className="text-sm font-bold text-[var(--color-secondary)] uppercase tracking-wide">
+            <h3 className="text-sm  text-[var(--color-secondary)] uppercase tracking-wide">
               Pest & Pathogen Focus
             </h3>
           </div>
@@ -80,7 +80,7 @@ export default function SalesAdvisoryPanel({
           <div className="mt-4">
             <div className="flex items-center gap-2 mb-2">
               <Droplets className="text-[var(--color-primary)]" size={16} />
-              <h3 className="text-sm font-bold text-[var(--color-primary)] uppercase tracking-wide">
+              <h3 className="text-sm  text-[var(--color-primary)] uppercase tracking-wide">
                 Water & Irrigation
               </h3>
             </div>
@@ -102,7 +102,7 @@ export default function SalesAdvisoryPanel({
         <div className="rounded-xl border border-[var(--color-primary)]/30 bg-[var(--color-white)] p-4 hover:shadow transition-all">
           <div className="flex items-center gap-2 mb-3">
             <DollarSign className="text-[var(--color-primary)]" size={18} />
-            <h3 className="text-sm font-bold text-[var(--color-primary)] uppercase tracking-wide">
+            <h3 className="text-sm  text-[var(--color-primary)] uppercase tracking-wide">
               Weekly Sales Goals
             </h3>
           </div>
@@ -124,7 +124,7 @@ export default function SalesAdvisoryPanel({
           </ul>
 
           <div className="mt-4">
-            <h3 className="text-sm font-bold mb-2 text-[var(--color-secondary)] uppercase tracking-wide">
+            <h3 className="text-sm  mb-2 text-[var(--color-secondary)] uppercase tracking-wide">
               Efficacy & Uptake
             </h3>
             <ul className="list-disc pl-5 text-xs space-y-1 text-[var(--color-black)]">

@@ -23,9 +23,7 @@ export default function GuidesResources() {
 
   return (
     <section className="py-12 px-6">
-      <h2 className="text-3xl font-bold text-center mb-8">
-        Guides & Resources
-      </h2>
+      <h2 className="text-3xl  text-center mb-8">Guides & Resources</h2>
 
       <div className="grid md:grid-cols-3 gap-6">
         {resources.map((r, i) => (
@@ -33,7 +31,7 @@ export default function GuidesResources() {
             key={i}
             href={r.link}
             {...(r.isDownload
-              ? { download: "Crop_Protection_Handbook.pdf" } 
+              ? { download: "Crop_Protection_Handbook.pdf" }
               : { target: "_blank", rel: "noopener noreferrer" })}
             target="_blank"
             rel="noopener noreferrer"

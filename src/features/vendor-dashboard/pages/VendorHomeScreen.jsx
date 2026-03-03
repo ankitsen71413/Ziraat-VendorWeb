@@ -7,7 +7,14 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { IndianRupee, ShoppingCart, Package, Truck } from "lucide-react";
+import {
+  IndianRupee,
+  ShoppingCart,
+  Package,
+  Truck,
+  EarIcon,
+  TrendingUp,
+} from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 
 /* ===================== DATA ===================== */
@@ -15,82 +22,81 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 const stats = [
   {
     label: "Total Agro Revenue",
-    value: "₹42,500",
-    icon: IndianRupee,
+    value: "₹0",
+    icon: TrendingUp,
     color: "var(--color-primary)",
   },
   {
     label: "Total Farm Orders",
-    value: "1,240",
+    value: "0",
     icon: ShoppingCart,
     color: "var(--color-secondary)",
   },
   {
-    label: "Pesticide Products",
-    value: "458",
+    label: "Products",
+    value: "0",
     icon: Package,
     color: "var(--color-primary)",
   },
   {
     label: "Pending Dispatches",
-    value: "14",
+    value: "0",
     icon: Truck,
     color: "var(--color-error)",
   },
 ];
 
 const monthlyData = [
-  { month: "Jan", revenue: 120000 },
-  { month: "Feb", revenue: 165000 },
-  { month: "Mar", revenue: 210000 },
-  { month: "Apr", revenue: 185000 },
-  { month: "May", revenue: 240000 },
-  { month: "Jun", revenue: 225000 },
+  { month: "Jan", revenue: 0 },
+  { month: "Feb", revenue: 0 },
+  { month: "Mar", revenue: 0 },
+  { month: "Apr", revenue: 0 },
+  { month: "May", revenue: 0 },
+  { month: "Jun", revenue: 0 },
 ];
 
 const lowStock = [
-  { name: "Chlorpyrifos 20% EC", qty: 2 },
-  { name: "Neem Oil Concentrate", qty: 5 },
-  { name: "Imidacloprid 17.8% SL", qty: 0 },
-  { name: "Neem Oil Concentrate", qty: 5 },
+  { name: "N/A", qty: 0 },
+  { name: "N/A", qty: 0 },
+  { name: "N/A", qty: 0 },
+  { name: "N/A", qty: 0 },
 ];
 
 const recentOrders = [
   {
-    id: "#ZR-8829",
-    customer: "Farmer – Rahul Patil",
-    status: "Processing",
-    amount: "₹1,200",
-  },
-  {
-    id: "#ZR-8827",
-    customer: "Agro Store – GreenGrow",
-    status: "Shipped",
-    amount: "₹710",
+    id: "N/A",
+    customer: "N/A",
+    status: "N/A",
+    amount: "₹0",
   },
 ];
 
 const pendingOrders = [
-  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: 2, amount: "₹980" },
+  { id: "N/A", buyer: "N/A", days: "N/A", amount: "₹0" },
   {
-    id: "#ZR-8830",
-    buyer: "Agro Store – KisanMart",
-    days: 4,
-    amount: "₹2,450",
+    id: "N/A",
+    buyer: "N/A",
+    days: "N/A",
+    amount: "₹0",
   },
-  { id: "#ZR-8831", buyer: "Farmer – Suresh", days: 2, amount: "₹980" },
   {
-    id: "#ZR-8830",
-    buyer: "Agro Store – KisanMart",
-    days: 4,
-    amount: "₹2,450",
+    id: "N/A",
+    buyer: "N/A",
+    days: "N/A",
+    amount: "₹0",
+  },
+  {
+    id: "N/A",
+    buyer: "N/A",
+    days: "N/A",
+    amount: "₹0",
   },
 ];
 
 const dispatchStats = [
-  { label: "Processing", value: 8, color: "var(--color-secondary)" },
-  { label: "Ready to Ship", value: 4, color: "var(--color-primary)" },
-  { label: "Delayed", value: 2, color: "var(--color-error)" },
+  { label: "Processing", value: 0, color: "var(--color-secondary)" },
+  { label: "Ready to Ship", value: 0, color: "var(--color-primary)" },
+  { label: "Delayed", value: 0, color: "var(--color-error)" },
 ];
 
 /* ===================== COMPONENT ===================== */
@@ -98,18 +104,17 @@ const dispatchStats = [
 export default function VendorDashboard() {
   return (
     <ContentWrapper>
-      <div className="min-h-screen bg-[var(--color-light)] py-4 sm:py-6 space-y-6 sm:space-y-8 mb-20">
+      <div className="min-h-screen bg-[var(--color-light)] py-4 sm:py-6 space-y-6 sm:space-y-8">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-semibold text-[var(--color-black)]">
+          <h1 className="text-xl font-semibold text-[var(--color-black)]">
             Ziraat Vendor Dashboard
           </h1>
           <p className="text-sm text-[var(--color-black)]">
-            Pesticide sales, inventory & agricultural performance overview
+            Products sales, inventory & agricultural performance overview
           </p>
         </div>
 
-        {/* KPI CARDS */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {stats.map((item) => {
             const Icon = item.icon;
@@ -121,7 +126,7 @@ export default function VendorDashboard() {
                 {/* Icon + Label */}
                 <div className="flex items-center  mb-3">
                   <div
-                    className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl shrink-0"
+                    className="w-9 h-9 sm:w-10 sm:h-10 flex items-center rounded-xl shrink-0"
                     style={{ backgroundColor: `${item.color}20` }}
                   >
                     <Icon size={20} style={{ color: item.color }} />
@@ -154,10 +159,10 @@ export default function VendorDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-medium text-[var(--color-black)] mb-1">
-              Monthly Pesticide Revenue (₹)
+              Monthly product Revenue (₹)
             </h2>
             <p className="text-sm text-[var(--color-black)] mb-4">
-              Revenue from pesticide & crop-protection products
+              Revenue from Products
             </p>
 
             <div className="h-56 sm:h-64">
@@ -179,7 +184,7 @@ export default function VendorDashboard() {
           </div>
 
           <div className="bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
-            <h2 className="text-lg font-medium mb-4">Low Stock – Pesticides</h2>
+            <h2 className="text-lg font-medium mb-4">Low Stock – Products</h2>
 
             <ul className="space-y-4">
               {lowStock.map((item) => (
@@ -239,12 +244,14 @@ export default function VendorDashboard() {
                   key={o.id}
                   className="block sm:table-row border-b last:border-none mt-4 first:mt-0 sm:mt-0 "
                 >
-                  <td className="block sm:table-cell py-1 font-medium">
+                  <td className="block sm:table-cell pt-10 font-medium">
                     {o.id}
                   </td>
-                  <td className="block sm:table-cell py-1">{o.customer}</td>
+                  <td className="block sm:table-cell pt-10 py-1">
+                    {o.customer}
+                  </td>
                   <td
-                    className={`block sm:table-cell py-1 font-medium ${
+                    className={`block sm:table-cell pt-10 py-1 font-medium ${
                       o.status === "Processing"
                         ? "text-[var(--color-secondary)]"
                         : "text-[var(--color-primary)]"
@@ -252,7 +259,7 @@ export default function VendorDashboard() {
                   >
                     {o.status}
                   </td>
-                  <td className="block sm:table-cell py-1">{o.amount}</td>
+                  <td className="block sm:table-cell pt-10 py-1">{o.amount}</td>
                 </tr>
               ))}
             </tbody>
@@ -281,14 +288,16 @@ export default function VendorDashboard() {
                     key={o.id}
                     className="block sm:table-row border-b last:border-none mt-4 first:mt-0 sm:mt-0"
                   >
-                    <td className="block sm:table-cell py-1 font-medium">
+                    <td className="block sm:table-cell py-4 py-1 font-medium">
                       {o.id}
                     </td>
-                    <td className="block sm:table-cell py-1">{o.buyer}</td>
-                    <td className="block sm:table-cell py-1 text-[var(--color-secondary)]">
-                      {o.days} days
+                    <td className="block sm:table-cell py-4 py-1">{o.buyer}</td>
+                    <td className="block sm:table-cell py-4 py-1 text-[var(--color-secondary)]">
+                      {o.days}
                     </td>
-                    <td className="block sm:table-cell py-1">{o.amount}</td>
+                    <td className="block sm:table-cell py-4 py-1">
+                      {o.amount}
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -139,14 +139,14 @@ export default function SafetyGuideline() {
   ];
 
   const filteredGuidelines = guidelines.filter(
-    (g) => g.category === popupCategory
+    (g) => g.category === popupCategory,
   );
 
   return (
     <div className="min-h-screen bg-[var(--color-white)] py-8 px-4 sm:px-6 md:mt-28 lg:mt-36">
       {/* Header */}
       <header className="max-w-4xl mx-auto text-center mb-8 sm:mb-10">
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-[var(--color-black)] mb-3">
+        <h1 className="text-xl sm:text-2xl md:text-3xl  text-[var(--color-black)] mb-3">
           Safety Guidelines for Plants & Medicines
         </h1>
         <p className="text-[var(--color-black)] text-sm sm:text-base max-w-2xl mx-auto">
@@ -220,7 +220,7 @@ export default function SafetyGuideline() {
                 <X className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
 
-              <h2 className="text-lg sm:text-xl font-bold mb-4 text-[var(--color-black)]">
+              <h2 className="text-lg sm:text-xl  mb-4 text-[var(--color-black)]">
                 {popupCategory} Guidelines
               </h2>
 
@@ -256,7 +256,7 @@ export default function SafetyGuideline() {
 
       {/* FAQ Section */}
       <section className="max-w-3xl mx-auto mt-14 sm:mt-16 px-2 sm:px-0">
-        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-center text-[var(--color-black)] mb-6 sm:mb-8">
+        <h2 className="text-lg sm:text-xl md:text-2xl  text-center text-[var(--color-black)] mb-6 sm:mb-8">
           Frequently Asked Questions
         </h2>
         <div className="space-y-3 sm:space-y-4">

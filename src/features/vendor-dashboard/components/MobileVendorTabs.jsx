@@ -1,27 +1,33 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import {
-  LayoutDashboard,
-  Package2Icon,
-  Users,
-  Menu,
-  UserCog,
-  Home,
-  ShoppingBag,
-  Settings,
-  Package,
-  User,
-} from "lucide-react";
+import { Package2Icon, Menu, Home, BarChart, UserCog } from "lucide-react";
+import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
 
 export default function MobileVendorTabs() {
   const navigate = useNavigate();
   const location = useLocation();
+
+  const { allowed } = useVendorProfileCompletion();
+
   const tabs = [
     { label: "Home", icon: Home, path: "/" },
     { label: "Products", icon: Package2Icon, path: "/products" },
-    // { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-    { label: "Profile", icon: User, path: "/supplier-profile" },
+
+    // ❌ Profile NOT completed → show Analytics
+    !allowed && {
+      label: "Analytics",
+      icon: BarChart,
+      path: "/dashboard",
+    },
+
+    // ✅ Profile completed → show Profile
+    allowed && {
+      label: "Profile",
+      icon: UserCog,
+      path: "/supplier-profile",
+    },
+
     { label: "Menu", icon: Menu, path: "/menu" },
-  ];
+  ].filter(Boolean); // remove false entries
 
   const isActive = (path) => location.pathname === path;
 

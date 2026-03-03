@@ -7,6 +7,8 @@ import {
   Home,
   Users,
   Info,
+  LineChart,
+  BarChart,
 } from "lucide-react";
 import { Dashboard, InfoOutline } from "@mui/icons-material";
 import { useEffect, useRef, useState } from "react";
@@ -15,12 +17,12 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useAuth } from "@/providers/AuthContext";
 import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import SectionHeader from "./SectionHeader";
+import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
 export default function VendorTopHeader() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const { userId } = useAuth();
   const { data: userProfileData } = useProfileQuery(userId);
-  console.log(userProfileData, "user profile data...");
 
   const dropdownRef = useRef(null);
 
@@ -40,16 +42,27 @@ export default function VendorTopHeader() {
     };
   }, [open]);
 
-  const vendorLinks = [
-    { name: "Home", path: "/", icon: <Home size={16} /> },
-    { name: "Products", path: "/products", icon: <Package size={16} /> },
-    {
-      name: "Analytics",
-      path: "/dashboard",
-      icon: <Dashboard fontSize="small" />,
-    },
-    { name: "About", path: "/about-us", icon: <Info size={16} /> },
-  ];
+  function useVendorLinks() {
+    const { allowed } = useVendorProfileCompletion();
+
+    const vendorLinks = [
+      { name: "Home", path: "/", icon: <Home size={16} /> },
+      { name: "Products", path: "/products", icon: <Package size={16} /> },
+
+      // ✅ Show Analytics only if vendor profile is completed
+      allowed && {
+        name: "Analytics",
+        path: "/dashboard",
+        icon: <BarChart size={16} />,
+      },
+
+      { name: "About", path: "/about-us", icon: <Info size={16} /> },
+    ].filter(Boolean);
+
+    return vendorLinks;
+  }
+
+  const vendorLinks = useVendorLinks();
 
   const userName = userProfileData?.fullName || "Vendor";
   const userInitial = userName.charAt(0).toUpperCase();
@@ -70,7 +83,7 @@ export default function VendorTopHeader() {
 
           {/* CENTER — Navigation */}
           <nav className="hidden md:flex items-center gap-1">
-            {vendorLinks.map((link) => (
+            {vendorLinks?.map((link) => (
               <NavLink
                 key={link.path}
                 to={link.path}
@@ -92,13 +105,13 @@ export default function VendorTopHeader() {
           <div className="flex items-center gap-3">
             {/* Notification */}
             <button className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition">
-              <Bell size={18} />
-              <span
-                className="absolute -top-1 -right-1 w-4 h-4 text-[10px] flex items-center justify-center rounded-full text-white"
+              <Bell size={22} />
+              {/* <span
+                className="absolute -top-1 -right-1 w-5 h-5 text-[10px] flex items-center justify-center rounded-full text-white"
                 style={{ backgroundColor: "var(--color-secondary)" }}
               >
-                3
-              </span>
+                0
+              </span> */}
             </button>
 
             {/* Profile Menu */}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { PackagePlus } from "lucide-react";
+import ProductFormInput from "@/features/vendor/products/form-inputs/ProductFormInput";
 
 export default function ProductForm({ onSubmit, initialData, type }) {
   const [error, setError] = useState("");
@@ -68,7 +69,7 @@ export default function ProductForm({ onSubmit, initialData, type }) {
     <form onSubmit={handleSubmit} className="space-y-5">
       {/* Heading */}
       <div className="space-y-1">
-        <h2 className="text-lg font-bold text-[var(--color-primary)]">
+        <h2 className="text-lg  text-[var(--color-primary)]">
           Add Product Details
         </h2>
         <p className="text-xs sm:text-sm text-[var(--color-overlay)]">
@@ -110,35 +111,45 @@ export default function ProductForm({ onSubmit, initialData, type }) {
         </div>
       }
 
-      {/* PRICE */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <input
+        <ProductFormInput
           name="assignedPrice"
-          type="number"
+          label="Original Price"
+          type="price"
           value={form.assignedPrice}
-          onChange={handleChange}
-          placeholder="Original Price"
-          className="px-4 py-3 rounded-2xl border border-[var(--color-gray)] text-sm outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30"
+          onChange={(name, value) =>
+            setForm((prev) => ({
+              ...prev,
+              [name]: value,
+            }))
+          }
         />
 
-        <input
+        <ProductFormInput
           name="discountPrice"
-          type="number"
+          label="Discount Price"
+          type="discountPrice"
           value={form.discountPrice}
-          onChange={handleChange}
-          placeholder="Discounted Price"
-          className="px-4 py-3 rounded-2xl border border-[var(--color-gray)] text-sm outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30"
+          onChange={(name, value) =>
+            setForm((prev) => ({
+              ...prev,
+              [name]: value,
+            }))
+          }
         />
       </div>
 
-      {/* QUANTITY */}
-      <input
+      <ProductFormInput
         name="stockQuantity"
-        type="number"
+        label="Quantity"
+        type="quantity"
         value={form.stockQuantity}
-        onChange={handleChange}
-        placeholder="Quantity"
-        className="w-full px-4 py-3 rounded-2xl border border-[var(--color-gray)] text-sm outline-none focus:ring-2 focus:ring-[var(--color-primary)]/30"
+        onChange={(name, value) =>
+          setForm((prev) => ({
+            ...prev,
+            [name]: value,
+          }))
+        }
       />
 
       {/* ERROR */}

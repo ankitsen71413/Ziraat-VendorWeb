@@ -33,12 +33,16 @@ import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen
 import SignUp from "@/features/auth/pages/Signup";
 import BusinessRoute from "@/components/shared/BusinessRoute";
 import ChangePassword from "@/features/vendor-dashboard/pages/changePassword";
+import OtpScreen from "@/features/supplier-registration/screens/OtpScreen";
+import VendorHomeRoute from "@/app/layouts/VendorHomeRoute";
+import VendorProductRoute from "@/app/layouts/VendorProductRoute";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
+      <Route path="/sign-up/otp" element={<OtpScreen />} />
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
@@ -48,14 +52,17 @@ const VendorRoutes = [
 
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
-      <Route index element={<VendorHomeScreen />} />
+      <Route index element={<VendorHomeRoute />} />
+
+      <Route path="/analytics" element={<VendorHomeScreen />} />
       <Route path="vendor-products" element={<Products />} />
-      <Route path="/products" element={<AddedProducts />} />
+      <Route path="/products" element={<VendorProductRoute />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
 <Route path="/change-password" element={<ChangePassword />} />
+
       {/* 📊 Dashboard */}
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />

@@ -25,12 +25,10 @@ export default function TopHeader() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               {/* Title */}
               <div className="leading-tight min-w-0">
-                <h1 className="text-sm sm:text-base font-bold text-[var(--color-primary)] truncate">
+                <h1 className="text-sm sm:text-base  text-[var(--color-primary)] truncate">
                   Vendor Dashboard
                 </h1>
               </div>
-
-
             </div>
           </div>
           <div className="w-full sm:w-auto">
@@ -42,8 +40,6 @@ export default function TopHeader() {
               }}
             />
           </div>
-
-
 
           {/* Notifications */}
           <button

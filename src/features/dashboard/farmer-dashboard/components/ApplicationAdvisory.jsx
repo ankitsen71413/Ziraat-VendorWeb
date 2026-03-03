@@ -33,7 +33,7 @@ export default function ApplicationAdvisory({
         >
           {sprayAdvice}
         </div>
-        <div className="text-sm font-bold mt-1 text-[var(--color-black)]">
+        <div className="text-sm  mt-1 text-[var(--color-black)]">
           Optimal Hrs: {data.optimalSprayHrsToday?.join(" & ")}
         </div>
       </div>

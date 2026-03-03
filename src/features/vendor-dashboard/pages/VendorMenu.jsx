@@ -10,6 +10,7 @@ import {
   LogOut,
   Info,
   Trash2,
+  User,
 } from "lucide-react";
 
 import MenuItem from "../components/MenuItem";
@@ -17,17 +18,43 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useAuth } from "@/providers/AuthContext";
 import SectionHeader from "../components/SectionHeader";
 import { Dashboard } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
+import { useLogoutMutation } from "@/features/auth/hooks/useAuthQuery";
+import { toast } from "react-toastify";
 
 export default function VendorMenu() {
   const { logoutAll } = useAuth();
+  const navigate = useNavigate();
+
+  const { mutate: logout } = useLogoutMutation();
+
+  // const handleLogout = () => {
+  //   logoutAll();
+  //   toast.success("Logged out successfully!");
+  //   navigate("/login");
+  //   onClose();
+  // };
+
+  const handleLogout = () => {
+    logout(undefined, {
+      onSuccess: () => {
+        logoutAll(); // clear local storage / tokens
+        toast.success("Logged out successfully!");
+        navigate("/login");
+        // onClose();
+      },
+      onError: () => {
+        toast.error("Logout failed. Please try again.");
+      },
+    });
+  };
   return (
     <ContentWrapper>
-      <div className="min-h-screen bg-[var(--color-white)] py-4 space-y-6 mb-20">
+      <div className="min-h-screen bg-[var(--color-white)] py-0 space-y-6 ] flex-row">
         <SectionHeader
           title="Vendor Menu"
           description="Quick access to support and settings"
-          icon={<Dashboard fontSize="small" />}
-          onIconClick={() => navigate("/dashboard/weather")}
+          // icon={<Dashboard fontSize="medium" />}
         />
 
         {/* ================= ACCOUNT ================= */}
@@ -109,11 +136,7 @@ export default function VendorMenu() {
               label="Terms & Conditions"
               path="/terms"
             />
-            <MenuItem
-              icon={FileText}
-              label="Vendor Dashboard"
-              path="/dashboard"
-            />
+            <MenuItem icon={FileText} label="Analytics" path="/dashboard" />
             <MenuItem
               icon={ShieldCheck}
               label="Privacy Policy"
@@ -124,23 +147,28 @@ export default function VendorMenu() {
 
         {/* ================= DANGER ZONE ================= */}
         <section>
-          <p className="px-2 pb-2 text-xs font-semibold text-red-600 uppercase">
-            Danger Zone
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Account
           </p>
-          <div className="space-y-0">
+          <div className="space-y-1">
+            {/* My Account / Profile link */}
             <MenuItem
-              icon={Trash2}
-              label="Delete Account"
-              path="/vendor/delete-account"
-              danger
+              icon={User} // or any profile icon you have
+              label="My Account"
+              path="/supplier-profile" // link to profile page
+            />
+
+            {/* Change Password */}
+            <MenuItem
+              icon={ShieldCheck}
+              label="Change Password"
+              path="/vendor/change-password"
             />
           </div>
-        </section>
 
-        {/* ================= LOGOUT ================= */}
-        <section>
-          <div className="space-y-0" onClick={() => logoutAll()}>
-            <MenuItem icon={LogOut} label="Log Out" path="/login" danger />
+          {/* Log Out */}
+          <div className="mb-0" onClick={handleLogout}>
+            <MenuItem icon={LogOut} label="Log Out" danger />
           </div>
         </section>
       </div>

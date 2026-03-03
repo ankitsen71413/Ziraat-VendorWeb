@@ -70,7 +70,7 @@ export const getFilledSupplierFieldsCount = (supplier) => {
     (field) =>
       supplier?.[field] !== undefined &&
       supplier[field] !== null &&
-      supplier[field].toString().trim() !== ""
+      supplier[field].toString().trim() !== "",
   ).length;
 };
 

@@ -6,7 +6,7 @@ export default function FinancialDashboard() {
     <div className="p-6 space-y-8 ">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-[var(--color-black)]">
+        <h1 className="text-2xl  text-[var(--color-black)]">
           Financial Dashboard
         </h1>
         <p className="text-[var(--color-black)] mt-1">
@@ -45,7 +45,9 @@ export default function FinancialDashboard() {
           </div>
 
           <div className="flex justify-between items-center border border-[var(--color-gray)] rounded-md p-3">
-            <span className="text-[var(--color-black)]">Discounts Provided</span>
+            <span className="text-[var(--color-black)]">
+              Discounts Provided
+            </span>
             <span className="font-semibold text-[var(--color-secondary)]">
               {financialDashboardData.vendorFinancials.discountsProvided}
             </span>
@@ -88,7 +90,9 @@ export default function FinancialDashboard() {
           </div>
 
           <div className="flex justify-between items-center border border-[var(--color-gray)] rounded-md p-3">
-            <span className="text-[var(--color-black)]">Credit Sale Payout</span>
+            <span className="text-[var(--color-black)]">
+              Credit Sale Payout
+            </span>
             <span className="font-semibold text-[var(--color-primary)]">
               {financialDashboardData.weeklySettlements.creditSalePayout}
             </span>
@@ -131,7 +135,7 @@ export default function FinancialDashboard() {
           {financialDashboardData.bankAndSettlementLogs.features.map(
             (item, index) => (
               <li key={index}>{item}</li>
-            )
+            ),
           )}
         </ul>
 
