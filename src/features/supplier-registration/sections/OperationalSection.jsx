@@ -71,9 +71,8 @@ export default function OperationalSection({ control, errors }) {
             required
           />
         </div>
-
         {/* Sales Volume */}
-        <div className="col-span-1">
+        {/* <div className="col-span-1">
           <FormPhoneInput
             control={control}
             name="avgMonthlySalesVolume"
@@ -83,8 +82,39 @@ export default function OperationalSection({ control, errors }) {
             errors={errors?.avgMonthlySalesVolume?.message}
             optional
           />
+        </div> */}
+        <div className="col-span-1">
+          <FormPhoneInput
+            control={control}
+            name="AverageCreditRecoveryPeriodInMonths"
+            label="Average Credit Recovery Period In (Months)  "
+            placeholder="e,g, 1,45,000"
+            type="pincode"
+            errors={errors?.AverageCreditRecoveryPeriodInMonths?.message}
+            required
+          />
+        </div>{" "}
+        <div className="col-span-1">
+          <FormPhoneInput
+            control={control}
+            name="NoOfRegularCreditCustomersOrBuyers"
+            label=" No of Regular Credit Customers/Buyers"
+            placeholder="e,g, 45"
+            type="pincode"
+            errors={errors?.NoOfRegularCreditCustomersOrBuyers?.message}
+            required
+          />
         </div>
-
+        <div className="col-span-1">
+          <CreatableMultiSelectInput
+            control={control}
+            name="companyTieups"
+            label="Company Tie-ups (if any)"
+            placeholder="Type company name (e.g. Ziraat)"
+            error={errors?.companyTieups}
+            optional
+          />
+        </div>
         <div className="col-span-1">
           <SingleSelectInput
             control={control}
@@ -98,25 +128,8 @@ export default function OperationalSection({ control, errors }) {
             error={errors?.deliveryServiceAvailable}
           />
         </div>
-
-        {/* Company Tie-ups */}
-        <div className="col-span-1">
-          <CreatableMultiSelectInput
-            control={control}
-            name="companyTieups"
-            label="Company Tie-ups"
-            placeholder="Type company name (e.g. Ziraat)"
-            error={errors?.companyTieups}
-          />
-        </div>
-
-        {/* Divider */}
-        <div className="col-span-1 sm:col-span-2 my-2 border-t border-[var(--color-gray)] border-dashed opacity-60" />
-
-        {/* Delivery Toggle */}
-
         {deliveryServiceAvailable === "yes" && (
-          <div className="col-span-1 sm:col-span-2 animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="col-span-1">
             <CreatableMultiSelectInput
               control={control}
               name="serviceArea"
@@ -127,8 +140,7 @@ export default function OperationalSection({ control, errors }) {
             />
           </div>
         )}
-
-        {/* Service Areas */}
+        <div />
       </div>
     </section>
   );

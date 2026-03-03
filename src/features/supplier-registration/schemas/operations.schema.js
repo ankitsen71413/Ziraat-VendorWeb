@@ -14,6 +14,12 @@ export const operationalDetailsSchema = z
     avgMonthlySalesVolume: z.coerce
       .number({ invalid_type_error: "Enter a number" })
       .optional(),
+    NoOfRegularCreditCustomersOrBuyers: z.coerce
+      .number()
+      .min(1, "Required Field"),
+    AverageCreditRecoveryPeriodInMonths: z.coerce
+      .number()
+      .min(1, "Required Field"),
 
     serviceArea: z.array(z.string()).optional(), // will validate conditionally
     companyTieups: z.array(z.string()).optional(),
