@@ -3,7 +3,7 @@ import Header from "@/components/header/Index";
 import useIsMobile from "@/hooks/useInMobile";
 import React from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { useRoleContext } from "../../providers/RoleContext";
+import { useRoleContext } from "../providers/RoleContext";
 
 const ProtectedLayout = () => {
   const isMobile = useIsMobile();

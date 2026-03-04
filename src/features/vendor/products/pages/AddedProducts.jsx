@@ -349,22 +349,22 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { Package, Plus } from "lucide-react";
 
-import TopHeader from "../components/DashboardHeader";
-import SectionHeader from "../components/SectionHeader";
+import TopHeader from "../../dashboard/components/DashboardHeader";
+import SectionHeader from "../../dashboard/components/SectionHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import Modal from "@/components/shared/Modal";
 import ConfirmDeleteModal from "@/components/shared/ConfirmDeleteModal";
 import Spinner from "@/components/ui/Spinner";
 
-import ProductFilters from "../products/components/ProductFilters";
-import ProductSearchItem from "../products/components/ProductSearchItem";
-import ProductTable from "../products/components/ProductTable";
-import ProductSearch from "../products/components/ProductSearch";
-import Pagination from "../products/components/Pagination";
-import VendorNoProducts from "../products/components/VendorNoProducts";
+import ProductFilters from "../components/ProductFilters";
+import ProductSearchItem from "../components/ProductSearchItem";
+import ProductTable from "../components/ProductTable";
+import ProductSearch from "../components/ProductSearch";
+import Pagination from "../components/Pagination";
+import VendorNoProducts from "../components/VendorNoProducts";
 
-import AddProductForm from "../products/components/AddProductForm";
-import UpdateProductForm from "../products/components/UpdateProductForm";
+import AddProductForm from "../modals/AddProductForm";
+import UpdateProductForm from "../modals/UpdateProductForm";
 
 import {
   useAddVendorProductMutation,
@@ -372,8 +372,8 @@ import {
   useUpdateProductMutation,
 } from "@/hooks/useProductsQuery";
 
-import { useVendorProducts } from "../products/hooks/useVendorProducts";
-import { useAdminProducts } from "../products/hooks/useAdminProducts";
+import { useVendorProducts } from "../hooks/useVendorProducts";
+import { useAdminProducts } from "../hooks/useAdminProducts";
 import { useAuth } from "@/providers/AuthContext";
 
 export default function AddedProducts() {
@@ -581,7 +581,6 @@ export default function AddedProducts() {
         {/* ---------------- MODALS ---------------- */}
         <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
           <div className="flex flex-col h-full">
-            {/* Sticky Filters */}
             <div className="sticky top-0 z-30 bg-[var(--color-white)] pb-3 border-b border-[var(--color-gray)]">
               <ProductFilters
                 search={adminSearch}
@@ -595,7 +594,6 @@ export default function AddedProducts() {
               />
             </div>
 
-            {/* Scrollable Product List */}
             <div className="flex-1 mt-2 max-h-[50vh] md:max-h-[410px] overflow-y-auto space-y-2 pr-1 no-scrollbar">
               {products.map((product) => (
                 <div

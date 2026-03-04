@@ -33,11 +33,9 @@ export default function AllProductList() {
     return [];
   }, [data]);
 
-  //  Add mutation
   const { mutate: addProductApi, isPending: adding } =
     useAddVendorProductMutation();
 
-  //  Search (frontend only)
   const filteredProducts = useMemo(() => {
     if (!search) return products;
     return products.filter((p) =>
@@ -45,7 +43,6 @@ export default function AllProductList() {
     );
   }, [products, search]);
 
-  // Pagination (frontend only now)
   const totalPages = Math.ceil(filteredProducts.length / rowsPerPage);
 
   const paginatedProducts = useMemo(() => {
@@ -59,7 +56,6 @@ export default function AllProductList() {
     setPage(1);
   };
 
-  // Open popup
   const handleOpenPopup = (product) => {
     setSelectedProduct({
       productId: product._id,
@@ -353,7 +349,6 @@ export default function AllProductList() {
                 </div>
               )}
 
-              {/* Pagination */}
               {!isLoading && !isError && totalPages > 1 && (
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[var(--color-white)]">
                   <p className="text-sm text-[var(--color-gray-dark)]">
@@ -410,7 +405,6 @@ export default function AllProductList() {
               )}
             </div>
 
-            {/* Popup Modal */}
             <Modal
               open={openModal}
               onClose={() => {

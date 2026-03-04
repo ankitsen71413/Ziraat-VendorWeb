@@ -3,8 +3,8 @@ import { lazy } from "react";
 import ProtectedRoute from "@/components/shared/ProtectedRoute";
 import UserOrderPage from "@/features/orders/userOrders/pages/UserOrdersPage";
 import OrderDetailsPage from "@/features/orders/orderDetails/pages/OrderDetailsPage";
-import DashboardLayout from "@/app/layouts/DashboardLayout";
-import ProtectedLayout from "@/app/layouts/ProtectedLayout";
+import DashboardLayout from "@/layouts/DashboardLayout";
+import ProtectedLayout from "@/layouts/ProtectedLayout";
 
 import OrchardRegistration from "@/features/orchard-registration/OrchardRegistration";
 

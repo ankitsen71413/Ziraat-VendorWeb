@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
-import MobileVendorTabs from "@/features/vendor-dashboard/components/MobileVendorTabs";
-import VendorTopHeader from "@/features/vendor-dashboard/components/VendorTopHeader";
+import MobileVendorTabs from "@/features/vendor/dashboard/components/MobileVendorTabs";
+import VendorTopHeader from "@/features/vendor/dashboard/components/VendorTopHeader";
 import useIsMobile from "@/hooks/useInMobile";
 import VendorFooter from "@/vendor/components/VendorFooter";
 

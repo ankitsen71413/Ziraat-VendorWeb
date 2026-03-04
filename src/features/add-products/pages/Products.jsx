@@ -8,8 +8,8 @@ import {
   useDeleteProductMutation,
 } from "@/hooks/useProductsQuery";
 
-import Sidebar from "@/features/vendor-dashboard/components/Sidebar";
-import ProductTable from "@/features/vendor-dashboard/products/components/ProductTable";
+import Sidebar from "@/features/vendor/dashboard/components/Sidebar";
+import ProductTable from "@/features/vendor/products/components/ProductTable";
 
 export default function Products() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
