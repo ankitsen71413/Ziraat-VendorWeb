@@ -3,6 +3,7 @@ import useIsMobile from "@/hooks/useInMobile";
 import { useAuth } from "@/providers/AuthContext";
 import { removeItemFromLocalStorage } from "@/utils/localStorage";
 import {
+  ChangeCircle,
   Dashboard,
   DashboardCustomize,
   DashboardSharp,
@@ -59,16 +60,12 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
   };
 
   const vendorLinks = [
-    {
-      label: "Dashboard",
-      path: "/dashboard",
-      icon: <LayoutDashboard size={16} />,
-    },
-     {
-      label: "Change Password",
-      path: "/change-password",
-      icon: <LayoutDashboard size={16} />,
-    },
+    // {
+    //   label: "Dashboard",
+    //   path: "/dashboard",
+    //   icon: <LayoutDashboard size={16} />,
+    // },
+
     {
       label: "Settings",
       path: "/menu",
@@ -140,8 +137,15 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
             >
               <User size={18} className="text-slate-500" />
               <span>Profile</span>
+            </Link>{" "}
+            <Link
+              to="/change-password"
+              onClick={onClose}
+              className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            >
+              <ChangeCircle size={18} className="text-slate-500" />
+              <span>Change Password</span>
             </Link>
-
             <div
               onClick={handleLogout}
               className="flex items-center gap-3 px-4 py-3 text-sm cursor-pointer text-rose-600 font-semibold hover:bg-rose-50 transition-colors"

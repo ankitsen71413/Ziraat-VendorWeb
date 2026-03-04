@@ -47,23 +47,21 @@ const VendorRoutes = [
   </Route>,
   <Route element={<BusinessRoute />} key="business">
     <Route path="/bussiness-screen" element={<BusinessScreen />} />
-    {/* <Route path="/login" element={<LoginPage />} /> */}
   </Route>,
 
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeRoute />} />
 
-      <Route path="/analytics" element={<VendorHomeScreen />} />
+      {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
       <Route path="vendor-products" element={<Products />} />
       <Route path="/products" element={<VendorProductRoute />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
-<Route path="/change-password" element={<ChangePassword />} />
+      <Route path="/change-password" element={<ChangePassword />} />
 
-      {/* 📊 Dashboard */}
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
         <Route path="soil" element={<SalesManagement />} />
@@ -88,7 +86,6 @@ const VendorRoutes = [
     </Route>
   </Route>,
 
-  // ❌ Not Found
   <Route path="*" element={<NotFoundPage />} key="not-found" />,
 ];
 

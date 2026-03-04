@@ -9,8 +9,6 @@ export default function VendorLayout() {
 
   return (
     <div className="min-h-screen flex bg-[var(--color-black-hover)]/20">
-      {/* {!isMobile && <VendorSidebar />} */}
-
       <div className="flex-1 flex flex-col">
         {!isMobile && <VendorTopHeader />}
 
