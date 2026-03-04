@@ -9,24 +9,6 @@ const VendorFooter = () => {
         borderTop: "1px solid var(--color-gray)",
       }}
     >
-      {/* 🔹 Mandatory Legal Disclaimer */}
-      <div
-        className="w-full py-3 px-4 text-xs sm:text-sm text-center"
-        style={{
-          backgroundColor: "var(--color-muted)",
-          color: "var(--color-black)",
-          borderBottom: "1px solid var(--color-border)",
-        }}
-      >
-        <p className="max-w-6xl mx-auto leading-relaxed">
-          <strong style={{ color: "var(--color-primary)" }}>ZIRAAT</strong> is a
-          technology platform. Sale and supply of fertilizers and pesticides is
-          carried out by licensed vendors in compliance with the Insecticides
-          Act, 1968 and Fertilizer Control Order, 1985. Use pesticides strictly
-          as per label instructions and expert advice.
-        </p>
-      </div>
-
       {/* 🔹 Main Footer */}
       <div className="py-4">
         <ContentWrapper>
