@@ -136,7 +136,7 @@ export default function VendorMenu() {
               label="Terms & Conditions"
               path="/terms"
             />
-            <MenuItem icon={FileText} label="Analytics" path="/dashboard" />
+            {/* <MenuItem icon={FileText} label="Analytics" path="/dashboard" /> */}
             <MenuItem
               icon={ShieldCheck}
               label="Privacy Policy"
@@ -162,7 +162,7 @@ export default function VendorMenu() {
             <MenuItem
               icon={ShieldCheck}
               label="Change Password"
-              path="/vendor/change-password"
+              path="/change-password"
             />
           </div>
 

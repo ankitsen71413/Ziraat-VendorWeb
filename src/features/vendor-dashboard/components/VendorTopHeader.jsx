@@ -49,12 +49,11 @@ export default function VendorTopHeader() {
       { name: "Home", path: "/", icon: <Home size={16} /> },
       { name: "Products", path: "/products", icon: <Package size={16} /> },
 
-      // ✅ Show Analytics only if vendor profile is completed
-      allowed && {
-        name: "Analytics",
-        path: "/dashboard",
-        icon: <BarChart size={16} />,
-      },
+      // allowed && {
+      //   name: "Analytics",
+      //   path: "/dashboard",
+      //   icon: <BarChart size={16} />,
+      // },
 
       { name: "About", path: "/about-us", icon: <Info size={16} /> },
     ].filter(Boolean);
@@ -71,7 +70,6 @@ export default function VendorTopHeader() {
     <header className="sticky top-0 z-50 bg-[var(--color-white)] border-b py-2">
       <ContentWrapper>
         <div className="flex items-center justify-between h-16">
-          {/* LEFT — Logo */}
           <NavLink to="/" className="flex items-center gap-2 ">
             <img
               src="assets/images/ziraat.jpeg"
@@ -81,7 +79,6 @@ export default function VendorTopHeader() {
             />
           </NavLink>
 
-          {/* CENTER — Navigation */}
           <nav className="hidden md:flex items-center gap-1">
             {vendorLinks?.map((link) => (
               <NavLink
@@ -101,20 +98,11 @@ export default function VendorTopHeader() {
             ))}
           </nav>
 
-          {/* RIGHT — Actions */}
           <div className="flex items-center gap-3">
-            {/* Notification */}
             <button className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition">
               <Bell size={22} />
-              {/* <span
-                className="absolute -top-1 -right-1 w-5 h-5 text-[10px] flex items-center justify-center rounded-full text-white"
-                style={{ backgroundColor: "var(--color-secondary)" }}
-              >
-                0
-              </span> */}
             </button>
 
-            {/* Profile Menu */}
             <div ref={dropdownRef} className="relative">
               <button
                 onClick={() => setOpen((p) => !p)}
