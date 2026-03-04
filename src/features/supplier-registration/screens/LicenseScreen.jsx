@@ -74,35 +74,18 @@ export default function LicenseScreen() {
     }
   }, [data, setValue]);
 
-  // useEffect(() => {
-  //   if (data) {
-  //     Object.entries(data).forEach(([key, value]) => {
-  //       if (value !== null && value !== undefined) {
-  //         // If the key is the license URL, mark it as remote so we don't re-upload
-  //         if (key === "licenseCopyUrl" && typeof value === "string") {
-  //           setValue("licenseCopyUrl", {
-  //             uri: value,
-  //             isRemote: true,
-  //           });
-  //         } else {
-  //           setValue(key, value);
-  //         }
-  //       }
-  //     });
-  //   }
-  // }, [data, setValue]);
-
   const onSubmit = async (values) => {
+    console.log(values, "values in licence screen+++");
+
     let uploadedFileUrl = null;
 
     try {
-      let licenseCopyUrl = data?.licenseCopyUrl; // existing URL fallback
+      let licenseCopyUrl = data?.licenseCopyUrl;
 
       if (values.licenseCopyUrl && !values.licenseCopyUrl.isRemote) {
         const fileToUpload =
           values.licenseCopyUrl.file || values.licenseCopyUrl;
 
-        // ✅ PDF VALIDATION
         const isPdf =
           fileToUpload?.type === "application/pdf" ||
           fileToUpload?.name?.toLowerCase().endsWith(".pdf");
@@ -176,7 +159,7 @@ export default function LicenseScreen() {
             <div className="w-full sm:w-auto">
               <FormActions
                 cancelLabel="Cancel"
-                submitLabel={data ? "Update Licence" : "Add Licence"}
+                submitLabel={data ? "Update Changes" : "Save Changes"}
                 onSubmit={handleSubmit(onSubmit)}
                 disabled={isSaving || isUpdating}
                 loading={isSaving || isUpdating}

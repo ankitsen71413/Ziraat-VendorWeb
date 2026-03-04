@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Rocket, CreditCard, Settings, Headphones } from "lucide-react";
 
-import HelpCategoryCard from "../components/HelpCategoryCard";
-import HelpArticleCard from "../components/HelpArticleCard";
-import VendorFaq from "../components/VendorFaq";
-import HelpArticleModal from "../components/HelpArticleModal";
-
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
+import HelpCategoryCard from "../../dashboard/components/HelpCategoryCard";
+import HelpArticleCard from "../../dashboard/components/HelpArticleCard";
+import VendorFaq from "../../dashboard/components/VendorFaq";
 
 export default function VendorHelpCenter() {
   const [openModal, setOpenModal] = useState(false);

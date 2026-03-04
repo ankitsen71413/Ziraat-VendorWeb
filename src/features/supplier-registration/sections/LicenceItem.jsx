@@ -3,6 +3,7 @@ import { X } from "lucide-react";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
 
 const licenceOptions = [
   { label: "Pesticide Dealer Licence", value: "pesticide" },
@@ -17,7 +18,15 @@ const pesticideDocs = [
   { key: "sitePlan", label: "Site Plan" },
 ];
 
-export default function LicenseItem({ index, remove, total, errors }) {
+export default function LicenseItem({
+  index,
+  remove,
+  total,
+  errors,
+  startDate,
+  expiryDate,
+  today,
+}) {
   const { control } = useFormContext();
 
   const licenseData = useWatch({
@@ -28,7 +37,7 @@ export default function LicenseItem({ index, remove, total, errors }) {
   const licenseErrors = errors?.licenses?.[index] || {};
 
   return (
-    <div className="relative border rounded-xl p-5 space-y-6">
+    <div className="relative py-5 space-y-6">
       {index !== 0 && (
         <button
           type="button"
@@ -55,6 +64,23 @@ export default function LicenseItem({ index, remove, total, errors }) {
           type="licence"
         />
 
+        <div className="col-span-1">
+          <FormDateInput
+            name="licenseStartDate"
+            label="Licence Start Date"
+            errors={errors?.licenseStartDate?.message}
+          />
+        </div>
+
+        <div className="col-span-1">
+          <FormDateInput
+            name="licenseExpiryDate"
+            label="Licence Expiry Date"
+            errors={errors?.licenseExpiryDate?.message}
+            min={startDate || today}
+          />
+        </div>
+
         <FormFileInput
           name={`licenses.${index}.file`}
           label="Upload Licence Copy"
@@ -66,7 +92,7 @@ export default function LicenseItem({ index, remove, total, errors }) {
 
       {licenseData?.type === "pesticide" && (
         <div className="border-t pt-5 space-y-4">
-          <h4 className="font-semibold text-sm">
+          <h4 className="font-semibold text-md mb-8">
             Mandatory Documents for Pesticide Licence
           </h4>
 

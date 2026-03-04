@@ -1,9 +1,9 @@
 import { Route } from "react-router-dom";
 import ProtectedRoute from "@/components/shared/ProtectedRoute";
 import PublicRoute from "@/components/shared/PublicRoute";
-import PublicLayout from "@/app/layouts/PublicLayout";
-import VendorLayout from "@/app/layouts/VendorLayout";
-import DashboardLayout from "@/app/layouts/DashboardLayout";
+import PublicLayout from "@/layouts/PublicLayout";
+import VendorLayout from "@/layouts/VendorLayout";
+import DashboardLayout from "@/layouts/DashboardLayout";
 import NotFoundPage from "@/features/errors/NotFoundPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
@@ -16,9 +16,7 @@ import SupportScreen from "@/features/supplier-registration/screens/SupportScree
 import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
 import Products from "@/features/add-products/pages/Products";
-import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
-import VendorCustomerList from "@/features/vendor-dashboard/pages/VendorCustomerList";
-import VendorHelpCenter from "@/features/vendor-dashboard/pages/VendorHelpCenter";
+import AddedProducts from "@/features/vendor/products/pages/AddedProducts";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
@@ -28,14 +26,16 @@ import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersP
 import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
 import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
 import AboutUs from "@/features/about-us/pages/AboutUs";
-import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
-import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
+import VendorMenu from "@/features/vendor/products/pages/VendorMenu";
+import VendorHomeScreen from "@/features/vendor/products/pages/VendorHomeScreen";
 import SignUp from "@/features/auth/pages/Signup";
 import BusinessRoute from "@/components/shared/BusinessRoute";
-import ChangePassword from "@/features/vendor-dashboard/pages/changePassword";
+import ChangePassword from "@/features/vendor/dashboard/pages/changePassword";
 import OtpScreen from "@/features/supplier-registration/screens/OtpScreen";
-import VendorHomeRoute from "@/app/layouts/VendorHomeRoute";
-import VendorProductRoute from "@/app/layouts/VendorProductRoute";
+import VendorHomeRoute from "@/layouts/VendorHomeRoute";
+import VendorProductRoute from "@/layouts/VendorProductRoute";
+import VendorHelpCenter from "@/features/vendor/products/pages/VendorHelpCenter";
+import VendorCustomerList from "@/features/vendor/products/pages/VendorCustomerList";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">

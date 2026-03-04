@@ -289,7 +289,6 @@ export default function AddProductForm({ onSubmit }) {
     }));
   };
 
-  // ✅ Auto Calculations
   useEffect(() => {
     const sale = Number(form.salePrice) || 0;
     const tax = Number(form.taxRate) || 0;
@@ -342,7 +341,7 @@ export default function AddProductForm({ onSubmit }) {
   };
 
   return (
-    <div className="h-[85vh] overflow-y-auto p-6 bg-white rounded-xl shadow">
+    <div className="h-[75vh] overflow-y-auto p-6 bg-white rounded-xl shadow">
       <form onSubmit={handleSubmit} className="space-y-6 max-w-4xl mx-auto">
         {/* Row 1 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -382,7 +381,6 @@ export default function AddProductForm({ onSubmit }) {
           />
         </div>
 
-        {/* Row 3 */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <ProductFormInput
             name="salePrice"

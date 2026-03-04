@@ -1,10 +1,9 @@
 import { useState } from "react";
-import TopHeader from "../components/DashboardHeader";
-import DataTable from "../components/DataTable";
 
 import { Search, UserPlus } from "lucide-react";
 import BackButton from "@/components/shared/BackButton";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import DataTable from "../../dashboard/components/DataTable";
 
 export default function VendorCustomerList() {
   const [search, setSearch] = useState("");

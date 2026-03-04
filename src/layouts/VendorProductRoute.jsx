@@ -1,6 +1,6 @@
 import Spinner from "@/components/ui/Spinner";
-import ProfileGatePage from "@/features/vendor/pages/ProfileGatePage";
-import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
+import ProfileGatePage from "@/features/vendor/dashboard/pages/ProfileGatePage";
+import AddedProducts from "@/features/vendor/products/pages/AddedProducts";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
 
 export default function VendorProductRoute() {

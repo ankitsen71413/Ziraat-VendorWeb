@@ -1,165 +1,59 @@
-// export default function ProductFormInput({
-//   name,
-//   label,
-//   type = "price",
-//   value,
-//   onChange,
-//   error,
-//   required = false,
-// }) {
-//   const limits = {
-//     price: { min: 1, max: 900000 },
-//     discountPrice: { min: 0, max: 900000 },
-//     quantity: { min: 1, max: 9000 },
-//   };
+import { INPUT_CONFIG } from "./InputConfig";
+import { sanitizeNumberInput } from "./InputUtils";
 
-//   const { min, max } = limits[type];
-
-//   const handleChange = (e) => {
-//     let input = e.target.value;
-
-//     if (input.includes("-")) return;
-
-//     if (type === "quantity") {
-//       input = input.replace(/\D/g, "");
-//     } else {
-//       input = input.replace(/[^0-9.]/g, "");
-
-//       const parts = input.split(".");
-
-//       if (parts.length > 2) {
-//         input = parts[0] + "." + parts[1];
-//       }
-
-//       if (parts[1]?.length > 3) {
-//         input = parts[0] + "." + parts[1].slice(0, 3);
-//       }
-//     }
-
-//     // ✅ remove leading zeros
-//     if (input.length > 1) {
-//       input = input.replace(/^0+(?=\d)/, "");
-//     }
-
-//     if (input === "") {
-//       onChange(name, "");
-//       return;
-//     }
-
-//     const num = Number(input);
-
-//     if (Number.isNaN(num)) return;
-
-//     if (num > max) return;
-
-//     onChange(name, input);
-//   };
-
-//   const handleBlur = () => {
-//     if (value === "") return;
-
-//     let num = Number(value);
-//     if (Number.isNaN(num)) return;
-
-//     if (num < min) num = min;
-//     if (num > max) num = max;
-
-//     onChange(name, num);
-//   };
-
-//   return (
-//     <div className="flex flex-col gap-1.5 w-full">
-//       {label && (
-//         <label className="text-sm font-medium text-[var(--color-black)]">
-//           {label}
-//           {required && (
-//             <span className="ml-1 text-[var(--color-error)]">*</span>
-//           )}
-//         </label>
-//       )}
-
-//       <div
-//         className="flex items-center w-full rounded-[10px]"
-//         style={{
-//           minHeight: 52,
-//           backgroundColor: "var(--color-white)",
-//           border: `1px solid ${
-//             error ? "var(--color-error)" : "rgba(0,0,0,0.4)"
-//           }`,
-//         }}
-//       >
-//         <input
-//           type="text"
-//           value={value ?? ""}
-//           placeholder={label}
-//           inputMode={type === "quantity" ? "numeric" : "decimal"}
-//           onChange={handleChange}
-//           onBlur={handleBlur}
-//           className="flex-1 px-3 outline-none bg-transparent"
-//         />
-//       </div>
-
-//       {error && (
-//         <span className="text-xs text-[var(--color-error)]">{error}</span>
-//       )}
-//     </div>
-//   );
-// }
 export default function ProductFormInput({
   name,
   label,
-  type = "price",
+  type = "text",
   value,
   onChange,
   error,
   required = false,
 }) {
-  const limits = {
-    price: { min: 1, max: 900000 },
-    percentage: { min: 0, max: 100 },
-    quantity: { min: 1, max: 9000 },
-  };
-
-  const { min, max } = limits[type] || { min: 0, max: Infinity };
+  const config = INPUT_CONFIG[type];
 
   const handleChange = (e) => {
     let input = e.target.value;
 
-    if (input.includes("-")) return;
-
-    input = input.replace(/[^0-9.]/g, "");
-
-    const parts = input.split(".");
-    if (parts.length > 2) {
-      input = parts[0] + "." + parts[1];
-    }
-
-    if (parts[1]?.length > 2) {
-      input = parts[0] + "." + parts[1].slice(0, 2);
-    }
-
-    if (input.length > 1) {
-      input = input.replace(/^0+(?=\d)/, "");
-    }
-
-    if (input === "") {
-      onChange(name, "");
+    if (!config) {
+      onChange(name, input);
       return;
     }
 
-    const num = Number(input);
-    if (Number.isNaN(num)) return;
-    if (num > max) return;
+    // NUMBER TYPES
+    if (config.type === "number") {
+      if (input.includes("-")) return;
 
-    onChange(name, input);
+      input = sanitizeNumberInput(input, config);
+
+      if (input === "") {
+        onChange(name, "");
+        return;
+      }
+
+      const num = Number(input);
+      if (Number.isNaN(num)) return;
+      if (num > config.max) return;
+
+      onChange(name, input);
+      return;
+    }
+
+    if (config.type === "text") {
+      if (config.maxLength && input.length > config.maxLength) return;
+      if (config.pattern && !config.pattern.test(input)) return;
+
+      onChange(name, input);
+    }
   };
 
   const handleBlur = () => {
-    if (value === "") return;
+    if (!config || config.type !== "number" || value === "") return;
 
     let num = Number(value);
-    if (num < min) num = min;
-    if (num > max) num = max;
+
+    if (num < config.min) num = config.min;
+    if (num > config.max) num = config.max;
 
     onChange(name, num);
   };
@@ -188,6 +82,13 @@ export default function ProductFormInput({
           placeholder={label}
           onChange={handleChange}
           onBlur={handleBlur}
+          inputMode={
+            config?.type === "number"
+              ? config.decimals === 0
+                ? "numeric"
+                : "decimal"
+              : "text"
+          }
           className="flex-1 px-3 outline-none bg-transparent"
         />
       </div>

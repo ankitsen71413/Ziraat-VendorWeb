@@ -1,6 +1,6 @@
 import { Navigate, Route } from "react-router-dom";
 import { lazy } from "react";
-import PublicLayout from "@/app/layouts/PublicLayout";
+import PublicLayout from "@/layouts/PublicLayout";
 const PublicRoute = lazy(() => import("../components/shared/PublicRoute"));
 const LoginPage = lazy(() => import("../features/auth/pages/LoginPage"));
 const SignUpPage = lazy(
