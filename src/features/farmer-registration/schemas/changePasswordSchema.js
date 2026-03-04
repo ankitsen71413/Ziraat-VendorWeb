@@ -1,18 +1,13 @@
+import { passwordValidator } from "@/utils/validators";
 import { z } from "zod";
 
 export const changePasswordSchema = z
   .object({
-    currentPassword: z
-      .string()
-      .min(1, "Current password is required"),
+    currentPassword: z.string().min(1, "Required Field"),
 
-    newPassword: z
-      .string()
-      .min(6, "Password must be at least 6 characters"),
+    newPassword: passwordValidator,
 
-    confirmPassword: z
-      .string()
-      .min(1, "Confirm password is required"),
+    confirmPassword: z.string().min(1, "Required Field"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
     message: "Passwords do not match",
