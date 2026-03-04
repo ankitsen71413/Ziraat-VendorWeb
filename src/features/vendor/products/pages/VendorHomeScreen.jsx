@@ -8,11 +8,9 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import {
-  IndianRupee,
   ShoppingCart,
   Package,
   Truck,
-  EarIcon,
   TrendingUp,
 } from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
@@ -63,34 +61,12 @@ const lowStock = [
 ];
 
 const recentOrders = [
-  {
-    id: "N/A",
-    customer: "N/A",
-    status: "N/A",
-    amount: "₹0",
-  },
+  { id: "N/A", customer: "N/A", status: "N/A", amount: "₹0" },
 ];
 
 const pendingOrders = [
   { id: "N/A", buyer: "N/A", days: "N/A", amount: "₹0" },
-  {
-    id: "N/A",
-    buyer: "N/A",
-    days: "N/A",
-    amount: "₹0",
-  },
-  {
-    id: "N/A",
-    buyer: "N/A",
-    days: "N/A",
-    amount: "₹0",
-  },
-  {
-    id: "N/A",
-    buyer: "N/A",
-    days: "N/A",
-    amount: "₹0",
-  },
+  { id: "N/A", buyer: "N/A", days: "N/A", amount: "₹0" },
 ];
 
 const dispatchStats = [
@@ -99,73 +75,95 @@ const dispatchStats = [
   { label: "Delayed", value: 0, color: "var(--color-error)" },
 ];
 
+const creditBuyers = [
+  { name: "N/A", status: "Active", amount: "₹0" },
+  { name: "N/A", status: "Barred", amount: "₹0" },
+  { name: "N/A", status: "Blacklisted", amount: "₹0" },
+];
+
+const creditSaleMatrix = [
+  { label: "Total Credit Sales", value: "₹0" },
+  { label: "Pending Credit", value: "₹0" },
+  { label: "Overdue Credit", value: "₹0" },
+];
+
+const creditSettlement = {
+  totalSettled: "₹0",
+};
+
+const salesReturnMatrix = [
+  { label: "Total Returns", value: 0 },
+  { label: "Return Value", value: "₹0" },
+  { label: "Return Pending", value: 0 },
+];
+
 /* ===================== COMPONENT ===================== */
 
 export default function VendorDashboard() {
   return (
     <ContentWrapper>
-      <div className="min-h-screen bg-[var(--color-light)] py-4 sm:py-6 space-y-6 sm:space-y-8">
+      <div className="min-h-screen bg-[var(--color-light)] py-6 space-y-8">
+
         {/* Header */}
         <div>
-          <h1 className="text-xl font-semibold text-[var(--color-black)]">
+          <h1 className="text-2xl font-semibold text-[var(--color-black)]">
             Ziraat Vendor Dashboard
           </h1>
-          <p className="text-sm text-[var(--color-black)]">
+          <p className="text-sm text-gray-500">
             Products sales, inventory & agricultural performance overview
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {/* ===================== STATS ===================== */}
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
           {stats.map((item) => {
             const Icon = item.icon;
+
             return (
               <div
                 key={item.label}
-                className="bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm"
+                className="bg-white rounded-xl p-5 border border-[var(--color-gray)] shadow-sm"
               >
-                {/* Icon + Label */}
-                <div className="flex items-center  mb-3">
+                <div className="flex items-center gap-3 mb-4">
                   <div
-                    className="w-9 h-9 sm:w-10 sm:h-10 flex items-center rounded-xl shrink-0"
+                    className="w-10 h-10 flex items-center justify-center rounded-lg"
                     style={{ backgroundColor: `${item.color}20` }}
                   >
                     <Icon size={20} style={{ color: item.color }} />
                   </div>
 
-                  <p className="text-xs sm:text-sm font-medium text-[var(--color-black)] leading-tight">
+                  <p className="text-sm font-medium text-gray-600">
                     {item.label}
                   </p>
                 </div>
 
-                {/* Value */}
                 <h3
-                  className="text-lg sm:text-2xl font-semibold leading-tight"
+                  className="text-2xl font-semibold"
                   style={{ color: item.color }}
                 >
                   {item.value}
                 </h3>
-
-                {/* Accent */}
-                <div
-                  className="mt-3 h-1 w-10 rounded-full"
-                  style={{ backgroundColor: item.color }}
-                />
               </div>
             );
           })}
         </div>
 
-        {/* REVENUE + LOW STOCK */}
+        {/* ===================== CHART + LOW STOCK ===================== */}
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
-            <h2 className="text-lg font-medium text-[var(--color-black)] mb-1">
-              Monthly product Revenue (₹)
+
+          {/* Chart */}
+          <div className="lg:col-span-2 bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+            <h2 className="text-lg font-semibold mb-1">
+              Monthly Product Revenue (₹)
             </h2>
-            <p className="text-sm text-[var(--color-black)] mb-4">
-              Revenue from Products
+
+            <p className="text-sm text-gray-500 mb-4">
+              Revenue from products
             </p>
 
-            <div className="h-56 sm:h-64">
+            <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={monthlyData}>
                   <XAxis dataKey="month" />
@@ -183,22 +181,26 @@ export default function VendorDashboard() {
             </div>
           </div>
 
-          <div className="bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
-            <h2 className="text-lg font-medium mb-4">Low Stock – Products</h2>
+          {/* Low Stock */}
+          <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+            <h2 className="text-lg font-semibold mb-4">
+              Low Stock – Products
+            </h2>
 
-            <ul className="space-y-4">
-              {lowStock.map((item) => (
+            <ul className="space-y-3">
+              {lowStock.map((item, index) => (
                 <li
-                  key={item.name}
-                  className="flex justify-between items-center p-3 rounded-xl border border-[var(--color-gray)]"
+                  key={index}
+                  className="flex justify-between items-center border border-[var(--color-gray)] rounded-lg p-3"
                 >
                   <div>
                     <p className="font-medium">{item.name}</p>
+
                     <p
                       className={`text-xs ${
                         item.qty === 0
-                          ? "text-[var(--color-error)]"
-                          : "text-[var(--color-secondary)]"
+                          ? "text-red-500"
+                          : "text-green-600"
                       }`}
                     >
                       {item.qty === 0
@@ -206,15 +208,8 @@ export default function VendorDashboard() {
                         : `${item.qty} packs left`}
                     </p>
                   </div>
-                  <span
-                    className="text-xs font-medium"
-                    style={{
-                      color:
-                        item.qty === 0
-                          ? "var(--color-error)"
-                          : "var(--color-secondary)",
-                    }}
-                  >
+
+                  <span className="text-xs font-medium text-red-500">
                     Alert
                   </span>
                 </li>
@@ -223,115 +218,102 @@ export default function VendorDashboard() {
           </div>
         </div>
 
-        {/* RECENT ORDERS */}
-        <div className="bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
-          <h2 className="text-lg font-medium mb-4 text-[var(--color-secondary)]">
+        {/* ===================== RECENT ORDERS ===================== */}
+
+        <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+          <h2 className="text-lg font-semibold mb-4">
             Recent Farm Orders
           </h2>
 
-          <table className="w-full text-xs sm:text-sm block sm:table">
-            <thead className="hidden sm:table-header-group">
-              <tr className="border-b text-[var(--color-black)] mt-4">
-                <th className="py-3 text-left">Order ID</th>
-                <th className="text-left">Buyer</th>
-                <th className="text-left">Status</th>
-                <th className="text-left">Amount</th>
-              </tr>
-            </thead>
-            <tbody className="block sm:table-row-group">
-              {recentOrders.map((o) => (
-                <tr
-                  key={o.id}
-                  className="block sm:table-row border-b last:border-none mt-4 first:mt-0 sm:mt-0 "
-                >
-                  <td className="block sm:table-cell pt-10 font-medium">
-                    {o.id}
-                  </td>
-                  <td className="block sm:table-cell pt-10 py-1">
-                    {o.customer}
-                  </td>
-                  <td
-                    className={`block sm:table-cell pt-10 py-1 font-medium ${
-                      o.status === "Processing"
-                        ? "text-[var(--color-secondary)]"
-                        : "text-[var(--color-primary)]"
-                    }`}
-                  >
-                    {o.status}
-                  </td>
-                  <td className="block sm:table-cell pt-10 py-1">{o.amount}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* PENDING + DISPATCH */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
-            <h2 className="text-lg font-medium mb-4 text-[var(--color-secondary)]">
-              Pending Orders
-            </h2>
-
-            <table className="w-full text-xs sm:text-sm block sm:table">
-              <thead className="hidden sm:table-header-group">
-                <tr className="border-b text-[var(--color-black)]">
-                  <th className="py-3 text-left">Order</th>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-gray-600">
+                  <th className="py-3 text-left">Order ID</th>
                   <th className="text-left">Buyer</th>
-                  <th className="text-left">Days</th>
+                  <th className="text-left">Status</th>
                   <th className="text-left">Amount</th>
                 </tr>
               </thead>
-              <tbody className="block sm:table-row-group">
-                {pendingOrders.map((o) => (
-                  <tr
-                    key={o.id}
-                    className="block sm:table-row border-b last:border-none mt-4 first:mt-0 sm:mt-0"
-                  >
-                    <td className="block sm:table-cell py-4 py-1 font-medium">
-                      {o.id}
+
+              <tbody>
+                {recentOrders.map((o, index) => (
+                  <tr key={index} className="border-b last:border-none">
+                    <td className="py-3 font-medium">{o.id}</td>
+                    <td>{o.customer}</td>
+                    <td className="text-[var(--color-secondary)] font-medium">
+                      {o.status}
                     </td>
-                    <td className="block sm:table-cell py-4 py-1">{o.buyer}</td>
-                    <td className="block sm:table-cell py-4 py-1 text-[var(--color-secondary)]">
-                      {o.days}
-                    </td>
-                    <td className="block sm:table-cell py-4 py-1">
-                      {o.amount}
-                    </td>
+                    <td>{o.amount}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+        </div>
 
-          <div className="bg-[var(--color-white)] rounded-2xl p-4 sm:p-6 border border-[var(--color-gray)] shadow-sm">
-            <h2 className="text-lg font-semibold mb-6 text-[var(--color-secondary)]">
+        {/* ===================== PENDING + DISPATCH ===================== */}
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          {/* Pending Orders */}
+          <div className="lg:col-span-2 bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+            <h2 className="text-lg font-semibold mb-4">
+              Pending Orders
+            </h2>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b text-gray-600">
+                    <th className="py-3 text-left">Order</th>
+                    <th className="text-left">Buyer</th>
+                    <th className="text-left">Days</th>
+                    <th className="text-left">Amount</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {pendingOrders.map((o, index) => (
+                    <tr key={index} className="border-b last:border-none">
+                      <td className="py-3 font-medium">{o.id}</td>
+                      <td>{o.buyer}</td>
+                      <td className="text-[var(--color-secondary)]">
+                        {o.days}
+                      </td>
+                      <td>{o.amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Dispatch Status */}
+          <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+            <h2 className="text-lg font-semibold mb-6">
               Dispatch Status
             </h2>
 
-            <ul className="space-y-6">
+            <ul className="space-y-5">
               {dispatchStats.map((item) => (
                 <li key={item.label}>
-                  {/* Label + Value */}
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium text-[var(--color-black)]">
-                      {item.label}
-                    </span>
+                  <div className="flex justify-between text-sm mb-2">
+                    <span>{item.label}</span>
 
                     <span
-                      className="text-sm font-semibold"
+                      className="font-semibold"
                       style={{ color: item.color }}
                     >
                       {item.value}
                     </span>
                   </div>
 
-                  {/* Progress Track */}
-                  <div className="w-full h-1 rounded-full bg-[var(--color-gray)] overflow-hidden">
+                  <div className="w-full h-2 bg-gray-200 rounded-full">
                     <div
-                      className="h-full rounded-full transition-all"
+                      className="h-full rounded-full"
                       style={{
-                        width: `${item.value * 8}%`,
+                        width: `${Math.min(item.value * 10, 100)}%`,
                         backgroundColor: item.color,
                       }}
                     />
@@ -340,12 +322,120 @@ export default function VendorDashboard() {
               ))}
             </ul>
 
-            {/* Footer Hint */}
-            <p className="mt-6 text-xs text-[var(--color-black)] ">
+            <p className="text-xs text-gray-500 mt-5">
               Live overview of current order dispatch stages
             </p>
           </div>
         </div>
+
+        {/* ===================== CREDIT MANAGEMENT ===================== */}
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          {/* Credit Buyers */}
+          <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+            <h2 className="text-lg font-semibold mb-4">
+              No. of Credit Buyers
+            </h2>
+
+            <p className="text-sm mb-4 text-gray-500">
+              Total Buyers on Credit: {creditBuyers.length}
+            </p>
+
+            <ul className="space-y-3">
+              {creditBuyers.map((buyer, index) => (
+                <li
+                  key={index}
+                  className="flex items-center justify-between border border-[var(--color-gray)] rounded-lg p-3"
+                >
+                  <div>
+                    <p className="font-medium">{buyer.name}</p>
+                    <p className="text-xs text-gray-500">
+                      Credit: {buyer.amount}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`text-xs font-semibold px-2 py-1 rounded-sm
+                    ${
+                      buyer.status === "Active"
+                        ? "bg-[var(--color-primary)] text-white"
+                        : buyer.status === "Barred"
+                        ? "bg-[var(--color-secondary)] text-white"
+                        : "bg-[var(--color-error)] text-white"
+                    }`}
+                  >
+                    {buyer.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Credit Matrix */}
+          <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+            <h2 className="text-lg font-semibold mb-4">
+              Credit Sale Matrix
+            </h2>
+
+            <ul className="space-y-3">
+              {creditSaleMatrix.map((item, index) => (
+                <li
+                  key={index}
+                  className="flex justify-between border border-[var(--color-gray)] rounded-lg p-3"
+                >
+                  <span className="text-sm">{item.label}</span>
+                  <span className="font-semibold text-[var(--color-secondary)]">
+                    {item.value}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Credit Settlement */}
+          <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+            <h2 className="text-lg font-semibold mb-4">
+              Credit Settlement
+            </h2>
+
+            <div className="flex items-center justify-between p-4 border border-[var(--color-gray)] rounded-lg">
+              <span className="text-sm text-gray-500">
+                Total Settled Credit
+              </span>
+
+              <span className="text-lg font-semibold text-[var(--color-primary)]">
+                {creditSettlement.totalSettled}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* ===================== SALES RETURN ===================== */}
+
+        <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
+          <h2 className="text-lg font-semibold mb-6">
+            Sales Return Matrix
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {salesReturnMatrix.map((item, index) => (
+              <div
+                key={index}
+                className="border border-[var(--color-gray)] rounded-lg p-4 text-center"
+              >
+                <p className="text-sm text-gray-500 mb-1">
+                  {item.label}
+                </p>
+
+                <p className="text-lg font-semibold text-[var(--color-primary)]">
+                  {item.value}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </ContentWrapper>
   );
