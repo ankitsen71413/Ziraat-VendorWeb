@@ -15,8 +15,6 @@ import OperationsScreen from "@/features/supplier-registration/screens/Operation
 import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
 import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
-import Products from "@/features/add-products/pages/Products";
-import AddedProducts from "@/features/vendor/products/pages/AddedProducts";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
@@ -54,7 +52,7 @@ const VendorRoutes = [
       <Route index element={<VendorHomeRoute />} />
 
       {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
-      <Route path="vendor-products" element={<Products />} />
+      {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />

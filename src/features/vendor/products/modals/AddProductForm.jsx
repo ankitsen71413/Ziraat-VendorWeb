@@ -257,9 +257,9 @@
 // }
 import ProductFormInput from "@/features/vendor/products/form-inputs/ProductFormInput";
 import { useState, useEffect } from "react";
-import { DateInput } from "../components/DateInput";
-import { TaxDropdown } from "../components/TaxDropDown";
-import { DisplayField } from "../components/DisplayField";
+import { DateInput } from "../../../vendor/products/components/DateInput";
+import { TaxDropdown } from "../../../vendor/products/components/TaxDropDown";
+import { DisplayField } from "../../../vendor/products/components/DisplayField";
 
 export default function AddProductForm({ onSubmit, initialData }) {
   const [form, setForm] = useState({

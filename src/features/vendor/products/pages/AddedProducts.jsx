@@ -375,6 +375,7 @@ import {
 import { useVendorProducts } from "../hooks/useVendorProducts";
 import { useAdminProducts } from "../hooks/useAdminProducts";
 import { useAuth } from "@/providers/AuthContext";
+import ProductForm from "../modals/ProductForm";
 
 export default function AddedProducts() {
   /* ---------------- MODAL STATE ---------------- */
@@ -611,16 +612,40 @@ export default function AddedProducts() {
           </div>
         </Modal>
 
-        <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
+        {/* <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
           {selectedProduct && (
             <AddProductForm
               initialData={selectedProduct}
               onSubmit={assignVendorProduct}
             />
           )}
+        </Modal> */}
+        <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
+          {selectedProduct && (
+            <ProductForm
+              mode="add"
+              initialData={selectedProduct}
+              onSubmit={assignVendorProduct}
+              onClose={closeAddForm}
+            />
+          )}
+        </Modal>
+        <Modal
+          open={updateOpen}
+          onClose={closeUpdateForm}
+          title="Update Product"
+        >
+          {selectedProduct && (
+            <ProductForm
+              mode="edit"
+              initialData={selectedProduct}
+              onSubmit={updateVendorProduct}
+              onClose={closeUpdateForm}
+            />
+          )}
         </Modal>
 
-        <Modal
+        {/* <Modal
           open={updateOpen}
           onClose={closeUpdateForm}
           title="Update Product"
@@ -631,7 +656,7 @@ export default function AddedProducts() {
               onSubmit={updateVendorProduct}
             />
           )}
-        </Modal>
+        </Modal> */}
 
         <ConfirmDeleteModal
           open={deleteOpen}
