@@ -60,9 +60,7 @@ export default function PestDisease() {
 
   return (
     <section className="py-12 px-6">
-      <h2 className="text-3xl font-bold text-center mb-8">
-        Common Pests & Diseases
-      </h2>
+      <h2 className="text-3xl  text-center mb-8">Common Pests & Diseases</h2>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {data?.map((p, i) => {

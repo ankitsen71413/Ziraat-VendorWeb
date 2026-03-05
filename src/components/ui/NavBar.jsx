@@ -66,7 +66,7 @@ const NavBar = ({}) => {
               {({ isActive }) => (
                 <>
                   {tab.badge && (
-                    <span className="absolute -top-3 rounded bg-[var(--color-secondary)] px-2 text-[8px] font-bold text-[var(--color-white)]">
+                    <span className="absolute -top-3 rounded bg-[var(--color-secondary)] px-2 text-[8px]  text-[var(--color-white)]">
                       {tab.badge}
                     </span>
                   )}

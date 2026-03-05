@@ -1,9 +1,9 @@
 import { Route } from "react-router-dom";
 import ProtectedRoute from "@/components/shared/ProtectedRoute";
 import PublicRoute from "@/components/shared/PublicRoute";
-import PublicLayout from "@/app/layouts/PublicLayout";
-import VendorLayout from "@/app/layouts/VendorLayout";
-import DashboardLayout from "@/app/layouts/DashboardLayout";
+import PublicLayout from "@/layouts/PublicLayout";
+import VendorLayout from "@/layouts/VendorLayout";
+import DashboardLayout from "@/layouts/DashboardLayout";
 import NotFoundPage from "@/features/errors/NotFoundPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
@@ -15,10 +15,6 @@ import OperationsScreen from "@/features/supplier-registration/screens/Operation
 import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
 import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
-import Products from "@/features/add-products/pages/Products";
-import AddedProducts from "@/features/vendor-dashboard/pages/AddedProducts";
-import VendorCustomerList from "@/features/vendor-dashboard/pages/VendorCustomerList";
-import VendorHelpCenter from "@/features/vendor-dashboard/pages/VendorHelpCenter";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
@@ -28,34 +24,48 @@ import OffersPromotion from "@/features/dashboard/farmer-dashboard/pages/OffersP
 import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
 import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/UserManagementPanel";
 import AboutUs from "@/features/about-us/pages/AboutUs";
-import VendorMenu from "@/features/vendor-dashboard/pages/VendorMenu";
-import VendorHomeScreen from "@/features/vendor-dashboard/pages/VendorHomeScreen";
+import VendorMenu from "@/features/vendor/products/pages/VendorMenu";
+import VendorHomeScreen from "@/features/vendor/products/pages/VendorHomeScreen";
 import SignUp from "@/features/auth/pages/Signup";
 import BusinessRoute from "@/components/shared/BusinessRoute";
+import ChangePassword from "@/features/vendor/dashboard/pages/changePassword";
+import OtpScreen from "@/features/supplier-registration/screens/OtpScreen";
+import VendorHomeRoute from "@/layouts/VendorHomeRoute";
+import VendorProductRoute from "@/layouts/VendorProductRoute";
+import VendorHelpCenter from "@/features/vendor/products/pages/VendorHelpCenter";
+import VendorCustomerList from "@/features/vendor/products/pages/VendorCustomerList";
+import Terms from "@/features/privacy-policies/pages/Terms";
+import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
+import Faq from "@/features/FAQ/Faq";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
+      <Route path="/sign-up/otp" element={<OtpScreen />} />
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
     <Route path="/bussiness-screen" element={<BusinessScreen />} />
-    {/* <Route path="/login" element={<LoginPage />} /> */}
   </Route>,
 
   <Route element={<ProtectedRoute />} key="vendor">
     <Route element={<VendorLayout />}>
-      <Route index element={<VendorHomeScreen />} />
-      <Route path="vendor-products" element={<Products />} />
-      <Route path="/products" element={<AddedProducts />} />
+      <Route index element={<VendorHomeRoute />} />
+
+      {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
+      {/* <Route path="vendor-products" element={<Products />} /> */}
+      <Route path="/products" element={<VendorProductRoute />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
+      <Route path="/change-password" element={<ChangePassword />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/faq" element={<Faq />} />
 
-      {/* 📊 Dashboard */}
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
         <Route path="soil" element={<SalesManagement />} />
@@ -80,7 +90,6 @@ const VendorRoutes = [
     </Route>
   </Route>,
 
-  // ❌ Not Found
   <Route path="*" element={<NotFoundPage />} key="not-found" />,
 ];
 

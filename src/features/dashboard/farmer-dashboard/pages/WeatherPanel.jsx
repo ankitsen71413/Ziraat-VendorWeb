@@ -64,7 +64,7 @@ export default function WeatherPanel({ data = mock }) {
 
   const diseaseRiskScore = Math.min(
     100,
-    Math.round(humidity * (1 + Math.max(0, 12 - windSpeed) / 12))
+    Math.round(humidity * (1 + Math.max(0, 12 - windSpeed) / 12)),
   );
 
   return (
@@ -78,7 +78,7 @@ export default function WeatherPanel({ data = mock }) {
                 <div className="text-xs sm:text-sm text-[var(--color-gray)]">
                   Current Temperature
                 </div>
-                <div className="text-2xl sm:text-3xl font-bold text-[var(--color-black)]">
+                <div className="text-2xl sm:text-3xl  text-[var(--color-black)]">
                   {tempNow}°C
                 </div>
                 <div className="text-xs text-[var(--color-gray)]">

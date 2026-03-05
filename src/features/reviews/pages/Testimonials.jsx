@@ -19,7 +19,7 @@
 //   return (
 // <div className="mx-auto max-w-6xl py-10">
 //       {/* Title */}
-//       <h2 className="mb-6 text-2xl font-bold">What People Say</h2>
+//       <h2 className="mb-6 text-2xl ">What People Say</h2>
 
 //       {/* Testimonials Section */}
 //       {isMobile ? (
@@ -53,8 +53,6 @@
 //         />
 //       )}
 
-   
-
 // <div>
 //   <AddReview/>
 // </div>
@@ -86,7 +84,7 @@ export default function Testimonials() {
 
   const handleUpdate = (updated) => {
     setTestimonials((prev) =>
-      prev.map((r) => (r.id === updated.id ? updated : r))
+      prev.map((r) => (r.id === updated.id ? updated : r)),
     );
   };
 
@@ -96,10 +94,13 @@ export default function Testimonials() {
 
   return (
     <div className="mx-auto max-w-6xl py-10">
-      <h2 className="mb-6 text-2xl font-bold">What People Say</h2>
+      <h2 className="mb-6 text-2xl ">What People Say</h2>
 
       {isMobile ? (
-        <TestimonialsCarousel testimonials={testimonials} onShowMore={handleShowMore} />
+        <TestimonialsCarousel
+          testimonials={testimonials}
+          onShowMore={handleShowMore}
+        />
       ) : (
         <TestimonialsGrid
           testimonials={testimonials}

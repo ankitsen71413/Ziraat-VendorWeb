@@ -8,6 +8,9 @@ import FormLayout from "@/components/shared/FormLayout";
 import { Controller } from "react-hook-form";
 import SelectField from "@/components/shared/custom-inputs/SelectField";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
+import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import ContentWrapper from "@/components/shared/ContentWrapper";
 
 export default function ProfileSection({
   register,
@@ -19,18 +22,30 @@ export default function ProfileSection({
 
   return (
     <FormLayout>
-      <FormInput
+      <FormPhoneInput
         name="fullName"
         label="Full Name"
         errors={errors.fullName?.message}
+        required={true}
+        type="name"
         icon={<AccountCircleIcon sx={iconStyle} />}
       />
 
-       <SelectField
+      <FormPhoneInput
+        name="phone"
+        label="Mobile Number (OTP Linked)"
+        type="phone"
+        required={true}
+        errors={errors.phone?.message}
+        icon={<PhoneIcon sx={iconStyle} />}
+      />
+
+      <SingleSelectInput
         name="gender"
         control={control}
         label="Gender"
-        errors={errors.gender?.message}
+        showRefreshIcon={false}
+        error={errors.gender?.message}
         options={[
           { value: "", label: "Select Gender" },
           { value: "male", label: "Male" },
@@ -39,70 +54,41 @@ export default function ProfileSection({
         ]}
       />
 
-      
-           <FormInput
+      <FormPhoneInput
         name="age"
         label="Age"
-        type="number"
+        type="age"
+        placeholder={"Enter age (18-120)"}
+        required={true}
         errors={errors.age?.message}
       />
 
-       <FormInput
+      <FormPhoneInput
         name="email"
         label="Email (optional)"
         type="email"
         errors={errors.email?.message}
+        // required={true}
         icon={<EmailIcon sx={iconStyle} />}
       />
-     
-    <FormInput
+
+      <FormPhoneInput
         name="password"
         label="Password"
         type="password"
+        required={true}
         errors={errors.password?.message}
         icon={<LockIcon sx={iconStyle} />}
       />
 
-
-      <FormInput
+      <FormPhoneInput
         name="confirmPassword"
         label="Confirm Password"
         type="password"
+        required={true}
         errors={errors.confirmPassword?.message}
         icon={<LockIcon sx={iconStyle} />}
       />
-
-       <FormInput
-        name="phone"
-        label="Mobile Number (OTP Linked)"
-        type="tel"
-        errors={errors.phone?.message}
-        icon={<PhoneIcon sx={iconStyle} />}
-      />
-
-      
-
-      {/* <FormFileInput
-        name="profilePic"
-        control={control}
-        errors={errors?.profilePic?.message}
-        onChange={onProfilePicChange}
-      /> */}
-      {/* <Controller
-        name="profilePic"
-        control={control}
-        render={({ field, fieldState }) => (
-          <FileUploadField
-            {...field}
-            label="Upload Profile"
-            errors={fieldState.error ? { profilePic: fieldState.error } : {}}
-            onFilesChange={(files) => field.onChange(files)}
-            // showPreview
-            optional
-          />
-        )}
-      /> */}
- 
     </FormLayout>
   );
 }

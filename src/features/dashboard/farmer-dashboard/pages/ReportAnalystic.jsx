@@ -6,7 +6,7 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 export default function ReportAnalystic() {
   return (
     <ContentWrapper>
-      <div className="p-3 sm:p-4 lg:p-6 space-y-6 sm:space-y-8">
+      <div className="pt-3 pb-6 sm:pt-4 sm:pb-8 space-y-6 sm:space-y-8">
 
         <VendorDashboardHeader
           title="Reports & Analytics Dashboard"
@@ -17,11 +17,9 @@ export default function ReportAnalystic() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
 
           {/* SALES REPORT */}
-          <div
-            className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                       rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3"
-          >
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--color-black)]">
+          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
+            <h2 className="text-base sm:text-lg font-semibold">
               Sales Report
             </h2>
 
@@ -48,11 +46,9 @@ export default function ReportAnalystic() {
           </div>
 
           {/* CREDIT AGEING */}
-          <div
-            className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                       rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3"
-          >
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--color-black)]">
+          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
+            <h2 className="text-base sm:text-lg font-semibold">
               Credit Ageing
             </h2>
 
@@ -72,11 +68,9 @@ export default function ReportAnalystic() {
           </div>
 
           {/* TAX REPORT */}
-          <div
-            className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                       rounded-xl p-4 sm:p-5 shadow-sm space-y-3 sm:space-y-4"
-          >
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--color-black)]">
+          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-3 sm:space-y-4">
+            <h2 className="text-base sm:text-lg font-semibold">
               Tax Report (GST)
             </h2>
 
@@ -112,11 +106,9 @@ export default function ReportAnalystic() {
           </div>
 
           {/* PRODUCT PERFORMANCE */}
-          <div
-            className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                       rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3"
-          >
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--color-black)]">
+          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
+            <h2 className="text-base sm:text-lg font-semibold">
               Product Performance
             </h2>
 
@@ -136,11 +128,9 @@ export default function ReportAnalystic() {
           </div>
 
           {/* DELIVERY PERFORMANCE */}
-          <div
-            className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                       rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3 md:col-span-2"
-          >
-            <h2 className="text-base sm:text-lg font-semibold text-[var(--color-black)]">
+          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3 md:col-span-2">
+            <h2 className="text-base sm:text-lg font-semibold">
               Delivery Performance
             </h2>
 
@@ -178,3 +168,4 @@ export default function ReportAnalystic() {
     </ContentWrapper>
   );
 }
+

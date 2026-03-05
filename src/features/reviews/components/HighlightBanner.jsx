@@ -61,7 +61,7 @@
 //         {/* Reviews */}
 //         <div className="flex flex-col items-center gap-0.5 px-2">
 //           <p className="font-semibold text-sm">{reviewCount}</p>
-//           <p className="text-[var(--color-black)] font-bold text-[13px]">
+//           <p className="text-[var(--color-black)]  text-[13px]">
 //             Reviews
 //           </p>
 //         </div>
@@ -141,9 +141,7 @@ export default function HighlightBanner({
         {/* Reviews */}
         <div className="flex flex-col items-center gap-0.5 px-2">
           <p className="font-semibold text-sm">{reviewCount}</p>
-          <p className="text-[var(--color-black)] font-bold text-[13px]">
-            Reviews
-          </p>
+          <p className="text-[var(--color-black)]  text-[13px]">Reviews</p>
         </div>
       </div>
 

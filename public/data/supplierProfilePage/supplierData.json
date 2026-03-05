@@ -3,35 +3,34 @@
     "section": "supplierInfo",
     "name": "Modern Agriculture Supplies",
     "profileImage": "https://placehold.co/24x24/ffffff/000000?text=M",
-    "image":"assets/images/supplierPro.png",
+    "image": "assets/images/supplierPro.png",
     "details": [
-  {
-    "title": "Owner",
-    "subtitle": "Umar Mukhtar",
-    "icon": "person"
-  },
-  {
-    "title": "Phone",
-    "subtitle": "+9199999999999",
-    "icon": "phone"
-  },
-  {
-    "title": "Email",
-    "subtitle": "demo@gmail.com",
-    "icon": "email"
-  },
-  {
-    "title": "Business Address",
-    "subtitle": "Pulwama Main chowk",
-    "icon": "location"
-  },
-  {
-    "title": "GPS Location",
-    "subtitle": "34.397, 150.644",
-    "icon": "gps"
-  }
-]
-
+      {
+        "title": "Owner",
+        "subtitle": "Umar Mukhtar",
+        "icon": "person"
+      },
+      {
+        "title": "Phone",
+        "subtitle": "+9199999999999",
+        "icon": "phone"
+      },
+      {
+        "title": "Email",
+        "subtitle": "demo@gmail.com",
+        "icon": "email"
+      },
+      {
+        "title": "Business Address",
+        "subtitle": "Pulwama Main chowk",
+        "icon": "location"
+      },
+      {
+        "title": "GPS Location",
+        "subtitle": "34.397, 150.644",
+        "icon": "gps"
+      }
+    ]
   },
 
   {
@@ -50,7 +49,7 @@
     "section": "farmerLicenceDetails",
     "items": [
       { "title": "Licence Number", "value": "3338754854551" },
-      { "title": "License Validity", "value": "30/12 - 31/28" },
+      { "title": "Licence Validity", "value": "30/12 - 31/28" },
       { "title": "GST Number", "value": "25685458512" },
       { "title": "PAN Number", "value": "Abdpf6039I" }
     ]
@@ -94,7 +93,10 @@
     "section": "operationalDetails",
     "items": [
       { "title": "Years in Business", "subtitle": "5 Years" },
-      { "title": "Distributor/Company Tie-ups", "subtitle": "Mahindra, John Deere, TAFE" },
+      {
+        "title": "Distributor/Company Tie-ups",
+        "subtitle": "Mahindra, John Deere, TAFE"
+      },
       { "title": "Delivery Service Available", "subtitle": "Yes" },
       { "title": "Service Area", "subtitle": "Srinagar, Baramulla, Pulwama" },
       {

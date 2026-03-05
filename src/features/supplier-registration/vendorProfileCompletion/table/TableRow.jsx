@@ -27,8 +27,8 @@ export default function BankTableRow({
         relative transition-all duration-300 ease-in-out border-b group
         ${
           isActive
-            ? "bg-[var(--color-white)] z-10 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)]" // Active: White bg + Shadow
-            : "bg-[var(--color-black-hover)] hover:bg-[var(--color-white)]" // Inactive: Hover Black bg (light grey)
+            ? "bg-[var(--color-white)] z-10 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)]"
+            : "opacity-6 hover:bg-[var(--color-white)]" // Inactive: Hover Black bg (light grey)
         }
         border-[var(--color-gray)] 
       `}
@@ -38,7 +38,7 @@ export default function BankTableRow({
         <div className="flex flex-col">
           <div className="flex items-center gap-2">
             <span
-              className={`text-sm font-bold ${isActive ? "text-[var(--color-black)]" : "text-[var(--color-black)] opacity-50"}`}
+              className={`text-sm  ${isActive ? "text-[var(--color-black)]" : "text-[var(--color-black)] opacity-50"}`}
             >
               {bank.accountHolderName}
             </span>
@@ -63,7 +63,7 @@ export default function BankTableRow({
       </td>
 
       {/* Bank Name */}
-      <td className="py-5 px-4">
+      <td className="py-5 px-4 whitespace-nowrap">
         <span
           className={`text-sm font-medium ${isActive ? "text-[var(--color-black)]" : "text-[var(--color-black)] opacity-50"}`}
         >
@@ -83,46 +83,39 @@ export default function BankTableRow({
       {/* Toggle Button */}
 
       <td className="py-5 px-4 text-center">
-        {totalAccounts > 1 && (
-          <div
-            className={`
-        flex justify-center transition-opacity duration-300
-        ${isActive ? "opacity-100" : "opacity-50 group-hover:opacity-100"}
-      `}
-          >
-            <ToggleInput
-              control={control}
-              name={`bankDetails.${index}.isActive`}
-              optional
-              onValueChange={(val) => {
-                handleToggleChange(val);
-              }}
-            />
-          </div>
-        )}
+        <div className="flex justify-center">
+          <ToggleInput
+            control={control}
+            name={`bankDetails.${index}.isActive`}
+            optional
+            onValueChange={(val) => {
+              handleToggleChange(val);
+            }}
+          />
+        </div>
       </td>
-
-      {/* Actions */}
 
       <td className="py-5 px-4 text-right">
         <div className="flex justify-end gap-2 opacity-100">
           <button
             type="button"
             onClick={onEdit}
-            className="p-2 text-[var(--color-black)] opacity-60 hover:opacity-100 hover:text-[var(--color-primary)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
+            className="p-2 text-[var(--color-primary)] hover:opacity-100 hover:text-[var(--color-primary)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
             title="Edit Details"
           >
             <PencilLineIcon size={18} />
           </button>
 
-          <button
-            type="button"
-            onClick={onDelete}
-            className="p-2 text-[var(--color-black)] opacity-60 hover:opacity-100 hover:text-[var(--color-error)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
-            title="Remove Account"
-          >
-            <Trash2Icon size={18} />
-          </button>
+          {totalAccounts > 1 && !isActive && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="p-2 text-[var(--color-error)] hover:opacity-100 hover:text-[var(--color-error)] hover:bg-[var(--color-black-hover)] rounded-lg transition-all"
+              title="Remove Account"
+            >
+              <Trash2Icon size={18} />
+            </button>
+          )}
         </div>
       </td>
     </tr>

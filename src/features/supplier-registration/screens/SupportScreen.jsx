@@ -8,7 +8,6 @@ import {
   useVendorSupportUpdateMutation,
 } from "../hooks/vendorQueryHooks";
 
-
 import SupportSection from "../sections/SupportSection";
 import { useZodForm } from "../hooks/useZodForm";
 import { useAuth } from "@/providers/AuthContext";
@@ -18,16 +17,12 @@ import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useNavigate } from "react-router-dom";
 
 export default function SupportScreen() {
-  const { vendorProfileId , userId} = useAuth();
+  const { vendorProfileId, userId } = useAuth();
 
   const { data } = useVendorSupportQuery(userId);
 
-  
+  const { mutateAsync: save, isPending: isSaving } = useVendorSupportMutation();
 
-  const { mutateAsync: save, isPending: isSaving } =
-    useVendorSupportMutation();
-
-    
   const { mutateAsync: update, isPending: isUpdating } =
     useVendorSupportUpdateMutation();
 
@@ -73,36 +68,32 @@ export default function SupportScreen() {
         toast.success("Support info added");
       }
 
-      navigate("/supplier-profile"); 
+      navigate("/supplier-profile");
     } catch (err) {
-      toast.error(
-        "Error saving data",
-        err?.message || "Unknown error"
-      );
+      toast.error("Error saving data", err?.message || "Unknown error");
     }
   };
 
- return (
+  return (
     <div className="min-h-screen  p-4 sm:p-6 lg:p-8">
       <div className="max-w-6xl mx-auto space-y-8">
-        
         {/* Page Header */}
         <div>
-          <h1 className="text-2xl font-bold text-[var(--color-black)]">
+          <h1 className="text-2xl  text-[var(--color-black)]">
             Support & Infrastructure
           </h1>
           <p className="text-[var(--color-black)] opacity-60 text-sm mt-1">
-            Detail the support services and infrastructure available for your customers.
+            Detail the support services and infrastructure available for your
+            customers.
           </p>
         </div>
 
         <FormProvider {...form}>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-            
-            <SupportSection 
-              errors={errors} 
-              control={control} 
-              register={register} 
+            <SupportSection
+              errors={errors}
+              control={control}
+              register={register}
             />
 
             {/* Actions - Right Aligned (End) */}
@@ -111,14 +102,15 @@ export default function SupportScreen() {
                 <FormActions
                   cancelLabel="Cancel"
                   onCancel={() => navigate(-1)}
-                  submitLabel={data ? "Update Support Info" : "Save Support Info"}
+                  submitLabel={
+                    data ? "Update Support Info" : "Save Support Info"
+                  }
                   onSubmit={handleSubmit(onSubmit)}
                   disabled={isSaving || isUpdating}
                   loading={isSaving || isUpdating}
                 />
               </div>
             </div>
-
           </form>
         </FormProvider>
       </div>

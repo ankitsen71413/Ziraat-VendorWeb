@@ -1,9 +1,17 @@
 import React, { useState } from "react";
-import { Phone, Mail, MessageCircle, Bot, Video, Calendar, Brain, BotIcon } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MessageCircle,
+  Bot,
+  Video,
+  Calendar,
+  Brain,
+  BotIcon,
+} from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import ImageHeaderSection from "@/components/shared/ImageHeaderSection";
 import { useExpertCardsDataQuery } from "@/hooks/useTalkWithExpertQuery";
-
 
 const sampleExperts = [
   {
@@ -73,9 +81,8 @@ const sampleExperts = [
     bio: "Guides farmers in organic methods and certification.",
   },
 ];
- 
 
- export const openWhatsApp = (phoneNumber, message) => {
+export const openWhatsApp = (phoneNumber, message) => {
   // detect mobile device
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
@@ -89,8 +96,6 @@ const sampleExperts = [
 };
 
 function ExpertCard({ expert, onOpenChat }) {
-
- 
   return (
     <div className="rounded-2xl p-4 flex flex-col gap-4 bg-[var(--color-white)] shadow-sm border hover:shadow-md transition">
       <div className="flex gap-4 items-start">
@@ -163,9 +168,8 @@ function ChatPanel({ openChatWith, onClose }) {
       <div className="rounded-2xl shadow-sm flex flex-col h-96 w-80 bg-[var(--color-white)] border">
         <div className="p-3 border-b flex justify-between items-center bg-gray-50 rounded-t-2xl">
           <div className="flex items-center gap-2">
+            <BotIcon />
 
-            <BotIcon/>
-            
             <div>
               <div className="font-semibold text-sm">{openChatWith.name}</div>
               <div className="text-xs text-[var(--color-black)]">
@@ -182,10 +186,11 @@ function ChatPanel({ openChatWith, onClose }) {
           {messages.map((m) => (
             <div key={m.id} className={m.from === "you" ? "text-right" : ""}>
               <div
-                className={`inline-block px-3 py-2 rounded-lg ${m.from === "you"
-                  ? "bg-[var(--color-black-hover)] text-[var(--color-black)]"
-                  : "bg-gray-100"
-                  }`}
+                className={`inline-block px-3 py-2 rounded-lg ${
+                  m.from === "you"
+                    ? "bg-[var(--color-black-hover)] text-[var(--color-black)]"
+                    : "bg-gray-100"
+                }`}
               >
                 {m.text}
               </div>
@@ -214,32 +219,37 @@ function ChatPanel({ openChatWith, onClose }) {
 }
 
 export default function TalkWithExpert() {
-
- const { data: expertData = [] } = useExpertCardsDataQuery();
-  
+  const { data: expertData = [] } = useExpertCardsDataQuery();
 
   const [openChatWith, setOpenChatWith] = useState(null);
 
   return (
     <div className="w-full min-h-screen bg-[var(--color-white)]">
-
-
       <ContentWrapper compactScreen topSpacing>
         <div className="space-y-6">
-          <h3 className=" text-3xl font-bold text[var-(--color-black)]">Talk to an expert</h3>
+          <h3 className=" text-3xl  text[var-(--color-black)]">
+            Talk to an expert
+          </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {expertData?.map((ex) => (
-              <ExpertCard key={ex.id} expert={ex} onOpenChat={setOpenChatWith} />
+              <ExpertCard
+                key={ex.id}
+                expert={ex}
+                onOpenChat={setOpenChatWith}
+              />
             ))}
           </div>
           <div className="p-8 rounded-3xl bg-gradient-to-r  border shadow-sm text-center">
             <div className="flex flex-col items-center gap-3">
               <Video className="text-[var(--color-secondary)]" size={36} />
-              <h2 className="text-2xl font-semibold">Join Our Expert Webinar</h2>
+              <h2 className="text-2xl font-semibold">
+                Join Our Expert Webinar
+              </h2>
               <p className="text-[var(--color-black)] max-w-lg">
-                Learn directly from our agriculture experts through live webinars and Q&A
-                sessions. Enhance your knowledge and connect with professionals.
+                Learn directly from our agriculture experts through live
+                webinars and Q&A sessions. Enhance your knowledge and connect
+                with professionals.
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-4">
                 {/* <button className="px-5 py-2.5 rounded-full border flex items-center gap-2 hover:bg-[var(--color-black-hover)] transition">
@@ -248,19 +258,26 @@ export default function TalkWithExpert() {
                 </button> */}
                 <div>
                   <button
-                onClick={()=>{
-                  openWhatsApp(
-                    "+911234578222",
-                    "Hello How can i assist you today"
-                  )
-                }}
-                 className="px-5 py-2.5 rounded-full border flex items-center gap-2 hover:bg-[var(--color-black-hover)] transition">
-                  <MessageCircle className="text-[var(--color-secondary)]" size={20} />
-                  WhatsApp
-                </button>
+                    onClick={() => {
+                      openWhatsApp(
+                        "+911234578222",
+                        "Hello How can i assist you today",
+                      );
+                    }}
+                    className="px-5 py-2.5 rounded-full border flex items-center gap-2 hover:bg-[var(--color-black-hover)] transition"
+                  >
+                    <MessageCircle
+                      className="text-[var(--color-secondary)]"
+                      size={20}
+                    />
+                    WhatsApp
+                  </button>
                 </div>
                 <button className="px-5 py-2.5 rounded-full border flex items-center gap-2 hover:bg-[var(--color-black-hover)] transition">
-                  <Calendar className="text-[var(--color-secondary)]" size={20} />
+                  <Calendar
+                    className="text-[var(--color-secondary)]"
+                    size={20}
+                  />
                   Appointment
                 </button>
                 <button className="px-5 py-2.5 rounded-full border flex items-center gap-2 hover:bg-[var(--color-black-hover)] transition">
@@ -270,27 +287,25 @@ export default function TalkWithExpert() {
               </div>
             </div>
           </div>
-
-
-         
         </div>
-         
       </ContentWrapper>
       <div className="sticky bottom-20 flex justify-end px-5">
-            <button
-              onClick={() =>
-                setOpenChatWith({ name: "AI Assistant", title: "Virtual Helper" })
-              }
-              className="w-14 h-14 rounded-full text-[var(--color-white)] bg-[var(--color-secondary)] flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
-            >
-              <Bot className="w-6 h-6" />
-            </button>
-          </div>
+        <button
+          onClick={() =>
+            setOpenChatWith({ name: "AI Assistant", title: "Virtual Helper" })
+          }
+          className="w-14 h-14 rounded-full text-[var(--color-white)] bg-[var(--color-secondary)] flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+        >
+          <Bot className="w-6 h-6" />
+        </button>
+      </div>
 
-
-          {openChatWith && (
-            <ChatPanel openChatWith={openChatWith} onClose={() => setOpenChatWith(null)} />
-          )}
+      {openChatWith && (
+        <ChatPanel
+          openChatWith={openChatWith}
+          onClose={() => setOpenChatWith(null)}
+        />
+      )}
     </div>
   );
 }
