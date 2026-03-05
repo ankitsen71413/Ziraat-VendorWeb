@@ -48,10 +48,72 @@ export default function FormNumberInput({
         /* ================= NORMAL INPUT ================= */
         const handleChange = (e) => {
           let input = e.target.value;
+          if (type === "price") {
+            // allow only digits and dot
+            input = input.replace(/[^0-9.]/g, "");
+
+            // allow only ONE dot
+            const firstDotIndex = input.indexOf(".");
+            if (firstDotIndex !== -1) {
+              const beforeDot = input.slice(0, firstDotIndex + 1);
+              const afterDot = input
+                .slice(firstDotIndex + 1)
+                .replace(/\./g, ""); // remove extra dots
+              input = beforeDot + afterDot;
+            }
+
+            // limit to 2 decimal places
+            const parts = input.split(".");
+            if (parts[1]?.length > 2) {
+              input = parts[0] + "." + parts[1].slice(0, 2);
+            }
+
+            // prevent leading zeros like 00012
+            if (parts[0]) {
+              parts[0] = parts[0].replace(/^0+(?=\d)/, "");
+              input = parts.join(".");
+            }
+
+            // optional max length (adjust if needed)
+            input = input.slice(0, 6);
+          }
 
           if (type === "phone") input = input.replace(/\D/g, "").slice(0, 10);
           if (type === "age") input = input.replace(/\D/g, "").slice(0, 3);
           if (type === "pincode") input = input.replace(/\D/g, "").slice(0, 6);
+          if (type === "percentage") {
+            // allow numbers and one decimal
+            input = input.replace(/[^0-9.]/g, "");
+
+            const parts = input.split(".");
+            if (parts.length > 2) {
+              input = parts[0] + "." + parts[1];
+            }
+
+            // max 100
+            if (Number(input) > 100) {
+              input = "100";
+            }
+
+            // limit to 2 decimal places
+            if (parts[1]?.length > 2) {
+              input = parts[0] + "." + parts[1].slice(0, 2);
+            }
+          }
+
+          if (type === "batchNo") {
+            // uppercase
+            input = input.toUpperCase();
+
+            // allow letters, numbers, dash, slash
+            input = input.replace(/[^A-Z0-9/-]/g, "");
+
+            // prevent multiple consecutive - or /
+            input = input.replace(/[-/]{2,}/g, (match) => match[0]);
+
+            // max length 20
+            input = input.slice(0, 20);
+          }
           if (type === "bankaccount") {
             // digits only
             input = input.replace(/\D/g, "");

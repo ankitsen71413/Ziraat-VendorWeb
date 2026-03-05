@@ -21,7 +21,7 @@ export const operationalDetailsSchema = z
       .number()
       .min(1, "Required Field"),
 
-    serviceArea: z.array(z.string()).optional(), // will validate conditionally
+    serviceArea: z.array(z.string()).optional(),
     companyTieups: z.array(z.string()).optional(),
   })
   .superRefine((data, ctx) => {

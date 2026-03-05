@@ -15,7 +15,7 @@ function Faq() {
 
   return (
     <ContentWrapper compactScreen>
-      <div className=" mx-auto">
+      <div className="mt-12 mb-24">
         <h2 className="text-3xl  mb-6 text-center text-[var(--color-black)]">
           {data?.heading}
         </h2>

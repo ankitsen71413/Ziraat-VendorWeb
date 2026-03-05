@@ -14,6 +14,7 @@ export default function SingleSelectInput({
   disabled = false,
   searchable = false,
   showRefreshIcon = true,
+  placeholder = label,
 }) {
   const [visible, setVisible] = useState(false);
   const [selectedLabel, setSelectedLabel] = useState("");
@@ -70,7 +71,7 @@ export default function SingleSelectInput({
               `}
             >
               <span
-                className={`text-[16px] ${
+                className={`text-[15px] ${
                   selectedLabel ? "text-gray-900" : "text-gray-400"
                 }`}
               >

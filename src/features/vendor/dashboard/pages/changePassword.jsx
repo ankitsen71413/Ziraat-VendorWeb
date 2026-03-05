@@ -105,7 +105,7 @@ const ChangePassword = () => {
               <FormActions
                 cancelLabel={"cancel"}
                 submitLabel={"Update Password"}
-                onCancel={() => navigate("/settings")}
+                onCancel={() => navigate(-1)}
                 disabled={isPending}
                 loading={isPending}
                 onSubmit={handleSubmit(onSubmit)}

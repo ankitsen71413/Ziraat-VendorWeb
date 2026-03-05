@@ -15,8 +15,6 @@ import OperationsScreen from "@/features/supplier-registration/screens/Operation
 import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
 import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
-import Products from "@/features/add-products/pages/Products";
-import AddedProducts from "@/features/vendor/products/pages/AddedProducts";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
@@ -36,6 +34,9 @@ import VendorHomeRoute from "@/layouts/VendorHomeRoute";
 import VendorProductRoute from "@/layouts/VendorProductRoute";
 import VendorHelpCenter from "@/features/vendor/products/pages/VendorHelpCenter";
 import VendorCustomerList from "@/features/vendor/products/pages/VendorCustomerList";
+import Terms from "@/features/privacy-policies/pages/Terms";
+import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
+import Faq from "@/features/FAQ/Faq";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -54,13 +55,16 @@ const VendorRoutes = [
       <Route index element={<VendorHomeRoute />} />
 
       {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
-      <Route path="vendor-products" element={<Products />} />
+      {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
       <Route path="/change-password" element={<ChangePassword />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/faq" element={<Faq />} />
 
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
