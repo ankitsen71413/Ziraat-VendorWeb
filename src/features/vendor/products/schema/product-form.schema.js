@@ -13,10 +13,9 @@ export const productSchema = z
     mrp: z.coerce.number().min(1, "Required Field"),
     salePrice: z.coerce.number().min(1, "Required Field"),
     taxRate: z.coerce.number().min(1, "Required Field"),
+    availableForCredit: z.enum(["yes", "no"]).transform((val) => val === "yes"),
 
-    availableForCredit: z.boolean(),
-
-    creditHike: z.coerce.number().min(1, "Required Field"),
+    creditHike: z.coerce.number().optional(),
 
     assignedPrice: z.coerce.number().min(1, "Required Field"),
     discountPrice: z.coerce.number().min(1, "Required Field"),
@@ -24,6 +23,16 @@ export const productSchema = z
 
     isActive: z.boolean(),
   })
+  .superRefine((data, ctx) => {
+    if (data.availableForCredit && (!data.creditHike || data.creditHike <= 0)) {
+      ctx.addIssue({
+        path: ["creditHike"],
+        code: "custom",
+        message: "Credit Hike is Required",
+      });
+    }
+  })
+
   .refine(
     (data) => new Date(data.expiryDate) > new Date(data.manufacturingDate),
     {

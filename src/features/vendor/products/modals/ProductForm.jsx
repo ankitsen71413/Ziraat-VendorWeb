@@ -14,12 +14,7 @@ export default function ProductForm({
   mode = "add",
   onClose,
 }) {
-  const methods = useZodForm(productSchema, {
-    defaultValues: initialData || {
-      availableForCredit: false,
-      isActive: true,
-    },
-  });
+  const methods = useZodForm(productSchema);
 
   const {
     handleSubmit,
@@ -28,6 +23,8 @@ export default function ProductForm({
     setValue,
     formState: { errors, isSubmitting },
   } = methods;
+
+  console.log(errors, "errors in product form");
 
   useEffect(() => {
     if (initialData) reset(initialData);
@@ -57,129 +54,134 @@ export default function ProductForm({
   }, [netSalePrice, creditHike]);
 
   return (
-    <FormProvider {...methods}>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <FormPhoneInput
-          name="batchNo"
-          label="Batch No."
-          type="batchno"
-          required
-          errors={errors.batchNo}
-        />
-
-        <FormDateInput
-          control={control}
-          name="manufacturingDate"
-          label="Manufacturing Date"
-          error={errors.manufacturingDate}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <FormDateInput
-          control={control}
-          name="expiryDate"
-          label="Expiry Date"
-          error={errors.expiryDate}
-        />
-
-        <FormPhoneInput
-          name="mrp"
-          label="M.R.P"
-          type="price"
-          required
-          errors={errors.mrp}
-        />
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <FormPhoneInput
-          name="salePrice"
-          label="Sale Price"
-          type="price"
-          required
-          errors={errors.salePrice}
-        />
-
-        <SingleSelectInput
-          name="taxRate"
-          label="Tax Rate"
-          options={[
-            { label: "0%", value: 0 },
-            { label: "5%", value: 5 },
-            { label: "12%", value: 12 },
-            { label: "18%", value: 18 },
-            { label: "28%", value: 28 },
-          ]}
-          error={errors.taxRate}
-        />
-      </div>
-
-      <div className="text-sm font-medium">
-        Net Sale Price: ₹ {netSalePrice}
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <SingleSelectInput
-          name="availableForCredit"
-          label="Available for Credit Buyers"
-          options={[
-            { label: "Yes", value: true },
-            { label: "No", value: false },
-          ]}
-          error={errors.availableForCredit?.message}
-        />
-
-        {availableForCredit && (
-          <>
+    <div className="h-[75vh] overflow-y-auto py-6 bg-white rounded-xl pr-2">
+      <div className="space-y-6">
+        <FormProvider {...methods}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormPhoneInput
-              name="creditHike"
-              label="Credit Sale Hike (%)"
-              type="percentage"
+              name="batchNo"
+              label="Batch No."
+              type="batchno"
               required
-              errors={errors.creditHike}
+              errors={errors.batchNo}
             />
-            <div>Creditor Price: ₹ {creditorPrice}</div>
-          </>
-        )}
-      </div>
 
-      {/* Edit Only Fields */}
-      {mode === "edit" && (
-        <>
-          <FormPhoneInput
-            name="assignedPrice"
-            label="Assigned Price"
-            type="number"
-            errors={errors.assignedPrice}
-          />
-
-          <FormPhoneInput
-            name="stockQuantity"
-            label="Stock Quantity"
-            type="number"
-            errors={errors.stockQuantity}
-          />
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setValue("isActive", !isActive)}
-            >
-              {isActive ? "Active" : "Inactive"}
-            </button>
+            <FormDateInput
+              control={control}
+              name="manufacturingDate"
+              label="Manufacturing Date"
+              error={errors.manufacturingDate}
+            />
           </div>
-        </>
-      )}
 
-      <FormActions
-        cancelLabel={"cancel"}
-        submitLabel={mode === "edit" ? "Update Product" : "Save Product"}
-        onCancel={onClose}
-        disabled={isSubmitting}
-        loading={isSubmitting}
-        onSubmit={handleSubmit(onSubmit)}
-      />
-    </FormProvider>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormDateInput
+              control={control}
+              name="expiryDate"
+              label="Expiry Date"
+              error={errors.expiryDate}
+            />
+
+            <FormPhoneInput
+              name="mrp"
+              label="M.R.P"
+              type="price"
+              required
+              errors={errors.mrp}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormPhoneInput
+              name="salePrice"
+              label="Sale Price"
+              type="price"
+              required
+              errors={errors.salePrice}
+            />
+
+            <SingleSelectInput
+              name="taxRate"
+              label="Tax Rate"
+              options={[
+                { label: "0%", value: 0 },
+                { label: "5%", value: 5 },
+                { label: "12%", value: 12 },
+                { label: "18%", value: 18 },
+                { label: "28%", value: 28 },
+              ]}
+              error={errors.taxRate}
+            />
+          </div>
+
+          <div className="text-sm font-medium">
+            Net Sale Price: ₹ {netSalePrice}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <SingleSelectInput
+              name="availableForCredit"
+              label="Available for Credit Buyers"
+              options={[
+                { value: "yes", label: "Yes" },
+                { value: "no", label: "No" },
+              ]}
+              error={errors.availableForCredit}
+            />
+
+            {availableForCredit === "yes" && (
+              <>
+                <FormPhoneInput
+                  name="creditHike"
+                  label="Credit Sale Hike (%)"
+                  type="percentage"
+                  required
+                  errors={errors.creditHike?.message}
+                />
+                <div>Creditor Price: ₹ {creditorPrice}</div>
+              </>
+            )}
+          </div>
+
+          {mode === "edit" && (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormPhoneInput
+                  name="assignedPrice"
+                  label="Assigned Price"
+                  type="number"
+                  errors={errors.assignedPrice}
+                />
+
+                <FormPhoneInput
+                  name="stockQuantity"
+                  label="Stock Quantity"
+                  type="number"
+                  errors={errors.stockQuantity}
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setValue("isActive", !isActive)}
+                >
+                  {isActive ? "Active" : "Inactive"}
+                </button>
+              </div>
+            </>
+          )}
+
+          <FormActions
+            cancelLabel={"cancel"}
+            submitLabel={mode === "edit" ? "Update Product" : "Save Product"}
+            onCancel={onClose}
+            disabled={isSubmitting}
+            loading={isSubmitting}
+            onSubmit={handleSubmit(onSubmit)}
+          />
+        </FormProvider>
+      </div>
+    </div>
   );
 }

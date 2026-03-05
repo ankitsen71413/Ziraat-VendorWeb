@@ -34,6 +34,9 @@ import VendorHomeRoute from "@/layouts/VendorHomeRoute";
 import VendorProductRoute from "@/layouts/VendorProductRoute";
 import VendorHelpCenter from "@/features/vendor/products/pages/VendorHelpCenter";
 import VendorCustomerList from "@/features/vendor/products/pages/VendorCustomerList";
+import Terms from "@/features/privacy-policies/pages/Terms";
+import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
+import Faq from "@/features/FAQ/Faq";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -59,6 +62,9 @@ const VendorRoutes = [
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
       <Route path="/change-password" element={<ChangePassword />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/faq" element={<Faq />} />
 
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
