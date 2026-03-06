@@ -37,6 +37,7 @@ import VendorCustomerList from "@/features/vendor/products/pages/VendorCustomerL
 import Terms from "@/features/privacy-policies/pages/Terms";
 import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
 import Faq from "@/features/FAQ/Faq";
+import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -57,6 +58,7 @@ const VendorRoutes = [
       {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
+      <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
