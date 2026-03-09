@@ -90,28 +90,25 @@ export default function LicenseSection({ errors }) {
                 expiryDate={expiryDate}
                 today={today}
               />
-
-              {/* Divider (only between items) */}
+              {/* 
               {index !== fields.length - 1 && (
                 <hr className="my-8 border-[var(--color-border)]" />
-              )}
+              )} */}
             </div>
           ))}
         </div>
-
-        {/* Add Button */}
-        <div className="flex justify-start md:justify-end mt-6">
-          <button
-            type="button"
-            onClick={() => append({ type: "", number: "", file: "" })}
-            className="px-4 py-2 rounded-lg text-sm font-medium
+      </div>
+      <div className="flex justify-start md:justify-end mt-6">
+        <button
+          type="button"
+          onClick={() => append({ type: "", number: "", file: "" })}
+          className="px-4 py-2 rounded-lg text-sm font-medium
                    border border-[var(--color-primary)]
                    text-[var(--color-primary)]
 "
-          >
-            + Add Licence
-          </button>
-        </div>
+        >
+          + Add Licence
+        </button>
       </div>
     </section>
   );
