@@ -14,6 +14,8 @@ const licenceOptions = [
 const pesticideDocs = [
   { key: "principalAuth", label: "Principal Authorisation Certificate" },
   { key: "educationCert", label: "Education / Qualification Certificate" },
+];
+const establishmentDocs = [
   { key: "affidavit", label: "Affidavit" },
   { key: "sitePlan", label: "Site Plan" },
 ];
@@ -37,7 +39,7 @@ export default function LicenseItem({
   const licenseErrors = errors?.licenses?.[index] || {};
 
   return (
-    <div className="relative py-5 space-y-6">
+    <div className="relative py-5 space-y-6 cs-card mb-12">
       {index !== 0 && (
         <button
           type="button"
@@ -47,7 +49,6 @@ export default function LicenseItem({
           <X size={18} />
         </button>
       )}
-
       <div className="grid md:grid-cols-3 gap-5">
         <SingleSelectInput
           name={`licenses.${index}.type`}
@@ -85,11 +86,13 @@ export default function LicenseItem({
           name={`licenses.${index}.file`}
           label="Upload Licence Copy"
           required
-          accept=".pdf"
+          accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
           error={licenseErrors?.file?.message}
         />
+        <p className="mt-1 text-xs text-gray-500">
+          Only PDF files are allowed. Maximum file size: 5MB.
+        </p>
       </div>
-
       {licenseData?.type === "pesticide" && (
         <div className="border-t pt-5 space-y-4">
           <h4 className="font-semibold text-md mb-8">
@@ -103,7 +106,27 @@ export default function LicenseItem({
                 name={`licenses.${index}.${doc.key}`}
                 label={doc.label}
                 required
-                accept=".pdf"
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                error={licenseErrors?.[doc.key]?.message}
+              />
+            ))}
+          </div>
+        </div>
+      )}{" "}
+      {licenseData?.type === "trade" && (
+        <div className="border-t pt-5 space-y-4">
+          <h4 className="font-semibold text-md mb-8">
+            Mandatory Documents for Trade Licence
+          </h4>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            {establishmentDocs.map((doc) => (
+              <FormFileInput
+                key={doc.key}
+                name={`licenses.${index}.${doc.key}`}
+                label={doc.label}
+                required
+                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
                 error={licenseErrors?.[doc.key]?.message}
               />
             ))}

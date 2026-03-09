@@ -1,4 +1,4 @@
-import { RefreshCcw, Search, XCircle } from "lucide-react";
+import { ChevronDown, RefreshCcw, Search, XCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
@@ -13,7 +13,7 @@ export default function SingleSelectInput({
   onValueChange,
   disabled = false,
   searchable = false,
-  showRefreshIcon = true,
+  showRefreshIcon = false,
   placeholder = label,
 }) {
   const [visible, setVisible] = useState(false);
@@ -52,7 +52,7 @@ export default function SingleSelectInput({
             )}
 
             {/* Selector */}
-            <div
+            {/* <div
               onClick={() => {
                 if (!disabled) setVisible(true);
               }}
@@ -83,6 +83,45 @@ export default function SingleSelectInput({
                     <span className="ml-1 text-red-500">*</span>
                   )}
               </span>
+            </div> */}
+            <div
+              onClick={() => {
+                if (!disabled) setVisible(true);
+              }}
+              className={`
+    flex items-center justify-between
+    rounded-lg border px-4 min-h-[52px] text-sm
+    transition cursor-pointer bg-white
+    border-gray-400
+    ${
+      disabled
+        ? "bg-gray-100 text-gray-400 cursor-not-allowed border-gray-200"
+        : liveError
+          ? "border-red-500"
+          : "border-gray-300 hover:border-gray-400 focus-within:border-primary"
+    }
+  `}
+            >
+              <span
+                className={`text-[15px] ${
+                  selectedLabel ? "text-gray-900" : "text-gray-400"
+                }`}
+              >
+                {selectedLabel || `Select ${label}`}
+                {!optional &&
+                  !selectedLabel &&
+                  !disabled &&
+                  !showInputLabel && (
+                    <span className="ml-1 text-red-500">*</span>
+                  )}
+              </span>
+
+              {/* Dropdown Icon */}
+              <ChevronDown
+                className={`h-4 w-4 text-gray-500 transition-transform ${
+                  visible ? "rotate-180" : ""
+                }`}
+              />
             </div>
 
             {/* Error */}
