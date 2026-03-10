@@ -31,7 +31,6 @@ export default function LicenseSection({ errors }) {
 
   return (
     <section className="w-full bg-[var(--color-white)] space-y-10">
-      {/* ================= HEADER ================= */}
       <div className="flex items-start gap-4">
         <div className="p-3 rounded-xl bg-[var(--color-muted)]">
           <FileText className="h-6 w-6 text-[var(--color-primary)]" />
@@ -47,7 +46,6 @@ export default function LicenseSection({ errors }) {
         </div>
       </div>
 
-      {/* ================= GST & PAN ================= */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <FormPhoneInput
           name="gstNumber"
@@ -66,10 +64,8 @@ export default function LicenseSection({ errors }) {
         />
       </div>
 
-      {/* ================= LICENCE SECTION ================= */}
-      <div className="md:rounded-2xl md:border md:border-[var(--color-border)] md:p-6">
-        {/* Section Header */}
-        <div className="mb-6">
+      <div className="rounded-2xl border border-[var(--color-border)] p-6 space-y-6">
+        <div>
           <h3 className="text-base font-semibold text-[var(--color-black)]">
             Licences
           </h3>
@@ -78,34 +74,34 @@ export default function LicenseSection({ errors }) {
           </p>
         </div>
 
-        <div>
+        <div className="space-y-6">
           {fields.map((item, index) => (
-            <div key={item.id}>
-              <LicenseItem
-                index={index}
-                remove={remove}
-                total={fields.length}
-                errors={errors}
-                startDate={startDate}
-                expiryDate={expiryDate}
-                today={today}
-              />
-              {/* 
-              {index !== fields.length - 1 && (
-                <hr className="my-8 border-[var(--color-border)]" />
-              )} */}
-            </div>
+            <LicenseItem
+              key={item.id}
+              index={index}
+              remove={remove}
+              total={fields.length}
+              errors={errors}
+              startDate={startDate}
+              expiryDate={expiryDate}
+              today={today}
+            />
           ))}
         </div>
       </div>
-      <div className="flex justify-start md:justify-end mt-6">
+      <div className="flex items-center justify-end gap-4">
+        <span className="text-sm text-[var(--color-muted-text)]">
+          {fields.length} / 3 licences
+        </span>
+
         <button
           type="button"
+          disabled={fields.length >= 3}
           onClick={() => append({ type: "", number: "", file: "" })}
           className="px-4 py-2 rounded-lg text-sm font-medium
-                   border border-[var(--color-primary)]
-                   text-[var(--color-primary)]
-"
+      border border-[var(--color-primary)]
+      text-[var(--color-primary)]
+      disabled:opacity-50 disabled:cursor-not-allowed"
         >
           + Add Licence
         </button>
