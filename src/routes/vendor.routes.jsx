@@ -38,6 +38,7 @@ import Terms from "@/features/privacy-policies/pages/Terms";
 import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
 import Faq from "@/features/FAQ/Faq";
 import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
+import NotificationPage from "@/features/notification/NotificationPage";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -67,7 +68,7 @@ const VendorRoutes = [
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/faq" element={<Faq />} />
-
+   <Route path="/notification" element={<NotificationPage />} />
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
         <Route path="soil" element={<SalesManagement />} />
