@@ -28,7 +28,12 @@ export const profileSchema = z
     confirmPassword: z.string().min(1, "Required Field"),
 
     profilePic: z.any().optional(),
+    
+    consent: z.boolean().refine((val) => val === true, {
+      message: "Please agree to the User Consent Policy",
+    }),
   })
+  
 
   // Password match logic
   .superRefine(({ password, confirmPassword }, ctx) => {
