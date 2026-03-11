@@ -38,11 +38,11 @@ import Terms from "@/features/privacy-policies/pages/Terms";
 import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
 import Faq from "@/features/FAQ/Faq";
 import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
-import ForgotPassword from "@/features/forgot-password/ForgotPassword";
-import ResetPasswordPage from "@/features/forgot-password/UpdatePassword";
-import VerifyOtpPage from "@/features/forgot-password/VerifyOtp";
+import ForgotPassword from "@/features/forgot-password/steps/ForgotPasswordStep";
+import ResetPasswordPage from "@/features/forgot-password/steps/UpdatePassword";
+import VerifyOtpPage from "@/features/forgot-password/steps/VerifyOtpStep";
 import NotificationPage from "@/features/notification/NotificationPage";
-
+import ForgotPasswordPage from "@/features/forgot-password/ForgotPasswordPage";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -50,10 +50,9 @@ const VendorRoutes = [
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
       <Route path="/sign-up/otp" element={<OtpScreen />} />
-         <Route path="/forgot-password" element={<ForgotPassword />} />
-         <Route path="/verify-otp" element={<VerifyOtpPage />} />
-<Route path="/reset-password" element={<ResetPasswordPage />} />
-       
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/verify-otp" element={<VerifyOtpPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
@@ -76,7 +75,7 @@ const VendorRoutes = [
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/faq" element={<Faq />} />
-   <Route path="/notification" element={<NotificationPage />} />
+      <Route path="/notification" element={<NotificationPage />} />
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
         <Route path="soil" element={<SalesManagement />} />

@@ -37,6 +37,7 @@ export const ageValidator = z
 export const fullNameValidator = z.string().min(2, "Full name is required");
 export const otpValidator = z
   .string()
+  .min(1, "Required Field")
   .regex(/^[0-9]{6}$/, "Enter a valid 6-digit OTP");
 
 export const loginPasswordValidator = z.string().min(1, "Required Field");
