@@ -100,92 +100,98 @@ export default function ProfileSection({ errors, control }) {
           icon={<LockIcon sx={iconStyle} />}
         />
 
-        {/* RESPONSIVE CONSENT UI */}
-        <div className="mt-4">
+      {/* RESPONSIVE CONSENT UI */}
+<div className="mt-4">
 
-          <div
-            onClick={() => {
-              if (!consentValue) {
-                setOpenConsent(true);
-              } else {
-                setValue("consent", false, {
-                  shouldValidate: true,
-                  shouldDirty: true,
-                });
-              }
-            }}
-            className="
-              flex items-start sm:items-center gap-3
-              px-3 py-3
-              rounded-lg
-              cursor-pointer
-              transition
-              hover:border-[var(--color-primary)]
-              hover:bg-[var(--color-primary)]/5
-            "
-          >
-            <Controller
-              name="consent"
-              control={control}
-              defaultValue={false}
-              render={({ field }) => (
-                <div className="mt-[2px] shrink-0">
-                  {field.value ? (
-                    <CheckSquare
-                      size={20}
-                      className="text-[var(--color-primary)]"
-                    />
-                  ) : (
-                    <Square size={20} className="text-gray-400" />
-                  )}
-                </div>
-              )}
+  <div
+    onClick={() => {
+      if (!consentValue) {
+        setOpenConsent(true);
+
+        setValue("consent", false, {
+          shouldValidate: true,
+          shouldDirty: true,
+        });
+      }
+    }}
+    className="
+      flex gap-3
+      px-3 py-3
+      rounded-lg
+      cursor-pointer
+      transition
+      hover:border-[var(--color-primary)]
+      hover:bg-[var(--color-primary)]/5
+    "
+  >
+
+    {/* Checkbox */}
+    <Controller
+      name="consent"
+      control={control}
+      defaultValue={false}
+      render={({ field }) => (
+        <div className="shrink-0 pt-[2px]">
+          {field.value ? (
+            <CheckSquare
+              size={20}
+              className="text-[var(--color-primary)]"
             />
-
-            <div className="flex flex-col gap-1 flex-1">
-
-              <div className="flex flex-wrap items-center gap-1.5">
-                <ShieldCheck
-                  size={16}
-                  className="text-[var(--color-primary)]"
-                />
-
-                <span className="text-xs sm:text-sm font-medium text-[var(--color-black)]">
-                  I agree to the
-                </span>
-
-                <span
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setOpenConsent(true);
-                  }}
-                  className="
-                    text-xs sm:text-sm
-                    font-semibold
-                    text-[var(--color-primary)]
-                    underline
-                    underline-offset-2
-                  "
-                >
-                  User Consent Policy
-                </span>
-              </div>
-
-              <p className="text-xs text-[var(--color-overlay)] leading-relaxed">
-                Your data will be securely stored and used only for account
-                verification and service improvement.
-              </p>
-
-            </div>
-          </div>
-
-          {errors.consent && (
-            <p className="text-xs text-[var(--color-error)] mt-1 ml-7">
-              {errors.consent.message}
-            </p>
+          ) : (
+            <Square size={20} className="text-gray-400" />
           )}
-
         </div>
+      )}
+    />
+
+    <div className="flex flex-col gap-1 flex-1">
+
+      {/* First Row */}
+      <div className="flex items-center flex-wrap gap-1.5">
+        <ShieldCheck
+          size={16}
+          className="text-[var(--color-primary)]"
+        />
+
+        <span className="text-xs sm:text-sm font-medium text-[var(--color-black)]">
+          I agree to the
+        </span>
+
+        <span
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpenConsent(true);
+          }}
+          className="
+            text-xs sm:text-sm
+            font-semibold
+            text-[var(--color-primary)]
+            underline
+            underline-offset-2
+          "
+        >
+          User Consent Policy
+        </span>
+      </div>
+
+      {/* Description */}
+      <p className="text-xs text-[var(--color-overlay)] leading-relaxed">
+        Your data will be securely stored and used only for account
+        verification and service improvement.
+      </p>
+
+    </div>
+
+  </div>
+
+  {/* ZOD ERROR MESSAGE */}
+  {errors.consent && (
+    <p className="text-xs text-[var(--color-error)] mt-1 ml-7">
+      {errors.consent.message}
+    </p>
+  )}
+
+</div>
 
       </FormLayout>
 

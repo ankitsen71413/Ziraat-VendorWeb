@@ -1,23 +1,43 @@
 import { useEffect, useState } from "react";
 import { CheckSquare, Square, FileText } from "lucide-react";
 import ModalWrapper from "@/components/shared/Modal";
+import consentData from "@/features/farmer-registration/data/consentdata.json";
+import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
 
 export default function ConsentModal({
   open,
-  title = "TERMS OF SERVICE",
+  title = "ZIRAAT SELLER COMPLIANCE & MARKETPLACE AGREEMENT",
   confirmText = "Accept",
-  cancelText = "Decline",
+  
   onAgree,
   onClose,
   loading = false,
 }) {
   const [confirmed, setConfirmed] = useState(false);
 
+  const [declarationChecks, setDeclarationChecks] = useState(
+    consentData.declarations.map(() => false)
+  );
+
   useEffect(() => {
-    if (!open) setConfirmed(false);
+    if (!open) {
+      setConfirmed(false);
+      setDeclarationChecks(consentData.declarations.map(() => false));
+    }
   }, [open]);
 
-  const handleToggle = () => setConfirmed((prev) => !prev);
+  const toggleDeclaration = (index) => {
+    const updated = [...declarationChecks];
+    updated[index] = !updated[index];
+    setDeclarationChecks(updated);
+  };
+
+  const allDeclarationsChecked = declarationChecks.every(Boolean);
+
+  const handleToggle = () => {
+    if (!allDeclarationsChecked) return;
+    setConfirmed((prev) => !prev);
+  };
 
   const handleConfirm = () => {
     if (!confirmed) return;
@@ -25,154 +45,147 @@ export default function ConsentModal({
   };
 
   return (
-   <ModalWrapper open={open} onClose={onClose}>
+    <ModalWrapper open={open} onClose={onClose}>
       <div className="flex flex-col max-h-[70vh]">
 
         {/* Sticky Header */}
         <div className="sticky top-0 bg-[var(--color-white)] z-10 pb-3">
 
           <div className="flex justify-center mb-3 pt-1">
-            <FileText
-              size={32}
-              className="text-[var(--color-primary)]"
-            />
+            <FileText size={32} className="text-[var(--color-primary)]" />
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex-1 h-[1px] bg-gray-200"></div>
+            <div className="flex-1 h-[1px] bg-[var(--color-gray)]"></div>
 
             <h2 className="text-sm font-semibold tracking-[2px] text-[var(--color-black)]">
               {title}
             </h2>
 
-            <div className="flex-1 h-[1px] bg-gray-200"></div>
+            <div className="flex-1 h-[1px] bg-[var(--color-gray)]"></div>
           </div>
+
         </div>
 
         {/* Scrollable Content */}
-        <div className="overflow-y-auto px-1 mt-3">
+        <div className="overflow-y-auto flex-1 px-1 mt-3">
 
-          <p className="text-xs text-[var(--color-black)] mb-5 leading-relaxed">
-            This summary is provided only for convenience. Please review the
-            Terms of Service below in their entirety for important information
-            and legal conditions that apply to your use of the platform.
-          </p>
+          <div className="border rounded-lg p-4 text-left mb-5 text-xs text-[var(--color-black)] leading-relaxed space-y-3">
 
-          {/* Terms Box */}
-<div className="border rounded-lg  p-4 text-left mb-5">
+            {/* Intro */}
+            {consentData.intro.map((item, index) => (
+              <p key={index}>{item.text}</p>
+            ))}
 
-  <h3 className="text-xs font-semibold text-[var(--color-black)] mb-2 tracking-wide">
-    YOUR POSTING OF USER CONTENT
-  </h3>
+            {/* Sections */}
+            {consentData.sections.map((section, index) => (
+              <div key={index}>
+                <h4 className="font-semibold mt-2">{section.title}</h4>
 
-  <ul className="list-disc pl-4 space-y-2 text-xs text-[var(--color-black)] leading-relaxed">
+                <ul className="list-disc pl-4 space-y-1">
+                  {section.points.map((point, i) => (
+                    <li key={i}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
 
-    <li>
-      "User Content" means content that users have created and posted
-      to the platform for others to view and comment on.
-    </li>
+            {/* Seller Declarations */}
+            <div className="rounded-lg p-4 mb-5">
 
-    <li>
-      You represent and warrant that you own the rights to post the
-      content you share and that it does not infringe the rights of
-      any third party.
-    </li>
+              <h3 className="text-sm font-semibold text-[var(--color-black)] mb-3 text-center">
+                SELLER DECLARATION
+              </h3>
 
-    <li>
-      The platform reserves the right to remove or moderate any content
-      that violates these guidelines or applicable laws.
-    </li>
+              <p className="text-xs text-[var(--color-overlay)] mb-4 text-center">
+                Before activating the Seller account, please confirm the following declarations:
+              </p>
 
-    <li>
-      By posting content, you grant the platform a non-exclusive,
-      worldwide license to display and distribute the content.
-    </li>
+              <div className="space-y-3">
 
-    <li>
-      Users must ensure that all shared information complies with
-      privacy policies and does not contain confidential material.
-    </li>
+                {consentData.declarations.map((item, index) => (
 
-    <li>
-      Continued use of the platform indicates acceptance of these terms
-      and any updates that may occur over time.
-    </li>
+                  <label key={index} className="flex items-start gap-2 cursor-pointer">
 
-    <li>
-      By posting content, you grant the platform a non-exclusive,
-      worldwide license to display and distribute the content.
-    </li>
+                    <input
+                      type="checkbox"
+                      checked={declarationChecks[index]}
+                      onChange={() => toggleDeclaration(index)}
+                      className="mt-1 accent-[var(--color-primary)]"
+                    />
 
-    <li>
-      Users must ensure that all shared information complies with
-      privacy policies and does not contain confidential material.
-    </li>
+                    <span className="text-xs text-[var(--color-black)]">
+                      {item}
+                    </span>
 
-    <li>
-      Continued use of the platform indicates acceptance of these terms
-      and any updates that may occur over time.
-    </li>
-  </ul>
-</div>
+                  </label>
 
-          {/* Confirmation */}
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <button
-              type="button"
-              onClick={handleToggle}
-              disabled={loading}
-              className="disabled:opacity-50"
-            >
-              {confirmed ? (
-                <CheckSquare size={20} className="text-[var(--color-primary)]" />
-              ) : (
-                <Square size={20} className="text-[var(--color-overlay)]" />
-              )}
-            </button>
+                ))}
 
-            <span className="text-xs text-[var(--color-overlay)]">
-              I confirm that I have read and agree to these terms
-            </span>
+              </div>
+
+            </div>
+
+            {/* Final Agreement Checkbox */}
+            <div className="flex items-start justify-center gap-2 mt-4">
+
+              <button
+                type="button"
+                onClick={handleToggle}
+                disabled={!allDeclarationsChecked || loading}
+                className="shrink-0 mt-[2px] disabled:opacity-50"
+              >
+
+                {confirmed ? (
+                  <CheckSquare
+                    size={18}
+                    className="text-[var(--color-primary)]"
+                  />
+                ) : (
+                  <Square
+                    size={18}
+                    className="text-[var(--color-overlay)]"
+                  />
+                )}
+
+              </button>
+
+              <p className="text-xs text-[var(--color-overlay)] leading-relaxed">
+
+                By clicking <span className="font-semibold">“I AGREE”</span>, I accept and agree
+                to be legally bound by the ZIRAAT Seller Compliance & Marketplace Agreement.
+
+              </p>
+
+            </div>
+
+            {!allDeclarationsChecked && (
+              <p className="text-xs text-[var(--color-overlay)] text-center mt-2">
+                Please confirm all declarations before accepting the agreement.
+              </p>
+            )}
+
           </div>
 
         </div>
 
         {/* Sticky Footer */}
-     <div className="sticky bottom-0 bg-[var(--color-white)] pt-3 border-t flex justify-center gap-8">
+       <div className="sticky bottom-0 bg-[var(--color-white)] pt-3 border-t">
 
-          <button
-            onClick={onClose}
-            disabled={loading}
-            className="
-              px-6 py-2
-              rounded-md
-              border border-[var(--color-gray)]
-              text-[var(--color-gray-hover)]
-              text-sm
-              hover:bg-[var(--color-gray)]
-            "
-          >
-            {cancelText}
-          </button>
+  <FormActions
+   
+    submitLabel={confirmText}
+  
+    onSubmit={handleConfirm}
+    loading={loading}
+    disabled={!confirmed}
+  />
 
-          <button
-            onClick={handleConfirm}
-            disabled={!confirmed || loading}
-            className="
-              px-6 py-2
-              rounded-md
-              bg-[var(--color-primary)]
-             text-[var(--color-white)]
-              text-sm
-              hover:bg-[var(--color-primary-hover)]
-              disabled:opacity-50
-            "
-          >
-            {confirmText}
-          </button>
+</div>
 
         </div>
-      </div>
+
+      
     </ModalWrapper>
   );
 }
