@@ -40,12 +40,13 @@ import Faq from "@/features/FAQ/Faq";
 import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
 import NotificationPage from "@/features/notification/NotificationPage";
 
+
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
     <Route element={<PublicLayout />}>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
-      <Route path="/sign-up/otp" element={<OtpScreen />} />
+    
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">

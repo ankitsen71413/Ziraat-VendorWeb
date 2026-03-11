@@ -164,47 +164,65 @@ const LoginPage = () => {
       p-3
     "
         >
-          {/* Logo */}
-          <div className="flex items-center justify-center mb-4">
-            <img
-              src="/assets/images/ziraat.jpeg"
-              alt="ziraat"
-              width={100}
-              height={100}
-            />
-          </div>
+          <Tab label="Phone" />
+          <Tab label="Email" />
+        </Tabs> */}
 
-          {/* Title */}
-          <h1
-            className="text-xl my-4 text-center font-medium"
-            style={{ color: "var(--color-black)" }}
-          >
-            Log in to your account
-          </h1>
-
-          <Box className="mt-6">
-            <FormProvider {...methods}>
-              <div className="flex flex-col gap-4">
-                <FormPhoneInput
-                  name="phone"
-                  label="Phone number"
-                  required
-                  type="phone"
-                  errors={errors.phone?.message}
-                />
-
-                <FormPhoneInput
-                  name="password"
-                  label="Password"
-                  type="password"
-                  errors={errors.password?.message}
-                  required
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="button"
+        <Box className="mt-6">
+          <FormProvider {...methods}>
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="flex flex-col gap-4"
+            >
+              {tab === 0 ? (
+                <>
+                  <FormInput
+                    name="phone"
+                    label="Phone number"
+                    type="tel"
+                    errors={errors.phone?.message}
+                  />
+                  <FormInput
+                    name="password"
+                    label="Password"
+                    type="password"
+                    errors={errors.password?.message}
+                  />
+                </>
+              ) : (
+                <>
+                  <FormInput
+                    name="email"
+                    label="Email"
+                    type="email"
+                    errors={errors.email?.message}
+                  />
+                  <FormInput
+                    name="password"
+                    label="Password"
+                    type="password"
+                    errors={errors.password?.message}
+                  />
+                </>
+                
+              )}
+<div className="flex justify-end -mt-2">
+  <Link
+    to="/forgot-password"
+    style={{
+      fontSize: "12px",
+      textDecoration: "underline",
+      color: "var(--color-primary)",
+      fontWeight: "500",
+    }}
+  >
+    Forgot Password?
+  </Link>
+</div>
+              <Button
+                fullWidth
+                type="submit"
+                variant="contained"
                 disabled={isPending}
                 onClick={handleSubmit(onSubmit)}
                 className="
