@@ -16,17 +16,17 @@ import {
   emailLoginSchema,
 } from "@/features/farmer-registration/schemas/authSchemas";
 import FormInput from "../../../components/shared/custom-inputs/FormInput";
-
+ 
 import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
 import { useLoginMutation } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import { useAuth } from "@/providers/AuthContext";
 import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
-
+ 
 const LoginPage = () => {
   const navigate = useNavigate();
-
+ 
   const {
     setUserToken,
     setUserId,
@@ -35,41 +35,41 @@ const LoginPage = () => {
     logoutUser,
     setRoleMode,
   } = useAuth();
-
+ 
   const [redirect, setRedirect] = useState(false);
   const [tab, setTab] = useState(0);
-
+ 
   const { mutateAsync: loginMutate, isPending } = useLoginMutation();
-
+ 
   const schema = tab === 0 ? phoneLoginSchema : emailLoginSchema;
-
+ 
   const methods = useZodForm(schema);
-
+ 
   const {
     handleSubmit,
     formState: { errors },
   } = methods;
-
+ 
   // const onSubmit = async (data) => {
   //   console.log(data, "data");
-
+ 
   //   try {
   //     const loginRes = await loginMutate({
   //       // email: data.email,
   //       mobileNumber: data.phone,
   //       password: data.password,
   //     });
-
+ 
   //     console.log(loginRes, "res from login ...");
-
+ 
   //     if (!loginRes?.success || !loginRes?.token) {
   //       toast.error(loginRes?.message || "Login failed");
   //       return;
   //     }
-
+ 
   //     await setUserToken(loginRes.token);
   //     await setUserId(loginRes.user);
-
+ 
   //     toast.success("Logged in Successfully");
   //     navigate("/");
   //   } catch (error) {
@@ -77,7 +77,7 @@ const LoginPage = () => {
   //       error?.response?.data?.[0]?.description ||
   //       error?.response?.data?.message ||
   //       "Something went wrong";
-
+ 
   //     toast.error(backendError);
   //   }
   // };
@@ -87,38 +87,38 @@ const LoginPage = () => {
         mobileNumber: data.phone,
         password: data.password,
       });
-
+ 
       console.log(loginRes, "res from login ...");
-
+ 
       if (!loginRes?.success || !loginRes?.token) {
         toast.error(loginRes?.message || "Login failed");
         return;
       }
-
+ 
       /**
        * 🏪 VENDOR LOGIN
        */
       if (loginRes.vendorId !== null) {
         // remove user session first
         logoutUser();
-
+ 
         setVendorToken(loginRes.token);
         setVendorId(loginRes.vendorId);
         setUserId(loginRes.user);
         setRoleMode("vendor");
-
+ 
         toast.success("Vendor logged in successfully");
         navigate("/");
         return;
       }
-
+ 
       /**
        * 👨‍🌾 USER LOGIN
        */
       setUserToken(loginRes.token);
       setUserId(loginRes.user);
       setRoleMode("user");
-
+ 
       toast.success("Logged in Successfully");
       navigate("/bussiness-screen");
     } catch (error) {
@@ -126,11 +126,11 @@ const LoginPage = () => {
         error?.response?.data?.[0]?.description ||
         error?.response?.data?.message ||
         "Something went wrong";
-
+ 
       toast.error(backendError);
     }
   };
-
+ 
   const handleGoogleLogin = async (credential) => {
     const response = { success: true, message: "Google login successful!" };
     if (response.success) {
@@ -142,9 +142,9 @@ const LoginPage = () => {
       toast.error(response.message);
     }
   };
-
+ 
   if (redirect) return <Navigate to="/home" replace />;
-
+ 
   return (
     <ContentWrapper>
       <div
@@ -173,7 +173,7 @@ const LoginPage = () => {
               height={100}
             />
           </div>
-
+ 
           {/* Title */}
           <h1
             className="text-xl my-4 text-center font-medium"
@@ -181,7 +181,7 @@ const LoginPage = () => {
           >
             Log in to your account
           </h1>
-
+ 
           <Box className="mt-6">
             <FormProvider {...methods}>
               <div className="flex flex-col gap-4">
@@ -192,7 +192,7 @@ const LoginPage = () => {
                   type="phone"
                   errors={errors.phone?.message}
                 />
-
+ 
                 <FormPhoneInput
                   name="password"
                   label="Password"
@@ -200,8 +200,13 @@ const LoginPage = () => {
                   errors={errors.password?.message}
                   required
                 />
+                <div className="flex justify-end"> 
+                  <Link to="/forgot-password" 
+                  className="text-sm " style={{ color: "var(--color-primary)" }} >
+                     Forgot Password? 
+                  </Link> </div>
               </div>
-
+ 
               {/* Submit Button */}
               <button
                 type="button"
@@ -231,7 +236,7 @@ const LoginPage = () => {
               </button>
             </FormProvider>
           </Box>
-
+ 
           {/* Divider */}
           <Divider
             sx={{
@@ -244,7 +249,7 @@ const LoginPage = () => {
           >
             or
           </Divider>
-
+ 
           {/* Google Login (disabled visually) */}
           <div className="relative">
             <div className="pointer-events-none opacity-50">
@@ -255,10 +260,10 @@ const LoginPage = () => {
                 width="100%"
               />
             </div>
-
+ 
             <div className="absolute inset-0 cursor-not-allowed" />
           </div>
-
+ 
           {/* Footer */}
           <p
             className="mt-6 text-center text-sm"
@@ -278,5 +283,6 @@ const LoginPage = () => {
     </ContentWrapper>
   );
 };
-
+ 
 export default LoginPage;
+ 

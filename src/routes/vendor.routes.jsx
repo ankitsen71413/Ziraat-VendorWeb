@@ -38,6 +38,9 @@ import Terms from "@/features/privacy-policies/pages/Terms";
 import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
 import Faq from "@/features/FAQ/Faq";
 import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
+import ForgotPassword from "@/features/forgot-password/ForgotPassword";
+import ResetPasswordPage from "@/features/forgot-password/UpdatePassword";
+import VerifyOtpPage from "@/features/forgot-password/VerifyOtp";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -45,6 +48,10 @@ const VendorRoutes = [
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
       <Route path="/sign-up/otp" element={<OtpScreen />} />
+         <Route path="/forgot-password" element={<ForgotPassword />} />
+         <Route path="/verify-otp" element={<VerifyOtpPage />} />
+<Route path="/reset-password" element={<ResetPasswordPage />} />
+       
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
