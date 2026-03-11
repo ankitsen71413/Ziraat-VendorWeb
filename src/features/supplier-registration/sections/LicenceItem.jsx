@@ -1,32 +1,20 @@
 import { useFormContext, useWatch } from "react-hook-form";
-import { X } from "lucide-react";
+import { Trash, Trash2, X } from "lucide-react";
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
-
-const licenceOptions = [
-  { label: "Pesticide Dealer Licence", value: "pesticide" },
-  { label: "Fertilizer Retail Licence", value: "fertilizer" },
-  { label: "Trade Licence / Shops & Establishment Licence", value: "trade" },
-];
-
-const pesticideDocs = [
-  { key: "principalAuth", label: "Principal Authorisation Certificate" },
-  { key: "educationCert", label: "Education / Qualification Certificate" },
-];
-const establishmentDocs = [
-  { key: "affidavit", label: "Affidavit" },
-  { key: "sitePlan", label: "Site Plan" },
-];
+import {
+  establishmentDocs,
+  licenceOptions,
+  pesticideDocs,
+} from "../constants/constants";
 
 export default function LicenseItem({
   index,
   remove,
-  total,
   errors,
   startDate,
-  expiryDate,
   today,
 }) {
   const { control } = useFormContext();
@@ -46,7 +34,7 @@ export default function LicenseItem({
           onClick={() => remove(index)}
           className="absolute top-3 right-3 text-red-500 hover:text-red-700 transition"
         >
-          <X size={18} />
+          <Trash2 size={18} />
         </button>
       )}
       <div className="grid md:grid-cols-3 gap-5">
@@ -89,9 +77,6 @@ export default function LicenseItem({
           accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
           error={licenseErrors?.file?.message}
         />
-        <p className="mt-1 text-xs text-gray-500">
-          Only PDF files are allowed. Maximum file size: 5MB.
-        </p>
       </div>
       {licenseData?.type === "pesticide" && (
         <div className="border-t pt-5 space-y-4">

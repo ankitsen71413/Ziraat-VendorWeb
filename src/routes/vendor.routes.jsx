@@ -41,6 +41,8 @@ import EditBusinessScreen from "@/features/supplier-registration/screens/EditBus
 import ForgotPassword from "@/features/forgot-password/ForgotPassword";
 import ResetPasswordPage from "@/features/forgot-password/UpdatePassword";
 import VerifyOtpPage from "@/features/forgot-password/VerifyOtp";
+import NotificationPage from "@/features/notification/NotificationPage";
+
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -74,7 +76,7 @@ const VendorRoutes = [
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/faq" element={<Faq />} />
-
+   <Route path="/notification" element={<NotificationPage />} />
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
         <Route path="soil" element={<SalesManagement />} />
