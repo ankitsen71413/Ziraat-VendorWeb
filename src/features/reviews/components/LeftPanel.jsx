@@ -88,7 +88,7 @@ export default function LeftPanel() {
                   {item.label}
                 </span>
               </div>
-              <span className="text-base font-bold text-[var(--color-secondary)]">
+              <span className="text-base  text-[var(--color-secondary)]">
                 {item.score}
               </span>
             </div>
@@ -120,7 +120,7 @@ export default function LeftPanel() {
               <span className="mt-2 text-sm font-semibold text-gray-800">
                 {item.label}
               </span>
-              <span className="text-base font-bold text-[var(--color-secondary)]">
+              <span className="text-base  text-[var(--color-secondary)]">
                 {item.score}
               </span>
             </div>

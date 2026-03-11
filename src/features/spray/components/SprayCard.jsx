@@ -1,5 +1,5 @@
 import { Leaf, FlaskRound, Bug, Droplet } from "lucide-react";
-import { useSprayCardQuery, } from "@/hooks/useSprayQuery";
+import { useSprayCardQuery } from "@/hooks/useSprayQuery";
 import { useState } from "react";
 
 // const sprayHistoryData = [
@@ -90,9 +90,8 @@ export default function SprayHistory() {
   const [newNote, setNewNote] = useState("");
   const [showEditor, setShowEditor] = useState(false);
 
-   const {data}= useSprayCardQuery();
+  const { data } = useSprayCardQuery();
 
-  
   const totalCost = data?.reduce((sum, item) => {
     const num = parseFloat(item.cost.replace(/[^\d.]/g, ""));
     return sum + (isNaN(num) ? 0 : num);
@@ -130,7 +129,9 @@ export default function SprayHistory() {
           Spray Notes & Reviews
         </h3>
         {notes.length === 0 ? (
-          <p className="text-[var(--color-black)] italic">No notes added yet.</p>
+          <p className="text-[var(--color-black)] italic">
+            No notes added yet.
+          </p>
         ) : (
           <div className="grid gap-4">
             {notes.map((note) => (
@@ -147,7 +148,6 @@ export default function SprayHistory() {
           </div>
         )}
       </div>
-
 
       <h3 className="text-2xl font-semibold text-[var(--color-black)] mb-4">
         Spray Applications
@@ -171,15 +171,27 @@ export default function SprayHistory() {
             </div>
 
             <div className="space-y-1 text-[var(--color-black)] text-sm">
-              <p><strong>Quantity:</strong> {item.quantity}</p>
-              <p><strong>Water Used:</strong> {item.waterUsed}</p>
-              <p><strong>Total Trees:</strong> {item.totalTrees}</p>
-              <p><strong>Duration:</strong> {item.date}</p>
+              <p>
+                <strong>Quantity:</strong> {item.quantity}
+              </p>
+              <p>
+                <strong>Water Used:</strong> {item.waterUsed}
+              </p>
+              <p>
+                <strong>Total Trees:</strong> {item.totalTrees}
+              </p>
+              <p>
+                <strong>Duration:</strong> {item.date}
+              </p>
             </div>
 
             <div className="flex justify-between items-center mt-4 pt-3 border-t border-x-gray-50">
-              <span className="text-sm text-[var(--color-gray)] font-medium">Spray Cost</span>
-              <span className="font-semibold text-[var(--color-primary)]">₹{item.cost}</span>
+              <span className="text-sm text-[var(--color-gray)] font-medium">
+                Spray Cost
+              </span>
+              <span className="font-semibold text-[var(--color-primary)]">
+                ₹{item.cost}
+              </span>
             </div>
           </div>
         ))}
@@ -189,16 +201,14 @@ export default function SprayHistory() {
         <span className="text-lg font-semibold text-[var(--color-black)]">
           Total Cost
         </span>
-        <span className="text-xl font-bold text-[var(--color-secondary)]">
+        <span className="text-xl  text-[var(--color-secondary)]">
           ₹{totalCost}
         </span>
       </div>
 
-
       {showEditor && (
         <div className="fixed inset-0 z-50 bg-[var(--color-black)] flex flex-col justify-center items-center">
           <div className="w-[95%] md:w-[80%] h-[80vh] bg-[var(--color-white)] rounded-2xl shadow-2xl relative overflow-hidden flex flex-col">
-
             <div className="flex justify-between items-center p-4 border-b bg-[var(--color-black-hover)]">
               <h3 className="text-xl font-semibold text-[var(--color-black)]">
                 Add Spray Note / Review
@@ -211,7 +221,6 @@ export default function SprayHistory() {
               </button>
             </div>
 
-
             <div className="flex-1 overflow-y-auto p-4">
               <CKEditor
                 editor={ClassicEditor}
@@ -219,7 +228,6 @@ export default function SprayHistory() {
                 onChange={(event, editor) => setNewNote(editor.getData())}
               />
             </div>
-
 
             <div className="p-4 border-t flex justify-end gap-3 bg-[var(--color-black-hover)]">
               <button

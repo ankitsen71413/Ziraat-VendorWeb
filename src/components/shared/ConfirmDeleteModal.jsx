@@ -1,47 +1,144 @@
-import Modal from "@/components/shared/Modal";
+import { useEffect, useState } from "react";
+import {
+  CheckSquare,
+  Square,
+  ShieldCheck,
+  Database,
+  Settings,
+  Trash2,
+  FileText,
+} from "lucide-react";
+import ModalWrapper from "@/components/shared/Modal";
 
-export default function ConfirmDeleteModal({
+export default function ConsentModal({
   open,
-  title = "Unassign Product",
-  description = "Are you sure you want to unassign this product from your vendor profile?",
-  itemName,
-  confirmText = "Unassign",
+  title = "User Consent Policy",
+  confirmText = "I Agree",
   cancelText = "Cancel",
-  onConfirm,
+  onAgree,
   onClose,
   loading = false,
 }) {
+  const [confirmed, setConfirmed] = useState(false);
+
+  useEffect(() => {
+    if (!open) setConfirmed(false);
+  }, [open]);
+
+  const handleToggle = () => setConfirmed((prev) => !prev);
+
+  const handleConfirm = () => {
+    if (!confirmed) return;
+    onAgree();
+  };
+
   return (
-    <Modal open={open} onClose={onClose} title={title}>
-      <p className="text-sm text-gray-600">
-        {description}{" "}
-        {itemName && (
-          <span className="font-semibold text-gray-800">{itemName}</span>
-        )}
-      </p>
+    <ModalWrapper open={open} onClose={onClose} title={title}>
+      {/* Policy Intro */}
+      <div className="mb-4 rounded-lg bg-blue-50 p-3 flex gap-3">
+        <FileText size={18} className="text-[var(--color-primary)] mt-0.5" />
 
-      <p className="mt-2 text-xs text-gray-500">
-        This action will remove the product from your profile but will not
-        delete it permanently.
-      </p>
+        <p className="text-sm text-gray-700">
+          By continuing, you agree to the following terms regarding the use and
+          storage of your personal information.
+        </p>
+      </div>
 
-      <div className="flex justify-end gap-3 mt-6">
+      {/* Policy Points */}
+      <div className="space-y-3 mb-5">
+        <div className="flex gap-2 items-start text-sm text-gray-700">
+          <ShieldCheck
+            size={18}
+            className="text-[var(--color-primary)] mt-[2px]"
+          />
+          <span>
+            Your personal information such as name, phone number and email will
+            be stored securely.
+          </span>
+        </div>
+
+        <div className="flex gap-2 items-start text-sm text-gray-700">
+          <Settings
+            size={18}
+            className="text-[var(--color-primary)] mt-[2px]"
+          />
+          <span>
+            Your data may be used for account verification and service
+            improvements.
+          </span>
+        </div>
+
+        <div className="flex gap-2 items-start text-sm text-gray-700">
+          <Database
+            size={18}
+            className="text-[var(--color-primary)] mt-[2px]"
+          />
+          <span>
+            Your information will not be shared with third parties without your
+            permission.
+          </span>
+        </div>
+
+        <div className="flex gap-2 items-start text-sm text-gray-700">
+          <Trash2
+            size={18}
+            className="text-[var(--color-primary)] mt-[2px]"
+          />
+          <span>
+            You may request deletion of your account and personal data at any
+            time.
+          </span>
+        </div>
+      </div>
+
+      {/* Confirmation Checkbox */}
+      <div className="space-y-1">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggle}
+            disabled={loading}
+            className="disabled:opacity-50"
+          >
+            {confirmed ? (
+              <CheckSquare size={20} className="text-green-600" />
+            ) : (
+              <Square size={20} className="text-gray-400" />
+            )}
+          </button>
+
+          <span className="text-sm text-[var(--color-black)]">
+            I confirm that I have read and understood the consent policy
+          </span>
+        </div>
+
+        <p className="text-xs text-[var(--color-overlay)] pl-7">
+          You must confirm this before continuing.
+        </p>
+      </div>
+
+      {/* Actions */}
+      <div className="flex justify-end gap-3 mt-8">
+       <button
+  onClick={onClose}
+  disabled={loading}
+  className="px-4 py-2 rounded-lg border border-[var(--color-secondary)] text-[var(--color-secondary)]
+             hover:bg-[var(--color-secondary)] hover:text-white
+             disabled:opacity-50"
+>
+  {cancelText}
+</button>
+
         <button
-          onClick={onClose}
-          disabled={loading}
-          className="px-4 py-2 rounded-lg border disabled:opacity-50"
+          onClick={handleConfirm}
+          disabled={loading || !confirmed}
+          className="px-4 py-2 rounded-lg bg-[var(--color-primary)] text-white
+                     hover:bg-[var(--color-primary-hover)]
+                     disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {cancelText}
-        </button>
-
-        <button
-          onClick={onConfirm}
-          disabled={loading}
-          className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 disabled:opacity-50"
-        >
-          {loading ? "Unassigning..." : confirmText}
+          {loading ? "Processing..." : confirmText}
         </button>
       </div>
-    </Modal>
+    </ModalWrapper>
   );
 }

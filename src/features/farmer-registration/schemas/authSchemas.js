@@ -60,7 +60,7 @@ export const supplierRegisterSchema = z
     phone: phoneValidator,
     password: passwordValidator,
     confirmPassword: z.string().min(1, "Confirm password is required"),
-    licenseNumber: z.string().min(3, "License number is required"),
+    licenseNumber: z.string().min(3, "Licence number is required"),
     address: z.string().min(5, "Address is required"),
     city: z.string().min(2, "City is required"),
     state: z.string().min(2, "State is required"),
@@ -83,7 +83,7 @@ export const farmerRegisterSchema = z
       .string()
       .regex(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{7,}$/,
-        "Password must be at least 7 characters long and include an uppercase letter, a lowercase letter, a number, and a special character."
+        "Password must be at least 7 characters long and include an uppercase letter, a lowercase letter, a number, and a special character.",
       ),
     confirmPassword: z.string().min(1, "Confirm password is required"),
     profilePic: z.any().optional(),
@@ -142,7 +142,7 @@ export const profileUpdateSchema = z
     {
       path: ["confirmPassword"],
       message: "Passwords do not match",
-    }
+    },
   );
 export const registerSchema = z
   .object({
@@ -161,7 +161,7 @@ export const registerSchema = z
     {
       path: ["confirmPassword"],
       message: "Passwords do not match",
-    }
+    },
   );
 
 

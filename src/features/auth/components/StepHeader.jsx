@@ -16,6 +16,7 @@ const StepHeader = ({ activeStep, labels, descriptions }) => {
           gap: { xs: 0.75, sm: 0 },
           px: { xs: 0, sm: 1, md: 2 },
           flexWrap: "nowrap",
+          fontFamily: "inherit", // <- Remove Roboto, inherit from parent or default browser font
         }}
       >
         <Box sx={{ width: "100%", flex: 1 }}>
@@ -32,6 +33,7 @@ const StepHeader = ({ activeStep, labels, descriptions }) => {
               fontWeight: 600,
               lineHeight: 1.2,
               whiteSpace: "nowrap",
+              fontFamily: "inherit", // <- Remove Roboto
             }}
           >
             {labels?.[activeStep] || ""}
@@ -45,6 +47,7 @@ const StepHeader = ({ activeStep, labels, descriptions }) => {
               fontSize: { xs: "0.85rem", sm: "0.875rem", md: "0.95rem" },
               mt: { xs: 0.3, sm: 0.5 },
               maxWidth: { xs: "80%", md: "80%", lg: "70%" },
+              fontFamily: "inherit", // <- Remove Roboto
             }}
           >
             {descriptions?.[activeStep] || ""}
@@ -57,6 +60,7 @@ const StepHeader = ({ activeStep, labels, descriptions }) => {
             flexShrink: 0,
             whiteSpace: "nowrap",
             ml: { xs: 1, sm: 2 },
+            fontFamily: "inherit", // <- Remove Roboto
           }}
         >
           <Typography
@@ -65,6 +69,7 @@ const StepHeader = ({ activeStep, labels, descriptions }) => {
               fontWeight: 500,
               color: "var(--color-secondary)",
               fontSize: { xs: "0.85rem", sm: "0.875rem", md: "1rem" },
+              fontFamily: "inherit", // <- Remove Roboto
             }}
           >
             Step {activeStep + 1} of {totalSteps}

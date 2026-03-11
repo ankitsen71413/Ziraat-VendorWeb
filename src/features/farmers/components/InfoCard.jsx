@@ -15,7 +15,7 @@ export default function InfoCard({ farmer }) {
           className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-[var(--color-primary)] shadow-md object-cover"
         />
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-black)]">
+          <h2 className="text-xl sm:text-2xl  text-[var(--color-black)]">
             {farmer.fullName}
           </h2>
           <p className="flex items-center text-gray-600 text-sm sm:text-base mt-1">

@@ -13,6 +13,7 @@ import { useRoleContext } from "./providers/RoleContext";
 import UserRoutes from "./routes/user.routes";
 import VendorRoutes from "./routes/vendor.routes";
 import useScrollToTop from "./hooks/useScrollToTop";
+import CookieBanner from "./consent/cookieBanner";
 
 function App() {
   useScrollToTop();
@@ -22,17 +23,16 @@ function App() {
   }, []);
 
   const { user } = useRoleContext();
-  console.log(user, "user in app.jsx");
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      {/* <ScrollToTop /> */}
       <Suspense fallback={<Spinner />}>
         <Routes>
           {user.role === "user" && UserRoutes}
           {user.role === "vendor" && VendorRoutes}
         </Routes>
       </Suspense>
+      <CookieBanner />
       <ToastContainer autoClose={2000} transition={Slide} />
     </GoogleOAuthProvider>
   );

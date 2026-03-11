@@ -1,9 +1,8 @@
-import { RefreshCcw, Search, XCircle } from "lucide-react";
+import { ChevronDown, RefreshCcw, Search, XCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 
 export default function SingleSelectInput({
-  // control,
   name,
   label,
   options,
@@ -14,17 +13,18 @@ export default function SingleSelectInput({
   onValueChange,
   disabled = false,
   searchable = false,
+  showRefreshIcon = false,
+  placeholder = label,
 }) {
   const [visible, setVisible] = useState(false);
   const [selectedLabel, setSelectedLabel] = useState("");
   const [searchText, setSearchText] = useState("");
-  const {control} = useFormContext();
-
+  const { control } = useFormContext();
 
   const filteredOptions = useMemo(() => {
     if (!searchable || !searchText) return options;
     return options.filter((o) =>
-      o.label.toLowerCase().includes(searchText.toLowerCase())
+      o.label.toLowerCase().includes(searchText.toLowerCase()),
     );
   }, [options, searchText, searchable]);
 
@@ -47,35 +47,32 @@ export default function SingleSelectInput({
             {showInputLabel && (
               <label className="text-sm font-medium text-gray-800">
                 {label}
-                {!optional && (
-                  <span className="ml-1 text-red-500">*</span>
-                )}
+                {!optional && <span className="ml-1 text-red-500">*</span>}
               </label>
             )}
 
             {/* Selector */}
-            <div
+            {/* <div
               onClick={() => {
                 if (!disabled) setVisible(true);
               }}
               className={`
                 flex items-center justify-between
-                rounded-md border px-4 py-3 text-sm
-                transition cursor-pointer
+                rounded-lg border px-4 min-h-[52px] text-sm
+                transition cursor-pointer bg-white
+                border-gray-400
                 ${
                   disabled
                     ? "bg-gray-100 text-gray-400 cursor-not-allowed border-gray-200"
                     : liveError
-                    ? "border-red-500 bg-white"
-                    : "border-gray-300 bg-white hover:border-gray-400"
+                      ? "border-red-500"
+                      : "border-gray-300 hover:border-gray-400 focus-within:border-primary"
                 }
               `}
             >
               <span
-                className={`${
-                  selectedLabel
-                    ? "text-gray-900"
-                    : "text-gray-400"
+                className={`text-[15px] ${
+                  selectedLabel ? "text-gray-900" : "text-gray-400"
                 }`}
               >
                 {selectedLabel || `Select ${label}`}
@@ -86,13 +83,50 @@ export default function SingleSelectInput({
                     <span className="ml-1 text-red-500">*</span>
                   )}
               </span>
+            </div> */}
+            <div
+              onClick={() => {
+                if (!disabled) setVisible(true);
+              }}
+              className={`
+    flex items-center justify-between
+    rounded-lg border px-4 min-h-[52px] text-sm
+    transition cursor-pointer bg-white
+    border-gray-400
+    ${
+      disabled
+        ? "bg-gray-100 text-gray-400 cursor-not-allowed border-gray-200"
+        : liveError
+          ? "border-red-500"
+          : "border-gray-300 hover:border-gray-400 focus-within:border-primary"
+    }
+  `}
+            >
+              <span
+                className={`text-[15px] ${
+                  selectedLabel ? "text-gray-900" : "text-gray-400"
+                }`}
+              >
+                {selectedLabel || `Select ${label}`}
+                {!optional &&
+                  !selectedLabel &&
+                  !disabled &&
+                  !showInputLabel && (
+                    <span className="ml-1 text-red-500">*</span>
+                  )}
+              </span>
+
+              {/* Dropdown Icon */}
+              <ChevronDown
+                className={`h-4 w-4 text-gray-500 transition-transform ${
+                  visible ? "rotate-180" : ""
+                }`}
+              />
             </div>
 
             {/* Error */}
             {liveError && (
-              <p className="text-xs text-red-500 mt-1">
-                Required field
-              </p>
+              <p className="text-xs text-red-500 mt-1">Required Field</p>
             )}
 
             {/* Modal */}
@@ -118,19 +152,21 @@ export default function SingleSelectInput({
                     </h4>
 
                     <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onChange("");
-                          onValueChange?.("");
-                          setSelectedLabel("");
-                          setVisible(false);
-                          setSearchText("");
-                        }}
-                        className="p-2 hover:bg-gray-100 rounded-md"
-                      >
-                        <RefreshCcw className="h-4 w-4 text-primary" />
-                      </button>
+                      {showRefreshIcon && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onChange("");
+                            onValueChange?.("");
+                            setSelectedLabel("");
+                            setVisible(false);
+                            setSearchText("");
+                          }}
+                          className="p-2 hover:bg-gray-100 rounded-md"
+                        >
+                          <RefreshCcw className="h-4 w-4 text-[var(--color-primary)]" />
+                        </button>
+                      )}
 
                       <button
                         type="button"
@@ -148,15 +184,13 @@ export default function SingleSelectInput({
                   {/* Search */}
                   {searchable && (
                     <div className="p-3 border-b">
-                      <div className="flex items-center gap-2 rounded-md border px-3 py-2">
+                      <div className="flex items-center gap-2 rounded-[10px] border px-3 py-4">
                         <Search className="h-4 w-4 text-gray-400" />
                         <input
                           value={searchText}
-                          onChange={(e) =>
-                            setSearchText(e.target.value)
-                          }
+                          onChange={(e) => setSearchText(e.target.value)}
                           placeholder={`Search ${label}`}
-                          className="flex-1 text-sm outline-none"
+                          className="flex-1 text-sm outline-none "
                         />
                       </div>
                     </div>
@@ -175,10 +209,10 @@ export default function SingleSelectInput({
                         }}
                         className={`
                           px-5 py-3 text-sm cursor-pointer
-                          hover:bg-gray-50
+                          hover:bg-green-50
                           ${
                             item.value === value
-                              ? "text-primary font-medium bg-primary/5"
+                              ? "text-green-700 font-medium bg-white"
                               : "text-gray-800"
                           }
                         `}

@@ -20,6 +20,9 @@ import FormInput from "../../../components/shared/custom-inputs/FormInput";
 import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
 import { useLoginMutation } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import { useAuth } from "@/providers/AuthContext";
+import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
+import ContentWrapper from "@/components/shared/ContentWrapper";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -143,30 +146,23 @@ const LoginPage = () => {
   if (redirect) return <Navigate to="/home" replace />;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center px-4 bg-[var(--color-white)]">
-      <div className="w-full max-w-md rounded-xl p-6 overflow-y-auto">
-        <div className="flex items-center justify-center">
-          <img
-            src="/assets/images/ziraat.jpeg"
-            alt="ziraat"
-            width={80}
-            height={80}
-          />
-        </div>
-
-        <h1
-          className="text-xl font-semibold  my-4 text-center"
-          style={{ color: "var(--color-black)" }}
-        >
-          Log in to your account
-        </h1>
-
-        {/* <Tabs
-          value={tab}
-          onChange={(e, val) => setTab(val)}
-          textColor="primary"
-          indicatorColor="primary"
-          centered
+    <ContentWrapper>
+      <div
+        className="
+    fixed inset-0
+    flex items-center justify-center
+    bg-[var(--color-white)]
+    overflow-y-auto
+  "
+      >
+        <div
+          className="
+      w-full max-w-md
+      mx-0
+      rounded-xl
+      bg-[var(--color-white)]
+      p-3
+    "
         >
           <Tab label="Phone" />
           <Tab label="Email" />
@@ -228,63 +224,76 @@ const LoginPage = () => {
                 type="submit"
                 variant="contained"
                 disabled={isPending}
-                sx={{
+                onClick={handleSubmit(onSubmit)}
+                className="
+            w-full mt-6
+            py-3
+            rounded-xl
+            font-medium
+            transition
+            disabled:opacity-60
+          "
+                style={{
                   backgroundColor: "var(--color-primary)",
-                  "&:hover": { backgroundColor: "var(--color-primary-hover)" },
-                  textTransform: "none",
-                  fontWeight: "540",
-                  borderRadius: "12px",
-                  py: 1.5,
                   color: "var(--color-white)",
                 }}
               >
                 {isPending ? (
-                  <CircularProgress size={24} sx={{ color: "white" }} />
+                  <CircularProgress
+                    size={22}
+                    sx={{ color: "var(--color-white)" }}
+                  />
                 ) : (
                   "Continue"
                 )}
-              </Button>
-            </form>
-          </FormProvider>
-        </Box>
+              </button>
+            </FormProvider>
+          </Box>
 
-        <Divider
-          sx={{
-            my: 4,
-            color: "var(--color-black)",
-            "&::before, &::after": { borderColor: "var(--color-black)" },
-          }}
-        >
-          or
-        </Divider>
-
-        <div className="flex flex-col gap-3">
-          <GoogleLogin
-            onSuccess={(cred) => handleGoogleLogin(cred.credential)}
-            onError={() => console.log("Login failed")}
-            text="continue_with"
-            width="100%"
-          />
-        </div>
-
-        <p
-          className="mt-6 text-center text-sm"
-          style={{ color: "var(--color-black)" }}
-        >
-          Don’t have an account?{" "}
-          <Link
-            to="/sign-up"
-            style={{
-              fontWeight: "540",
-              textDecoration: "underline",
+          {/* Divider */}
+          <Divider
+            sx={{
+              my: 4,
               color: "var(--color-black)",
+              "&::before, &::after": {
+                borderColor: "var(--color-black)",
+              },
             }}
           >
-            Sign up
-          </Link>
-        </p>
+            or
+          </Divider>
+
+          {/* Google Login (disabled visually) */}
+          <div className="relative">
+            <div className="pointer-events-none opacity-50">
+              <GoogleLogin
+                onSuccess={(cred) => handleGoogleLogin(cred.credential)}
+                onError={() => console.log("Login failed")}
+                text="continue_with"
+                width="100%"
+              />
+            </div>
+
+            <div className="absolute inset-0 cursor-not-allowed" />
+          </div>
+
+          {/* Footer */}
+          <p
+            className="mt-6 text-center text-sm"
+            style={{ color: "var(--color-black)" }}
+          >
+            Don’t have an account?{" "}
+            <Link
+              to="/sign-up"
+              className="font-semi-bold underline"
+              style={{ color: "var(--color-black)" }}
+            >
+              Sign up
+            </Link>
+          </p>
+        </div>
       </div>
-    </div>
+    </ContentWrapper>
   );
 };
 

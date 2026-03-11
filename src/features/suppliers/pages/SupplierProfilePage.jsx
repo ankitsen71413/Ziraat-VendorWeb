@@ -37,7 +37,7 @@ const SupplierProfilePage = () => {
         <div className="w-full border-b border-[var(--color-gray)] px-1 py-4 flex justify-between items-center bg-[var(--color-white)]">
           <SectionTitle
             title="Supplier Profile"
-            className="lg:font-bold lg:text-2xl "
+            className="lg: lg:text-2xl "
           />
           <div className="flex items-center space-x-4">
             {/* <Link

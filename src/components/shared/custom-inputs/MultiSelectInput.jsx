@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
-import { Asterisk, Check } from "lucide-react";
+import { Asterisk, Check, X } from "lucide-react";
 
 /**
  * Props:
@@ -32,10 +32,12 @@ export default function MultiSelectInput({
 
   const toggleOption = (val) => {
     setSelectedOptions((prev) =>
-      prev.includes(val)
-        ? prev.filter((x) => x !== val)
-        : [...prev, val]
+      prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val],
     );
+  };
+
+  const removeOption = (val) => {
+    setSelectedOptions((prev) => prev.filter((x) => x !== val));
   };
 
   return (
@@ -45,10 +47,24 @@ export default function MultiSelectInput({
       render={({ field: { onChange } }) => (
         <div style={{ marginBottom: 20 }}>
           {/* Label */}
-          <div style={{ display: "flex", alignItems: "center", marginBottom: 6 }}>
-            <span style={{ fontWeight: 600, fontSize: 15 }}>{label}</span>
+          <div
+            style={{ display: "flex", alignItems: "center", marginBottom: 6 }}
+          >
+            <span
+              style={{
+                fontWeight: 600,
+                fontSize: 15,
+                color: "var(--color-text)",
+              }}
+            >
+              {label}
+            </span>
             {!optional && (
-              <Asterisk size={14} color="#d32f2f" style={{ marginLeft: 4 }} />
+              <Asterisk
+                size={14}
+                color="var(--color-error)"
+                style={{ marginLeft: 4 }}
+              />
             )}
           </div>
 
@@ -56,11 +72,13 @@ export default function MultiSelectInput({
           <div
             onClick={() => setOpen(true)}
             style={{
-              minHeight: 44,
+              minHeight: 52,
               padding: "8px 12px",
               borderRadius: 8,
-              border: `1px solid ${error ? "#d32f2f" : "#ccc"}`,
-              background: "#fff",
+              border: `1px solid ${
+                error ? "var(--color-error)" : "var(--color-black)"
+              }`,
+              background: "var(--color-white)",
               display: "flex",
               alignItems: "center",
               flexWrap: "wrap",
@@ -68,23 +86,34 @@ export default function MultiSelectInput({
               cursor: "pointer",
             }}
           >
-            {value?.length ? (
-              value.map((v) => (
+            {selectedOptions.length ? (
+              selectedOptions.map((v) => (
                 <span
                   key={v}
                   style={{
-                    background: "#1976d2",
-                    color: "#fff",
+                    background: "var(--color-primary)",
+                    color: "var(--color-white)",
                     padding: "4px 8px",
                     borderRadius: 14,
                     fontSize: 12,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 4,
                   }}
+                  onClick={(e) => e.stopPropagation()}
                 >
                   {options.find((o) => o.value === v)?.label || v}
+                  <X
+                    size={12}
+                    style={{ cursor: "pointer" }}
+                    onClick={() => removeOption(v)}
+                  />
                 </span>
               ))
             ) : (
-              <span style={{ color: "#999", fontSize: 14 }}>
+              <span
+                style={{ color: "var(--color-text-secondary)", fontSize: 14 }}
+              >
                 Select {label}
               </span>
             )}
@@ -92,7 +121,13 @@ export default function MultiSelectInput({
 
           {/* Error */}
           {error && (
-            <p style={{ color: "#d32f2f", fontSize: 12, marginTop: 4 }}>
+            <p
+              style={{
+                color: "var(--color-error)",
+                fontSize: 12,
+                marginTop: 4,
+              }}
+            >
               {error.message || error}
             </p>
           )}
@@ -104,7 +139,7 @@ export default function MultiSelectInput({
               style={{
                 position: "fixed",
                 inset: 0,
-                background: "rgba(0,0,0,0.5)",
+                background: "rgba(0, 0, 0, 0.5)",
                 zIndex: 999,
                 display: "flex",
                 justifyContent: "center",
@@ -117,7 +152,7 @@ export default function MultiSelectInput({
                 style={{
                   width: "100%",
                   maxWidth: 420,
-                  background: "#fff",
+                  background: "var(--color-white)",
                   borderRadius: 12,
                   display: "flex",
                   flexDirection: "column",
@@ -128,8 +163,9 @@ export default function MultiSelectInput({
                 <div
                   style={{
                     padding: 16,
-                    borderBottom: "1px solid #eee",
+                    borderBottom: "1px solid var(--color-border)",
                     fontWeight: 600,
+                    color: "var(--color-text)",
                   }}
                 >
                   Select {label}
@@ -158,14 +194,22 @@ export default function MultiSelectInput({
                           borderRadius: 8,
                           marginBottom: 8,
                           border: `1px solid ${
-                            selected ? "#1976d2" : "#ddd"
+                            selected
+                              ? "var(--color-primary)"
+                              : "var(--color-black)"
                           }`,
-                          background: selected ? "#1976d215" : "#fff",
+                          background: selected
+                            ? "var(--color-primary-light)"
+                            : "var(--color-white)",
                           cursor: "pointer",
                         }}
                       >
-                        <span>{item.label}</span>
-                        {selected && <Check size={18} color="#1976d2" />}
+                        <span style={{ color: "var(--color-text)" }}>
+                          {item.label}
+                        </span>
+                        {selected && (
+                          <Check size={18} color="var(--color-primary)" />
+                        )}
                       </div>
                     );
                   })}
@@ -175,7 +219,7 @@ export default function MultiSelectInput({
                 <div
                   style={{
                     padding: 16,
-                    borderTop: "1px solid #eee",
+                    borderTop: "1px solid var(--color-border)",
                   }}
                 >
                   <button
@@ -187,8 +231,8 @@ export default function MultiSelectInput({
                     style={{
                       width: "100%",
                       height: 44,
-                      background: "#1976d2",
-                      color: "#fff",
+                      background: "var(--color-primary)",
+                      color: "var(--color-white)",
                       border: "none",
                       borderRadius: 8,
                       fontSize: 15,

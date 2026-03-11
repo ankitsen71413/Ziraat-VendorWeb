@@ -7,34 +7,34 @@
       "region": "All"
     },
     "summary": {
-      "totalSales": 1250000,
-      "totalOrders": 320,
-      "regionsCovered": 5
+      "totalSales": 0,
+      "totalOrders": 0,
+      "regionsCovered": 0
     }
   },
 
   "creditAgeingReport": [
     {
       "range": "0-30 Days",
-      "outstandingAmount": 320000
+      "outstandingAmount": 0
     },
     {
       "range": "31-60 Days",
-      "outstandingAmount": 180000
+      "outstandingAmount": 0
     },
     {
       "range": "61-90 Days",
-      "outstandingAmount": 95000
+      "outstandingAmount": 0
     }
   ],
 
   "taxReport": {
-    "taxableAmount": 980000,
+    "taxableAmount": 0,
     "gstSummary": {
-      "cgst": 88200,
-      "sgst": 88200,
+      "cgst": 0,
+      "sgst": 0,
       "igst": 0,
-      "totalGst": 176400
+      "totalGst": 0
     }
   },
 
@@ -42,40 +42,40 @@
     {
       "productId": "P001",
       "productName": "Product A",
-      "unitsSold": 420,
-      "revenue": 350000
+      "unitsSold": 0,
+      "revenue": 0
     },
     {
       "productId": "P002",
       "productName": "Product B",
-      "unitsSold": 310,
-      "revenue": 240000
+      "unitsSold": 0,
+      "revenue": 0
     },
     {
       "productId": "P003",
       "productName": "Product C",
-      "unitsSold": 260,
-      "revenue": 190000
+      "unitsSold": 0,
+      "revenue": 0
     }
   ],
 
   "deliveryPerformance": {
-    "totalDeliveries": 500,
-    "onTimeDeliveries": 410,
-    "delayedDeliveries": 90,
-    "averageDeliveryTimeDays": 3.2,
+    "totalDeliveries": 0,
+    "onTimeDeliveries": 0,
+    "delayedDeliveries": 0,
+    "averageDeliveryTimeDays": 0,
     "delayReasons": [
       {
         "reason": "Logistics Delay",
-        "count": 45
+        "count": 0
       },
       {
         "reason": "Weather Conditions",
-        "count": 25
+        "count": 0
       },
       {
         "reason": "Customer Unavailable",
-        "count": 20
+        "count": 0
       }
     ]
   }

@@ -1,83 +1,110 @@
-import ContentWrapper from "@/components/shared/ContentWrapper";
-import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
-import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
-import FormInput from "@/components/shared/custom-inputs/FormInput";
+import { useFormContext, useFieldArray, useWatch } from "react-hook-form";
+import { FileText } from "lucide-react";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import { useEffect } from "react";
+import LicenseItem from "./LicenceItem";
 
-export default function LicenseSection({  errors }) {
+export default function LicenseSection({ errors }) {
+  const { control, setValue } = useFormContext();
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "licenses",
+  });
+
+  const startDate = useWatch({ control, name: "licenseStartDate" });
+  const expiryDate = useWatch({ control, name: "licenseExpiryDate" });
+  const today = new Date().toISOString().split("T")[0];
+
+  useEffect(() => {
+    if (fields.length === 0) {
+      append({ type: "", number: "", file: "" });
+    }
+  }, [fields, append]);
+
+  useEffect(() => {
+    if (!startDate || !expiryDate) return;
+    if (new Date(startDate) > new Date(expiryDate)) {
+      setValue("licenseExpiryDate", "", { shouldValidate: true });
+    }
+  }, [startDate, expiryDate, setValue]);
+
   return (
-    <section className="w-full rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm p-6 sm:p-8">
-      
-      {/* Section Header */}
-      <div className="mb-8 border-b border-[var(--color-gray)] pb-4">
-        <h2 className="text-lg font-semibold text-[var(--color-black)]">
-          Legal Documents
-        </h2>
-        <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
-          Ensure all dates and numbers match your official documents.
-        </p>
+    <section className="w-full bg-[var(--color-white)] space-y-10">
+      <div className="flex items-start gap-4">
+        <div className="p-3 rounded-xl bg-[var(--color-muted)]">
+          <FileText className="h-6 w-6 text-[var(--color-primary)]" />
+        </div>
+
+        <div>
+          <h2 className="text-lg font-semibold text-[var(--color-black)]">
+            Legal Documents
+          </h2>
+          <p className="text-sm text-[var(--color-muted-text)]">
+            Ensure all details match official records.
+          </p>
+        </div>
       </div>
 
-      {/* Form Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        
-        {/* Dealer License Number */}
-        <div className="col-span-1">
-          <FormInput
-            name="dealerLicenseNumber"
-            label="Dealer License Number"
-            type="text"
-            errors={errors?.dealerLicenseNumber?.message}
-          />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <FormPhoneInput
+          name="gstNumber"
+          label="GST Number"
+          type="gst"
+          required
+          errors={errors?.gstNumber?.message}
+        />
+
+        <FormPhoneInput
+          name="panNumber"
+          label="PAN Number"
+          type="pan"
+          required
+          errors={errors?.panNumber?.message}
+        />
+      </div>
+
+      <div className="rounded-2xl border border-[var(--color-border)] p-6 space-y-6">
+        <div>
+          <h3 className="text-base font-semibold text-[var(--color-black)]">
+            Licences
+          </h3>
+          <p className="text-sm text-[var(--color-muted-text)]">
+            Add and manage your legal licences.
+          </p>
         </div>
 
-        {/* GST Number */}
-        <div className="col-span-1">
-          <FormInput
-            name="gstNumber"
-            label="GST Number"
-            type="text"
-            errors={errors?.gstNumber?.message}
-          />
+        <div className="space-y-6">
+          {fields.map((item, index) => (
+            <LicenseItem
+              key={item.id}
+              index={index}
+              remove={remove}
+              total={fields.length}
+              errors={errors}
+              startDate={startDate}
+              expiryDate={expiryDate}
+              today={today}
+            />
+          ))}
         </div>
+      </div>
+      <div className="flex items-center justify-end gap-4">
+        <span className="text-sm text-[var(--color-muted-text)]">
+          {fields.length} / 3 licences
+        </span>
 
-        {/* PAN Number */}
-        <div className="col-span-1">
-          <FormInput
-            name="panNumber"
-            label="PAN Number"
-            type="text"
-            required={false}
-            errors={errors?.panNumber?.message}
-          />
-        </div>
-
-        {/* License Start Date */}
-        <div className="col-span-1">
-          <FormDateInput
-            name="licenseStartDate"
-            label="License Start Date"
-            errors={errors?.licenseStartDate?.message}
-          />
-        </div>
-
-        {/* License Expiry Date */}
-        <div className="col-span-1">
-          <FormDateInput
-            name="licenseExpiryDate"
-            label="License Expiry Date"
-            errors={errors?.licenseExpiryDate?.message}
-          />
-        </div>
-
-        {/* License File Upload - Spans full width on mobile, 1 col on large */}
-        <div className="col-span-1 sm:col-span-2 lg:col-span-1">
-          <FormFileInput
-            name="licenseCopyUrl"
-            label="Upload License Copy"
-            error={errors?.licenseCopyUrl?.message}
-          />
-        </div>
-
+        <button
+          type="button"
+          disabled={fields.length >= 3}
+          onClick={() => append({ type: "", number: "", file: "" })}
+          className="px-4 py-2 rounded-lg text-sm font-medium
+      border border-[var(--color-primary)]
+      text-[var(--color-primary)]
+      disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          + Add Licence
+        </button>
       </div>
     </section>
   );

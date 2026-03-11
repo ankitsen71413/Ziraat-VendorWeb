@@ -3,6 +3,7 @@ import { TextField, MenuItem } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import OptionalLabel from "@/components/ui/OptionalLabel";
 import RequiredLabel from "@/components/ui/RequiredLabel";
+import { SX } from "@/utils/muiSx";
 
 export default function SelectField({
   name,
@@ -36,8 +37,10 @@ export default function SelectField({
       rules={{ required: isRequired ? `${label} is required` : false }}
       render={({ field }) => {
         const safeValue = isMultiple
-          ? Array.isArray(field.value) ? field.value : []
-          : field.value ?? ""; // 🔥 Critical
+          ? Array.isArray(field.value)
+            ? field.value
+            : []
+          : (field.value ?? ""); // 🔥 Critical
 
         return (
           <TextField
@@ -47,41 +50,19 @@ export default function SelectField({
             label={renderLabel()}
             value={safeValue}
             onChange={(e) => field.onChange(e.target.value)}
-            helperText={errorMessage}
+            helperText={errorMessage} // string message
+            error={!!errors} // boolean
             disabled={disabled}
             variant="outlined"
-            slotProps={{
-              inputLabel: {
-                shrink: shouldShrink(safeValue),
-              },
-              select: {
-                multiple: isMultiple,
-                MenuProps: {
-                  disableScrollLock: true,
-                  PaperProps: {
-                    sx: {
-                      maxHeight: 200,
-                      overflowY: "auto",
-                      borderRadius: 2,
-                    },
-                  },
-                },
-              },
-            }}
             sx={{
+              ...SX,
               "& .MuiOutlinedInput-root": {
-                backgroundColor: "var(--color-white)",
-                borderRadius: "0.5rem",
-                "& fieldset": { borderColor: "var(--color-black)" },
-                "&:hover fieldset": { borderColor: "var(--color-primary)" },
-                "&.Mui-focused fieldset": {
-                  borderColor: "var(--color-primary)",
+                ...SX["& .MuiOutlinedInput-root"],
+                minHeight: "51px", // sets overall input height
+                "& input": {
+                  ...SX["& .MuiOutlinedInput-root"]["& input"],
+                  padding: "14px", // adjust padding to center text vertically
                 },
-              },
-              "& .MuiInputLabel-root": { color: "var(--color-black)" },
-              "& .MuiFormHelperText-root": {
-                color: "var(--color-error)",
-                fontWeight: 400,
               },
             }}
           >

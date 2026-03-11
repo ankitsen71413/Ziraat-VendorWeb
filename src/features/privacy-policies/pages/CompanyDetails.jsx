@@ -20,9 +20,7 @@ function CompanyDetails() {
     <ContentWrapper compactScreen>
       <div className="py-8 text-[var(--color-black)] lg:mt-32">
         {/* TITLE */}
-        <h1 className="pb-6 text-2xl font-bold sm:text-3xl md:text-4xl">
-          {data.title}
-        </h1>
+        <h1 className="pb-6 text-2xl  sm:text-3xl md:text-4xl">{data.title}</h1>
 
         {/* ABOUT US */}
         <div className="mb-8 text-base sm:text-lg md:text-xl">

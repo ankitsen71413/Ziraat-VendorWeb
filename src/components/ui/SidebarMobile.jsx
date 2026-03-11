@@ -104,7 +104,7 @@ const SidebarMobile = ({ open, onClose, isSupplierLoggedIn }) => {
                   className="flex items-center gap-3 px-2 py-2 rounded-lg text-[var(--color-black)] hover:bg-[var(--color-black-hover)] hover:text-[var(--color-primary)] relative"
                 >
                   {tab.badge && (
-                    <span className="absolute -top-2 left-7 rounded bg-[var(--color-secondary)] px-2 text-[8px] font-bold text-[var(--color-white)]">
+                    <span className="absolute -top-2 left-7 rounded bg-[var(--color-secondary)] px-2 text-[8px]  text-[var(--color-white)]">
                       {tab.badge}
                     </span>
                   )}

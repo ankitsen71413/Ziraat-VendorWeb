@@ -12,26 +12,27 @@ import PestDisease from "../component/PestDisease";
 import GuidesResources from "../component/GuidesResources";
 import ImageHeaderSection from "@/components/shared/ImageHeaderSection";
 import FAQCard from "@/features/about-us/components/StoryVision";
-import { useMethodsDataQuery, useProtectionInfoQuery } from "@/hooks/ProtectionInfoQuery";
+import {
+  useMethodsDataQuery,
+  useProtectionInfoQuery,
+} from "@/hooks/ProtectionInfoQuery";
 
 export default function CropProtectionPage() {
   const [openFAQ, setOpenFAQ] = useState(null);
 
-  const {data} = useProtectionInfoQuery();
+  const { data } = useProtectionInfoQuery();
 
- const {data:methodsData} =  useMethodsDataQuery();
- 
- const iconMap = {
-  ShieldCheck: <ShieldCheck />,
-  Leaf: <Leaf />,
-  Sprout: <Sprout />,
-  Droplet: <Droplet />,
-  Bug: <Bug />
-};
+  const { data: methodsData } = useMethodsDataQuery();
 
-//  console.log(methodsData,"methodsDAta");
- 
-  
+  const iconMap = {
+    ShieldCheck: <ShieldCheck />,
+    Leaf: <Leaf />,
+    Sprout: <Sprout />,
+    Droplet: <Droplet />,
+    Bug: <Bug />,
+  };
+
+  //  console.log(methodsData,"methodsDAta");
 
   // const cropProtectionFaqs = [
   //   {
@@ -73,17 +74,15 @@ export default function CropProtectionPage() {
         image={"/assets/images/cropprotection.jpg"}
         title={"Crop Protection Guide"}
         description={
-
           "Protect your crops with sustainable methods, smart practices, and modern tools Empowering farmers with knowledge to fight pests, diseases, and climate challenges"
         }
       />
       <section className="py-7 px-6">
-        <h2 className="text-3xl font-bold text-center mb-8">
+        <h2 className="text-3xl  text-center mb-8">
           Methods of Crop Protection
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {methodsData?.map((m, i) => (
-                      
             <div
               key={i}
               className="border border-lg p-6 rounded-xl  transition"
@@ -91,7 +90,10 @@ export default function CropProtectionPage() {
               <div className="text-[var(--color-secondary)] text-3xl mb-4">
                 {iconMap[m.icon]}
               </div>
-             <div> <h3 className="font-semibold text-lg mb-2">{m.title}</h3></div>
+              <div>
+                {" "}
+                <h3 className="font-semibold text-lg mb-2">{m.title}</h3>
+              </div>
             </div>
           ))}
         </div>

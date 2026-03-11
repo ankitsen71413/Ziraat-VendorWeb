@@ -34,7 +34,7 @@ export default function WeatherPage() {
     <ContentWrapper compactScreen topSpacing>
       <div className="lg:mt-20">
         <header className="ptmb-10 text-center">
-          <h1 className="lg:mt-24 text-3xl sm:text-4xl font-bold text-[var(--color-black)]">
+          <h1 className="lg:mt-24 text-3xl sm:text-4xl  text-[var(--color-black)]">
             Weather Update
           </h1>
           <p className="text-[var(--color-black)] mt-6 text-xl pb-5">
@@ -48,9 +48,8 @@ export default function WeatherPage() {
 
         <div className="p-4 sm:p-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-10">
-
             <div className="mt-1 text-center md:text-left">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-black)]">
+              <h2 className="text-2xl sm:text-3xl  text-[var(--color-black)]">
                 {location.name}
               </h2>
               <p className="text-base sm:text-lg text-[var(--color-black)] mt-3 italic">
@@ -71,7 +70,6 @@ export default function WeatherPage() {
                 </span>
               </div>
             </div>
-
 
             <div className="flex flex-col md:flex-row w-full md:w-auto">
               <div className="text-center md:text-right space-y-2 sm:space-y-3 w-full">
@@ -117,7 +115,7 @@ export default function WeatherPage() {
             </div>
           </div>
           <div className="mt-10 sm:mt-10 text-center md:text-left">
-            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-black)]">
+            <h3 className="text-lg sm:text-xl  text-[var(--color-black)]">
               {today.condition.text}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-[var(--color-black)]">
@@ -133,9 +131,7 @@ export default function WeatherPage() {
             uv={current.uv}
           />
 
-
           <WeatherHourlyForecast hours={data.forecast.forecastday[0].hour} />
-
 
           <div className="mt-8 sm:mt-10">
             <h3 className="ml-0 sm:ml-4 text-lg sm:text-2xl font-semibold text-[var(--color-black)] mb-3 sm:mb-4 text-center sm:text-left">

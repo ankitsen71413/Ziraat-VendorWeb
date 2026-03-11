@@ -1,5 +1,7 @@
-import React from "react";
 import { Loader2 } from "lucide-react";
+import React from "react";
+
+
 
 export default function FormActions({
   cancelLabel,
@@ -13,7 +15,7 @@ export default function FormActions({
   const isDisabled = disabled || loading;
 
   return (
-    <div className="mt-6 flex gap-3 justify-end">
+    <div className=" flex gap-3 justify-end">
       {/* Cancel Button */}
       {showCancel && (
         <button
@@ -25,12 +27,12 @@ export default function FormActions({
             items-center
             justify-center
             px-4 py-1.5
-            text-sm font-medium
+            text-md font-medium
             rounded-md
-            border border-gray-300
-            text-gray-700
-            bg-white
-            hover:bg-gray-50
+            border border-[var(--color-black)]
+            text-[var(--color-black)]
+          
+           
             disabled:opacity-50
             disabled:cursor-not-allowed
           "
@@ -39,29 +41,43 @@ export default function FormActions({
         </button>
       )}
 
-      {/* Submit Button */}
-      <button
-        type="button"
-        onClick={onSubmit}
-        disabled={isDisabled}
-        className="
-          inline-flex
-          items-center
-          justify-center
-          gap-2
-          px-4 py-1.5
-          text-sm font-medium
-          rounded-md
-          bg-[var(--color-primary)]
-          text-white
-          hover:bg-[var(--color-primary-hover)]
-          disabled:opacity-50
-          disabled:cursor-not-allowed
-        "
-      >
-        {loading && <Loader2 size={16} className="animate-spin" />}
-        {loading ? "Processing..." : submitLabel}
-      </button>
+      
+
+{/* Submit Button */}
+<button
+  type="button"
+  onClick={onSubmit}
+  disabled={isDisabled}
+  className="
+    inline-flex
+    items-center
+    justify-center
+    gap-2
+    px-4 py-1.5
+    text-md font-medium
+    rounded-md
+    bg-[var(--color-primary)]
+      text-[var(--color-white)]
+    hover:bg-[var(--color-primary-hover)]
+    disabled:opacity-50
+    disabled:cursor-not-allowed
+  "
+>
+  {loading && (
+    <Loader2
+      height={18}
+      width={18}
+      color="#ffffff"
+      secondaryColor="#ffffff"
+      strokeWidth={4}
+      strokeWidthSecondary={4}
+      visible={true}
+      ariaLabel="loading"
+    />
+  )}
+
+  {loading ? "Processing..." : submitLabel}
+</button>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useWatch } from "react-hook-form";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 export default function SupportSection({ control, errors }) {
   const fieldStaffAvailable = useWatch({
@@ -11,13 +12,12 @@ export default function SupportSection({ control, errors }) {
     defaultValue: "no",
   });
 
- return (
+  return (
     <div className="w-full rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm p-6 sm:p-8 space-y-8">
-      
       {/* ---------- Advisory & Staff ---------- */}
       <section>
         <div className="mb-6 border-b border-[var(--color-gray)] pb-4">
-          <h3 className="text-lg font-bold text-[var(--color-black)]">
+          <h3 className="text-lg  text-[var(--color-black)]">
             Advisory & Field Support
           </h3>
           <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
@@ -50,27 +50,33 @@ export default function SupportSection({ control, errors }) {
               ]}
               error={errors?.fieldStaffAvailable}
             />
-
-            {fieldStaffAvailable === "yes" && (
-              <div className="animate-in fade-in slide-in-from-top-2 duration-300">
-                <FormInput
-                  control={control}
-                  name="fieldStaffCount"
-                  label="Number of Field Staff"
-                  type="number"
-                  placeholder="e.g. 5"
-                  errors={errors?.fieldStaffCount?.message}
-                />
-              </div>
-            )}
           </div>
+          {fieldStaffAvailable === "yes" && (
+            <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+              <FormPhoneInput
+                name="fieldStaffCount"
+                label="Number of Field Staff"
+                type="pincode"
+                errors={errors?.fieldStaffCount?.message}
+                required
+              />
+              {/* <FormPhoneInput
+                            name="village"
+                            type="address"
+                            label="Street Address / Village / Landmark"
+                            placeholder="Main Market, Near Bus Stand"
+                            errors={errors?.village?.message}
+                            required
+                          /> */}
+            </div>
+          )}
         </div>
       </section>
 
       {/* ---------- Service & Delivery ---------- */}
       <section>
         <div className="mb-6 border-b border-[var(--color-gray)] pb-4 pt-4">
-          <h3 className="text-lg font-bold text-[var(--color-black)]">
+          <h3 className="text-lg  text-[var(--color-black)]">
             Service & Delivery
           </h3>
           <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
@@ -79,21 +85,20 @@ export default function SupportSection({ control, errors }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <FormInput
-            control={control}
+          <FormPhoneInput
             name="afterSalesService"
-            label="After-Sales Service Policy"
-            placeholder="e.g. 7-day replacement guarantee"
+            label="After-Sales Service Policy (in days)"
             errors={errors?.afterSalesService?.message}
+            required={true}
+            type="pincode"
           />
 
-          <FormInput
-            control={control}
+          <FormPhoneInput
             name="deliveryRange"
             label="Delivery Range (Sq. KMs)"
-            type="number"
-            placeholder="e.g. 50"
+            type="pincode"
             errors={errors?.deliveryRange?.message}
+            required={true}
           />
         </div>
       </section>
@@ -101,7 +106,7 @@ export default function SupportSection({ control, errors }) {
       {/* ---------- Infrastructure ---------- */}
       <section>
         <div className="mb-6 border-b border-[var(--color-gray)] pb-4 pt-4">
-          <h3 className="text-lg font-bold text-[var(--color-black)]">
+          <h3 className="text-lg  text-[var(--color-black)]">
             Infrastructure Availability
           </h3>
           <p className="mt-1 text-sm text-[var(--color-black)] opacity-60">
@@ -135,7 +140,6 @@ export default function SupportSection({ control, errors }) {
           />
         </div>
       </section>
-      
     </div>
   );
 }

@@ -37,7 +37,7 @@ function HarvestCard({ cardsData }) {
             <div>
               {/* Orchard and Menu */}
               <div className="flex justify-between items-center mt-2">
-                <p className="text-base sm:text-lg font-bold text-[var(--color-black)] truncate max-w-[70%]">
+                <p className="text-base sm:text-lg  text-[var(--color-black)] truncate max-w-[70%]">
                   {card.Orchard}
                 </p>
 
