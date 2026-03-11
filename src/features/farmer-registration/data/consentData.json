@@ -1,0 +1,47 @@
+{
+  "intro": [
+    {
+      "text": "Effective Date: The date on which the Seller accepts this Agreement through the ZIRAAT mobile application."
+    },
+    {
+      "text": "This Seller Compliance & Marketplace Agreement (“Agreement”) is entered into between Alilals Agrico Private Limited and the individual or business entity registering as a seller on the ZIRAAT platform."
+    },
+    {
+      "text": "By selecting 'I Agree' and completing the digital onboarding process, the Seller agrees to be legally bound by the terms of this Agreement."
+    }
+  ],
+  "sections": [
+    {
+      "title": "1. PURPOSE OF THE PLATFORM",
+      "points": [
+        "ZIRAAT operates a digital platform connecting farmers with licensed sellers of agricultural inputs.",
+        "ZIRAAT functions strictly as a technology facilitator.",
+        "All commercial transactions occur directly between the Seller and the Farmer."
+      ]
+    },
+    {
+      "title": "2. NON-INVENTORY MARKETPLACE MODEL",
+      "points": [
+        "ZIRAAT does not purchase products from sellers.",
+        "ZIRAAT does not maintain inventory or store goods.",
+        "Ownership of goods remains with the Seller until delivery."
+      ]
+    },
+    {
+      "title": "3. SELLER ELIGIBILITY REQUIREMENTS",
+      "points": [
+        "Seller must be legally authorized to conduct business in India.",
+        "Seller must possess valid licenses required to sell agricultural inputs.",
+        "Seller must comply with all regulatory obligations."
+      ]
+    }
+  ],
+  "declarations": [
+    "I confirm that I hold valid licenses required to sell fertilizers and/or pesticides.",
+    "I confirm that all products sold by me are genuine and legally permitted.",
+    "I agree that ZIRAAT is only a technology platform and not the seller of my products.",
+    "I agree to comply with all applicable agricultural input regulations.",
+    "I agree to indemnify ZIRAAT for any regulatory or product liability arising from my sales.",
+    "I confirm that all documents uploaded are genuine and valid."
+  ]
+}
