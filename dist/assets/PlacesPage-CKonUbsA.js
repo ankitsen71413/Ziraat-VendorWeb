@@ -1,0 +1,1 @@
+import{r as e,j as t,l as o}from"./index-NSyXkKUh.js";const c=()=>{const[n,s]=e.useState([]),[a,r]=e.useState(!0);return e.useEffect(()=>{setTimeout(()=>{s(dummyData),r(!1)},1e3)},[]),a?t.jsx(o,{}):t.jsx("div",{})};export{c as default};
