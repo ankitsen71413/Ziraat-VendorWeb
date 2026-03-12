@@ -12,7 +12,6 @@ import FormActions from "../../supplier-registration/vendorProfileCompletion/com
 
 const ResetPasswordPage = () => {
   const navigate = useNavigate();
-
   const methods = useZodForm(resetPasswordSchema);
 
   const {
@@ -34,8 +33,10 @@ const ResetPasswordPage = () => {
   return (
     <ContentWrapper>
       <div className="fixed inset-0 flex items-center justify-center bg-[var(--color-white)] px-4">
+
         {/* Card */}
-        <div className="w-full max-w-md px-6 py-10 sm:px-8">
+        <div className="w-full max-w-md bg-[var(--color-white)]">
+
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <img
@@ -45,17 +46,25 @@ const ResetPasswordPage = () => {
             />
           </div>
 
-          {/* Title */}
-          <div className="text-center mb-6">
-            <h1 className="text-xl font-semibold">Reset Password</h1>
-            <p className="text-sm mt-1">
-              Create a new password for your account
+          {/* Header */}
+          <div className="text-center mb-8">
+            <div className="flex justify-center mb-3">
+            
+            </div>
+
+           <h1 className="text-xl font-semibold text-[var(--color-primary)]">
+        Update Password
+        </h1>
+
+            <p className="text-sm  text-[var(--color-overlay)] mt-2">
+              Create a new secure password for your account
             </p>
           </div>
 
           {/* Form */}
           <FormProvider {...methods}>
-            <form className="flex flex-col gap-4">
+            <form className="flex flex-col gap-5">
+
               <FormPhoneInput
                 name="password"
                 label="New Password"
@@ -72,21 +81,28 @@ const ResetPasswordPage = () => {
                 errors={errors.confirmPassword?.message}
               />
 
-              <FormActions
-                cancelLabel="Back"
-                submitLabel="Update Password"
-                onCancel={() => navigate(-1)}
-                onSubmit={handleSubmit(onSubmit)}
-                loading={isSubmitting}
-              />
+              <div className="mt-2">
+                <FormActions
+                  cancelLabel="Back"
+                  submitLabel="Update Password"
+                  onCancel={() => navigate(-1)}
+                  onSubmit={handleSubmit(onSubmit)}
+                  loading={isSubmitting}
+                />
+              </div>
+
             </form>
           </FormProvider>
 
-          {/* Security */}
-          <div className="flex items-center justify-center gap-1 mt-6 text-sm">
-            <ShieldCheck style={{ color: "var(--color-primary)" }} size={18} />
-            <span>Your information is secure</span>
+          {/* Security Footer */}
+          <div className="flex items-center justify-center gap-2 mt-8 text-sm text-[var(--color-black)]">
+            <ShieldCheck
+              className="text-[var(--color-primary)]"
+              size={18}
+            />
+            <span>Your information is securely encrypted</span>
           </div>
+
         </div>
       </div>
     </ContentWrapper>
