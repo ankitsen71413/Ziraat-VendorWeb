@@ -612,15 +612,15 @@ export default function AddedProducts() {
           </div>
         </Modal>
 
-        <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
+        {/* <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
           {selectedProduct && (
             <AddProductForm
               initialData={selectedProduct}
               onSubmit={assignVendorProduct}
             />
           )}
-        </Modal>
-        {/* <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
+        </Modal> */}
+        <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
           {selectedProduct && (
             <ProductForm
               mode="add"
@@ -643,9 +643,9 @@ export default function AddedProducts() {
               onClose={closeUpdateForm}
             />
           )}
-        </Modal> */}
+        </Modal>
 
-        <Modal
+        {/* <Modal
           open={updateOpen}
           onClose={closeUpdateForm}
           title="Update Product"
@@ -656,7 +656,7 @@ export default function AddedProducts() {
               onSubmit={updateVendorProduct}
             />
           )}
-        </Modal>
+        </Modal> */}
 
         <ConfirmDeleteModal
           open={deleteOpen}

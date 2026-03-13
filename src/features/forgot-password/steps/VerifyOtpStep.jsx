@@ -1,7 +1,8 @@
 import React from "react";
-
-import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import { useFormContext } from "react-hook-form";
 import FormActions from "../../supplier-registration/vendorProfileCompletion/components/FormActions";
+import FormOtpInput from "@/components/shared/custom-inputs/FormOtpInput";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 const VerifyOtpStep = ({
   otp,
@@ -13,38 +14,47 @@ const VerifyOtpStep = ({
   onBack,
   isSubmitting,
 }) => {
-  const otpComplete = otp.length === 6;
+  const { watch } = useFormContext();
+
+  const phoneNumber = watch("phoneNumber");
 
   return (
     <div className="w-full max-w-md mx-auto bg-[var(--color-white)]">
-
-      {/* Header */}
       <div className="text-center mb-7">
-        <div className="flex justify-center mb-3">
-         
-        </div>
-
         <h1 className="text-xl font-semibold text-[var(--color-primary)]">
           Verify OTP
         </h1>
 
         <p className="text-sm text-[var(--color-overlay)] mt-2">
-          Enter the 6-digit verification code sent to your phone
+          Enter the 6-digit OTP sent to {phoneNumber}
         </p>
       </div>
 
-      {/* OTP Input */}
       <div className="space-y-6">
-        <FormPhoneInput
+        <FormOtpInput
           name="otp"
-          label="One Time Password"
-          type="otp"
+          label="OTP Code"
           required
           errors={errors.otp?.message}
         />
+
+        <FormPhoneInput
+          name="newPassword"
+          label="New Password"
+          type="password"
+          required
+          errors={errors.newPassword?.message}
+        />
+
+        <FormPhoneInput
+          name="confirmPassword"
+          label="Confirm Password"
+          type="password"
+          required
+          errors={errors.confirmPassword?.message}
+        />
       </div>
 
-      {/* Timer */}
       {!expired && (
         <p className="text-center text-sm mt-4">
           Code expires in{" "}
@@ -60,14 +70,12 @@ const VerifyOtpStep = ({
         </p>
       )}
 
-      {/* Actions */}
       <div className="mt-8">
         <FormActions
           cancelLabel="Back"
           submitLabel={expired ? "Resend OTP" : "Verify OTP"}
           onCancel={onBack}
           onSubmit={expired ? handleResend : onSubmit}
-          disabled={!otpComplete && !expired}
           loading={isSubmitting}
         />
       </div>
