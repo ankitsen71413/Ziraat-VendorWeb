@@ -63,7 +63,7 @@ const VendorRoutes = [
     <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeRoute />} />
 
-      {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
+      <Route path="/analytics" element={<VendorHomeScreen />} />
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
       <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />

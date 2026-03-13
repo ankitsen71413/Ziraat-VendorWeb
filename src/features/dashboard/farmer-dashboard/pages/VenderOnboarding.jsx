@@ -21,34 +21,33 @@ export default function VendorOnboarding() {
     <ContentWrapper>
       <div className="space-y-6 pt-4 pb-4">
         <VendorDashboardHeader
-          title="Vendor Onboarding Dashboard"
-          description="Track vendor growth, onboarding progress, assets, and delivery capacity"
+          title="Customer Dashboard"
+          description="Track customer growth, onboarding progress, activity, and regional distribution"
         />
 
         {/* KPI CARDS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
-              label: "Active Vendors",
+              label: "Active Customers",
               value: kpis.activeVendors,
               Icon: Building2,
             },
             {
-              label: "Operational Zones",
+              label: "Active Regions",
               value: kpis.operationalZones,
               Icon: MapPin,
             },
             {
-              label: "Delivery Vehicles",
+              label: "Verified Customers",
               value: kpis.deliveryVehicles,
               Icon: Truck,
             },
-            { label: "Delivery Staff", value: kpis.deliveryStaff, Icon: Users },
+            { label: "Support Staff", value: kpis.deliveryStaff, Icon: Users },
           ].map((item, index) => (
             <div
               key={index}
-              className="rounded-xl border bg-white p-4 sm:p-5 shadow-sm
-                         transition-all"
+              className="rounded-xl border bg-white p-4 sm:p-5 shadow-sm transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="p-3 rounded-lg bg-[var(--color-secondary)/10] shrink-0">
@@ -59,7 +58,7 @@ export default function VendorOnboarding() {
                   <p className="text-xs text-[var(--color-black)] truncate">
                     {item.label}
                   </p>
-                  <h2 className="text-xl sm:text-2xl  text-[var(--color-black)] truncate">
+                  <h2 className="text-xl sm:text-2xl text-[var(--color-black)] truncate">
                     {item.value}
                   </h2>
                 </div>
@@ -72,26 +71,26 @@ export default function VendorOnboarding() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {[
             {
-              title: "Vendor Onboarding (Monthly)",
+              title: "Customer Registrations (Monthly)",
               data: onboardingTrend,
               keyLabel: "month",
               valueLabel: "vendors",
             },
             {
-              title: "KYC Completion Rate (Monthly)",
+              title: "Customer Verification Rate (Monthly)",
               data: kycCompletionTrend,
               keyLabel: "month",
               valueLabel: "rate",
               suffix: "%",
             },
             {
-              title: "Vehicles by Zone",
+              title: "Orders by Region",
               data: deliveryCapacityByZone,
               keyLabel: "zone",
               valueLabel: "vehicles",
             },
             {
-              title: "Warehouses by Location",
+              title: "Customers by Region",
               data: warehouseDistribution,
               keyLabel: "location",
               valueLabel: "count",
@@ -129,10 +128,10 @@ export default function VendorOnboarding() {
         <div className="rounded-xl border bg-white shadow-sm overflow-hidden">
           <div className="p-4 sm:p-5 border-b">
             <h3 className="text-lg font-semibold">
-              Vendor Assets & Delivery Teams
+              Customer Activity Overview
             </h3>
             <p className="text-xs text-[var(--color-black)] mt-1">
-              Overview of infrastructure and KYC readiness
+              Overview of customer regions, activity, and verification status
             </p>
           </div>
 
@@ -141,13 +140,13 @@ export default function VendorOnboarding() {
               <thead className="bg-[var(--color-gray)]/60">
                 <tr>
                   {[
-                    "Vendor Code",
-                    "Vendor Name",
-                    "Territory",
-                    "Warehouses",
-                    "Drivers",
-                    "Vehicles",
-                    "KYC Status",
+                    "Customer Code",
+                    "Customer Name",
+                    "Region",
+                    "Orders",
+                    "Support Staff",
+                    "Transactions",
+                    "Verification Status",
                   ].map((head) => (
                     <th
                       key={head}
@@ -185,10 +184,9 @@ export default function VendorOnboarding() {
                       </td>
                       <td className="py-3 sm:py-4 whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold
-                            ${isVerified ? " " : " "}`}
+                          className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold`}
                         >
-                          {isVerified ? "N/A" : "N/A "}
+                          {isVerified ? "Verified" : "Pending"}
                         </span>
                       </td>
                     </tr>
