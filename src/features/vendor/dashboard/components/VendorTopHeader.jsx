@@ -50,11 +50,11 @@ export default function VendorTopHeader() {
       { name: "Home", path: "/", icon: <Home size={16} /> },
       { name: "Products", path: "/products", icon: <Package size={16} /> },
 
-      // allowed && {
-      //   name: "Analytics",
-      //   path: "/dashboard",
-      //   icon: <BarChart size={16} />,
-      // },
+      allowed && {
+        name: "Analytics",
+        path: "/dashboard",
+        icon: <BarChart size={16} />,
+      },
 
       { name: "About", path: "/about-us", icon: <Info size={16} /> },
     ].filter(Boolean);
