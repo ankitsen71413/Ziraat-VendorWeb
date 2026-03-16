@@ -6,12 +6,9 @@ import FormActions from "../../supplier-registration/vendorProfileCompletion/com
 const ForgotPasswordStep = ({ errors, onSubmit, isSubmitting }) => {
   return (
     <div className="w-full max-w-md mx-auto bg-[var(--color-white)] ">
-      
       <div className="text-center mb-8">
-       
-
-         <h1 className="text-xl font-semibold text-[var(--color-primary)]">
-         Forgot Password
+        <h1 className="text-xl font-semibold text-[var(--color-primary)]">
+          Forgot Password
         </h1>
 
         <p className="text-sm text-[var(--color-overlay)] mt-2">
@@ -21,11 +18,11 @@ const ForgotPasswordStep = ({ errors, onSubmit, isSubmitting }) => {
 
       <div className="space-y-6">
         <FormPhoneInput
-          name="phone"
+          name="phoneNumber"
           label="Phone Number"
           type="phone"
           required
-          errors={errors.phone?.message}
+          errors={errors.phoneNumber?.message}
         />
       </div>
 

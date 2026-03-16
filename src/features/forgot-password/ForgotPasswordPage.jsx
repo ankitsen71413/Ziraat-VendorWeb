@@ -2,8 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { FormProvider } from "react-hook-form";
-import { ShieldCheck } from "lucide-react";
-
+import { CheckCircle2, ShieldCheck } from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
 
@@ -14,10 +13,20 @@ import {
 
 import ForgotPasswordStep from "./steps/ForgotPasswordStep";
 import VerifyOtpStep from "./steps/VerifyOtpStep";
+import {
+  useSendOtpMutation,
+  useVerifyOtpMutation,
+} from "./hooks/useForgotPassword";
+import SuccessPopup from "./components/SuccessPopup";
+import ReloginPopup from "../vendor/components/ReLoginPopup";
 
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
+  const { mutateAsync: sendOtp, isPending: sendingOtp } = useSendOtpMutation();
+  const { mutateAsync: verifyOtp, isPending: verifyingOtp } =
+    useVerifyOtpMutation();
+  const [showSuccess, setShowSuccess] = useState(false);
 
   const methods = useZodForm(
     step === 0 ? forgotPasswordSchema : verifyOtpSchema,
@@ -35,8 +44,6 @@ const ForgotPasswordPage = () => {
 
   const [timeLeft, setTimeLeft] = useState(60);
   const [expired, setExpired] = useState(false);
-
-  /* TIMER */
 
   useEffect(() => {
     if (step !== 1) return;
@@ -58,53 +65,56 @@ const ForgotPasswordPage = () => {
     return `0:${seconds.toString().padStart(2, "0")}`;
   };
 
-  const handleChange = (value, index) => {
-    if (!/^\d?$/.test(value)) return;
+  const handleResend = async () => {
+    try {
+      const phoneNumber = watch("phoneNumber");
 
-    const otpArray = otp.split("");
-    otpArray[index] = value;
+      await sendOtp({ phoneNumber });
 
-    const newOtp = otpArray.join("");
-    setValue("otp", newOtp);
+      toast.success("OTP resent successfully");
 
-    if (value && index < 5) {
-      inputsRef.current[index + 1]?.focus();
+      setTimeLeft(60);
+      setExpired(false);
+      setValue("otp", "");
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to resend OTP");
     }
   };
+  const onSubmit = async (data) => {
+    console.log(data, "data in forget passwrod phone no.");
 
-  const handleKeyDown = (e, index) => {
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      inputsRef.current[index - 1]?.focus();
-    }
-  };
+    try {
+      if (step === 0) {
+        await sendOtp({
+          phoneNumber: data.phoneNumber,
+        });
 
-  /* RESEND */
+        toast.success("OTP sent to your phone");
+        setStep(1);
+      } else {
+        await verifyOtp({
+          phoneNumber: watch("phoneNumber"),
+          otp: data.otp,
+          newPassword: data.newPassword,
+          confirmPassword: data.confirmPassword,
+        });
+        setShowSuccess(true);
+      }
+    } catch (error) {
+      console.log(error, "error....");
 
-  const handleResend = () => {
-    toast.success("OTP resent successfully");
-    setTimeLeft(60);
-    setExpired(false);
-    setValue("otp", "");
-  };
-
-  /* SUBMIT */
-
-  const onSubmit = (data) => {
-    if (step === 0) {
-      console.log(data);
-      toast.success("OTP sent to your phone");
-      setStep(1);
-    } else {
-      console.log(data);
-      toast.success("OTP verified");
-      navigate("/reset-password");
+      toast.error(
+        error?.response?.data?.message ||
+          error?.response?.data?.error ||
+          "Something went wrong",
+      );
     }
   };
 
   return (
     <ContentWrapper>
       <div className="fixed inset-0 flex items-center justify-center bg-[var(--color-white)] px-4">
-        <div className="w-full max-w-md px-6 py-10 sm:px-8">
+        <div className="w-full max-w-md">
           <div className="flex justify-center mb-6">
             <img src="/assets/images/ziraat.jpeg" className="w-24" />
           </div>
@@ -126,8 +136,6 @@ const ForgotPasswordPage = () => {
                 expired={expired}
                 timeLeft={timeLeft}
                 formatTime={formatTime}
-                handleChange={handleChange}
-                handleKeyDown={handleKeyDown}
                 handleResend={handleResend}
                 onSubmit={handleSubmit(onSubmit)}
                 onBack={() => setStep(0)}
@@ -135,6 +143,14 @@ const ForgotPasswordPage = () => {
               />
             )}
           </FormProvider>
+          <ReloginPopup
+            open={showSuccess}
+            onConfirm={() => navigate("/login")}
+            title="Password Updated"
+            description="Your password has been changed successfully. Please login again."
+            buttonText="Go to Login"
+            Icon={CheckCircle2}
+          />
 
           <div className="flex items-center justify-center gap-1 mt-6 text-sm">
             <ShieldCheck size={18} style={{ color: "var(--color-primary)" }} />
