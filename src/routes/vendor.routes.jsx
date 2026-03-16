@@ -43,6 +43,7 @@ import ResetPasswordPage from "@/features/forgot-password/steps/UpdatePassword";
 import VerifyOtpPage from "@/features/forgot-password/steps/VerifyOtpStep";
 import NotificationPage from "@/features/notification/NotificationPage";
 import ForgotPasswordPage from "@/features/forgot-password/ForgotPasswordPage";
+import Customers from "@/features/vendor/customers/Customers";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -66,6 +67,8 @@ const VendorRoutes = [
       {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
+            <Route path="/customers" element={<Customers />} />
+
       <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
