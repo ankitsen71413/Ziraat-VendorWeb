@@ -40,6 +40,8 @@ export default function ProductTable({
   };
 
   return (
+
+    
     <div className="bg-[var(--color-white)] border border-[var(--color-gray)] rounded-sm shadow-sm overflow-hidden mb-10">
       <div className="overflow-x-auto">
         <div className="pointer-events-none h-full w-8 bg-gradient-to-l from-white to-transparent z-10 lg:hidden" />
