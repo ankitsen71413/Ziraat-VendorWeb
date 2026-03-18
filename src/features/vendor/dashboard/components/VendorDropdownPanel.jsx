@@ -28,6 +28,7 @@ import {
   LucideLayoutDashboard,
   Shield,
   Settings,
+  ListOrdered,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -75,11 +76,10 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
 
   return (
     <div
-      className={`absolute z-50 right-0 mt-3 w-64 rounded-2xl bg-white border border-slate-200 shadow-[0_8px_28px_rgba(0,0,0,0.12)] transition-all duration-300 ease-[cubic-bezier(0.2,0,0,1)] overflow-hidden ${
-        open
-          ? "translate-y-0 opacity-100 scale-100"
-          : "pointer-events-none -translate-y-2 opacity-0 scale-95"
-      }`}
+      className={`absolute z-50 right-0 mt-3 w-64 rounded-2xl bg-white border border-slate-200 shadow-[0_8px_28px_rgba(0,0,0,0.12)] transition-all duration-300 ease-[cubic-bezier(0.2,0,0,1)] overflow-hidden ${open
+        ? "translate-y-0 opacity-100 scale-100"
+        : "pointer-events-none -translate-y-2 opacity-0 scale-95"
+        }`}
     >
       <div className="flex flex-col py-2">
         {/* HELP CENTER - High priority positioning */}
@@ -123,9 +123,9 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
         >
           <Package size={18} className="text-slate-500" />
           <span>My Orders</span>
-        </Link> */}
+        </Link>
 
-        {/* <div className="h-[1px] bg-slate-100 my-1" /> */}
+        <div className="h-[1px] bg-slate-100 my-1" /> */}
 
         {/* ACCOUNT LOGIC */}
         {isLoggedIn ? (
@@ -139,10 +139,19 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
               <span>Profile</span>
             </Link>{" "}
             <Link
+              to="/my-orders"
+              onClick={onClose}
+              className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            >
+              <Package size={18} className="text-slate-500" />
+              <span>My Orders</span>
+            </Link>
+            <Link
               to="/change-password"
               onClick={onClose}
               className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
             >
+
               <ChangeCircle size={18} className="text-slate-500" />
               <span>Change Password</span>
             </Link>

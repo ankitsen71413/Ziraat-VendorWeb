@@ -26,6 +26,9 @@ import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/Use
 import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
+import MyOrders from "@/features/vendor/dashboard/pages/MyOrders";
+
+
 
 const IndexPage = lazy(() => import("@/features/IndexPage"));
 const CompanyDetails = lazy(
@@ -126,6 +129,7 @@ export default [
       <Route path="/talk-with-expert" element={<TalkWithExpert />} />
       <Route path="/cart" element={<CartPage />} />
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
+
 
       {/* <Route path="/bussiness-screen" element={<BusinessScreen />} /> */}
 
