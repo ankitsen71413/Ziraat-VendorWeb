@@ -6,20 +6,21 @@ import {
 import { z } from "zod";
 
 export const forgotPasswordSchema = z.object({
-  phone: phoneValidator,
+  phoneNumber: phoneValidator,
 });
 
-export const verifyOtpSchema = z.object({
-  otp: otpValidator,
-});
-
-export const resetPasswordSchema = z
+export const verifyOtpSchema = z
   .object({
-    password: passwordValidator,
-
-    confirmPassword: passwordValidator,
+    otp: otpValidator,
+    newPassword: passwordValidator,
+    confirmPassword: z.string().min(1, "Required Field"),
   })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Passwords do not match",
-    path: ["confirmPassword"],
+  .superRefine(({ newPassword, confirmPassword }, ctx) => {
+    if (newPassword !== confirmPassword) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["confirmPassword"],
+        message: "Passwords do not match",
+      });
+    }
   });

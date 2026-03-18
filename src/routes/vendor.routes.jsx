@@ -38,8 +38,6 @@ import Terms from "@/features/privacy-policies/pages/Terms";
 import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
 import Faq from "@/features/FAQ/Faq";
 import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
-import ForgotPassword from "@/features/forgot-password/steps/ForgotPasswordStep";
-import ResetPasswordPage from "@/features/forgot-password/steps/UpdatePassword";
 import VerifyOtpPage from "@/features/forgot-password/steps/VerifyOtpStep";
 import NotificationPage from "@/features/notification/NotificationPage";
 import ForgotPasswordPage from "@/features/forgot-password/ForgotPasswordPage";
@@ -53,7 +51,6 @@ const VendorRoutes = [
       <Route path="/sign-up/otp" element={<OtpScreen />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/verify-otp" element={<VerifyOtpPage />} />
-      <Route path="/reset-password" element={<ResetPasswordPage />} />
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
@@ -64,9 +61,11 @@ const VendorRoutes = [
     <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeRoute />} />
 
-      {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
+      <Route path="/analytics" element={<VendorHomeScreen />} />
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
+            <Route path="/customers" element={<Customers />} />
+
       <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />

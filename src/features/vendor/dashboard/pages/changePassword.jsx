@@ -9,6 +9,7 @@ import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
 import { changePasswordSchema } from "@/features/farmer-registration/schemas/changePasswordSchema";
 import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
+import { toast } from "react-toastify";
 
 const ChangePassword = () => {
   const navigate = useNavigate();
@@ -21,17 +22,15 @@ const ChangePassword = () => {
     formState: { errors },
     reset,
   } = methods;
+  console.log(errors, "errors....");
 
   const onSubmit = async (data) => {
     try {
-      setMessage(null);
-      setIsError(false);
-
       await mutateAsync(data);
 
       reset();
 
-      setMessage("Password updated successfully");
+      toast.success("Password Updated");
 
       setTimeout(() => {
         navigate("/");
@@ -42,8 +41,7 @@ const ChangePassword = () => {
         error?.response?.data?.message ||
         "Something went wrong";
 
-      setMessage(backendError);
-      setIsError(true);
+      toast.error(backendError);
     }
   };
 
