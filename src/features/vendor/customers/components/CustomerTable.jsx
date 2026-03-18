@@ -1,4 +1,3 @@
-
 import { Pencil, Trash2, ArrowUpDown } from "lucide-react";
 
 const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
@@ -22,7 +21,49 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
   return (
     <div className="bg-white border rounded shadow-sm overflow-hidden">
 
-      <table className="w-full text-sm">
+      {/* ---------------- MOBILE VIEW ---------------- */}
+      <div className="md:hidden divide-y">
+
+        {customers.map((c) => (
+          <div key={c.id} className="p-4 space-y-2">
+
+            <div className="flex justify-between">
+              <span className="font-semibold">{c.name}</span>
+
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => onEdit?.(c)}
+                  className="hover:scale-110 transition"
+                >
+                  <Pencil size={18} className="text-[var(--color-primary)]" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onDelete?.(c.id)}
+                  className="hover:scale-110 transition"
+                >
+                  <Trash2 size={18} className="text-[var(--color-secondary)]" />
+                </button>
+              </div>
+            </div>
+
+            <div className="text-sm text-gray-600">
+              <p><span className="font-medium">Email:</span> {c.email}</p>
+              <p><span className="font-medium">Mobile:</span> {c.mobile}</p>
+              <p><span className="font-medium">Credit:</span> ₹{c.credit}</p>
+              <p><span className="font-medium">Start:</span> {c.startDate}</p>
+              <p><span className="font-medium">End:</span> {c.endDate}</p>
+            </div>
+
+          </div>
+        ))}
+
+      </div>
+
+      {/* ---------------- TABLE VIEW (md and above) ---------------- */}
+      <table className="hidden md:table w-full text-sm">
 
         <thead className="bg-gray-100 font-semibold">
           <tr>
@@ -81,7 +122,6 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
 
               <td className="p-3 text-right">
 
-                {/* EDIT BUTTON */}
                 <button
                   type="button"
                   onClick={() => onEdit?.(c)}
@@ -93,7 +133,6 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
                   />
                 </button>
 
-                {/* DELETE BUTTON */}
                 <button
                   type="button"
                   onClick={() => onDelete?.(c.id)}
@@ -118,4 +157,3 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
 };
 
 export default CustomerTable;
-

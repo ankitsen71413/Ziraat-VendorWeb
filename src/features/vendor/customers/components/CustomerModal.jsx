@@ -41,51 +41,57 @@ const CustomerModal = ({
       giveCredit,
     };
 
+    console.log(finalData);
+
     setShowCustomerPopup(false);
     setShowForm(false);
   };
 
   return (
-    <div className="fixed inset-0  flex items-center justify-center z-50">
-
+    <>
       {/* MAIN SEARCH MODAL */}
-      <div className="bg-white rounded-xl w-[600px] p-6 relative">
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50">
 
-        <button
-          onClick={() => setShowForm(false)}
-          className="absolute right-4 top-4"
-        >
-          <X size={20} />
-        </button>
-
-        <h3 className="text-lg font-semibold mb-4">Search Customer</h3>
-
-        <div className="flex gap-3 items-start">
-
-          <FormTextArea
-            name="mobile"
-            label="Enter Mobile Number"
-            rows={1}
-            register={register}
-            errors={errors?.mobile}
-            required={true}
-          />
+        <div className="bg-white rounded-xl w-[400px] p-6 relative shadow-xl">
 
           <button
-            onClick={handleSearch}
-            className="bg-[var(--color-primary)] text-white px-4 py-2 rounded-lg h-[40px]"
+            onClick={() => setShowForm(false)}
+            className="absolute right-4 top-4"
           >
-            Search
+            <X size={20} />
           </button>
+
+          <h3 className="text-lg font-semibold mb-4">Search Customer</h3>
+
+          <div className="flex gap-3 items-start">
+
+            <FormTextArea
+              name="mobile"
+              label="Enter Mobile Number"
+              rows={1}
+              register={register}
+              errors={errors?.mobile}
+              required={true}
+            />
+
+            <button
+              onClick={handleSearch}
+              className="bg-[var(--color-primary)] text-white px-4 py-2 rounded-lg h-[40px]"
+            >
+              Search
+            </button>
+
+          </div>
 
         </div>
       </div>
 
+
       {/* CUSTOMER DETAILS POPUP */}
       {showCustomerPopup && (
-        <div className="fixed inset-0 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[60]">
 
-          <div className="bg-white w-[500px] rounded-xl p-6 relative">
+          <div className="bg-white w-[500px] rounded-xl p-6 relative shadow-xl">
 
             <button
               onClick={() => setShowCustomerPopup(false)}
@@ -132,6 +138,7 @@ const CustomerModal = ({
                 </label>
 
                 <div className="flex gap-6">
+
                   <label className="flex items-center gap-2">
                     <input
                       type="radio"
@@ -153,13 +160,18 @@ const CustomerModal = ({
                     />
                     No
                   </label>
+
                 </div>
               </div>
 
-              {/* CREDIT INPUT (SHOW ONLY IF YES) */}
+              {/* CREDIT INPUT */}
               {giveCredit === "yes" && (
                 <div className="col-span-2">
-                  <label className="text-sm text-[var(--color-black)]">Max Credit</label>
+
+                  <label className="text-sm text-[var(--color-black)]">
+                    Max Credit
+                  </label>
+
                   <input
                     type="number"
                     value={customer.credit}
@@ -167,6 +179,7 @@ const CustomerModal = ({
                     placeholder="Enter Credit Amount"
                     className="w-full border rounded-lg p-2 mt-1"
                   />
+
                 </div>
               )}
 
@@ -191,10 +204,10 @@ const CustomerModal = ({
             </div>
 
           </div>
+
         </div>
       )}
-
-    </div>
+    </>
   );
 };
 
