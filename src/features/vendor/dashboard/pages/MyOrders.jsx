@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { Pencil, Trash2, X, Eye, CheckCircle2, Truck, Package, Clock } from "lucide-react";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import SearchBar from "@/components/shared/SearchBar";
 import Pagination from "../../products/components/Pagination";
 import ContentWrapper from "@/components/shared/ContentWrapper";
@@ -193,12 +195,22 @@ function EditModal({ product, onClose, onSave }) {
                 </div>
                 <div className="mt-6 flex justify-end gap-3">
                     <button onClick={onClose} className="rounded-xl border border-[var(--color-gray)] px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-gray-hover)] transition">Cancel</button>
-                    <button onClick={() => { onSave({ ...product, ...form }); onClose(); }} className="rounded-xl bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-[var(--color-white)]  transition">Save Changes</button>
+                    <button
+                        onClick={() => {
+                            onSave({ ...product, ...form });
+                            onClose();
+                            toast.success("Product updated successfully!");
+                        }}
+                        className="rounded-xl bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-[var(--color-white)] transition"
+                    >
+                        Save Changes
+                    </button>
                 </div>
             </div>
         </div>
     );
 }
+
 function DeleteModal({ product, onClose, onConfirm }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--color-overlay)] backdrop-blur-sm">
@@ -210,12 +222,22 @@ function DeleteModal({ product, onClose, onConfirm }) {
                 <p className="text-sm text-[var(--color-muted-text)]">Are you sure you want to delete <span className="font-semibold text-[var(--color-black)]">{product.name}</span>?</p>
                 <div className="mt-6 flex justify-end gap-3">
                     <button onClick={onClose} className="rounded-xl border border-[var(--color-gray)] px-4 py-2 text-sm text-[var(--color-black)] hover:bg-[var(--color-muted)] transition">Cancel</button>
-                    <button onClick={() => { onConfirm(product.id); onClose(); }} className="rounded-xl bg-[var(--color-error)] px-4 py-2 text-sm font-semibold text-[var(--color-white)] hover:bg-[var(--color-error)] transition">Delete</button>
+                    <button
+                        onClick={() => {
+                            onConfirm(product.id);
+                            onClose();
+                            toast.error(`"${product.name}" has been deleted.`);
+                        }}
+                        className="rounded-xl bg-[var(--color-error)] px-4 py-2 text-sm font-semibold text-[var(--color-white)] hover:bg-[var(--color-error)] transition"
+                    >
+                        Delete
+                    </button>
                 </div>
             </div>
         </div>
     );
 }
+
 export default function MyOrders() {
     const [products, setProducts] = useState(INITIAL_PRODUCTS);
     const [search, setSearch] = useState("");
@@ -349,9 +371,12 @@ export default function MyOrders() {
                         />
                     </div>
                 </div>
+
                 <DetailPanel product={viewProduct} onClose={() => setViewProduct(null)} />
                 {editProduct && <EditModal product={editProduct} onClose={() => setEditProduct(null)} onSave={(u) => setProducts((prev) => prev.map((p) => p.id === u.id ? u : p))} />}
                 {deleteProduct && <DeleteModal product={deleteProduct} onClose={() => setDeleteProduct(null)} onConfirm={handleConfirmDelete} />}
+
+
             </div>
         </ContentWrapper>
     );
