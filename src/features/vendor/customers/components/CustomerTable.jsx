@@ -16,141 +16,126 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
   };
 
   const headerClass =
-    "p-3 text-left cursor-pointer hover:bg-gray-100 transition";
+    "p-3 text-left cursor-pointer transition whitespace-nowrap ";
 
   return (
-    <div className="bg-white border rounded shadow-sm overflow-hidden">
+    <div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded shadow-sm overflow-hidden">
 
-      {/* ---------------- MOBILE VIEW ---------------- */}
-      <div className="md:hidden divide-y">
+      
+      <div className="w-full overflow-x-auto no-scrollbar">
 
-        {customers.map((c) => (
-          <div key={c.id} className="p-4 space-y-2">
+        <table className="w-full text-sm min-w-[800px]">
 
-            <div className="flex justify-between">
-              <span className="font-semibold">{c.name}</span>
+          
+          <thead className="bg-[var(--color-gray)] font-semibold text-[var(--color-black)]">
+            <tr>
 
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => onEdit?.(c)}
-                  className="hover:scale-110 transition"
-                >
-                  <Pencil size={18} className="text-[var(--color-primary)]" />
-                </button>
+              <th className={headerClass} onClick={() => onSort?.("name")}>
+                <span className="flex items-center">
+                  Name {getSortIcon("name")}
+                </span>
+              </th>
 
-                <button
-                  type="button"
-                  onClick={() => onDelete?.(c.id)}
-                  className="hover:scale-110 transition"
-                >
-                  <Trash2 size={18} className="text-[var(--color-secondary)]" />
-                </button>
-              </div>
-            </div>
+              <th className={headerClass} onClick={() => onSort?.("email")}>
+                <span className="flex items-center">
+                  Email {getSortIcon("email")}
+                </span>
+              </th>
 
-            <div className="text-sm text-gray-600">
-              <p><span className="font-medium">Email:</span> {c.email}</p>
-              <p><span className="font-medium">Mobile:</span> {c.mobile}</p>
-              <p><span className="font-medium">Credit:</span> ₹{c.credit}</p>
-              <p><span className="font-medium">Start:</span> {c.startDate}</p>
-              <p><span className="font-medium">End:</span> {c.endDate}</p>
-            </div>
+              <th className={headerClass} onClick={() => onSort?.("mobile")}>
+                <span className="flex items-center">
+                  Mobile {getSortIcon("mobile")}
+                </span>
+              </th>
 
-          </div>
-        ))}
+              <th className={headerClass} onClick={() => onSort?.("credit")}>
+                <span className="flex items-center">
+                  Credit {getSortIcon("credit")}
+                </span>
+              </th>
 
-      </div>
+              <th className={headerClass} onClick={() => onSort?.("startDate")}>
+                <span className="flex items-center">
+                  Start Date {getSortIcon("startDate")}
+                </span>
+              </th>
 
-      {/* ---------------- TABLE VIEW (md and above) ---------------- */}
-      <table className="hidden md:table w-full text-sm">
+              <th className={headerClass} onClick={() => onSort?.("endDate")}>
+                <span className="flex items-center">
+                  End Date {getSortIcon("endDate")}
+                </span>
+              </th>
 
-        <thead className="bg-gray-100 font-semibold">
-          <tr>
-
-            <th className={headerClass} onClick={() => onSort?.("name")}>
-              <span className="flex items-center">
-                Name {getSortIcon("name")}
-              </span>
-            </th>
-
-            <th className={headerClass} onClick={() => onSort?.("email")}>
-              <span className="flex items-center">
-                Email {getSortIcon("email")}
-              </span>
-            </th>
-
-            <th className={headerClass} onClick={() => onSort?.("mobile")}>
-              <span className="flex items-center">
-                Mobile {getSortIcon("mobile")}
-              </span>
-            </th>
-
-            <th className={headerClass} onClick={() => onSort?.("credit")}>
-              <span className="flex items-center">
-                Credit {getSortIcon("credit")}
-              </span>
-            </th>
-
-            <th className={headerClass} onClick={() => onSort?.("startDate")}>
-              <span className="flex items-center">
-                Start Date {getSortIcon("startDate")}
-              </span>
-            </th>
-
-            <th className={headerClass} onClick={() => onSort?.("endDate")}>
-              <span className="flex items-center">
-                End Date {getSortIcon("endDate")}
-              </span>
-            </th>
-
-            <th className="p-3 text-right">Actions</th>
-
-          </tr>
-        </thead>
-
-        <tbody>
-          {customers.map((c) => (
-            <tr key={c.id} className="border-b hover:bg-gray-50">
-
-              <td className="p-3">{c.name}</td>
-              <td className="p-3">{c.email}</td>
-              <td className="p-3">{c.mobile}</td>
-              <td className="p-3 font-semibold">₹{c.credit}</td>
-              <td className="p-3">{c.startDate}</td>
-              <td className="p-3">{c.endDate}</td>
-
-              <td className="p-3 text-right">
-
-                <button
-                  type="button"
-                  onClick={() => onEdit?.(c)}
-                  className="mr-3 hover:scale-110 transition"
-                >
-                  <Pencil
-                    size={18}
-                    className="text-[var(--color-primary)]"
-                  />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onDelete?.(c.id)}
-                  className="hover:scale-110 transition"
-                >
-                  <Trash2
-                    size={18}
-                    className="text-[var(--color-secondary)]"
-                  />
-                </button>
-
-              </td>
+              <th className="p-3 text-right whitespace-nowrap">Actions</th>
 
             </tr>
-          ))}
-        </tbody>
+          </thead>
 
-      </table>
+        
+          <tbody>
+            {customers.map((c) => (
+              <tr
+                key={c.id}
+                className="border-b border-[var(--color-border)]"
+              >
+
+                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                  {c.name}
+                </td>
+
+                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                  {c.email}
+                </td>
+
+                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                  {c.mobile}
+                </td>
+
+                <td className="p-3 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                  ₹{c.credit}
+                </td>
+
+                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                  {c.startDate}
+                </td>
+
+                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                  {c.endDate}
+                </td>
+
+                <td className="p-3 text-right whitespace-nowrap">
+
+                  <button
+                    type="button"
+                    onClick={() => onEdit?.(c)}
+                    className="mr-3 hover:scale-110 transition"
+                  >
+                    <Pencil
+                      size={18}
+                      className="text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
+                    />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onDelete?.(c.id)}
+                    className="hover:scale-110 transition"
+                  >
+                    <Trash2
+                      size={18}
+                      className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
+                    />
+                  </button>
+
+                </td>
+
+              </tr>
+            ))}
+          </tbody>
+
+        </table>
+
+      </div>
 
     </div>
   );

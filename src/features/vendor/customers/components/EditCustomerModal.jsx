@@ -1,5 +1,7 @@
-
 import { X } from "lucide-react";
+import { useFormContext } from "react-hook-form";
+import { useEffect } from "react";
+import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 const EditCustomerModal = ({
   showEdit,
@@ -8,109 +10,127 @@ const EditCustomerModal = ({
   handleChange,
   handleSave,
 }) => {
+  const { setValue, getValues } = useFormContext();
+
+  // ✅ FIX: move inside useEffect
+  useEffect(() => {
+    if (showEdit) {
+      setValue("name", form.name);
+      setValue("email", form.email);
+      setValue("mobile", form.mobile);
+      setValue("credit", form.credit);
+      setValue("startDate", form.startDate);
+      setValue("endDate", form.endDate);
+    }
+  }, [showEdit, form, setValue]);
 
   if (!showEdit) return null;
 
   const handleSubmit = () => {
+    const mobile = getValues("mobile");
+
+    handleChange({
+      target: { name: "mobile", value: mobile },
+    });
+
     handleSave();
     setShowEdit(false);
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-[var(--color-overlay)] flex items-center justify-center z-50 px-3">
 
-      <div className="bg-white w-[600px] rounded-xl p-6 relative">
+      <div className="bg-[var(--color-white)] w-full max-w-[500px] rounded-xl p-4 sm:p-6 relative border border-[var(--color-border)]">
 
+        {/* Close */}
         <button
           onClick={() => setShowEdit(false)}
-          className="absolute right-4 top-4"
+          className="absolute right-3 top-3 text-[var(--color-muted-text)] hover:text-[var(--color-black)] transition"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
-        <h3 className="text-lg font-semibold mb-5">
+        {/* Title */}
+        <h3 className="text-base sm:text-lg font-semibold mb-4 text-[var(--color-black)]">
           Edit Customer Details
         </h3>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
 
-          <div>
-            <label className="text-sm text-gray-500">Name</label>
-            <input
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              className="w-full border rounded-lg p-2 mt-1"
-            />
-          </div>
+      
+          <FormNumberInput
+            type="name"
+            name="name"
+            label="Name"
+            required
+          />
 
-          <div>
-            <label className="text-sm text-gray-500">Email</label>
-            <input
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              className="w-full border rounded-lg p-2 mt-1"
-            />
-          </div>
+          
+          <FormNumberInput
+            type="email"
+            name="email"
+            label="Email"
+            required
+          />
 
-          <div>
-            <label className="text-sm text-gray-500">Mobile</label>
-            <input
-              name="mobile"
-              value={form.mobile}
-              onChange={handleChange}
-              className="w-full border rounded-lg p-2 mt-1"
-            />
-          </div>
+          {/* MOBILE */}
+          <FormNumberInput
+            name="mobile"
+            label="Mobile"
+            type="phone"
+            required
+          />
 
-          <div>
-            <label className="text-sm text-gray-500">Credit</label>
-            <input
-              type="number"
-              name="credit"
-              value={form.credit}
-              onChange={handleChange}
-              className="w-full border rounded-lg p-2 mt-1"
-            />
-          </div>
+          {/* CREDIT */}
+          <FormNumberInput
+            type="number"
+            name="credit"
+            label="Credit"
+            required
+          />
 
+    
           <div>
-            <label className="text-sm text-gray-500">Start Date</label>
+            <label className="text-xs sm:text-sm text-black">
+              Start Date
+            </label>
             <input
               type="date"
               name="startDate"
               value={form.startDate}
               onChange={handleChange}
-              className="w-full border rounded-lg p-2 mt-1"
+              className="w-full border border-[var(--color-border)] rounded-lg p-2 mt-1 text-sm"
             />
           </div>
 
           <div>
-            <label className="text-sm text-gray-500">End Date</label>
+            <label className="text-xs sm:text-sm text-black">
+              End Date
+            </label>
             <input
               type="date"
               name="endDate"
               value={form.endDate}
               onChange={handleChange}
-              className="w-full border rounded-lg p-2 mt-1"
+              className="w-full border border-[var(--color-border)] rounded-lg p-2 mt-1 text-sm"
             />
           </div>
 
         </div>
 
-        <div className="flex justify-end gap-3 mt-6">
+        {/* Buttons */}
+        <div className="flex justify-end gap-2 sm:gap-3 mt-4">
 
           <button
             onClick={() => setShowEdit(false)}
-            className="px-4 py-2 border rounded-lg"
+            className="px-3 py-1.5 border border-[var(--color-border)] rounded-lg text-sm"
           >
             Cancel
           </button>
 
           <button
             onClick={handleSubmit}
-            className="bg-[var(--color-primary)] text-white px-4 py-2 rounded-lg"
+            className="bg-[var(--color-primary)] text-white px-3 py-1.5 rounded-lg text-sm"
           >
             Save
           </button>
@@ -124,4 +144,3 @@ const EditCustomerModal = ({
 };
 
 export default EditCustomerModal;
-
