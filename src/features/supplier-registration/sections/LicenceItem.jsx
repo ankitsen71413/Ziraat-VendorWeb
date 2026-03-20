@@ -39,14 +39,14 @@ export default function LicenseItem({
       )}
       <div className="grid md:grid-cols-3 gap-5">
         <SingleSelectInput
-          name={`licenses.${index}.type`}
+          name={`licenses.${index}.licenseType`}
           label="Licence Type"
           options={licenceOptions}
           error={licenseErrors?.type?.message}
         />
 
         <FormPhoneInput
-          name={`licenses.${index}.number`}
+         name={`licenses.${index}.licenseNumber`}
           label="Licence Number"
           required
           errors={licenseErrors?.number}
@@ -55,7 +55,7 @@ export default function LicenseItem({
 
         <div className="col-span-1">
           <FormDateInput
-            name="licenseStartDate"
+            name={`licenses.${index}.startDate`}
             label="Licence Start Date"
             errors={errors?.licenseStartDate?.message}
           />
@@ -63,7 +63,7 @@ export default function LicenseItem({
 
         <div className="col-span-1">
           <FormDateInput
-            name="licenseExpiryDate"
+            name={`licenses.${index}.expiryDate`}
             label="Licence Expiry Date"
             errors={errors?.licenseExpiryDate?.message}
             min={startDate || today}
@@ -71,14 +71,14 @@ export default function LicenseItem({
         </div>
 
         <FormFileInput
-          name={`licenses.${index}.file`}
+        name={`licenses.${index}.licenseDocument`}
           label="Upload Licence Copy"
           required
           accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
           error={licenseErrors?.file?.message}
         />
       </div>
-      {licenseData?.type === "pesticide" && (
+      {licenseData?.licenseType === "pesticide" && (
         <div className="border-t pt-5 space-y-4">
           <h4 className="font-semibold text-md mb-8">
             Mandatory Documents for Pesticide Licence
@@ -88,7 +88,7 @@ export default function LicenseItem({
             {pesticideDocs.map((doc) => (
               <FormFileInput
                 key={doc.key}
-                name={`licenses.${index}.${doc.key}`}
+                 name={`licenses.${index}.documents.${doc.key}`}
                 label={doc.label}
                 required
                 accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
@@ -98,7 +98,7 @@ export default function LicenseItem({
           </div>
         </div>
       )}{" "}
-      {licenseData?.type === "trade" && (
+      {licenseData?.licenseType === "trade" && (
         <div className="border-t pt-5 space-y-4">
           <h4 className="font-semibold text-md mb-8">
             Mandatory Documents for Trade Licence
@@ -108,7 +108,7 @@ export default function LicenseItem({
             {establishmentDocs.map((doc) => (
               <FormFileInput
                 key={doc.key}
-                name={`licenses.${index}.${doc.key}`}
+                  name={`licenses.${index}.documents.${doc.key}`}
                 label={doc.label}
                 required
                 accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"

@@ -27,6 +27,9 @@ export default function LicenseScreen() {
 
   console.log(data, "license data");
 
+  // console.log(data.id,"licdnsedId");
+  
+
   const { mutateAsync: save, isPending: isSaving } = useVendorLicenseMutation();
 
   const { mutateAsync: update, isPending: isUpdating } =
@@ -36,7 +39,7 @@ export default function LicenseScreen() {
 
   const { mutateAsync: deleteFileAsync } = useFileDeleteMutation();
 
-  const form = useZodForm(licensingComplianceSchema);
+  const form = useZodForm("");
   const {
     setValue,
     handleSubmit,
@@ -44,100 +47,299 @@ export default function LicenseScreen() {
   } = form;
 
   // Initialize form with existing data
-  useEffect(() => {
-    if (data) {
-      Object.entries(data).forEach(([key, value]) => {
-        if (value !== null && value !== undefined) {
-          // ✅ HANDLE DATE FIELDS
-          if (key === "licenseStartDate" || key === "licenseExpiryDate") {
-            const formattedDate = value
-              ? new Date(value).toISOString().split("T")[0]
-              : "";
+useEffect(() => {
+  if (!data) return;
 
-            setValue(key, formattedDate);
-            return;
-          }
+  setValue("gstNumber", data.gstNumber || "");
+  setValue("panNumber", data.panNumber || "");
 
-          // ✅ FILE FIELD
-          if (key === "licenseCopyUrl" && typeof value === "string") {
-            setValue("licenseCopyUrl", {
-              uri: value,
-              isRemote: true,
-            });
-            return;
-          }
+  if (data.licenses?.length > 0) {
+    const formattedLicenses = data.licenses.map((lic) => {
+      const documents = {};
 
-          // ✅ DEFAULT
-          setValue(key, value);
+      lic.additionalDocuments?.forEach((doc) => {
+        const base = {
+          name: doc.fileName,
+          url: doc.fileUrl,
+          isRemote: true,
+        };
+
+        if (doc.documentType === "PRINCIPAL_AUTHORIZATION") {
+          documents.principalAuth = base;
+        }
+
+        if (doc.documentType === "EDUCATION_CERTIFICATE") {
+          documents.education = base;
+        }
+
+        if (doc.documentType === "AFFIDAVIT") {
+          documents.affidavit = base;
+        }
+
+        if (doc.documentType === "SITE_PLAN") {
+          documents.sitePlan = base;
         }
       });
-    }
-  }, [data, setValue]);
 
-  const onSubmit = async (values) => {
-    console.log(values, "values in licence screen+++");
+      return {
+        id: lic.id, // ✅ IMPORTANT (for update)
 
-    let uploadedFileUrl = null;
+        licenseType: lic.licenseType.toLowerCase(),
+        licenseNumber: lic.licenseNumber,
 
-    try {
-      let licenseCopyUrl = data?.licenseCopyUrl;
+        startDate: lic.startDate
+          ? new Date(lic.startDate).toISOString().split("T")[0]
+          : "",
 
-      if (values.licenseCopyUrl && !values.licenseCopyUrl.isRemote) {
-        const fileToUpload =
-          values.licenseCopyUrl.file || values.licenseCopyUrl;
+        expiryDate: lic.expiryDate
+          ? new Date(lic.expiryDate).toISOString().split("T")[0]
+          : "",
 
-        const isPdf =
-          fileToUpload?.type === "application/pdf" ||
-          fileToUpload?.name?.toLowerCase().endsWith(".pdf");
+        licenseDocument: {
+          name: lic.licenseDocument?.fileName,
+          url: lic.licenseDocument?.fileUrl,
+          isRemote: true,
+        },
 
-        if (!isPdf) {
-          toast.error("Only PDF files are allowed");
-          return;
-        }
-
-        const uploadRes = await uploadFileAsync({
-          file: fileToUpload,
-          UserType: "supplier",
-          UserId: userId,
-          FileCategory: "documents",
-        });
-
-        licenseCopyUrl = uploadRes.data.fileUrl;
-        uploadedFileUrl = licenseCopyUrl;
-      }
-
-      const payload = {
-        ...values,
-        supplierProfileId: userId,
-        licenseCopyUrl,
+        documents,
       };
+    });
 
-      if (data?.id) {
-        await update({
-          licensingId: data.id,
-          ...payload,
-        });
-        toast.success("Licence Updated");
-      } else {
-        await save(payload);
-        toast.success("Licence Saved!");
-      }
+    setValue("licenses", formattedLicenses);
+  }
+}, [data, setValue]);
 
-      navigate("/supplier-profile");
-    } catch (err) {
-      console.error("Save Error:", err);
 
-      if (uploadedFileUrl) {
-        try {
-          await deleteFileAsync({ blobName: uploadedFileUrl });
-        } catch (deleteErr) {
-          console.error("Rollback failed:", deleteErr);
+ const onSubmit = async (values) => {
+  console.log(values, "FORM VALUES");
+
+  let uploadedFiles = [];
+
+  try {
+    // 🔥 STEP 1: Upload files
+    const updatedLicenses = await Promise.all(
+      values.licenses.map(async (lic) => {
+        let licenseFileUrl = lic.licenseDocument?.url || null;
+
+        // ✅ Upload main file
+        if (lic.licenseDocument && !lic.licenseDocument?.isRemote) {
+          const file = lic.licenseDocument.file || lic.licenseDocument;
+
+          const res = await uploadFileAsync({
+            file,
+            UserType: "supplier",
+            UserId: userId,
+            FileCategory: "documents",
+          });
+
+          licenseFileUrl = res.data.fileUrl;
+          uploadedFiles.push(licenseFileUrl);
         }
-      }
 
-      toast.error("Error saving license information");
+        // ✅ Additional docs
+        const documents = {};
+
+        if (lic.documents) {
+          for (const key in lic.documents) {
+            const docFile = lic.documents[key];
+            if (!docFile) continue;
+
+            if (!docFile?.isRemote) {
+              const file = docFile.file || docFile;
+
+              const res = await uploadFileAsync({
+                file,
+                UserType: "supplier",
+                UserId: userId,
+                FileCategory: "documents",
+              });
+
+              const fileUrl = res.data.fileUrl;
+
+              documents[key] = {
+                name: file.name,
+                url: fileUrl,
+              };
+
+              uploadedFiles.push(fileUrl);
+            } else {
+              documents[key] = {
+                name: docFile.name,
+                url: docFile.url,
+              };
+            }
+          }
+        }
+
+        return {
+          ...lic,
+          licenseDocument: {
+            name: lic.licenseDocument?.name,
+            url: licenseFileUrl,
+          },
+          documents,
+        };
+      })
+    );
+
+    // 🔥 STEP 2: BUILD PAYLOAD (FINAL FIXED)
+    const payload = {
+      licensingId: data?.id || 0, // ✅ REQUIRED
+      supplierProfileId: userId,
+      gstNumber: values.gstNumber,
+      panNumber: values.panNumber,
+
+      licenses: updatedLicenses.map((lic) => {
+        const additionalDocuments = [];
+        const type = lic.licenseType?.toLowerCase();
+
+        // ✅ PESTICIDE
+        if (type === "pesticide") {
+          if (lic.documents?.principalAuth?.url) {
+            additionalDocuments.push({
+              documentType: "PRINCIPAL_AUTHORIZATION",
+              fileName: lic.documents.principalAuth.name,
+              fileUrl: lic.documents.principalAuth.url,
+            });
+          }
+
+          if (lic.documents?.education?.url) {
+            additionalDocuments.push({
+              documentType: "EDUCATION_CERTIFICATE",
+              fileName: lic.documents.education.name,
+              fileUrl: lic.documents.education.url,
+            });
+          }
+        }
+
+        // ✅ TRADE
+        if (type === "trade") {
+          if (lic.documents?.affidavit?.url) {
+            additionalDocuments.push({
+              documentType: "AFFIDAVIT",
+              fileName: lic.documents.affidavit.name,
+              fileUrl: lic.documents.affidavit.url,
+            });
+          }
+
+          if (lic.documents?.sitePlan?.url) {
+            additionalDocuments.push({
+              documentType: "SITE_PLAN",
+              fileName: lic.documents.sitePlan.name,
+              fileUrl: lic.documents.sitePlan.url,
+            });
+          }
+        }
+
+        return {
+          licenseId: lic.id || 0, // ✅ CRITICAL FIX
+          licenseType: lic.licenseType.toUpperCase(),
+          licenseNumber: lic.licenseNumber,
+          startDate: lic.startDate,
+          expiryDate: lic.expiryDate,
+
+          licenseDocument: {
+            fileName: lic.licenseDocument?.name,
+            fileUrl: lic.licenseDocument?.url,
+          },
+
+          additionalDocuments,
+        };
+      }),
+    };
+
+    console.log("FINAL PAYLOAD:", JSON.stringify(payload, null, 2));
+
+    // 🔥 STEP 3: API CALL
+    if (data?.id) {
+      await update(payload); // ✅ correct
+      toast.success("Licence Updated");
+    } else {
+      await save(payload);
+      toast.success("Licence Saved");
     }
-  };
+
+    navigate("/supplier-profile");
+  } catch (err) {
+    console.error("ERROR:", err);
+
+    // 🔥 rollback
+    for (const fileUrl of uploadedFiles) {
+      try {
+        await deleteFileAsync({ blobName: fileUrl });
+      } catch (e) {
+        console.error("Rollback failed:", e);
+      }
+    }
+
+    toast.error("Error saving license information");
+  }
+};
+
+  // const onSubmit = async (values) => {
+  //   console.log(values, "values in licence screen+++");
+
+  //   let uploadedFileUrl = null;
+
+  //   try {
+  //     let licenseCopyUrl = data?.licenseCopyUrl;
+
+  //     if (values.licenseCopyUrl && !values.licenseCopyUrl.isRemote) {
+  //       const fileToUpload =
+  //         values.licenseCopyUrl.file || values.licenseCopyUrl;
+
+  //       const isPdf =
+  //         fileToUpload?.type === "application/pdf" ||
+  //         fileToUpload?.name?.toLowerCase().endsWith(".pdf");
+
+  //       if (!isPdf) {
+  //         toast.error("Only PDF files are allowed");
+  //         return;
+  //       }
+
+  //       const uploadRes = await uploadFileAsync({
+  //         file: fileToUpload,
+  //         UserType: "supplier",
+  //         UserId: userId,
+  //         FileCategory: "documents",
+  //       });
+
+  //       licenseCopyUrl = uploadRes.data.fileUrl;
+  //       uploadedFileUrl = licenseCopyUrl;
+  //     }
+
+  //     const payload = {
+  //       ...values,
+  //       supplierProfileId: userId,
+  //       licenseCopyUrl,                                     
+  //     };
+
+  //     if (data?.id) {
+  //       await update({
+  //         licensingId: data.id,
+  //         ...payload,
+  //       });
+  //       toast.success("Licence Updated");
+  //     } else {
+  //       await save(payload);
+  //       toast.success("Licence Saved!");
+  //     }
+
+  //     navigate("/supplier-profile");
+  //   } catch (err) {
+  //     console.error("Save Error:", err);
+
+  //     if (uploadedFileUrl) {
+  //       try {
+  //         await deleteFileAsync({ blobName: uploadedFileUrl });
+  //       } catch (deleteErr) {
+  //         console.error("Rollback failed:", deleteErr);
+  //       }
+  //     }
+
+  //     toast.error("Error saving license information");
+  //   }
+  // };
 
   return (
     <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">

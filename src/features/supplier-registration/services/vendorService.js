@@ -66,19 +66,19 @@ export const saveVendorLicense = async (data) =>
 
 export const updateVendorLicense = async (data) =>
   (
-    await axiosInstance.put(
-      `/api/core/LicensingCompliance/${data.supplierProfileId}`,
+    await axiosInstance.patch(
+      `/api/core/LicensingCompliance/${data.licensingId}`,
       data
     )
   ).data;
 
-export const deleteVendorLicense = async (vendorId) =>
-  (await axiosInstance.delete(`/api/core/LicensingCompliance/${vendorId}`))
+export const deleteVendorLicense = async (documentId) =>
+  (await axiosInstance.delete(`/api/core/LicensingCompliance/document/${documentId}`))
     .data;
 
 // ⬅️ SAFE GET
 export const getVendorLicense = async (vendorId) =>
-  safeGet(axiosInstance.get(`/api/core/LicensingCompliance/${vendorId}`));
+  safeGet(axiosInstance.get(`/api/core/LicensingCompliance/supplier/${vendorId}`));
 
 // ----------------------------------------------------
 //  PRODUCT PORTFOLIO

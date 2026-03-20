@@ -45,6 +45,7 @@ import {
   CheckCircle,
   Coins,
   Container,
+  FileText,
   Headphones,
   HeartHandshake,
   Layers,
@@ -54,10 +55,13 @@ import {
   MessageCircle,
   Monitor,
   Navigation,
+  Paperclip,
+  Pencil,
   Phone,
   PhoneCall,
   Smartphone,
   Store,
+  Trash2,
   TrendingUp,
   Truck,
   UserCheck,
@@ -106,6 +110,45 @@ export default function VendorProfileScreen() {
     }
   };
 
+
+
+  // ✅ KEEP THESE ABOVE return()
+
+const formatLicenseType = (type) => {
+  switch (type) {
+    case "PESTICIDE":
+      return "Pesticide Licence";
+    case "FERTILIZER":
+      return "Fertilizer Licence";
+    case "TRADE":
+      return "Trade Licence";
+    default:
+      return type;
+  }
+};
+
+const formatDocType = (type) => {
+  switch (type) {
+    case "PRINCIPAL_AUTHORIZATION":
+      return "Principal Authorization";
+    case "EDUCATION_CERTIFICATE":
+      return "Education Certificate";
+    case "AFFIDAVIT":
+      return "Affidavit";
+    case "SITE_PLAN":
+      return "Site Plan";
+    default:
+      return type;
+  }
+};
+
+const formatDate = (date) => {
+  return date ? date.split("T")[0] : "N/A";
+};
+
+const isExpired = (date) => {
+  return new Date(date) < new Date();
+};
   // const { data: profileData } = useVendorProfileQuery(userId);
 
   // console.log(profileData, "profileData in vendor profile screen");
@@ -148,6 +191,10 @@ export default function VendorProfileScreen() {
 
   const { data: licenseData, isLoading: licenseLoading } =
     useVendorLicenseQuery(userId);
+
+    console.log(userId,"userID");
+    //  console.log(licenseData.id,"id.....");
+     
 
   console.log(licenseData, "license data...");
 
@@ -450,62 +497,152 @@ export default function VendorProfileScreen() {
           // onAdd={() => navigate("/bussiness-screen")}
         />
       </div> */}
-      <div className="cs-card my-10">
-        <DetailsCard
-          heading="Licence & Compliance"
-          items={
-            licenseData
-              ? [
-                  {
-                    title: "Licence Number",
-                    value: maskValue(licenseData?.dealerLicenseNumber, 3),
-                    icon: <Workflow size={16} color="var(--color-white)" />,
-                  },
-                  {
-                    title: "Licence Start Date",
-                    value: licenseData?.licenseStartDate.split("T")[0],
-                    icon: <UserCheck size={16} color="var(--color-white)" />,
-                  },
-                  {
-                    title: "Licence Expiry Date",
-                    value: licenseData?.licenseExpiryDate.split("T")[0],
 
-                    icon: <Phone size={16} color="var(--color-white)" />,
-                  },
-                  {
-                    title: "GST Number",
-                    value: maskValue(licenseData?.gstNumber, 3),
-                    icon: <PhoneCall size={16} color="var(--color-white)" />,
-                  },
+<div className="bg-white rounded-2xl shadow-sm border border-gray-200 my-10">
+  <TableDetailsCard
+    heading="Licence & Compliance"
+    hasData={licenseData?.licenses?.length > 0}
+    count={licenseData?.licenses?.length || 0}
+    onAdd={() => navigate("/license-screen")}
+  >
+    {licenseData?.licenses?.length > 0 ? (
+      <div className="overflow-x-auto">
+        <table className="w-full border-separate border-spacing-y-2">
+          
+          {/* HEADER */}
+          <thead>
+            <tr className="text-gray-500 text-xs uppercase tracking-wider">
+              <th className="px-6 py-3 text-left">Type</th>
+              <th className="px-6 py-3 text-left">Number</th>
+              <th className="px-6 py-3 text-left">Start Date</th>
+              <th className="px-6 py-3 text-left">Expiry</th>
+              <th className="px-6 py-3 text-left">Documents</th>
+              <th className="px-6 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
 
-                  {
-                    title: "PAN Number",
-                    value: maskValue(licenseData?.panNumber, 3),
-                    icon: <Mail size={16} color="var(--color-white)" />,
-                  },
-                  {
-                    title: "Licence File",
-                    value: licenseData?.licenseCopyUrl ? (
+          {/* BODY */}
+          <tbody>
+            {licenseData.licenses.map((lic) => (
+              <tr
+                key={lic.id}
+                className="bg-white shadow-sm rounded-xl hover:shadow-md transition-all"
+              >
+                
+                {/* TYPE */}
+                <td className="px-6 py-4 font-medium text-gray-800">
+                  {formatLicenseType(lic.licenseType)}
+                </td>
+
+                {/* NUMBER */}
+                <td className="px-6 py-4 text-gray-600">
+                  {maskValue(lic.licenseNumber, 3)}
+                </td>
+
+                {/* START DATE */}
+                <td className="px-6 py-4 text-gray-600">
+                  {formatDate(lic.startDate)}
+                </td>
+
+                {/* EXPIRY */}
+                <td className="px-6 py-4">
+                  <span
+                    className={`px-3 py-1 text-xs font-medium rounded-full ${
+                      isExpired(lic.expiryDate)
+                        ? "bg-red-100 text-red-600"
+                        : "bg-green-100 text-green-600"
+                    }`}
+                  >
+                    {formatDate(lic.expiryDate)}
+                  </span>
+                </td>
+
+                {/* DOCUMENTS */}
+                <td className="px-6 py-4">
+                  <div className="flex flex-col gap-1">
+
+                    {/* Main License */}
+                    {lic.licenseDocument?.fileUrl && (
                       <a
-                        href={licenseData.licenseCopyUrl}
-                        className="text-blue-700 underline"
+                        href={lic.licenseDocument.fileUrl}
+                        target="_blank"
+                        className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800"
                       >
-                        Download Licence
+                        <FileText size={14} />
+                        Licence
                       </a>
-                    ) : (
-                      "N/A"
-                    ),
-                    icon: <Mail size={16} color="var(--color-white)" />,
-                  },
-                ]
-              : []
-          }
-          onEdit={licenseData ? () => navigate("/license-screen") : undefined}
-          onDelete={licenseData ? () => setDeleteSection("license") : undefined}
-          onAdd={() => navigate("/license-screen")}
-          emptyActionLabel="Add Licence Details"
-        />
+                    )}
+
+                    {/* Additional Docs */}
+                    {lic.additionalDocuments?.map((doc) => (
+                      <a
+                        key={doc.id}
+                        href={doc.fileUrl}
+                        target="_blank"
+                        className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
+                      >
+                        <Paperclip size={14} />
+                        {formatDocType(doc.documentType)}
+                      </a>
+                    ))}
+                  </div>
+                </td>
+
+                {/* ACTIONS */}
+                <td className="px-6 py-4">
+                  <div className="flex justify-end gap-2">
+
+                    {/* EDIT */}
+                    <button
+                      onClick={() => navigate("/license-screen")}
+                      className="flex items-center gap-1 px-3 py-1.5 text-sm rounded-lg border border-gray-200 hover:bg-gray-100 transition"
+                    >
+                      <Pencil size={14} />
+                      Edit
+                    </button>
+
+                    {/* DELETE */}
+                    <button
+                      onClick={() =>
+                        setDeleteSection({
+                          type: "license",
+                          id: lic.id,
+                        })
+                      }
+                      className="flex items-center gap-1 px-3 py-1.5 text-sm rounded-lg border border-red-200 text-red-600 hover:bg-red-50 transition"
+                    >
+                      <Trash2 size={14} />
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
+    ) : (
+      /* EMPTY STATE */
+      <div className="flex flex-col items-center justify-center py-16 text-center">
+        <div className="bg-gray-100 p-4 rounded-full mb-4">
+          <FileText size={28} className="text-gray-400" />
+        </div>
+        <p className="text-gray-600 font-medium">
+          No licences added yet
+        </p>
+        <p className="text-sm text-gray-400 mb-4">
+          Add your first licence to get started
+        </p>
+        <button
+          onClick={() => navigate("/license-screen")}
+          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition"
+        >
+          + Add Licence
+        </button>
+      </div>
+    )}
+  </TableDetailsCard>
+</div>
       <div className="cs-card my-10">
         <DetailsCard
           heading="Product Portfolio"
