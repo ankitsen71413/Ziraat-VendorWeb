@@ -149,7 +149,6 @@ export default function AddProductForm({ onSubmit, initialData }) {
         />
 
         <div className="space-y-1">
-          {/* Title + Checkbox */}
           <div className="flex items-center gap-2">
             <button
               type="button"

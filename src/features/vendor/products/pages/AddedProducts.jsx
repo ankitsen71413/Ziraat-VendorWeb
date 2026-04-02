@@ -423,8 +423,9 @@ export default function AddedProducts() {
 
   const isVendorSearchActive = vendorSearch.trim().length > 0;
 
-  /* ---------------- CRUD ---------------- */
   const assignVendorProduct = async (data) => {
+    console.log(data, "data is");
+
     try {
       await addVendorProduct({ vendorId, payload: data });
       closeAddForm();
