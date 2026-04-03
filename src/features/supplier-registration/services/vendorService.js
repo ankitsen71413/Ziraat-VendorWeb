@@ -72,9 +72,21 @@ export const updateVendorLicense = async (data) =>
     )
   ).data;
 
-export const deleteVendorLicense = async (documentId) =>
-  (await axiosInstance.delete(`/api/core/LicensingCompliance/document/${documentId}`))
+  //single license delete
+
+export const deleteVendorLicense = async (licenseId) =>
+  (await axiosInstance.delete(`/api/core/LicensingCompliance/license/${licenseId}`))
     .data;
+
+    //entire license section delete
+
+    export const deleteVendorLicenseSection = async (id) => {
+  const response = await axiosInstance.delete(
+    `/api/core/LicensingCompliance/${id}`
+  );
+
+  return response.data;
+};
 
 // ⬅️ SAFE GET
 export const getVendorLicense = async (vendorId) =>

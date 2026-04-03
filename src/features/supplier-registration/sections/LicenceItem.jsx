@@ -1,123 +1,165 @@
 import { useFormContext, useWatch } from "react-hook-form";
-import { Trash, Trash2, X } from "lucide-react";
+import { useLocation } from "react-router-dom";
+
 import FormFileInput from "@/components/shared/custom-inputs/FormFileInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
+
 import {
   establishmentDocs,
   licenceOptions,
   pesticideDocs,
 } from "../constants/constants";
 
-export default function LicenseItem({
-  index,
-  remove,
-  errors,
-  startDate,
-  today,
-}) {
+export default function LicenseItem({ index, errors }) {
+
   const { control } = useFormContext();
+  const location = useLocation();
+
+  const existingTypes =
+    location.state?.existingLicenseTypes || [];
 
   const licenseData = useWatch({
     control,
     name: `licenses.${index}`,
   });
 
-  const licenseErrors = errors?.licenses?.[index] || {};
+  const filteredOptions =
+    licenceOptions.filter(
+      (option) =>
+        !existingTypes.includes(
+          option.value.toLowerCase()
+        )
+    );
+
+  const licenseErrors =
+    errors?.licenses?.[index] || {};
 
   return (
-    <div className="relative py-5 space-y-6 cs-card mb-12">
-      {index !== 0 && (
-        <button
-          type="button"
-          onClick={() => remove(index)}
-          className="absolute top-3 right-3 text-red-500 hover:text-red-700 transition"
-        >
-          <Trash2 size={18} />
-        </button>
-      )}
-      <div className="grid md:grid-cols-3 gap-5">
+
+    <div className="space-y-6 md:space-y-8">
+
+      {/* PRIMARY FIELDS */}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+
         <SingleSelectInput
           name={`licenses.${index}.licenseType`}
           label="Licence Type"
-          options={licenceOptions}
-          error={licenseErrors?.type?.message}
+          options={filteredOptions}
+          error={licenseErrors?.licenseType?.message}
+          required
         />
 
         <FormPhoneInput
-         name={`licenses.${index}.licenseNumber`}
+          name={`licenses.${index}.licenseNumber`}
           label="Licence Number"
           required
-          errors={licenseErrors?.number}
+          errors={licenseErrors?.licenseNumber?.message}
           type="licence"
         />
 
-        <div className="col-span-1">
-          <FormDateInput
-            name={`licenses.${index}.startDate`}
-            label="Licence Start Date"
-            errors={errors?.licenseStartDate?.message}
-          />
-        </div>
-
-        <div className="col-span-1">
-          <FormDateInput
-            name={`licenses.${index}.expiryDate`}
-            label="Licence Expiry Date"
-            errors={errors?.licenseExpiryDate?.message}
-            min={startDate || today}
-          />
-        </div>
-
-        <FormFileInput
-        name={`licenses.${index}.licenseDocument`}
-          label="Upload Licence Copy"
-          required
-          accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-          error={licenseErrors?.file?.message}
+        <FormDateInput
+          name={`licenses.${index}.startDate`}
+          label="Licence Start Date"
+          errors={licenseErrors?.startDate?.message}
         />
+
+        <FormDateInput
+          name={`licenses.${index}.expiryDate`}
+          label="Licence Expiry Date"
+          errors={licenseErrors?.expiryDate?.message}
+        />
+
+        <div className="sm:col-span-2 lg:col-span-1">
+
+          <FormFileInput
+            name={`licenses.${index}.licenseDocument`}
+            label="Upload Licence Copy"
+            required
+            accept=".pdf,.jpg,.jpeg,.png"
+            error={licenseErrors?.licenseDocument?.message}
+          />
+
+        </div>
+
       </div>
+
+
+      {/* PESTICIDE */}
+
       {licenseData?.licenseType === "pesticide" && (
-        <div className="border-t pt-5 space-y-4">
-          <h4 className="font-semibold text-md mb-8">
-            Mandatory Documents for Pesticide Licence
+
+        <div className="border-t pt-6 space-y-4">
+
+          <h4 className="font-semibold text-md text-[var(--color-primary)]">
+            Documents for Pesticide
           </h4>
 
-          <div className="grid md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+
             {pesticideDocs.map((doc) => (
-              <FormFileInput
-                key={doc.key}
-                 name={`licenses.${index}.documents.${doc.key}`}
-                label={doc.label}
-                required
-                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                error={licenseErrors?.[doc.key]?.message}
-              />
-            ))}
+
+  <FormFileInput
+    key={doc.key}
+    name={`licenses.${index}.documents.${doc.key}`}
+    label={doc.label}
+    optional={true}
+
+
+    // error={
+    //   licenseErrors
+    //     ?.documents
+    //     ?.[doc.key]
+    //     ?.message
+    // }
+
+  />
+
+))}
+
           </div>
+
         </div>
-      )}{" "}
+
+      )}
+
+
+      {/* TRADE */}
+
       {licenseData?.licenseType === "trade" && (
-        <div className="border-t pt-5 space-y-4">
-          <h4 className="font-semibold text-md mb-8">
-            Mandatory Documents for Trade Licence
+
+        <div className="border-t pt-6 space-y-4">
+
+          <h4 className="font-semibold text-md text-[var(--color-primary)]">
+            Documents for Trade
           </h4>
 
-          <div className="grid md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+
             {establishmentDocs.map((doc) => (
+
               <FormFileInput
                 key={doc.key}
-                  name={`licenses.${index}.documents.${doc.key}`}
+                name={`licenses.${index}.documents.${doc.key}`}
                 label={doc.label}
-                required
-                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-                error={licenseErrors?.[doc.key]?.message}
+                optional={true}
+                // error={
+                //   licenseErrors?.documents?.[doc.key]?.message
+                // }
               />
+
             ))}
+
           </div>
+
         </div>
+
       )}
+
     </div>
+
   );
+
 }

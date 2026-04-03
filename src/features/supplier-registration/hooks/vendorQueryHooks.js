@@ -280,6 +280,7 @@ import {
   deleteBankAccount,
   deleteVendorFinancial,
   deleteVendorLicense,
+  deleteVendorLicenseSection,
   deleteVendorOperations,
   deleteVendorProducts,
   deleteVendorProfile,
@@ -433,16 +434,86 @@ export const useVendorLicenseMutation = () => {
 export const useVendorLicenseUpdateMutation = () =>
   useMutation({ mutationFn: updateVendorLicense });
 
+//single license section deletion 
+
 export const useVendorLicenseDeleteMutation = () => {
+
   const queryClient = useQueryClient();
 
   return useMutation({
+
     mutationFn: deleteVendorLicense,
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries(["VendorLicense", variables.vendorId]);
-      invalidateVendorQueries(queryClient, variables.vendorId);
+
+    onSuccess: (_, licenseId) => {
+
+      console.log(
+        "✅ License Deleted:",
+        licenseId
+      );
+
+      queryClient.invalidateQueries([
+        "VendorLicense"
+      ]);
+
     },
+
   });
+
+};
+
+
+//entire license section delete
+
+export const useVendorLicenseSectionDeleteMutation = () => {
+
+  const queryClient = useQueryClient();
+
+  return useMutation({
+
+    mutationFn: deleteVendorLicenseSection,
+
+    onSuccess: (_, variables) => {
+
+      console.log(
+        "✅ License Section Deleted:",
+        variables
+      );
+
+      /* SAME LOGIC AS SUPPORT */
+
+      queryClient.invalidateQueries([
+        "vendor-license",
+        variables.vendorId,
+      ]);
+
+      /* GLOBAL INVALIDATION */
+
+      invalidateVendorQueries(
+        queryClient,
+        variables.vendorId
+      );
+
+      toast.success(
+        "License section deleted successfully"
+      );
+
+    },
+
+    onError: (error) => {
+
+      console.error(
+        "❌ License Section Delete Failed:",
+        error
+      );
+
+      toast.error(
+        "Failed to delete license section"
+      );
+
+    },
+
+  });
+
 };
 
 /* ----------------------------------------------------
