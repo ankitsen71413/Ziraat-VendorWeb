@@ -71,7 +71,7 @@ export default function WhyChooseZiraat() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ">
           {reasons.map((item) => {
             const Icon = item.icon;
             return (

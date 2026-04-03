@@ -1,21 +1,38 @@
 import { useMemo, useState } from "react";
 import locations from "../../../data/locations.json";
 
+import { useStates, useDistricts } from "../hooks/useAddressDetails";
+
 export function useCascadingLocation(fixedState) {
   const [selectedState, setSelectedState] = useState(null);
   const [selectedDistrict, setSelectedDistrict] = useState(null);
 
-  
+  const countryId = "IN";
 
-  // Decide which state to use
-  const effectiveState = fixedState ?? selectedState;
+  /* ---------------- API ---------------- */
 
-  const states = useMemo(() => Object.keys(locations), []);
+  const { data: statesData = [] } = useStates(countryId);
+
+  // find state object from name
+  const selectedStateObj = statesData.find(
+    (s) => s.name === (fixedState ?? selectedState)
+  );
+
+  const { data: districtsData = [] } = useDistricts(selectedStateObj?.id);
+
+  /* ---------------- FORMAT FOR SCREEN ---------------- */
+
+  const states = useMemo(() => {
+    return statesData.map((s) => s.name);
+  }, [statesData]);
 
   const districts = useMemo(() => {
-    if (!effectiveState) return [];
-    return Object.keys(locations[effectiveState] || {});
-  }, [effectiveState]);
+    return districtsData.map((d) => d.name);
+  }, [districtsData]);
+
+  /* ---------------- TEHSIL JSON ---------------- */
+
+  const effectiveState = fixedState ?? selectedState;
 
   const tehsils = useMemo(() => {
     if (!effectiveState || !selectedDistrict) return [];
@@ -23,7 +40,7 @@ export function useCascadingLocation(fixedState) {
   }, [effectiveState, selectedDistrict]);
 
   return {
-    states,            // useful when state selection is enabled
+    states,
     districts,
     tehsils,
     selectedState,

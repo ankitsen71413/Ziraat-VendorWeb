@@ -15,15 +15,15 @@ export const getVendorProductAccessStatus = ({
     financialData,
     supportData,
   ];
-  console.log(productsData);
-  console.log(licenseData);
-  console.log(productsData);
-  console.log(operationsData);
-  console.log(financialData);
-  console.log(supportData);
+  // console.log(productsData);
+  // console.log(licenseData);
+  // console.log(productsData);
+  // console.log(operationsData);
+  // console.log(financialData);
+  // console.log(supportData);
 
   const completedCount = sections.filter(Boolean).length;
-  console.log(completedCount, "completed count");
+  // console.log(completedCount, "completed count");
 
   if (!licenseData) {
     return {

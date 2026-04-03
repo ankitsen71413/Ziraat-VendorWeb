@@ -18,6 +18,7 @@ import { useAuth } from "@/providers/AuthContext";
 import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import SectionHeader from "./SectionHeader";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
+
 export default function VendorTopHeader() {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
@@ -49,11 +50,11 @@ export default function VendorTopHeader() {
       { name: "Home", path: "/", icon: <Home size={16} /> },
       { name: "Products", path: "/products", icon: <Package size={16} /> },
 
-      // allowed && {
-      //   name: "Analytics",
-      //   path: "/dashboard",
-      //   icon: <BarChart size={16} />,
-      // },
+      allowed && {
+        name: "Analytics",
+        path: "/dashboard",
+        icon: <BarChart size={16} />,
+      },
 
       { name: "About", path: "/about-us", icon: <Info size={16} /> },
     ].filter(Boolean);
@@ -99,7 +100,10 @@ export default function VendorTopHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <button className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition">
+            <button
+              onClick={() => navigate("/notification")}
+              className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition"
+            >
               <Bell size={22} />
             </button>
 
@@ -134,3 +138,4 @@ export default function VendorTopHeader() {
     </header>
   );
 }
+          

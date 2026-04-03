@@ -37,6 +37,10 @@ import VendorCustomerList from "@/features/vendor/products/pages/VendorCustomerL
 import Terms from "@/features/privacy-policies/pages/Terms";
 import PrivacyPolicy from "@/features/privacy-policies/pages/Privacy";
 import Faq from "@/features/FAQ/Faq";
+import EditBusinessScreen from "@/features/supplier-registration/screens/EditBusinessScreen";
+import VerifyOtpPage from "@/features/forgot-password/steps/VerifyOtpStep";
+import NotificationPage from "@/features/notification/NotificationPage";
+import ForgotPasswordPage from "@/features/forgot-password/ForgotPasswordPage";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -44,6 +48,8 @@ const VendorRoutes = [
       <Route path="/login" element={<LoginPage />} />
       <Route path="/sign-up" element={<SignUp />} />
       <Route path="/sign-up/otp" element={<OtpScreen />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/verify-otp" element={<VerifyOtpPage />} />
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
@@ -54,9 +60,10 @@ const VendorRoutes = [
     <Route element={<VendorLayout />}>
       <Route index element={<VendorHomeRoute />} />
 
-      {/* <Route path="/analytics" element={<VendorHomeScreen />} /> */}
+      <Route path="/analytics" element={<VendorHomeScreen />} />
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
+      <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
@@ -65,7 +72,7 @@ const VendorRoutes = [
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/faq" element={<Faq />} />
-
+      <Route path="/notification" element={<NotificationPage />} />
       <Route path="dashboard" element={<DashboardLayout />}>
         <Route path="weather" element={<ProductManagement />} />
         <Route path="soil" element={<SalesManagement />} />
