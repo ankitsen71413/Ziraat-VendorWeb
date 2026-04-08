@@ -58,7 +58,6 @@ export default function WhyChooseZiraat() {
   return (
     <ContentWrapper>
       <section className="bg-[var(--color-white)] py-12 sm:py-16">
-        {/* Header */}
         <div className="text-center mb-12">
           <h2 className="text-2xl sm:text-3xl font-semibold text-[var(--color-black)]">
             Why Farmers & Partners Trust{" "}
@@ -71,7 +70,7 @@ export default function WhyChooseZiraat() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ">
           {reasons.map((item) => {
             const Icon = item.icon;
             return (
