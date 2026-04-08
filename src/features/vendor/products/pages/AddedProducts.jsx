@@ -378,7 +378,6 @@ import { useAuth } from "@/providers/AuthContext";
 import ProductForm from "../modals/ProductForm";
 
 export default function AddedProducts() {
-  /* ---------------- MODAL STATE ---------------- */
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [updateOpen, setUpdateOpen] = useState(false);
@@ -392,7 +391,6 @@ export default function AddedProducts() {
   const { mutateAsync: deleteProduct } = useDeleteProductMutation();
   const { vendorId } = useAuth();
 
-  /* ---------------- ADMIN PRODUCTS ---------------- */
   const {
     products,
     search: adminSearch,
@@ -404,7 +402,6 @@ export default function AddedProducts() {
     isFetching: isAdminFetching,
   } = useAdminProducts();
 
-  /* ---------------- VENDOR PRODUCTS ---------------- */
   const {
     vendorProducts,
     assignedProductIds,
@@ -463,7 +460,6 @@ export default function AddedProducts() {
     }
   };
 
-  /* ---------------- UI HELPERS ---------------- */
   const closeFilters = () => setFiltersOpen(false);
 
   const openAddForm = (product) => {
@@ -492,7 +488,6 @@ export default function AddedProducts() {
     setDeleteOpen(true);
   };
 
-  /* ---------------- RENDER ---------------- */
   return (
     <ContentWrapper>
       <div className="min-h-screen flex flex-col bg-[var(--color-white)]">
@@ -501,7 +496,6 @@ export default function AddedProducts() {
           description="Manage, add, and update your products"
         />
 
-        {/* ---------------- SEARCH BAR ---------------- */}
         <div className="w-full flex items-center justify-end">
           <ProductSearch
             search={vendorSearch}
@@ -515,10 +509,8 @@ export default function AddedProducts() {
           />
         </div>
 
-        {/* ---------------- CONTENT ---------------- */}
         {isFetching ? (
           <>
-            {/* Keep table mounted */}
             <ProductTable
               products={vendorProducts}
               sortBy={vendorSortBy}
@@ -528,10 +520,6 @@ export default function AddedProducts() {
               onEdit={openUpdateForm}
               onRemove={openDeleteModal}
             />
-
-            {/* <div className="flex justify-center py-6">
-              <Spinner />
-            </div> */}
           </>
         ) : vendorProducts.length === 0 && !isVendorSearchActive ? (
           <VendorNoProducts onAddProduct={() => setFiltersOpen(true)} />
@@ -580,7 +568,6 @@ export default function AddedProducts() {
           </>
         )}
 
-        {/* ---------------- MODALS ---------------- */}
         <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
           <div className="flex flex-col h-full">
             <div className="sticky top-0 z-30 bg-[var(--color-white)] pb-3 border-b border-[var(--color-gray)]">
