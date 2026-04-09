@@ -29,7 +29,7 @@ export default function ConsentModal({
 
   const handleConfirm = () => {
     if (!confirmed) return;
-    onAgree();
+    onAgree?.();
   };
 
   return (
@@ -80,10 +80,7 @@ export default function ConsentModal({
         </div>
 
         <div className="flex gap-2 items-start text-sm text-gray-700">
-          <Trash2
-            size={18}
-            className="text-[var(--color-primary)] mt-[2px]"
-          />
+          <Trash2 size={18} className="text-[var(--color-primary)] mt-[2px]" />
           <span>
             You may request deletion of your account and personal data at any
             time.
@@ -119,15 +116,15 @@ export default function ConsentModal({
 
       {/* Actions */}
       <div className="flex justify-end gap-3 mt-8">
-       <button
-  onClick={onClose}
-  disabled={loading}
-  className="px-4 py-2 rounded-lg border border-[var(--color-secondary)] text-[var(--color-secondary)]
+        <button
+          onClick={onClose}
+          disabled={loading}
+          className="px-4 py-2 rounded-lg border border-[var(--color-secondary)] text-[var(--color-secondary)]
              hover:bg-[var(--color-secondary)] hover:text-white
              disabled:opacity-50"
->
-  {cancelText}
-</button>
+        >
+          {cancelText}
+        </button>
 
         <button
           onClick={handleConfirm}

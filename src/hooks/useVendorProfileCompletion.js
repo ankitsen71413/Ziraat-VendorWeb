@@ -47,7 +47,9 @@ export function useVendorProfileCompletion() {
 
   return {
     isLoading: false,
-    allowed: status.allowed,
+    // allowed: status.allowed,
+    allowed: true, // For testing purposes, allow access regardless of status
+
     status,
   };
 }
