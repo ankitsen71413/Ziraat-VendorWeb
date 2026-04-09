@@ -10,13 +10,13 @@ export const productSchema = z
     productId: z.union([z.string(), z.number()]).optional(),
     batchNumber: z.string().min(1, "Required Field"),
     manufacturingDate: z.string().min(1, "Required Field"),
-    expiryDate: z.string().min(1, "Required Field"),
+    // expiryDate: z.string().min(1, "Required Field"),
 
     maximumRetailPrice: z.coerce.number().min(1, "Required Field"),
     assignedPrice: z.coerce.number().min(1, "Required Field"),
 
     // 0 is valid (no discount)
-    discountPrice: z.coerce.number().min(1, "Required Field"),
+    // discountPrice: z.coerce.number().min(1, "Required Field"),
 
     // taxRate: 0 is valid — use min(0) and don't require > 0
     taxRate: z.coerce
@@ -45,18 +45,18 @@ export const productSchema = z
       });
     }
   })
-  .refine(
-    (data) => new Date(data.expiryDate) > new Date(data.manufacturingDate),
-    {
-      message: "Expiry must be after manufacturing date",
-      path: ["expiryDate"],
-    },
-  )
+  // .refine(
+  //   (data) => new Date(data.expiryDate) > new Date(data.manufacturingDate),
+  //   {
+  //     message: "Expiry must be after manufacturing date",
+  //     path: ["expiryDate"],
+  //   },
+  // )
   .refine((data) => data.assignedPrice <= data.maximumRetailPrice, {
     message: "Sale price cannot exceed MRP",
     path: ["assignedPrice"],
-  })
-  .refine((data) => data.discountPrice <= data.assignedPrice, {
-    message: "Discount price cannot exceed sale price",
-    path: ["discountPrice"],
   });
+// .refine((data) => data.discountPrice <= data.assignedPrice, {
+//   message: "Discount price cannot exceed sale price",
+//   path: ["discountPrice"],
+// });

@@ -434,6 +434,8 @@ export default function AddedProducts() {
   };
 
   const updateVendorProduct = async (data) => {
+    console.log(data, "payload update data...");
+
     try {
       await updateProduct({ vendorId, payload: data });
       closeUpdateForm();
