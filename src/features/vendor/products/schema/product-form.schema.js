@@ -10,27 +10,20 @@ export const productSchema = z
     productId: z.union([z.string(), z.number()]).optional(),
     batchNumber: z.string().min(1, "Required Field"),
     manufacturingDate: z.string().min(1, "Required Field"),
-    // expiryDate: z.string().min(1, "Required Field"),
 
     maximumRetailPrice: z.coerce.number().min(1, "Required Field"),
     assignedPrice: z.coerce.number().min(1, "Required Field"),
 
-    // 0 is valid (no discount)
-    // discountPrice: z.coerce.number().min(1, "Required Field"),
-
-    // taxRate: 0 is valid — use min(0) and don't require > 0
     taxRate: z.coerce
       .number({ invalid_type_error: "Required Field" })
       .min(0, "Required Field"),
 
-    // ✅ Coerce string → boolean from SingleSelectInput
     isAvailableForCreditBuyers: coercedBoolean,
 
     creditSaleHikePercentage: z.coerce.number().min(0).optional(),
 
     stockQuantity: z.coerce.number().min(1, "Required Field"),
 
-    // ✅ Default to true so it's never undefined
     isActive: coercedBoolean.default(true),
   })
   .superRefine((data, ctx) => {
