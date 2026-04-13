@@ -1,111 +1,114 @@
-import { useFormContext, useFieldArray, useWatch } from "react-hook-form";
 import { FileText } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
-import { useEffect } from "react";
 import LicenseItem from "./LicenceItem";
 
 export default function LicenseSection({ errors }) {
-  const { control, setValue } = useFormContext();
 
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: "licenses",
-  });
+  const location = useLocation();
 
-  const startDate = useWatch({ control, name: "licenseStartDate" });
-  const expiryDate = useWatch({ control, name: "licenseExpiryDate" });
-  const today = new Date().toISOString().split("T")[0];
+  const isSubsequentAdd =
+    location.state?.isSubsequentAdd;
 
-  useEffect(() => {
-    if (fields.length === 0) {
-      append({ type: "", number: "", file: "" });
-    }
-  }, [fields, append]);
+  const editType =
+    location.state?.editType;
 
-  useEffect(() => {
-    if (!startDate || !expiryDate) return;
-    if (new Date(startDate) > new Date(expiryDate)) {
-      setValue("licenseExpiryDate", "", { shouldValidate: true });
-    }
-  }, [startDate, expiryDate, setValue]);
+  const showIdentityFields =
+    editType === "identity" ||
+    !isSubsequentAdd;
+
+  const showLicenseSection =
+    editType !== "identity";
 
   return (
-    <section className="w-full bg-[var(--color-white)] space-y-10">
-      <div className="flex items-start gap-4">
-        <div className="p-3 rounded-xl bg-[var(--color-muted)]">
+
+    <section className="w-full space-y-6 md:space-y-10">
+
+      {/* HEADER */}
+
+      <div className="flex flex-col sm:flex-row items-start gap-4">
+
+        <div className="p-3 rounded-xl bg-[var(--color-muted)] shrink-0">
+
           <FileText className="h-6 w-6 text-[var(--color-primary)]" />
+
         </div>
 
-        <div>
-          <h2 className="text-lg font-semibold text-[var(--color-black)]">
-            Legal Documents
+        <div className="space-y-1">
+
+          <h2 className="text-lg md:text-xl font-semibold">
+
+            {editType === "identity"
+
+              ? "Edit GST & PAN"
+
+              : isSubsequentAdd
+
+              ? "Add New Licence"
+
+              : "Legal Documents"}
+
           </h2>
-          <p className="text-sm text-[var(--color-muted-text)]">
-            Ensure all details match official records.
-          </p>
+
         </div>
+
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <FormPhoneInput
-          name="gstNumber"
-          label="GST Number"
-          type="gst"
-          required
-          errors={errors?.gstNumber?.message}
-        />
 
-        <FormPhoneInput
-          name="panNumber"
-          label="PAN Number"
-          type="pan"
-          required
-          errors={errors?.panNumber?.message}
-        />
-      </div>
+      {/* GST / PAN */}
 
-      <div className="rounded-2xl border border-[var(--color-border)] p-6 space-y-6">
-        <div>
-          <h3 className="text-base font-semibold text-[var(--color-black)]">
-            Licences
+      {showIdentityFields && (
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+
+          <FormPhoneInput
+
+            name="gstNumber"
+            label="GST Number"
+            type="gst"
+            required
+            errors={errors?.gstNumber?.message}
+
+          />
+
+          <FormPhoneInput
+
+            name="panNumber"
+            label="PAN Number"
+            type="pan"
+            required
+            errors={errors?.panNumber?.message}
+
+          />
+
+        </div>
+
+      )}
+
+
+      {/* LICENSE */}
+
+      {showLicenseSection && (
+
+        <div className="rounded-2xl border p-4 md:p-6 space-y-6 bg-white shadow-sm">
+
+          <h3 className="font-semibold text-md md:text-lg border-b pb-3">
+
+            Licence Details
+
           </h3>
-          <p className="text-sm text-[var(--color-muted-text)]">
-            Add and manage your legal licences.
-          </p>
+
+          <LicenseItem
+            index={0}
+            errors={errors}
+          />
+
         </div>
 
-        <div className="space-y-6">
-          {fields.map((item, index) => (
-            <LicenseItem
-              key={item.id}
-              index={index}
-              remove={remove}
-              total={fields.length}
-              errors={errors}
-              startDate={startDate}
-              expiryDate={expiryDate}
-              today={today}
-            />
-          ))}
-        </div>
-      </div>
-      <div className="flex items-center justify-end gap-4">
-        <span className="text-sm text-[var(--color-muted-text)]">
-          {fields.length} / 3 licences
-        </span>
+      )}
 
-        <button
-          type="button"
-          disabled={fields.length >= 3}
-          onClick={() => append({ type: "", number: "", file: "" })}
-          className="px-4 py-2 rounded-lg text-sm font-medium
-      border border-[var(--color-primary)]
-      text-[var(--color-primary)]
-      disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          + Add Licence
-        </button>
-      </div>
     </section>
+
   );
+
 }
