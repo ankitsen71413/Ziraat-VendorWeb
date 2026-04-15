@@ -1,119 +1,114 @@
-import { useFormContext, useFieldArray, useWatch } from "react-hook-form";
-import { FileText, Plus } from "lucide-react";
-
+import { FileText } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import LicenseItem from "./LicenceItem";
-import LicenseTable from "./LicenseTable";
-import { licenceOptions } from "../constants/constants";
 
 export default function LicenseSection({ errors }) {
-  const { control, setValue } = useFormContext();
 
-  const { fields, append, remove } = useFieldArray({
-    control,
-    name: "licenses",
-  });
+  const location = useLocation();
 
-  const licenseForm = useWatch({
-    control,
-    name: "licenseForm",
-  });
+  const isSubsequentAdd =
+    location.state?.isSubsequentAdd;
 
-  const isFormValid =
-    licenseForm?.type &&
-    licenseForm?.number &&
-    licenseForm?.licenseStartDate &&
-    licenseForm?.licenseExpiryDate;
+  const editType =
+    location.state?.editType;
 
-  const addLicense = () => {
-    if (!isFormValid) return;
+  const showIdentityFields =
+    editType === "identity" ||
+    !isSubsequentAdd;
 
-    append(licenseForm);
-
-    setValue("licenseForm", {
-      type: "",
-      number: "",
-      licenseStartDate: "",
-      licenseExpiryDate: "",
-      file: "",
-    });
-  };
-
-  const getLabel = (value) =>
-    licenceOptions.find((l) => l.value === value)?.label || value;
+  const showLicenseSection =
+    editType !== "identity";
 
   return (
-    <div className="space-y-8">
 
-      <section className="w-full bg-[var(--color-white)] space-y-6">
+    <section className="w-full space-y-6 md:space-y-10">
 
-        {/* HEADER + BUTTON */}
-        <div className="flex items-center justify-between flex-wrap gap-4">
+      {/* HEADER */}
 
-          <div className="flex items-start gap-4">
+      <div className="flex flex-col sm:flex-row items-start gap-4">
 
-            <div className="flex items-center justify-center h-11 w-11 rounded-xl">
-              <FileText className="h-5 w-5 text-[var(--color-primary)]" />
-            </div>
+        <div className="p-3 rounded-xl bg-[var(--color-muted)] shrink-0">
 
-            <div className="space-y-1">
-              <h2 className="text-lg font-semibold text-[var(--color-black)]">
-                Legal Documents
-              </h2>
-
-              <p className="text-sm text-[var(--color-muted-text)]">
-                Add licences and manage them below.
-              </p>
-            </div>
-
-          </div>
-
-          {/* ADD BUTTON */}
-        <button
-  type="button"
-  onClick={addLicense}
-  disabled={!isFormValid}
-  className="
-    inline-flex items-center gap-2
-    px-4 py-2.5
-    rounded-lg
-    bg-[var(--color-primary)]
-    text-[var(--color-white)]
-    text-sm font-medium
-    transition
-    shadow-sm
-    hover:opacity-90
-    disabled:opacity-50
-    disabled:cursor-not-allowed
-  "
->
-  <Plus size={16} />
-  Add To Table
-</button>
+          <FileText className="h-6 w-6 text-[var(--color-primary)]" />
 
         </div>
 
-        {/* FORM */}
-        <div className="border border-gray-100 rounded-xl p-4 sm:p-5 b">
-          <LicenseItem errors={errors} />
+        <div className="space-y-1">
+
+          <h2 className="text-lg md:text-xl font-semibold">
+
+            {editType === "identity"
+
+              ? "Edit GST & PAN"
+
+              : isSubsequentAdd
+
+              ? "Add New Licence"
+
+              : "Legal Documents"}
+
+          </h2>
+
         </div>
 
-      </section>
+      </div>
 
-      {/* TABLE */}
-      {fields.length > 0 && (
-        <div className="border border-[var(--color-gray)] rounded-2xl overflow-hidden ">
-          
-         
 
-          <LicenseTable
-            licenses={fields}
-            remove={remove}
-            getLabel={getLabel}
+      {/* GST / PAN */}
+
+      {showIdentityFields && (
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+
+          <FormPhoneInput
+
+            name="gstNumber"
+            label="GST Number"
+            type="gst"
+            required
+            errors={errors?.gstNumber?.message}
+
+          />
+
+          <FormPhoneInput
+
+            name="panNumber"
+            label="PAN Number"
+            type="pan"
+            required
+            errors={errors?.panNumber?.message}
+
           />
 
         </div>
+
       )}
 
-    </div>
+
+      {/* LICENSE */}
+
+      {showLicenseSection && (
+
+        <div className="rounded-2xl border p-4 md:p-6 space-y-6 bg-white shadow-sm">
+
+          <h3 className="font-semibold text-md md:text-lg border-b pb-3">
+
+            Licence Details
+
+          </h3>
+
+          <LicenseItem
+            index={0}
+            errors={errors}
+          />
+
+        </div>
+
+      )}
+
+    </section>
+
   );
+
 }

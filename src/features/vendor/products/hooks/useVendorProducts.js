@@ -298,6 +298,8 @@ export function useVendorProducts() {
 
   const isSearching = debouncedSearch.trim().length > 0;
 
+  console.log(vendorProducts, "vendor products...");
+
   return {
     vendorProducts,
     assignedProductIds,
