@@ -37,11 +37,13 @@ export default function VendorProfileProgressBar({
             <h2 className="text-lg md:text-2xl font-bold text-slate-900 leading-tight">
               {isComplete ? "Profile Verified" : "Shop Setup"}
             </h2>
-            <p className="text-[12px] md:text-base text-slate-500 font-medium leading-tight">
-              {isComplete
-                ? "Your shop is optimized."
-                : `${missingSections.length} steps left`}
-            </p>
+          <p className="text-[12px] md:text-base text-slate-500 font-medium leading-tight">
+  {isComplete
+    ? "Your shop is optimized."
+    : `${missingSections.length} ${
+        missingSections.length === 1 ? "step" : "steps"
+      } left`}
+</p>
           </div>
 
           <div className="relative flex items-center justify-center shrink-0">

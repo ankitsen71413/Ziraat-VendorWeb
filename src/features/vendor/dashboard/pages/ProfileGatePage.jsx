@@ -91,7 +91,7 @@ export default function ProfileGatePage({
 
             {!licenseCompleted && (
               <p className="mt-2 text-[11px] sm:text-xs text-[var(--color-secondary)]">
-                License information is still required
+                Licence information is still required
               </p>
             )}
           </div>

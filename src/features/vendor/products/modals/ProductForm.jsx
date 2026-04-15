@@ -63,14 +63,14 @@ export default function ProductForm({
               label="Batch No."
               type="batchno"
               required
-              errors={errors.batchNo}
+              errors={errors.batchNo?.message}
             />
 
             <FormDateInput
               control={control}
               name="manufacturingDate"
               label="Manufacturing Date"
-              error={errors.manufacturingDate}
+              error={errors.manufacturingDate?.message}
             />
           </div>
 
@@ -79,7 +79,7 @@ export default function ProductForm({
               control={control}
               name="expiryDate"
               label="Expiry Date"
-              error={errors.expiryDate}
+              error={errors.expiryDate?.message}
             />
 
             <FormPhoneInput
@@ -87,7 +87,7 @@ export default function ProductForm({
               label="M.R.P"
               type="price"
               required
-              errors={errors.mrp}
+              errors={errors.mrp?.message}
             />
           </div>
 
@@ -97,7 +97,7 @@ export default function ProductForm({
               label="Sale Price"
               type="price"
               required
-              errors={errors.salePrice}
+              errors={errors.salePrice?.message}
             />
 
             <SingleSelectInput
@@ -126,7 +126,7 @@ export default function ProductForm({
                 { value: "yes", label: "Yes" },
                 { value: "no", label: "No" },
               ]}
-              error={errors.availableForCredit}
+              error={errors.availableForCredit?.message}
             />
 
             {availableForCredit === "yes" && (
@@ -150,14 +150,14 @@ export default function ProductForm({
                   name="assignedPrice"
                   label="Assigned Price"
                   type="number"
-                  errors={errors.assignedPrice}
+                  errors={errors.assignedPrice?.message}
                 />
 
                 <FormPhoneInput
                   name="stockQuantity"
                   label="Stock Quantity"
                   type="number"
-                  errors={errors.stockQuantity}
+                  errors={errors.stockQuantity?.message}
                 />
               </div>
 

@@ -38,18 +38,24 @@ export default function TableDetailsCard({
           )}
         </div>
 
-        {hasData && canAdd && (
-          <button
-            onClick={onAdd}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium
-                       bg-[var(--color-primary)] text-white rounded-lg
-                       shadow-sm hover:shadow-md hover:opacity-95
-                       transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]"
-          >
-            <Plus className="h-4 w-4" />
-            {emptyActionLabel}
-          </button>
-        )}
+    {hasData && emptyActionLabel && (
+  emptyActionLabel === "All licences added" ? (
+    <p className="text-xs font-semibold text-gray-500">
+      {emptyActionLabel}
+    </p>
+  ) : canAdd && (
+    <button
+      onClick={onAdd}
+      className="flex items-center gap-2 px-4 py-2 text-sm font-medium
+                 bg-[var(--color-primary)] text-white rounded-lg
+                 shadow-sm hover:shadow-md hover:opacity-95
+                 transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--color-primary)]"
+    >
+      <Plus className="h-4 w-4" />
+      {emptyActionLabel}
+    </button>
+  )
+)}
       </div>
 
       {/* BODY */}

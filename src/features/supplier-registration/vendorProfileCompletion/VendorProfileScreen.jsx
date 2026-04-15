@@ -69,6 +69,7 @@ import {
   Smartphone,
   Store,
   Trash2,
+  Trash2Icon,
   TrendingUp,
   Truck,
   UserCheck,
@@ -715,14 +716,20 @@ onAdd={() => {
       });
     }}
     itemName="Licence"
+    emptySubtitle="Get started by adding your first Licence"
     emptyTitle="No Regulatory Licences"
     emptyIcon={FileText}
-  >
+    
+emptyActionLabel={
+  licenseData?.licenses?.length >= 3
+    ? "All licences added"
+    : "Add Licence"
+}  >
     <div className="transition-all overflow-x-hidden hover:overflow-x-auto">
       <table className="w-full min-w-[800px] border-collapse text-left">
         <thead>
           <tr className="border-b border-[var(--color-border)]">
-            <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">License Type</th>
+            <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Licence Type</th>
             <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Number</th>
             <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Validity</th>
             <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Document</th>
@@ -734,10 +741,11 @@ onAdd={() => {
             <tr key={license.id} className="transition-colors hover:bg-[var(--color-muted)]">
               <td className="px-6 py-4 whitespace-nowrap">
                 <div className="flex items-center gap-3">
-                  <div 
-                    className="h-2 w-2 rounded-full" 
+                  {/* <div 
                     className={`h-2 w-2 rounded-full ${isExpired(license.expiryDate) ? 'bg-[var(--color-error)]' : 'bg-[var(--color-primary)]'}`}
-                  ></div>
+                  >
+
+                  </div> */}
                   <span className="text-sm font-semibold text-[var(--color-black)]">
                     {formatLicenseType(license.licenseType)}
                   </span>
@@ -780,7 +788,7 @@ onAdd={() => {
                     onClick={() => setDeleteSection({ type: "license", id: license.id })} 
                     className="rounded-lg p-2 transition-all text-[var(--color-muted-text)] hover:bg-[var(--color-muted)] hover:text-[var(--color-error)]"
                   >
-                    <Trash2 size={16} />
+                    <Trash2Icon size={16} />
                   </button>
                 </div>
               </td>
@@ -1100,11 +1108,11 @@ onAdd={() => {
 
     deleteSection?.type === "license-section"
 
-      ? "Are you sure you want to delete this section? This will erase your entire license data including GST and PAN."
+      ? "Are you sure you want to delete this section? This will erase your entire licence data including GST and PAN."
 
       : deleteSection?.type === "license"
 
-      ? "Are you sure you want to delete this license?"
+      ? "Are you sure you want to delete this licence?"
 
       : "Are you sure you want to delete this information?"
 

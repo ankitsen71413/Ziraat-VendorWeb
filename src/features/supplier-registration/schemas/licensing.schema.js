@@ -269,89 +269,113 @@ const licenseObjectSchema = z
 
   .superRefine((data, ctx) => {
 
+    /* ---------- DATE VALIDATION ---------- */
+
+    if (data.startDate && data.expiryDate) {
+
+      const start = new Date(data.startDate);
+      const expiry = new Date(data.expiryDate);
+
+      if (start >= expiry) {
+
+        ctx.addIssue({
+
+          path: ["expiryDate"],
+
+          code: "custom",
+
+          message:
+            "Expiry date must be after start date",
+
+        });
+
+      }
+
+    }
+
     /* ---------- PESTICIDE ---------- */
 
-    if (data.licenseType === "pesticide") {
+    // if (data.licenseType === "pesticide") {
 
-      if (!data.documents?.principalAuth) {
+    //   if (!data.documents?.principalAuth) {
 
-        ctx.addIssue({
+    //     ctx.addIssue({
 
-          path: [
-            "documents",
-            "principalAuth",
-          ],
+    //       path: [
+    //         "documents",
+    //         "principalAuth",
+    //       ],
 
-          code: "custom",
+    //       code: "custom",
 
-          message:
-            "Required Field",
+    //       message:
+    //         "Required Field",
 
-        });
+    //     });
 
-      }
+    //   }
 
-      if (!data.documents?.educationCert) {
+    //   if (!data.documents?.educationCert) {
 
-        ctx.addIssue({
+    //     ctx.addIssue({
 
-          path: [
-            "documents",
-            "educationCert",
-          ],
+    //       path: [
+    //         "documents",
+    //         "educationCert",
+    //       ],
 
-          code: "custom",
+    //       code: "custom",
 
-          message:
-            "Required Field",
+    //       message:
+    //         "Required Field",
 
-        });
+    //     });
 
-      }
+    //   }
 
-    }
+    // }
 
-    /* ---------- TRADE ---------- */
+    // /* ---------- TRADE ---------- */
 
-    if (data.licenseType === "trade") {
+    // if (data.licenseType === "trade") {
 
-      if (!data.documents?.affidavit) {
+    //   if (!data.documents?.affidavit) {
 
-        ctx.addIssue({
+    //     ctx.addIssue({
 
-          path: [
-            "documents",
-            "affidavit",
-          ],
+    //       path: [
+    //         "documents",
+    //         "affidavit",
+    //       ],
 
-          code: "custom",
+    //       code: "custom",
 
-          message:
-            "Required Field",
+    //       message:
+    //         "Required Field",
 
-        });
+    //     });
 
-      }
+    //   }
 
-      if (!data.documents?.sitePlan) {
+    //   if (!data.documents?.sitePlan) {
 
-        ctx.addIssue({
+    //     ctx.addIssue({
 
-          path: [
-            "documents",
-            "sitePlan",
-          ],
+    //       path: [
+    //         "documents",
+    //         "sitePlan",
+    //       ],
 
-          code: "custom",
+    //       code: "custom",
 
-          message:
-            "Required Field",
+    //       message:
+    //         "Required Field",
 
-        });
+    //     });
 
-      }
+    //   }
 
-    }
+    // }
 
   });
 
