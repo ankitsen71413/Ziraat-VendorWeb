@@ -19,13 +19,7 @@ export default function ConsentModal({
     consentData.declarations.map(() => false)
   );
 
-  useEffect(() => {
-    if (!open) {
-      setConfirmed(false);
-      setDeclarationChecks(consentData.declarations.map(() => false));
-    }
-  }, [open]);
-
+ 
   const toggleDeclaration = (index) => {
     const updated = [...declarationChecks];
     updated[index] = !updated[index];
@@ -150,7 +144,7 @@ export default function ConsentModal({
   <p
     className={`text-xs leading-relaxed ${
       confirmed
-        ? "text-black" // OR text-[var(--color-primary)]
+        ? "text-[var(--color-black)]" 
         : "text-[var(--color-overlay)]"
     }`}
   >
