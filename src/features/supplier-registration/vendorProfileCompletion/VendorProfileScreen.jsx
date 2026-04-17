@@ -294,34 +294,34 @@ const isExpired = (date) => {
 };
 
 
-  const handleDelete = async ({ type, id }) => {
-  try {
-    const config = vendorDeleteConfig[type];
-    const api = deleteActions[type];
+//   const handleDelete = async ({ type, id }) => {
+//   try {
+//     const config = vendorDeleteConfig[type];
+//     const api = deleteActions[type];
 
-    if (!api) {
-      console.error("No delete API found for:", type);
-      return;
-    }
+//     if (!api) {
+//       console.error("No delete API found for:", type);
+//       return;
+//     }
 
-    // Call delete API with correct ID
-    await api(id);
+//     // Call delete API with correct ID
+//     await api(id);
 
-    // console.log("✅ Deleted:", type, id);
+//     // console.log("✅ Deleted:", type, id);
 
-    // Refetch data
-    queryClient.invalidateQueries([
-      config.apiKey,
-      userId,
-    ]);
+//     // Refetch data
+//     queryClient.invalidateQueries([
+//       config.apiKey,
+//       userId,
+//     ]);
 
-    toast.success(config.success);
+//     toast.success(config.success);
 
-  } catch (error) {
-    console.error("Delete failed:", error);
-    toast.error("Failed to delete item");
-  }
-};
+//   } catch (error) {
+//     console.error("Delete failed:", error);
+//     toast.error("Failed to delete item");
+//   }
+// };
 
 //  const confirmDelete = async () => {
 //   if (!deleteSection) return;
@@ -363,6 +363,10 @@ const isExpired = (date) => {
 
 
 
+  /* ✅ SINGLE LICENSE DELETE FUNCTION */
+ 
+
+
  const confirmDelete = async () => {
   if (!deleteSection) return;
 
@@ -390,7 +394,7 @@ const isExpired = (date) => {
     /* ✅ SINGLE LICENSE DELETE */
     else if (deleteSection.type === "license") {
 
-      await handleLicenseDelete(
+      await handleSingleLicenseDelete(
         deleteSection.id
       );
 
@@ -767,7 +771,7 @@ onAdd={() => {
     onAdd={() => {
       const existingTypes = licenseData?.licenses?.map((l) => l.licenseType.toLowerCase()) || [];
       if (existingTypes.length >= 3) {
-        toast.error("Limit reached: 3 licenses maximum.");
+        toast.error("Limit reached: 3 licences maximum.");
         return;
       }
       navigate("/license-screen", {

@@ -19,4 +19,8 @@ export const vendorDeleteConfig = {
     apiKey: "vendorSupport",
     success: "Support info deleted",
   },
+   singleLicense: {
+    apiKey: "vendorLicense",
+    success: "Licence deleted successfully",
+  },
 } as const;
