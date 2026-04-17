@@ -422,9 +422,7 @@ const handleSingleLicenseDelete = async (licenseId) => {
         userId,
       ]);
 
-      // toast.success(
-      //   "License section deleted successfully"
-      // );
+     
 
     }
 
