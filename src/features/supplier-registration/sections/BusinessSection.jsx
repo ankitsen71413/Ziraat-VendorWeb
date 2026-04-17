@@ -50,7 +50,7 @@ export default function BusinessSection({ control, errors, data, register }) {
             name="shopName"
             label="Shop / Business Name"
             placeholder="e.g. Green Valley Agro"
-            type="name"
+            type="shopName"
             errors={errors?.shopName?.message}
             required
           />

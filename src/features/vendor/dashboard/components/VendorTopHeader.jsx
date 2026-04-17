@@ -9,6 +9,8 @@ import {
   Info,
   LineChart,
   BarChart,
+  User,
+  User2,
 } from "lucide-react";
 import { Dashboard, InfoOutline } from "@mui/icons-material";
 import { useEffect, useRef, useState } from "react";
@@ -18,6 +20,7 @@ import { useAuth } from "@/providers/AuthContext";
 import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import SectionHeader from "./SectionHeader";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
+import { Avatar } from "@mui/material";
 
 export default function VendorTopHeader() {
   const [open, setOpen] = useState(false);
@@ -49,6 +52,7 @@ export default function VendorTopHeader() {
     const vendorLinks = [
       { name: "Home", path: "/", icon: <Home size={16} /> },
       { name: "Products", path: "/products", icon: <Package size={16} /> },
+      //  { name: "Customers", path: "/customers", icon: <User2 size={16} /> },
 
       allowed && {
         name: "Analytics",
@@ -101,7 +105,7 @@ export default function VendorTopHeader() {
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => navigate("/notification")}
+              // onClick={() => navigate("/notification")}
               className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition"
             >
               <Bell size={22} />
@@ -138,4 +142,3 @@ export default function VendorTopHeader() {
     </header>
   );
 }
-          

@@ -147,10 +147,10 @@ function SearchBar({
   return (
     <div className={`w-full flex justify-center ${className}`}>
       <div
-        className="flex items-center bg-white border border-[var(--color-gray)]
+        className="flex items-center bg-[var(--color-white)] border border-[var(--color-border)]
          overflow-hidden w-96 max-w-md sm:max-w-lg"
       >
-        <Search size={18} className="ml-4 text-gray-400" />
+        <Search size={18} className="ml-4 text-[var(--color-secondary)]" />
 
         <input
           type="text"

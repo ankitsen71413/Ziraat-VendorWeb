@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider } from "react-hook-form";
 import { useNavigate, useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -16,13 +16,12 @@ import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useFileUploadMutation } from "../hooks/useFileUpload";
 import { licenseSchema } from "../schemas/licensing.schema";
 
-/* ✅ IMPORT SCHEMA */
-
 export default function LicenseScreen() {
 
   const navigate = useNavigate();
   const location = useLocation();
   const { userId } = useAuth();
+  const [loading, setLoading] = useState(false);
 
   const isSubsequentAdd =
     location.state?.isSubsequentAdd;
@@ -33,12 +32,10 @@ export default function LicenseScreen() {
   const editingLicense =
     location.state?.licenseData;
 
-  /* API HOOKS */
-
   const { data } =
     useVendorLicenseQuery(userId);
 
-  const { mutateAsync: save } =
+  const { mutateAsync: save, isLoading } =
     useVendorLicenseMutation();
 
   const { mutateAsync: update } =
@@ -47,78 +44,45 @@ export default function LicenseScreen() {
   const { mutateAsync: uploadFileAsync } =
     useFileUploadMutation();
 
-  /* ✅ APPLY ZOD SCHEMA */
-
   const form =
     useZodForm(licenseSchema);
 
   const {
-    setValue,
     handleSubmit,
     reset,
     formState: { errors },
   } = form;
 
-  /* ---------------- DATE FORMAT ---------------- */
-
   const formatDateForInput = (date) => {
-
     if (!date) return "";
-
     return date.split("T")[0];
-
   };
-
-  /* ======================================================
-     PREFILL FORM
-  ====================================================== */
 
   useEffect(() => {
 
     if (!data && !editingLicense) return;
 
-    /* ---------- GST PAN ONLY ---------- */
-
     if (editType === "identity") {
 
       reset({
-
-        gstNumber:
-          location.state?.gst || "",
-
-        panNumber:
-          location.state?.pan || "",
-
+        gstNumber: location.state?.gst || "",
+        panNumber: location.state?.pan || "",
         licenses: [],
-
       });
 
       return;
-
     }
 
-    /* ---------- EDIT LICENSE ---------- */
-
     if (
-      editType ===
-        "particular-license" &&
+      editType === "particular-license" &&
       editingLicense
     ) {
 
       const reverseMapping = {
-
-        PRINCIPAL_AUTHORIZATION:
-          "principalAuth",
-
-        EDUCATION_CERTIFICATE:
-          "educationCert",
-
-        AFFIDAVIT:
-          "affidavit",
-
-        SITE_PLAN:
-          "sitePlan",
-
+        PRINCIPAL_AUTHORIZATION: "principalAuth",
+        EDUCATION_CERTIFICATE: "educationCert",
+        AFFIDAVIT: "affidavit",
+        SITE_PLAN: "sitePlan",
       };
 
       const documentsObject =
@@ -126,192 +90,98 @@ export default function LicenseScreen() {
           (acc, doc) => {
 
             const key =
-              reverseMapping[
-                doc.documentType
-              ];
+              reverseMapping[doc.documentType];
 
             if (key) {
-
               acc[key] = {
-
-                name:
-                  doc.fileName,
-
-                url:
-                  doc.fileUrl,
-
-                fileUrl:
-                  doc.fileUrl,
-
+                name: doc.fileName,
+                url: doc.fileUrl,
+                fileUrl: doc.fileUrl,
                 isRemote: true,
-
               };
-
             }
 
             return acc;
-
           },
           {}
         );
 
       reset({
-
-        gstNumber:
-          data?.gstNumber || "",
-
-        panNumber:
-          data?.panNumber || "",
-
+        gstNumber: data?.gstNumber || "",
+        panNumber: data?.panNumber || "",
         licenses: [
-
           {
-
             licenseType:
               editingLicense.licenseType?.toLowerCase(),
-
             licenseNumber:
               editingLicense.licenseNumber,
-
             startDate:
-              formatDateForInput(
-                editingLicense.startDate
-              ),
-
+              formatDateForInput(editingLicense.startDate),
             expiryDate:
-              formatDateForInput(
-                editingLicense.expiryDate
-              ),
-
+              formatDateForInput(editingLicense.expiryDate),
             licenseDocument:
               editingLicense.licenseDocument
                 ? {
-
                     name:
-                      editingLicense
-                        .licenseDocument
-                        .fileName,
-
+                      editingLicense.licenseDocument.fileName,
                     url:
-                      editingLicense
-                        .licenseDocument
-                        .fileUrl,
-
+                      editingLicense.licenseDocument.fileUrl,
                     fileUrl:
-                      editingLicense
-                        .licenseDocument
-                        .fileUrl,
-
+                      editingLicense.licenseDocument.fileUrl,
                     isRemote: true,
-
                   }
                 : null,
-
-            documents:
-              documentsObject,
-
+            documents: documentsObject,
           },
-
         ],
-
       });
 
       return;
-
     }
-
-    /* ---------- NORMAL LOAD ---------- */
 
     if (data) {
-
       reset({
-
-        gstNumber:
-          data.gstNumber || "",
-
-        panNumber:
-          data.panNumber || "",
-
+        gstNumber: data.gstNumber || "",
+        panNumber: data.panNumber || "",
         licenses: [],
-
       });
-
     }
 
-  }, [
-    data,
-    editingLicense,
-    editType,
-    location.state,
-  ]);
+  }, [data, editingLicense, editType, location.state]);
 
-
-  /* ======================================================
-     SUBMIT HANDLER
-  ====================================================== */
 
   const onSubmit = async (values) => {
 
     try {
-
-      /* ---------- GST PAN UPDATE ---------- */
+       setLoading(true);
 
       if (editType === "identity") {
 
         const payload = {
-
-          licensingId:
-            data?.id || 0,
-
-          supplierProfileId:
-            userId,
-
-          gstNumber:
-            values?.gstNumber || "",
-
-          panNumber:
-            values?.panNumber || "",
-
+          licensingId: data?.id || 0,
+          supplierProfileId: userId,
+          gstNumber: values?.gstNumber || "",
+          panNumber: values?.panNumber || "",
           licenses: [],
-
         };
-
-        console.log(
-          "IDENTITY PAYLOAD:",
-          payload
-        );
 
         await update(payload);
 
-        toast.success(
-          "GST & PAN Updated Successfully"
-        );
+        toast.success("GST & PAN Updated Successfully");
 
-        navigate(
-          "/supplier-profile",
-          { replace: true }
-        );
+        navigate("/supplier-profile", { replace: true });
 
         return;
-
       }
 
-      /* ---------- LICENSE FLOW ---------- */
-
-      const lic =
-        values?.licenses?.[0];
+      const lic = values?.licenses?.[0];
 
       if (!lic?.licenseType) {
-
-        toast.error(
-          "Please select a licence type"
-        );
-
+        toast.error("Please select a licence type");
         return;
-
       }
 
-      /* ---------- FILE UPLOAD ---------- */
+      /* ---------- MAIN FILE ---------- */
 
       let licenseFileUrl =
         lic?.licenseDocument?.fileUrl ||
@@ -329,34 +199,76 @@ export default function LicenseScreen() {
 
         const res =
           await uploadFileAsync({
-
             file: fileObj,
-
             UserType: "supplier",
-
             UserId: userId,
-
-            FileCategory:
-              "documents",
-
+            FileCategory: "documents",
           });
 
         licenseFileUrl =
           res?.data?.fileUrl || "";
-
       }
+
+      /* ================================
+         ✅ ADDITIONAL DOCUMENTS FIX
+      ================================= */
+
+      const documentTypeMap = {
+        principalAuth: "PRINCIPAL_AUTHORIZATION",
+        educationCert: "EDUCATION_CERTIFICATE",
+        affidavit: "AFFIDAVIT",
+        sitePlan: "SITE_PLAN",
+      };
+
+     const additionalDocuments = [];
+
+if (lic?.documents) {
+
+  for (const key in lic.documents) {
+
+    const doc = lic.documents[key];
+
+    if (!doc) continue;
+
+    let fileUrl =
+      doc?.fileUrl ||
+      doc?.url ||
+      "";
+
+    if (!doc?.isRemote) {
+
+      const fileObj =
+        doc.file || doc;
+
+      const res =
+        await uploadFileAsync({
+          file: fileObj,
+          UserType: "supplier",
+          UserId: userId,
+          FileCategory: "documents",
+        });
+
+      fileUrl =
+        res?.data?.fileUrl || "";
+    }
+
+    additionalDocuments.push({
+      documentType: documentTypeMap[key],
+      fileName: doc?.name || "document",
+      fileUrl: fileUrl,
+    });
+
+  }
+
+}
 
       /* ---------- BUILD LICENSE ---------- */
 
       const licensePayload = {
 
         licenseId:
-
-          editType ===
-          "particular-license"
-
+          editType === "particular-license"
             ? editingLicense?.id || 0
-
             : 0,
 
         licenseType:
@@ -366,118 +278,55 @@ export default function LicenseScreen() {
           lic?.licenseNumber || "",
 
         startDate:
-
           lic?.startDate
-
-            ? new Date(
-                lic.startDate
-              ).toISOString()
-
+            ? new Date(lic.startDate).toISOString()
             : null,
 
         expiryDate:
-
           lic?.expiryDate
-
-            ? new Date(
-                lic.expiryDate
-              ).toISOString()
-
+            ? new Date(lic.expiryDate).toISOString()
             : null,
 
         licenseDocument: {
-
           fileName:
-            lic?.licenseDocument?.name ||
-            "license",
-
-          fileUrl:
-            licenseFileUrl,
-
+            lic?.licenseDocument?.name || "license",
+          fileUrl: licenseFileUrl,
         },
 
-        additionalDocuments: [],
-
+        /* ✅ FIXED */
+        additionalDocuments: additionalDocuments,
       };
-
-      /* ---------- FINAL PAYLOAD ---------- */
 
       const payload = {
 
-        licensingId:
-          data?.id || 0,
-
-        supplierProfileId:
-          userId,
-
-        gstNumber:
-          values?.gstNumber || "",
-
-        panNumber:
-          values?.panNumber || "",
-
-        licenses:
-          [licensePayload],
-
+        licensingId: data?.id || 0,
+        supplierProfileId: userId,
+        gstNumber: values?.gstNumber || "",
+        panNumber: values?.panNumber || "",
+        licenses: [licensePayload],
       };
 
-      console.log(
-        "FINAL PAYLOAD:",
-        JSON.stringify(
-          payload,
-          null,
-          2
-        )
-      );
-
-      /* ---------- API ---------- */
+      // console.log("FINAL PAYLOAD:", payload);
 
       if (!data?.id) {
-
         await save(payload);
-
-        toast.success(
-          "Licence Saved Successfully"
-        );
-
-      }
-
-      else {
-
+        toast.success("Licence Saved Successfully");
+      } else {
         await update(payload);
-
-        toast.success(
-          "Licence Updated Successfully"
-        );
-
+        toast.success("Licence Section Updated Successfully");
       }
 
-      navigate(
-        "/supplier-profile",
-        { replace: true }
-      );
+      navigate("/supplier-profile", { replace: true });
+
+    } catch (err) {
+
+      console.error("Licence Save Error:", err);
+
+      toast.error("Error saving licences");
 
     }
-
-    catch (err) {
-
-      console.error(
-        "License Save Error:",
-        err?.response?.data
-      );
-
-      toast.error(
-        "Error saving licences"
-      );
-
-    }
-
+      setLoading(false);
   };
-
-
-  /* ======================================================
-     UI
-  ====================================================== */
 
   return (
 
@@ -487,39 +336,26 @@ export default function LicenseScreen() {
 
         <FormProvider {...form}>
 
-          <LicenseSection
-            errors={errors}
-          />
+          <LicenseSection errors={errors} />
 
           <div className="mt-8">
 
             <FormActions
-
               cancelLabel="Cancel"
-
-            submitLabel={
-
-  editType === "identity"
-    ? "Update GST & PAN"
-
-    : editType === "particular-license"
-    ? "Update Licence"
-
-    : isSubsequentAdd
-    ? "Add Licence"
-
-    : "Save Details"
-
-}
-
-              onSubmit={
-                handleSubmit(onSubmit)
+              submitLabel={
+                editType === "identity"
+                  ? "Update GST & PAN"
+                  : editType === "particular-license"
+                  ? "Update Licence"
+                  : isSubsequentAdd
+                  ? "Add Licence"
+                  : "Save Details"
               }
+              onSubmit={handleSubmit(onSubmit)}
+              onCancel={() => navigate(-1)}
+                loading={loading}   // ✅ ADD THIS
 
-              onCancel={() =>
-                navigate(-1)
-              }
-
+              
             />
 
           </div>

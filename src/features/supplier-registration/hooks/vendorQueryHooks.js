@@ -39,7 +39,8 @@
 //   updateVendorSupport,
 //   userExists,
 // } from "../services/vendorService";
-// import { toast } from "react-toastify";
+// import { 
+//  } from "react-toastify";
 
 // export const useLoginMutation = () =>
 //   useMutation({
@@ -446,10 +447,10 @@ export const useVendorLicenseDeleteMutation = () => {
 
     onSuccess: (_, licenseId) => {
 
-      console.log(
-        "✅ License Deleted:",
-        licenseId
-      );
+      // console.log(
+      //   "✅ Licence Deleted:",
+      //   licenseId
+      // );
 
       queryClient.invalidateQueries([
         "VendorLicense"
@@ -474,10 +475,10 @@ export const useVendorLicenseSectionDeleteMutation = () => {
 
     onSuccess: (_, variables) => {
 
-      console.log(
-        "✅ License Section Deleted:",
-        variables
-      );
+      // console.log(
+      //   "✅ License Section Deleted:",
+      //   variables
+      // );
 
       /* SAME LOGIC AS SUPPORT */
 
@@ -494,7 +495,7 @@ export const useVendorLicenseSectionDeleteMutation = () => {
       );
 
       toast.success(
-        "License section deleted successfully"
+        "Licence section deleted successfully"
       );
 
     },
@@ -502,12 +503,12 @@ export const useVendorLicenseSectionDeleteMutation = () => {
     onError: (error) => {
 
       console.error(
-        "❌ License Section Delete Failed:",
+        "❌ Licence Section Delete Failed:",
         error
       );
 
       toast.error(
-        "Failed to delete license section"
+        "Failed to delete licence section"
       );
 
     },

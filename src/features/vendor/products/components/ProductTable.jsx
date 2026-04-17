@@ -50,27 +50,66 @@ export default function ProductTable({
               <th className="px-6 py-4 text-left whitespace-nowrap">
                 <SortHeader label="Product" sortKey="ProductName" />
               </th>
-
               <th className="px-6 py-4 text-left whitespace-nowrap">
-                <SortHeader label="Price" sortKey="AssignedPrice" />
+                <SortHeader label="Batch Number" sortKey="BatchNumber" />
+              </th>{" "}
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader
+                  label="Manufacturing Date"
+                  sortKey="ManufacturingDate"
+                />
+              </th>{" "}
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader
+                  label="Max Retail Price"
+                  sortKey="MaximumRetailPrice"
+                />
               </th>
-
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Tax Rate" sortKey="TaxRate" />
+              </th>{" "}
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Assigned Price" sortKey="AssignedPrice" />
+              </th>{" "}
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Original Price" sortKey="OriginalPrice" />
+              </th>
               <th className="px-6 py-4 text-left whitespace-nowrap">
                 <SortHeader label="Our Price" sortKey="DiscountPrice" />
               </th>
-
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader
+                  label="Credit Sale Hike %"
+                  sortKey="CreditSaleHikePercentage"
+                />
+              </th>{" "}
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader
+                  label="Available For Credit Buyers"
+                  sortKey="AvailableForCreditBuyers"
+                />
+              </th>
               <th className="px-6 py-4 text-left whitespace-nowrap">
                 <SortHeader label="Stock" sortKey="StockQuantity" />
-              </th>
-
+              </th>{" "}
               <th className="px-6 py-4 text-left whitespace-nowrap">
-                <SortHeader label="Date" sortKey="CreatedOn" />
+                <SortHeader
+                  label="Net Sale Price For Ziraat"
+                  sortKey="NetSalePriceForZiraat"
+                />
+              </th>{" "}
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader
+                  label="Sale Price For Creditor"
+                  sortKey="SalePriceForCreditor"
+                />
               </th>
-
+              <th className="px-6 py-4 text-left whitespace-nowrap">
+                <SortHeader label="Created On" sortKey="CreatedOn" />
+              </th>
               <th className="px-6 py-4 text-center whitespace-nowrap">
                 <SortHeader label="Status" sortKey="IsActive" />
               </th>
-
               <th className="px-6 py-4 text-right whitespace-nowrap">
                 Actions
               </th>
@@ -90,18 +129,42 @@ export default function ProductTable({
                     {p.productName}
                   </span>
                 </td>
-
-                {/* PRICE */}
+                {/* BATCH NUMBER */}
+                <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                  {p.batchNumber}
+                </td>{" "}
+                {/* MANUFACTURING DATE */}
+                <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                  {new Date(p.manufacturingDate).toLocaleDateString()}
+                </td>{" "}
+                {/* MAX RETAIL PRICE */}
+                <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                  ₹{p.maximumRetailPrice}
+                </td>{" "}
+                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
+                  {p.taxRate}%
+                </td>{" "}
+                {/* ASSIGNED PRICE */}
                 <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
                   ₹{p.assignedPrice}
+                </td>{" "}
+                {/* ORIGINAL PRICE */}
+                <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                  ₹{p.originalPrice}
                 </td>
-
-                {/* OUR PRICE */}
-                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
+                {/* OUR PRICE (DISCOUNT PRICE) */}
+                <td className="px-6 py-4 font-semibold whitespace-nowrap text-[var(--color-black)]">
                   ₹{p.discountPrice}
                 </td>
-
-                {/* STOCK */}
+                {/* TAX RATE */}
+                {/* CREDIT SALE HIKE % */}
+                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
+                  {p.creditSaleHikePercentage}%
+                </td>{" "}
+                {/* AVAILABLE FOR CREDIT BUYERS */}
+                <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
+                  {p.isAvailableForCreditBuyers ? "Yes" : "No"}
+                </td>{" "}
                 <td className="px-6 py-4 whitespace-nowrap">
                   <span
                     className={`font-medium ${
@@ -113,12 +176,17 @@ export default function ProductTable({
                     {p.stockQuantity}
                   </span>
                 </td>
-
+                {/* STOCK */}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  {p.netSalePriceForZiraat}
+                </td>{" "}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  {p.salePriceForCreditor ? p.salePriceForCreditor : "N/A"}
+                </td>{" "}
                 {/* DATE */}
                 <td className="px-6 py-4 whitespace-nowrap text-[var(--color-black)]">
                   {new Date(p.createdOn).toLocaleDateString()}
                 </td>
-
                 {/* STATUS */}
                 <td className="px-6 py-4 whitespace-nowrap text-center">
                   <span
@@ -131,7 +199,6 @@ export default function ProductTable({
                     {p.isActive ? "Active" : "Inactive"}
                   </span>
                 </td>
-
                 {/* ACTIONS */}
                 <td className="px-6 py-4 whitespace-nowrap text-right">
                   <div className="inline-flex gap-2">

@@ -1,105 +1,215 @@
 import { FormProvider, useWatch } from "react-hook-form";
 import { useEffect, useMemo } from "react";
 import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
-
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import { productSchema } from "../schema/product-form.schema";
 import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
+import { CheckSquare, Square } from "lucide-react";
+import { BreakdownRow } from "../components/BreakdownRow";
 
 export default function ProductForm({
   initialData,
   onSubmit,
   mode = "add",
   onClose,
+  isLoading,
 }) {
   const methods = useZodForm(productSchema);
-
   const {
     handleSubmit,
     control,
     reset,
     setValue,
+    getValues,
     formState: { errors, isSubmitting },
   } = methods;
+  console.log(errors, "errors.");
+  console.log(initialData, "initial dta...");
 
-  console.log(errors, "errors in product form");
+  // useEffect(() => {
+  //   if (initialData) {
+  //     Object.entries(initialData).forEach(([key, value]) => {
+  //       if (value !== null && value !== undefined) {
+  //         if (key === "manufacturingDate" || key === "expiryDate") {
+  //           const formattedDate = value
+  //             ? new Date(value).toISOString().split("T")[0]
+  //             : "";
+  //           setValue(key, formattedDate);
+  //           return;
+  //         }
+
+  //         if (key === "id" || key === "uuid" || key === "productId") {
+  //           setValue(
+  //             "productId",
+  //             initialData.uuid ??
+  //               initialData.id ??
+  //               initialData.productId ??
+  //               value,
+  //           );
+  //           setValue("id", initialData.id);
+  //           return;
+  //         }
+
+  //         setValue(key, value);
+  //       }
+  //     });
+  //   }
+  // }, [initialData, setValue]);
+
+  /* ✅ FIXED INITIAL DATA MAPPING */
 
   useEffect(() => {
-    if (initialData) reset(initialData);
-  }, [initialData, reset]);
+    if (mode === "add") {
+      reset({
+        productId:
+          initialData?.uuid ??
+          initialData?.id ??
+          initialData?.productId ??
+          null,
+      });
+    }
+  }, [mode, initialData, reset]);
+  useEffect(() => {
+    if (initialData && mode == "edit") {
+      Object.entries(initialData).forEach(([key, value]) => {
+        if (value !== null && value !== undefined) {
+          /* 🚫 Ignore discountPrice */
+          if (key === "discountPrice") return;
 
-  /* -------- Watch -------- */
+          if (key === "manufacturingDate" || key === "expiryDate") {
+            const formattedDate = value
+              ? new Date(value).toISOString().split("T")[0]
+              : "";
 
-  const salePrice = useWatch({ control, name: "salePrice" });
+            setValue(key, formattedDate);
+            return;
+          }
+
+          if (key === "id" || key === "uuid" || key === "productId") {
+            setValue(
+              "productId",
+              initialData.uuid ??
+                initialData.id ??
+                initialData.productId ??
+                value,
+            );
+
+            setValue("id", initialData.id);
+            return;
+          }
+
+          setValue(key, value);
+        }
+      });
+    }
+  }, [initialData, setValue]);
+
+  const salePrice = useWatch({ control, name: "assignedPrice" });
   const taxRate = useWatch({ control, name: "taxRate" });
-  const creditHike = useWatch({ control, name: "creditHike" });
+  const discountPrice = useWatch({ control, name: "discountPrice" });
+  const creditHike = useWatch({ control, name: "creditSaleHikePercentage" });
   const availableForCredit = useWatch({
     control,
-    name: "availableForCredit",
+    name: "isAvailableForCreditBuyers",
   });
   const isActive = useWatch({ control, name: "isActive" });
 
-  const netSalePrice = useMemo(() => {
-    const sale = Number(salePrice) || 0;
-    const tax = Number(taxRate) || 0;
-    return (sale + (sale * tax) / 100).toFixed(2);
-  }, [salePrice, taxRate]);
+  const sale = Number(salePrice) || 0;
+  const tax = Number(taxRate) || 0;
 
-  const creditorPrice = useMemo(() => {
-    const net = Number(netSalePrice) || 0;
+  const taxAmount = useMemo(() => (sale * tax) / 100, [sale, tax]);
+
+  const netSalePrice = useMemo(() => sale + taxAmount, [sale, taxAmount]);
+
+  const discountAmt = useMemo(() => {
+    const d = Number(discountPrice) || 0;
+    return Math.min(d, netSalePrice);
+  }, [discountPrice, netSalePrice]);
+
+  const priceAfterDiscount = useMemo(
+    () => netSalePrice - discountAmt,
+    [netSalePrice, discountAmt],
+  );
+
+  const creditHikeAmt = useMemo(() => {
     const hike = Number(creditHike) || 0;
-    return (net + (net * hike) / 100).toFixed(2);
-  }, [netSalePrice, creditHike]);
+    return availableForCredit ? (priceAfterDiscount * hike) / 100 : 0;
+  }, [priceAfterDiscount, creditHike, availableForCredit]);
+
+  const creditorPrice = useMemo(
+    () => priceAfterDiscount + creditHikeAmt,
+    [priceAfterDiscount, creditHikeAmt],
+  );
+
+  const showCreditFinal = availableForCredit && creditHikeAmt > 0;
+  const handleFormSubmit = (formData) => {
+    const id = getValues("id");
+
+    const finalPrice = Number(priceAfterDiscount.toFixed(2));
+    const creditorFinal = Number(creditorPrice.toFixed(2));
+
+    const payload = {
+      ...formData,
+      originalPrice: formData.maximumRetailPrice,
+      discountPrice: formData.assignedPrice,
+      id: id || initialData?.id,
+      netSalePriceForZiraat: Number(netSalePrice.toFixed(2)),
+
+      salePriceForCreditor: availableForCredit ? creditorFinal : null,
+    };
+
+    onSubmit(payload);
+  };
 
   return (
-    <div className="h-[75vh] overflow-y-auto py-6 bg-white rounded-xl pr-2">
-      <div className="space-y-6">
+    <div className="h-[75vh] overflow-y-auto py-6 bg-[var(--color-white)] rounded-xl pr-2">
+      <div className="space-y-5">
+        {initialData?.name && (
+          <div className="px-0">
+            <h2
+              className="text-lg font-semibold leading-tight"
+              style={{ color: "var(--color-black)" }}
+            >
+              {initialData.name}
+            </h2>
+          </div>
+        )}
         <FormProvider {...methods}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormPhoneInput
-              name="batchNo"
+              name="batchNumber"
               label="Batch No."
-              type="batchno"
+              type="batchNo"
               required
-              errors={errors.batchNo}
+              errors={errors.batchNumber}
             />
-
             <FormDateInput
               control={control}
               name="manufacturingDate"
               label="Manufacturing Date"
-              error={errors.manufacturingDate}
+              error={errors.manufacturingDate?.message}
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <FormDateInput
-              control={control}
-              name="expiryDate"
-              label="Expiry Date"
-              error={errors.expiryDate}
-            />
-
             <FormPhoneInput
-              name="mrp"
+              name="maximumRetailPrice"
               label="M.R.P"
               type="price"
               required
-              errors={errors.mrp}
+              errors={errors.maximumRetailPrice}
             />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <FormPhoneInput
-              name="salePrice"
-              label="Sale Price"
+              name="assignedPrice"
+              label="Sale Price (₹)"
               type="price"
               required
-              errors={errors.salePrice}
+              errors={errors.assignedPrice}
             />
-
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <SingleSelectInput
               name="taxRate"
               label="Tax Rate"
@@ -112,73 +222,151 @@ export default function ProductForm({
               ]}
               error={errors.taxRate}
             />
+            <FormPhoneInput
+              name="stockQuantity"
+              label="Stock Quantity"
+              type="number"
+              errors={errors.stockQuantity}
+            />
           </div>
-
-          <div className="text-sm font-medium">
-            Net Sale Price: ₹ {netSalePrice}
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <SingleSelectInput
-              name="availableForCredit"
+              name="isAvailableForCreditBuyers"
               label="Available for Credit Buyers"
               options={[
-                { value: "yes", label: "Yes" },
-                { value: "no", label: "No" },
+                { value: true, label: "Yes" },
+                { value: false, label: "No" },
               ]}
-              error={errors.availableForCredit}
+              error={errors.isAvailableForCreditBuyers}
             />
-
-            {availableForCredit === "yes" && (
-              <>
-                <FormPhoneInput
-                  name="creditHike"
-                  label="Credit Sale Hike (%)"
-                  type="percentage"
-                  required
-                  errors={errors.creditHike?.message}
-                />
-                <div>Creditor Price: ₹ {creditorPrice}</div>
-              </>
+            {availableForCredit && (
+              <FormPhoneInput
+                name="creditSaleHikePercentage"
+                label="Credit Sale Hike (%)"
+                type="percentage"
+                required
+                errors={errors.creditSaleHikePercentage?.message}
+              />
             )}
           </div>
 
-          {mode === "edit" && (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <FormPhoneInput
-                  name="assignedPrice"
-                  label="Assigned Price"
-                  type="number"
-                  errors={errors.assignedPrice}
-                />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                <FormPhoneInput
-                  name="stockQuantity"
-                  label="Stock Quantity"
-                  type="number"
-                  errors={errors.stockQuantity}
-                />
-              </div>
+          <div
+            className="rounded-xl border p-4 space-y-0"
+            style={{
+              borderColor: "var(--color-border)",
+              backgroundColor: "var(--color-muted)",
+            }}
+          >
+            <p
+              className="text-[10px] font-semibold uppercase tracking-widest pb-3"
+              style={{ color: "var(--color-muted-text)" }}
+            >
+              Price Breakdown
+            </p>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setValue("isActive", !isActive)}
-                >
-                  {isActive ? "Active" : "Inactive"}
-                </button>
-              </div>
-            </>
-          )}
+            <BreakdownRow label="Sale Price" value={`₹ ${sale.toFixed(2)}`} />
+
+            <BreakdownRow
+              label={`Tax (${tax}%)`}
+              value={`+ ₹ ${taxAmount.toFixed(2)}`}
+              muted
+            />
+
+            <BreakdownRow
+              label={
+                <span>
+                  Net Sale Price For Ziraat{" "}
+                  <span
+                    className="text-[11px]"
+                    style={{ color: "var(--color-muted-text)" }}
+                  >
+                    (incl. tax)
+                  </span>
+                </span>
+              }
+              value={`₹ ${netSalePrice.toFixed(2)}`}
+              separator
+              bold
+            />
+
+            {showCreditFinal && (
+              <BreakdownRow
+                label={`Credit Hike (${Number(creditHike) || 0}%)`}
+                value={`+ ₹ ${creditHikeAmt.toFixed(2)}`}
+                accent="primary"
+              />
+            )}
+
+            {/* Final row */}
+            <div
+              className="flex justify-between items-center pt-3 mt-1 border-t-2"
+              style={{ borderColor: "var(--color-border)" }}
+            >
+              <span
+                className="text-sm font-bold"
+                style={{ color: "var(--color-black)" }}
+              >
+                {showCreditFinal ? "Creditor Price" : "Final Price"}
+              </span>
+              <span
+                className="text-base font-bold"
+                style={{ color: "var(--color-primary)" }}
+              >
+                ₹{" "}
+                {showCreditFinal
+                  ? creditorPrice.toFixed(2)
+                  : priceAfterDiscount.toFixed(2)}
+              </span>
+            </div>
+          </div>
+
+          {/* ── Product Status Toggle ── */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setValue("isActive", !isActive)}
+              className="disabled:opacity-50 transition-opacity"
+              aria-label="Toggle product status"
+            >
+              {isActive ? (
+                <CheckSquare
+                  size={20}
+                  style={{ color: "var(--color-primary)" }}
+                />
+              ) : (
+                <Square
+                  size={20}
+                  style={{ color: "var(--color-muted-text)" }}
+                />
+              )}
+            </button>
+            <span
+              className="text-sm font-medium"
+              style={{ color: "var(--color-black)" }}
+            >
+              Product Status{" "}
+              <span
+                className="font-semibold"
+                style={{
+                  color: isActive
+                    ? "var(--color-primary)"
+                    : "var(--color-error)",
+                }}
+              >
+                ({isActive ? "Active" : "Inactive"})
+              </span>
+            </span>
+          </div>
 
           <FormActions
-            cancelLabel={"cancel"}
+            cancelLabel="Cancel"
             submitLabel={mode === "edit" ? "Update Product" : "Save Product"}
             onCancel={onClose}
-            disabled={isSubmitting}
-            loading={isSubmitting}
-            onSubmit={handleSubmit(onSubmit)}
+            disabled={isSubmitting || isLoading}
+            loading={isSubmitting || isLoading}
+            onSubmit={handleSubmit(handleFormSubmit)}
           />
         </FormProvider>
       </div>

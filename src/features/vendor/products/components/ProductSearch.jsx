@@ -33,9 +33,11 @@ export default function ProductSearch({ search, onSearch }) {
           <input
             type="text"
             value={inputValue}
+            maxLength={30}
             onChange={(e) => {
-              setInputValue(e.target.value);
-              onSearch(e.target.value);
+              const value = e.target.value.slice(0, 30);
+              setInputValue(value);
+              onSearch(value);
             }}
             placeholder="Search products…"
             className="
