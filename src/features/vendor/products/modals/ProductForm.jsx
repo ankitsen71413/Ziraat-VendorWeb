@@ -28,31 +28,54 @@ export default function ProductForm({
   console.log(errors, "errors.");
   console.log(initialData, "initial dta...");
 
+  // useEffect(() => {
+  //   if (initialData) {
+  //     Object.entries(initialData).forEach(([key, value]) => {
+  //       if (value !== null && value !== undefined) {
+  //         if (key === "manufacturingDate" || key === "expiryDate") {
+  //           const formattedDate = value
+  //             ? new Date(value).toISOString().split("T")[0]
+  //             : "";
+  //           setValue(key, formattedDate);
+  //           return;
+  //         }
+
+  //         if (key === "id" || key === "uuid" || key === "productId") {
+  //           setValue(
+  //             "productId",
+  //             initialData.uuid ??
+  //               initialData.id ??
+  //               initialData.productId ??
+  //               value,
+  //           );
+  //           setValue("id", initialData.id);
+  //           return;
+  //         }
+
+  //         setValue(key, value);
+  //       }
+  //     });
+  //   }
+  // }, [initialData, setValue]);
+
+  /* ✅ FIXED INITIAL DATA MAPPING */
+
   useEffect(() => {
-    if (initialData) {
-      Object.entries(initialData).forEach(([key, value]) => {
-        if (key === "id" || key === "uuid" || key === "productId") {
-          setValue(
-            "productId",
-            initialData.uuid ??
-              initialData.id ??
-              initialData.productId ??
-              value,
-          );
-
-          setValue("id", initialData.id);
-          return;
-        }
-
-        setValue(key, value);
+    if (mode === "add") {
+      reset({
+        productId:
+          initialData?.uuid ??
+          initialData?.id ??
+          initialData?.productId ??
+          null,
       });
     }
-  }, [initialData, setValue]);
-
+  }, [mode, initialData, reset]);
   useEffect(() => {
     if (initialData && mode == "edit") {
       Object.entries(initialData).forEach(([key, value]) => {
         if (value !== null && value !== undefined) {
+          /* 🚫 Ignore discountPrice */
           if (key === "discountPrice") return;
 
           if (key === "manufacturingDate" || key === "expiryDate") {

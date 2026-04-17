@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowUpDown, Search, X } from "lucide-react";
 
 export default function ProductFilters({
@@ -11,8 +11,13 @@ export default function ProductFilters({
   onStockChange,
   onDateChange,
   nameSortKey = "Name",
+  resetTrigger,
 }) {
   const [inputValue, setInputValue] = useState(search || "");
+  useEffect(() => {
+    setInputValue("");
+    onSearch("");
+  }, [resetTrigger]);
 
   const handleClear = () => {
     setInputValue("");
