@@ -28,7 +28,10 @@ export default function ConsentModal({
   const handleToggle = () => setConfirmed((prev) => !prev);
 
   const handleConfirm = () => {
-    if (!confirmed) return;
+    console.log("confirmed");
+
+    // if (!confirmed) return;
+    // if (loading) return;
     onAgree?.();
   };
 

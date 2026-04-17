@@ -28,51 +28,34 @@ export default function ProductForm({
   console.log(errors, "errors.");
   console.log(initialData, "initial dta...");
 
-  // useEffect(() => {
-  //   if (initialData) {
-  //     Object.entries(initialData).forEach(([key, value]) => {
-  //       if (value !== null && value !== undefined) {
-  //         if (key === "manufacturingDate" || key === "expiryDate") {
-  //           const formattedDate = value
-  //             ? new Date(value).toISOString().split("T")[0]
-  //             : "";
-  //           setValue(key, formattedDate);
-  //           return;
-  //         }
-
-  //         if (key === "id" || key === "uuid" || key === "productId") {
-  //           setValue(
-  //             "productId",
-  //             initialData.uuid ??
-  //               initialData.id ??
-  //               initialData.productId ??
-  //               value,
-  //           );
-  //           setValue("id", initialData.id);
-  //           return;
-  //         }
-
-  //         setValue(key, value);
-  //       }
-  //     });
-  //   }
-  // }, [initialData, setValue]);
-
-
-
-    /* ✅ FIXED INITIAL DATA MAPPING */
   useEffect(() => {
     if (initialData) {
       Object.entries(initialData).forEach(([key, value]) => {
-        if (value !== null && value !== undefined) {
+        if (key === "id" || key === "uuid" || key === "productId") {
+          setValue(
+            "productId",
+            initialData.uuid ??
+              initialData.id ??
+              initialData.productId ??
+              value,
+          );
 
-          /* 🚫 Ignore discountPrice */
+          setValue("id", initialData.id);
+          return;
+        }
+
+        setValue(key, value);
+      });
+    }
+  }, [initialData, setValue]);
+
+  useEffect(() => {
+    if (initialData && mode == "edit") {
+      Object.entries(initialData).forEach(([key, value]) => {
+        if (value !== null && value !== undefined) {
           if (key === "discountPrice") return;
 
-          if (
-            key === "manufacturingDate" ||
-            key === "expiryDate"
-          ) {
+          if (key === "manufacturingDate" || key === "expiryDate") {
             const formattedDate = value
               ? new Date(value).toISOString().split("T")[0]
               : "";
@@ -81,11 +64,7 @@ export default function ProductForm({
             return;
           }
 
-          if (
-            key === "id" ||
-            key === "uuid" ||
-            key === "productId"
-          ) {
+          if (key === "id" || key === "uuid" || key === "productId") {
             setValue(
               "productId",
               initialData.uuid ??
@@ -103,7 +82,7 @@ export default function ProductForm({
       });
     }
   }, [initialData, setValue]);
-  
+
   const salePrice = useWatch({ control, name: "assignedPrice" });
   const taxRate = useWatch({ control, name: "taxRate" });
   const discountPrice = useWatch({ control, name: "discountPrice" });

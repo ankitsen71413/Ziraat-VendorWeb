@@ -39,27 +39,34 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
   const { logoutAll } = useAuth();
   const navigate = useNavigate();
   const isLoggedIn = !!localStorage.getItem("vendor_token");
-  const { mutate: logout } = useLogoutMutation();
+  // const { mutate: logout } = useLogoutMutation();
 
   // const handleLogout = () => {
-  //   logoutAll();
-  //   toast.success("Logged out successfully!");
-  //   navigate("/login");
-  //   onClose();
+  //   logout(undefined, {
+  //     onSuccess: () => {
+  //       logoutAll(); // clear local storage / tokens
+  //       toast.success("Logged out successfully!");
+  //       navigate("/login");
+  //       onClose();
+  //     },
+  //     onError: () => {
+  //       toast.error("Logout failed. Please try again.");
+  //     },
+  //   });
   // };
+  const { mutateAsync: logout } = useLogoutMutation();
 
-  const handleLogout = () => {
-    logout(undefined, {
-      onSuccess: () => {
-        logoutAll(); // clear local storage / tokens
-        toast.success("Logged out successfully!");
-        navigate("/login");
-        onClose();
-      },
-      onError: () => {
-        toast.error("Logout failed. Please try again.");
-      },
-    });
+  const handleLogout = async () => {
+    try {
+      await logout();
+
+      logoutAll();
+      toast.success("Logged out successfully!");
+      navigate("/login");
+      onClose();
+    } catch (error) {
+      toast.error("Logout failed. Please try again.");
+    }
   };
 
   const vendorLinks = [
