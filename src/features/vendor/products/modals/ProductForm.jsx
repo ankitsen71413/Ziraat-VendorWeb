@@ -58,21 +58,27 @@ export default function ProductForm({
   //   }
   // }, [initialData, setValue]);
 
+  /* ✅ FIXED INITIAL DATA MAPPING */
 
-
-    /* ✅ FIXED INITIAL DATA MAPPING */
   useEffect(() => {
-    if (initialData) {
+    if (mode === "add") {
+      reset({
+        productId:
+          initialData?.uuid ??
+          initialData?.id ??
+          initialData?.productId ??
+          null,
+      });
+    }
+  }, [mode, initialData, reset]);
+  useEffect(() => {
+    if (initialData && mode == "edit") {
       Object.entries(initialData).forEach(([key, value]) => {
         if (value !== null && value !== undefined) {
-
           /* 🚫 Ignore discountPrice */
           if (key === "discountPrice") return;
 
-          if (
-            key === "manufacturingDate" ||
-            key === "expiryDate"
-          ) {
+          if (key === "manufacturingDate" || key === "expiryDate") {
             const formattedDate = value
               ? new Date(value).toISOString().split("T")[0]
               : "";
@@ -81,11 +87,7 @@ export default function ProductForm({
             return;
           }
 
-          if (
-            key === "id" ||
-            key === "uuid" ||
-            key === "productId"
-          ) {
+          if (key === "id" || key === "uuid" || key === "productId") {
             setValue(
               "productId",
               initialData.uuid ??
@@ -103,7 +105,7 @@ export default function ProductForm({
       });
     }
   }, [initialData, setValue]);
-  
+
   const salePrice = useWatch({ control, name: "assignedPrice" });
   const taxRate = useWatch({ control, name: "taxRate" });
   const discountPrice = useWatch({ control, name: "discountPrice" });

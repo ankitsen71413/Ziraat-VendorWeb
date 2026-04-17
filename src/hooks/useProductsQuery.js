@@ -7,6 +7,7 @@ import {
   quickSearchProducts,
   getAllVendorProducts,
 } from "@/services/product.service";
+
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 
 /* ================= QUICK SEARCH ================= */
@@ -62,6 +63,7 @@ export const useAddVendorProductMutation = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["AllVendorProducts"],
+        exact: false,
       });
     },
   });
@@ -77,6 +79,7 @@ export const useUpdateProductMutation = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["AllVendorProducts"],
+        exact: false,
       });
     },
   });
@@ -92,6 +95,7 @@ export const useDeleteProductMutation = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["AllVendorProducts"],
+        exact: false,
       });
     },
   });
