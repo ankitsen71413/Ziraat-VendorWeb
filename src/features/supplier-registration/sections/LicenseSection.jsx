@@ -26,7 +26,7 @@ export default function LicenseSection({ errors }) {
 
       {/* HEADER */}
 
-      <div className="flex flex-col sm:flex-row items-start gap-4">
+      <div className="flex flex-col sm:flex-row items-center gap-4">
 
         <div className="p-3 rounded-xl bg-[var(--color-muted)] shrink-0">
 
