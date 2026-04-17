@@ -33,10 +33,12 @@ export default function ProductSearch({ search, onSearch }) {
           <input
             type="text"
             value={inputValue}
-            onChange={(e) => {
-              setInputValue(e.target.value);
-              onSearch(e.target.value);
-            }}
+             maxLength={30}
+  onChange={(e) => {
+    const value = e.target.value.slice(0, 30);
+    setInputValue(value);
+    onSearch(value);
+  }}
             placeholder="Search products…"
             className="
               flex-1 text-sm outline-none bg-transparent

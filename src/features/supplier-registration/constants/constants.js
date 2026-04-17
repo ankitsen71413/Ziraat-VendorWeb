@@ -5,7 +5,7 @@ export const licenceOptions = [
 ];
 
 export const pesticideDocs = [
-  { key: "principalAuth", label: "Principal Authorisation Certificate" },
+  { key: "principalAuth", label: "Principle Authorisation Certificate" },
   { key: "educationCert", label: "Education / Qualification Certificate" },
 ];
 export const establishmentDocs = [
