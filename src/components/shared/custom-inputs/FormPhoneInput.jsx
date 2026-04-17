@@ -47,7 +47,21 @@ export default function FormNumberInput({
 
         /* ================= NORMAL INPUT ================= */
         const handleChange = (e) => {
+
+
           let input = e.target.value;
+
+
+          if (type === "shopName") {
+  // allow alphabets, numbers, spaces and symbols
+  input = input.replace(/[^a-zA-Z0-9\s&.,'()/-]/g, "");
+
+  // remove multiple spaces
+  input = input.replace(/\s+/g, " ");
+
+  // max length 50
+  input = input.slice(0, 50);
+}
           if (type === "price") {
             // allow only digits and dot
             input = input.replace(/[^0-9.]/g, "");
@@ -221,6 +235,11 @@ export default function FormNumberInput({
           }
           field.onChange(input);
         };
+
+        
+
+
+        
 
         const inputType =
           type === "password"

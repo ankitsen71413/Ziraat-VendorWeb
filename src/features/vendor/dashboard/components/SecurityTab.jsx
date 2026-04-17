@@ -52,16 +52,16 @@ export default function SecurityTab({ setUnsaved }) {
             onChange={() => setUnsaved(true)}
           />
         </Grid>
-         <div className="flex justify-end pt-2">
-        <button
-          onClick={() => setUnsaved(false)}
-          className="px-6 py-3 rounded-xl text-sm font-semibold
+        <div className="flex justify-end pt-2">
+          <button
+            onClick={() => setUnsaved(false)}
+            className="px-6 py-3 rounded-xl text-sm font-semibold
           bg-[var(--color-primary)] text-[var(--color-white)]
           hover:bg-[var(--color-primary-hover)] transition"
-        >
-          Save Changes
-        </button>
-      </div>
+          >
+            Save Changes
+          </button>
+        </div>
       </div>
 
       {/* ===== 2FA CARD ===== */}
@@ -85,33 +85,33 @@ export default function SecurityTab({ setUnsaved }) {
         />
       </div>
 
-     {/* ===== DANGER ZONE ===== */}
-<div className="rounded-2xl border border-[var(--color-error)]/40 bg-[var(--color-gray)] p-6">
-  {/* Header */}
-  
+      {/* ===== DANGER ZONE ===== */}
+      <div className="rounded-2xl border border-[var(--color-error)]/40 bg-[var(--color-gray)] p-6">
+        {/* Header */}
 
-  {/* Action */}
-  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl   p-4">
-    <div>
-      <p className="text-sm font-medium text-[var(--color-error)]">
-        Log out from all devices
-      </p>
-      <p className="text-xs text-[var(--color-privacy)] mt-1 max-w-sm">
-        This will immediately sign you out from all active sessions including
-        mobile and desktop.
-      </p>
-    </div>
 
-    <button
-      type="button"
-      className="px-4 py-2 rounded-xl text-sm font-semibold
+        {/* Action */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl   p-4">
+          <div>
+            <p className="text-sm font-medium text-[var(--color-error)]">
+              Log out from all devices
+            </p>
+            <p className="text-xs text-[var(--color-privacy)] mt-1 max-w-sm">
+              This will immediately sign you out from all active sessions including
+              mobile and desktop.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="px-4 py-2 rounded-xl text-sm font-semibold
       text-[var(--color-white)] border border-[var(--color-error)]
      bg-[var(--color-error)]"
-    >
-      Log out
-    </button>
-  </div>
-</div>
+          >
+            Log out
+          </button>
+        </div>
+      </div>
 
     </div>
   );

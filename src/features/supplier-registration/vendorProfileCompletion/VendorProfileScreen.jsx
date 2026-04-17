@@ -208,7 +208,7 @@ const isExpired = (date) => {
     //  console.log(licenseData.id,"id.....");
      
 
-  console.log(licenseData, "license data...");
+  // console.log(licenseData, "license data...");
 
   const { data: productsData, isLoading: productsLoading } =
     useVendorProductsQuery(userId);
@@ -255,6 +255,43 @@ const isExpired = (date) => {
   //   toast.success(config.success);
   // };
 
+
+  const handleOtherSectionDelete = async (sectionType) => {
+  try {
+    setDeleting(true);
+
+    const config = vendorDeleteConfig[sectionType];
+    const api = deleteActions[sectionType];
+
+    if (!api) {
+      console.error("No delete API found for:", sectionType);
+      return;
+    }
+
+    // Call delete API with userId
+    await api(userId);
+
+    // Refetch data
+    queryClient.invalidateQueries([
+      config.apiKey,
+      userId,
+    ]);
+
+    toast.success(config.success);
+
+    setDeleteSection(null);
+
+  } catch (error) {
+
+    console.error("Delete failed:", error);
+    toast.error("Failed to delete item");
+
+  } finally {
+
+    setDeleting(false);
+
+  }
+};
 
 
   const handleDelete = async ({ type, id }) => {
@@ -326,23 +363,45 @@ const isExpired = (date) => {
 
 
 
-  const confirmDelete = async () => {
+ const confirmDelete = async () => {
   if (!deleteSection) return;
 
   try {
     setDeleting(true);
 
-    /* ✅ DELETE ENTIRE LICENSE SECTION */
+    /* ✅ LICENSE SECTION DELETE */
     if (deleteSection.type === "license-section") {
 
       await deleteLicenseSectionApi(
         deleteSection.id
       );
 
-    } else {
+      queryClient.invalidateQueries([
+        "vendorLicense",
+        userId,
+      ]);
 
-      /* EXISTING LOGIC */
-      await handleDelete(deleteSection);
+      toast.success(
+        "License section deleted successfully"
+      );
+
+    }
+
+    /* ✅ SINGLE LICENSE DELETE */
+    else if (deleteSection.type === "license") {
+
+      await handleLicenseDelete(
+        deleteSection.id
+      );
+
+    }
+
+    /* ✅ OTHER SECTIONS DELETE */
+    else {
+
+      await handleOtherSectionDelete(
+        deleteSection
+      );
 
     }
 
@@ -562,7 +621,7 @@ const isExpired = (date) => {
 onAdd={() => {
   const existingTypes = licenseData?.licenses?.map((l) => l.licenseType.toLowerCase()) || [];
   if (existingTypes.length >= 3) {
-    toast.error("Maximum 3 licenses allowed");
+    toast.error("Maximum 3 licences allowed");
     return;
   }
   navigate("/license-screen", {
@@ -841,9 +900,11 @@ emptyActionLabel={
               : []
           }
           onEdit={productsData ? () => navigate("/product-screen") : undefined}
-          onDelete={
-            productsData ? () => setDeleteSection("products") : undefined
-          }
+         onDelete={
+  productsData
+    ? () => setDeleteSection("products")
+    : undefined
+}
           onAdd={() => navigate("/product-screen")}
           emptyActionLabel="Add Products"
         />

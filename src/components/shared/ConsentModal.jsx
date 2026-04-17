@@ -19,13 +19,7 @@ export default function ConsentModal({
     consentData.declarations.map(() => false)
   );
 
-  useEffect(() => {
-    if (!open) {
-      setConfirmed(false);
-      setDeclarationChecks(consentData.declarations.map(() => false));
-    }
-  }, [open]);
-
+ 
   const toggleDeclaration = (index) => {
     const updated = [...declarationChecks];
     updated[index] = !updated[index];
@@ -126,38 +120,39 @@ export default function ConsentModal({
 
             </div>
 
-            {/* Final Agreement Checkbox */}
-            <div className="flex items-start justify-center gap-2 mt-4">
+           {/* Final Agreement Checkbox */}
+<div className="flex items-start justify-center gap-2 mt-4">
+  <button
+    type="button"
+    onClick={handleToggle}
+    disabled={!allDeclarationsChecked || loading}
+    className="shrink-0 mt-[2px] disabled:opacity-50"
+  >
+    {confirmed ? (
+      <CheckSquare
+        size={18}
+        className="text-[var(--color-primary)]"
+      />
+    ) : (
+      <Square
+        size={18}
+        className="text-[var(--color-overlay)]"
+      />
+    )}
+  </button>
 
-              <button
-                type="button"
-                onClick={handleToggle}
-                disabled={!allDeclarationsChecked || loading}
-                className="shrink-0 mt-[2px] disabled:opacity-50"
-              >
-
-                {confirmed ? (
-                  <CheckSquare
-                    size={18}
-                    className="text-[var(--color-primary)]"
-                  />
-                ) : (
-                  <Square
-                    size={18}
-                    className="text-[var(--color-overlay)]"
-                  />
-                )}
-
-              </button>
-
-              <p className="text-xs text-[var(--color-overlay)] leading-relaxed">
-
-                By clicking <span className="font-semibold">“I AGREE”</span>, I accept and agree
-                to be legally bound by the ZIRAAT Seller Compliance & Marketplace Agreement.
-
-              </p>
-
-            </div>
+  <p
+    className={`text-xs leading-relaxed ${
+      confirmed
+        ? "text-[var(--color-black)]" 
+        : "text-[var(--color-overlay)]"
+    }`}
+  >
+    By clicking{" "}
+    <span className="font-semibold">“I AGREE”</span>, I accept and agree
+    to be legally bound by the ZIRAAT Seller Compliance & Marketplace Agreement.
+  </p>
+</div>
 
             {!allDeclarationsChecked && (
               <p className="text-xs text-[var(--color-overlay)] text-center mt-2">

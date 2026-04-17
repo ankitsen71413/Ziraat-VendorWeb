@@ -28,6 +28,9 @@ import {
   LucideLayoutDashboard,
   Shield,
   Settings,
+  ListOrdered,
+  RefreshCcw,
+  Repeat,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -101,7 +104,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
           </p>
         </div>
 
-        {vendorLinks.map((link) => (
+        {/* {vendorLinks.map((link) => (
           <Link
             key={link.path}
             // to={link.path}
@@ -111,7 +114,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
             <span className="text-slate-400">{link.icon}</span>
             <span className="font-normal">{link.label}</span>
           </Link>
-        ))}
+        ))} */}
 
         <div className="h-[1px] bg-slate-100 my-1" />
 
@@ -123,9 +126,9 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
         >
           <Package size={18} className="text-slate-500" />
           <span>My Orders</span>
-        </Link> */}
+        </Link>
 
-        {/* <div className="h-[1px] bg-slate-100 my-1" /> */}
+        <div className="h-[1px] bg-slate-100 my-1" /> */}
 
         {/* ACCOUNT LOGIC */}
         {isLoggedIn ? (
@@ -139,11 +142,19 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
               <span>Profile</span>
             </Link>{" "}
             <Link
+              to="/my-orders"
+              onClick={onClose}
+              className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            >
+              <Package size={18} className="text-slate-500" />
+              <span>My Orders</span>
+            </Link>
+            <Link
               to="/change-password"
               onClick={onClose}
               className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
             >
-              <ChangeCircle size={18} className="text-slate-500" />
+              <Repeat size={18} className="text-slate-500" />{" "}
               <span>Change Password</span>
             </Link>
             <div

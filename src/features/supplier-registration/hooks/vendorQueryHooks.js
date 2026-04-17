@@ -475,10 +475,10 @@ export const useVendorLicenseSectionDeleteMutation = () => {
 
     onSuccess: (_, variables) => {
 
-      console.log(
-        "✅ License Section Deleted:",
-        variables
-      );
+      // console.log(
+      //   "✅ License Section Deleted:",
+      //   variables
+      // );
 
       /* SAME LOGIC AS SUPPORT */
 

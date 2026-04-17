@@ -1,7 +1,7 @@
 export const vendorDeleteConfig = {
   license: {
     apiKey: "vendorLicense",
-    success: "License deleted",
+    success: "Licence deleted",
   },
   products: {
     apiKey: "vendorProducts",
