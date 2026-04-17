@@ -364,7 +364,44 @@ const isExpired = (date) => {
 
 
   /* ✅ SINGLE LICENSE DELETE FUNCTION */
- 
+const handleSingleLicenseDelete = async (licenseId) => {
+
+  if (!licenseId) return;
+
+  try {
+
+    setDeleting(true);
+
+    // Call delete API
+    await deleteLicenseApi(licenseId);
+
+    // Refetch license list
+    queryClient.invalidateQueries([
+      "vendorLicense",
+      userId,
+    ]);
+
+    toast.success(
+      "License deleted successfully"
+    );
+
+  } catch (error) {
+
+    // console.error(
+    //   "License delete failed:",
+    //   error
+    // );
+
+    toast.error(
+      "Failed to delete license"
+    );
+
+  } finally {
+
+    setDeleting(false);
+
+  }
+};
 
 
  const confirmDelete = async () => {
@@ -385,9 +422,9 @@ const isExpired = (date) => {
         userId,
       ]);
 
-      toast.success(
-        "License section deleted successfully"
-      );
+      // toast.success(
+      //   "License section deleted successfully"
+      // );
 
     }
 
