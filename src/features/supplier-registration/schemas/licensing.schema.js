@@ -1,156 +1,10 @@
-// // import { z } from "zod";
-
-// // const MAX_FILE_SIZE = 5 * 1024 * 1024;
-// // const ALLOWED_TYPES = ["image/jpeg", "image/png", "application/pdf"];
-
-// // export const licensingComplianceSchema = z.object({
-// //   dealerLicenseNumber: z
-// //     .string()
-// //     .trim()
-// //     .min(1, "Required Field")
-// //     .min(5, "Enter Valid Licence Number")
-// //     .regex(/^[A-Za-z0-9/-\s]+$/, "Invalid license number format"),
-
-// //   licenseStartDate: z.string().min(1, "Required Field"),
-// //   licenseExpiryDate: z.string().min(1, "Required Field"),
-
-// //   licenseCopyUrl: z.union([
-// //     z
-// //       .instanceof(File, { message: "Required Field" })
-// //       .refine(
-// //         (file) => file.type === "application/pdf",
-// //         "Only PDF files are allowed",
-// //       )
-// //       .refine(
-// //         (file) => file.size <= MAX_FILE_SIZE,
-// //         "File size must be less than 5MB",
-// //       ),
-
-// //     z.object({
-// //       uri: z.string().url(),
-// //       isRemote: z.literal(true),
-// //     }),
-// //   ]),
-
-// //   gstNumber: z
-// //     .string()
-// //     .trim()
-// //     .min(1, "Required Field")
-
-// //     .toUpperCase()
-// //     .refine(
-// //       (val) =>
-// //         !val || /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(val),
-// //       "Enter valid GST number",
-// //     ),
-
-// //   panNumber: z
-// //     .string()
-// //     .trim()
-// //     .min(1, "Required Field")
-
-// //     .toUpperCase()
-// //     .refine(
-// //       (val) => !val || /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val),
-// //       "Enter valid PAN number",
-// //     ),
-// // });
-// import { z } from "zod";
-
-// const MAX_FILE_SIZE = 5 * 1024 * 1024;
-
-// const fileSchema = z
-//   .any()
-//   .refine((file) => file, "Required Field")
-//   .refine((file) => {
-//     const actualFile = file?.[0] || file;
-//     return actualFile?.type === "application/pdf";
-//   }, "Only PDF files are allowed")
-//   .refine((file) => {
-//     const actualFile = file?.[0] || file;
-//     return actualFile?.size <= MAX_FILE_SIZE;
-//   }, "File size must be less than 5MB");
-
-// export const licensingComplianceSchema = z.object({
-//   gstNumber: z
-//     .string()
-//     .trim()
-//     .min(1, "Required Field")
-//     .toUpperCase()
-//     .refine(
-//       (val) => /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(val),
-//       "Enter valid GST number",
-//     ),
-
-//   panNumber: z
-//     .string()
-//     .trim()
-//     .min(1, "Required Field")
-//     .toUpperCase()
-//     .refine(
-//       (val) => /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val),
-//       "Enter valid PAN number",
-//     ),
-
-//   licenseStartDate: z.string().min(1, "Required Field"),
-//   licenseExpiryDate: z.string().min(1, "Required Field"),
-
-//   licenses: z
-//     .array(
-//       z
-//         .object({
-//           type: z.string().min(1, "Select Licence Type"),
-//           number: z.string().min(1, "Required Field"),
-//           file: fileSchema,
-
-//           principalAuth: z.any().optional(),
-//           educationCert: z.any().optional(),
-//           affidavit: z.any().optional(),
-//           sitePlan: z.any().optional(),
-//         })
-//         .superRefine((data, ctx) => {
-//           if (data.type === "pesticide") {
-//             if (!data.principalAuth) {
-//               ctx.addIssue({
-//                 path: ["principalAuth"],
-//                 code: "custom",
-//                 message: "Required Field",
-//               });
-//             }
-
-//             if (!data.educationCert) {
-//               ctx.addIssue({
-//                 path: ["educationCert"],
-//                 code: "custom",
-//                 message: "Required Field",
-//               });
-//             }
-
-//             if (!data.affidavit) {
-//               ctx.addIssue({
-//                 path: ["affidavit"],
-//                 code: "custom",
-//                 message: "Required Field",
-//               });
-//             }
-
-//             if (!data.sitePlan) {
-//               ctx.addIssue({
-//                 path: ["sitePlan"],
-//                 code: "custom",
-//                 message: "Required Field",
-//               });
-//             }
-//           }
-//         }),
-//     )
-//     .min(1, "At least one licence is required"),
-// });
 import { z } from "zod";
 
-/* ---------------- FILE CONFIG ---------------- */
+/* =====================================================
+   CONFIG
+===================================================== */
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 
 const ALLOWED_TYPES = [
   "application/pdf",
@@ -160,47 +14,40 @@ const ALLOWED_TYPES = [
 ];
 
 /* =====================================================
-   FILE SCHEMA (supports remote + upload)
+   FILE SCHEMA (STRICT 5MB)
 ===================================================== */
 
 const fileSchema = z
   .any()
   .optional()
   .refine((file) => {
-
     if (!file) return true;
 
-    const actualFile =
-      file?.file || file;
+    const actualFile = file?.file || file;
 
-    /* Remote file case */
+    // allow server already-uploaded files
+    if (actualFile?.isRemote) return true;
 
-    if (actualFile?.isRemote)
-      return true;
-
-    return ALLOWED_TYPES.includes(
-      actualFile?.type
-    );
-
-  }, "Only PDF or Image files allowed")
-
+    return actualFile instanceof File || actualFile?.size !== undefined;
+  }, "Invalid file")
   .refine((file) => {
-
     if (!file) return true;
 
-    const actualFile =
-      file?.file || file;
+    const actualFile = file?.file || file;
 
-    if (actualFile?.isRemote)
-      return true;
+    if (actualFile?.isRemote) return true;
 
-    return (
-      actualFile?.size <=
-      MAX_FILE_SIZE
-    );
+    return actualFile?.size <= MAX_FILE_SIZE;
+  }, "File size must be less than 5MB")
+  .refine((file) => {
+    if (!file) return true;
 
-  }, "File size must be less than 5MB");
+    const actualFile = file?.file || file;
 
+    if (actualFile?.isRemote) return true;
+
+    return ALLOWED_TYPES.includes(actualFile?.type);
+  }, "Only PDF or Image files allowed");
 
 /* =====================================================
    LICENSE OBJECT SCHEMA
@@ -208,227 +55,79 @@ const fileSchema = z
 
 const licenseObjectSchema = z
   .object({
-
     /* ---------- TYPE ---------- */
-
-    licenseType: z
-      .string()
-      .min(1, "Required Field"),
+    licenseType: z.string().min(1, "Required Field"),
 
     /* ---------- NUMBER ---------- */
-
-    licenseNumber: z
-      .string()
-      .min(1, "Required Field"),
+    licenseNumber: z.string().min(1, "Required Field"),
 
     /* ---------- DATES ---------- */
+    startDate: z.string().min(1, "Required Field"),
+    expiryDate: z.string().min(1, "Required Field"),
 
-    startDate: z
-      .string()
-      .min(1, "Required Field"),
+    /* ---------- MAIN DOCUMENT ---------- */
+    licenseDocument: fileSchema.refine((file) => !!file, "Required Field"),
 
-    expiryDate: z
-      .string()
-      .min(1, "Required Field"),
-
-    /* ---------- MAIN LICENSE FILE ---------- */
-
-    licenseDocument: z
-      .any()
-      .optional()
-      .refine(
-        (file) => file,
-        "Required Field"
-      ),
-
-    /* ---------- OPTIONAL DOCS ---------- */
-
+    /* ---------- OPTIONAL DOCUMENTS ---------- */
     documents: z
       .object({
-
-        principalAuth:
-          fileSchema.optional(),
-
-        educationCert:
-          fileSchema.optional(),
-
-        affidavit:
-          fileSchema.optional(),
-
-        sitePlan:
-          fileSchema.optional(),
-
+        principalAuth: fileSchema,
+        educationCert: fileSchema,
+        affidavit: fileSchema,
+        sitePlan: fileSchema,
       })
       .optional(),
-
   })
 
   /* =====================================================
      CONDITIONAL VALIDATION
   ===================================================== */
-
   .superRefine((data, ctx) => {
-
     /* ---------- DATE VALIDATION ---------- */
-
     if (data.startDate && data.expiryDate) {
-
       const start = new Date(data.startDate);
       const expiry = new Date(data.expiryDate);
 
       if (start >= expiry) {
-
         ctx.addIssue({
-
           path: ["expiryDate"],
-
           code: "custom",
-
-          message:
-            "Expiry date must be after start date",
-
+          message: "Expiry date must be after start date",
         });
-
       }
-
     }
 
-    /* ---------- PESTICIDE ---------- */
-
-    // if (data.licenseType === "pesticide") {
-
-    //   if (!data.documents?.principalAuth) {
-
-    //     ctx.addIssue({
-
-    //       path: [
-    //         "documents",
-    //         "principalAuth",
-    //       ],
-
-    //       code: "custom",
-
-    //       message:
-    //         "Required Field",
-
-    //     });
-
-    //   }
-
-    //   if (!data.documents?.educationCert) {
-
-    //     ctx.addIssue({
-
-    //       path: [
-    //         "documents",
-    //         "educationCert",
-    //       ],
-
-    //       code: "custom",
-
-    //       message:
-    //         "Required Field",
-
-    //     });
-
-    //   }
-
-    // }
-
-    // /* ---------- TRADE ---------- */
-
-    // if (data.licenseType === "trade") {
-
-    //   if (!data.documents?.affidavit) {
-
-    //     ctx.addIssue({
-
-    //       path: [
-    //         "documents",
-    //         "affidavit",
-    //       ],
-
-    //       code: "custom",
-
-    //       message:
-    //         "Required Field",
-
-    //     });
-
-    //   }
-
-    //   if (!data.documents?.sitePlan) {
-
-    //     ctx.addIssue({
-
-    //       path: [
-    //         "documents",
-    //         "sitePlan",
-    //       ],
-
-    //       code: "custom",
-
-    //       message:
-    //         "Required Field",
-
-    //     });
-
-    //   }
-
-    // }
-
+    /* ---------- FUTURE RULES (OPTIONAL) ---------- */
+    // You can enable based on licenseType if needed
   });
-
 
 /* =====================================================
    MAIN SCHEMA
 ===================================================== */
 
 export const licenseSchema = z.object({
-
   /* ---------- GST ---------- */
-
   gstNumber: z
     .string()
     .trim()
     .min(1, "Required Field")
     .toUpperCase()
     .refine(
-
-      (val) =>
-        /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(
-          val
-        ),
-
-      "Enter valid GST number"
-
+      (val) => /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(val),
+      "Enter valid GST number",
     ),
 
   /* ---------- PAN ---------- */
-
   panNumber: z
     .string()
     .trim()
     .min(1, "Required Field")
     .toUpperCase()
     .refine(
-
-      (val) =>
-        /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(
-          val
-        ),
-
-      "Enter valid PAN number"
-
+      (val) => /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val),
+      "Enter valid PAN number",
     ),
 
-  /* =====================================================
-     LICENSE ARRAY
-     (optional → allows GST/PAN edit)
-  ===================================================== */
-
-  licenses: z
-    .array(licenseObjectSchema)
-    .optional(),
-
+  /* ---------- LICENSES ---------- */
+  licenses: z.array(licenseObjectSchema).optional(),
 });
