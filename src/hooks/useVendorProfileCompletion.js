@@ -14,15 +14,18 @@ export function useVendorProfileCompletion() {
   const { userId } = useAuth();
 
   const profile = useVendorProfileQuery(userId);
-  const license = useVendorLicenseQuery(userId);
+  const licenseQuery = useVendorLicenseQuery(userId);
   const products = useVendorProductsQuery(userId);
   const operations = useVendorOperationsQuery(userId);
   const financial = useVendorFinancialQuery(userId);
   const support = useVendorSupportQuery(userId);
+  console.log(licenseQuery, "licensedata");
+  console.log(support.data, "supportdata");
+  console.log(financial, "financialdata");
 
   const isLoading =
     profile.isLoading ||
-    license.isLoading ||
+    licenseQuery.isLoading ||
     products.isLoading ||
     operations.isLoading ||
     financial.isLoading ||
@@ -38,7 +41,7 @@ export function useVendorProfileCompletion() {
 
   const status = getVendorProductAccessStatus({
     profileData: profile.data,
-    licenseData: license.data,
+    licenseData: licenseQuery.data,
     productsData: products.data,
     operationsData: operations.data,
     financialData: financial.data,
