@@ -118,45 +118,43 @@ export default function VendorProfileScreen() {
     }
   };
 
-
-
   // ✅ KEEP THESE ABOVE return()
 
-const formatLicenseType = (type) => {
-  switch (type) {
-    case "PESTICIDE":
-      return "Pesticide Licence";
-    case "FERTILIZER":
-      return "Fertilizer Licence";
-    case "TRADE":
-      return "Trade Licence";
-    default:
-      return type;
-  }
-};
+  const formatLicenseType = (type) => {
+    switch (type) {
+      case "PESTICIDE":
+        return "Pesticide Licence";
+      case "FERTILIZER":
+        return "Fertilizer Licence";
+      case "TRADE":
+        return "Trade Licence";
+      default:
+        return type;
+    }
+  };
 
-const formatDocType = (type) => {
-  switch (type) {
-    case "PRINCIPAL_AUTHORIZATION":
-      return "Principal Authorization";
-    case "EDUCATION_CERTIFICATE":
-      return "Education Certificate";
-    case "AFFIDAVIT":
-      return "Affidavit";
-    case "SITE_PLAN":
-      return "Site Plan";
-    default:
-      return type;
-  }
-};
+  const formatDocType = (type) => {
+    switch (type) {
+      case "PRINCIPAL_AUTHORIZATION":
+        return "Principal Authorization";
+      case "EDUCATION_CERTIFICATE":
+        return "Education Certificate";
+      case "AFFIDAVIT":
+        return "Affidavit";
+      case "SITE_PLAN":
+        return "Site Plan";
+      default:
+        return type;
+    }
+  };
 
-const formatDate = (date) => {
-  return date ? date.split("T")[0] : "N/A";
-};
+  const formatDate = (date) => {
+    return date ? date.split("T")[0] : "N/A";
+  };
 
-const isExpired = (date) => {
-  return new Date(date) < new Date();
-};
+  const isExpired = (date) => {
+    return new Date(date) < new Date();
+  };
   // const { data: profileData } = useVendorProfileQuery(userId);
 
   // console.log(profileData, "profileData in vendor profile screen");
@@ -179,9 +177,8 @@ const isExpired = (date) => {
 
   const { mutateAsync: deleteLicenseApi } = useVendorLicenseDeleteMutation();
 
-
   const { mutateAsync: deleteLicenseSectionApi } =
-  useVendorLicenseSectionDeleteMutation();
+    useVendorLicenseSectionDeleteMutation();
 
   const { mutateAsync: deleteProductsApi } = useVendorProductsDeleteMutation();
 
@@ -204,9 +201,8 @@ const isExpired = (date) => {
   const { data: licenseData, isLoading: licenseLoading } =
     useVendorLicenseQuery(userId);
 
-    console.log(userId,"userID");
-    //  console.log(licenseData.id,"id.....");
-     
+  console.log(userId, "userID");
+  //  console.log(licenseData.id,"id.....");
 
   // console.log(licenseData, "license data...");
 
@@ -255,209 +251,155 @@ const isExpired = (date) => {
   //   toast.success(config.success);
   // };
 
-
   const handleOtherSectionDelete = async (sectionType) => {
-  try {
-    setDeleting(true);
+    try {
+      setDeleting(true);
 
-    const config = vendorDeleteConfig[sectionType];
-    const api = deleteActions[sectionType];
+      const config = vendorDeleteConfig[sectionType];
+      const api = deleteActions[sectionType];
 
-    if (!api) {
-      console.error("No delete API found for:", sectionType);
-      return;
+      if (!api) {
+        console.error("No delete API found for:", sectionType);
+        return;
+      }
+
+      // Call delete API with userId
+      await api(userId);
+
+      // Refetch data
+      queryClient.invalidateQueries([config.apiKey, userId]);
+
+      toast.success(config.success);
+
+      setDeleteSection(null);
+    } catch (error) {
+      console.error("Delete failed:", error);
+      toast.error("Failed to delete item");
+    } finally {
+      setDeleting(false);
     }
+  };
 
-    // Call delete API with userId
-    await api(userId);
+  //   const handleDelete = async ({ type, id }) => {
+  //   try {
+  //     const config = vendorDeleteConfig[type];
+  //     const api = deleteActions[type];
 
-    // Refetch data
-    queryClient.invalidateQueries([
-      config.apiKey,
-      userId,
-    ]);
+  //     if (!api) {
+  //       console.error("No delete API found for:", type);
+  //       return;
+  //     }
 
-    toast.success(config.success);
+  //     // Call delete API with correct ID
+  //     await api(id);
 
-    setDeleteSection(null);
+  //     // console.log("✅ Deleted:", type, id);
 
-  } catch (error) {
+  //     // Refetch data
+  //     queryClient.invalidateQueries([
+  //       config.apiKey,
+  //       userId,
+  //     ]);
 
-    console.error("Delete failed:", error);
-    toast.error("Failed to delete item");
+  //     toast.success(config.success);
 
-  } finally {
+  //   } catch (error) {
+  //     console.error("Delete failed:", error);
+  //     toast.error("Failed to delete item");
+  //   }
+  // };
 
-    setDeleting(false);
+  //  const confirmDelete = async () => {
+  //   if (!deleteSection) return;
 
-  }
-};
+  //   try {
+  //     setDeleting(true);
 
+  //     /* ✅ NEW: DELETE ENTIRE LICENSE SECTION */
+  //     if (deleteSection.type === "license-section") {
 
-//   const handleDelete = async ({ type, id }) => {
-//   try {
-//     const config = vendorDeleteConfig[type];
-//     const api = deleteActions[type];
+  //       await deleteVendorLicenseSection(
+  //         deleteSection.id
+  //       );
 
-//     if (!api) {
-//       console.error("No delete API found for:", type);
-//       return;
-//     }
+  //       queryClient.invalidateQueries([
+  //         "vendor-license",
+  //         userId,
+  //       ]);
 
-//     // Call delete API with correct ID
-//     await api(id);
+  //       toast.success(
+  //         "License section deleted successfully"
+  //       );
 
-//     // console.log("✅ Deleted:", type, id);
+  //     } else {
 
-//     // Refetch data
-//     queryClient.invalidateQueries([
-//       config.apiKey,
-//       userId,
-//     ]);
+  //       /* EXISTING LOGIC */
+  //       await handleDelete(deleteSection);
 
-//     toast.success(config.success);
+  //     }
 
-//   } catch (error) {
-//     console.error("Delete failed:", error);
-//     toast.error("Failed to delete item");
-//   }
-// };
+  //     setDeleteSection(null);
 
-//  const confirmDelete = async () => {
-//   if (!deleteSection) return;
-
-//   try {
-//     setDeleting(true);
-
-//     /* ✅ NEW: DELETE ENTIRE LICENSE SECTION */
-//     if (deleteSection.type === "license-section") {
-
-//       await deleteVendorLicenseSection(
-//         deleteSection.id
-//       );
-
-//       queryClient.invalidateQueries([
-//         "vendor-license",
-//         userId,
-//       ]);
-
-//       toast.success(
-//         "License section deleted successfully"
-//       );
-
-//     } else {
-
-//       /* EXISTING LOGIC */
-//       await handleDelete(deleteSection);
-
-//     }
-
-//     setDeleteSection(null);
-
-//   } finally {
-//     setDeleting(false);
-//   }
-// };
+  //   } finally {
+  //     setDeleting(false);
+  //   }
+  // };
 
   // --- API MUTATIONS ---
 
-
-
   /* ✅ SINGLE LICENSE DELETE FUNCTION */
-const handleSingleLicenseDelete = async (licenseId) => {
+  const handleSingleLicenseDelete = async (licenseId) => {
+    if (!licenseId) return;
 
-  if (!licenseId) return;
+    try {
+      setDeleting(true);
 
-  try {
+      // Call delete API
+      await deleteLicenseApi(licenseId);
 
-    setDeleting(true);
+      // Refetch license list
+      queryClient.invalidateQueries(["vendorLicense", userId]);
 
-    // Call delete API
-    await deleteLicenseApi(licenseId);
+      toast.success("Licence deleted successfully");
+    } catch (error) {
+      // console.error(
+      //   "License delete failed:",
+      //   error
+      // );
 
-    // Refetch license list
-    queryClient.invalidateQueries([
-      "vendorLicense",
-      userId,
-    ]);
-
-    toast.success(
-      "License deleted successfully"
-    );
-
-  } catch (error) {
-
-    // console.error(
-    //   "License delete failed:",
-    //   error
-    // );
-
-    toast.error(
-      "Failed to delete license"
-    );
-
-  } finally {
-
-    setDeleting(false);
-
-  }
-};
-
-
- const confirmDelete = async () => {
-  if (!deleteSection) return;
-
-  try {
-    setDeleting(true);
-
-    /* ✅ LICENSE SECTION DELETE */
-    if (deleteSection.type === "license-section") {
-
-      await deleteLicenseSectionApi(
-        deleteSection.id
-      );
-
-      queryClient.invalidateQueries([
-        "vendorLicense",
-        userId,
-      ]);
-
-     
-
+      toast.error("Failed to delete license");
+    } finally {
+      setDeleting(false);
     }
+  };
 
-    /* ✅ SINGLE LICENSE DELETE */
-    else if (deleteSection.type === "license") {
+  const confirmDelete = async () => {
+    if (!deleteSection) return;
 
-      await handleSingleLicenseDelete(
-        deleteSection.id
-      );
+    try {
+      setDeleting(true);
 
+      /* ✅ LICENSE SECTION DELETE */
+      if (deleteSection.type === "license-section") {
+        await deleteLicenseSectionApi(deleteSection.id);
+
+        queryClient.invalidateQueries(["vendorLicense", userId]);
+      } else if (deleteSection.type === "license") {
+        /* ✅ SINGLE LICENSE DELETE */
+        await handleSingleLicenseDelete(deleteSection.id);
+      } else {
+        /* ✅ OTHER SECTIONS DELETE */
+        await handleOtherSectionDelete(deleteSection);
+      }
+
+      setDeleteSection(null);
+    } catch (error) {
+      console.error("Delete failed:", error);
+      toast.error("Failed to delete item");
+    } finally {
+      setDeleting(false);
     }
-
-    /* ✅ OTHER SECTIONS DELETE */
-    else {
-
-      await handleOtherSectionDelete(
-        deleteSection
-      );
-
-    }
-
-    setDeleteSection(null);
-
-  } catch (error) {
-
-    console.error("Delete failed:", error);
-    toast.error("Failed to delete item");
-
-  } finally {
-
-    setDeleting(false);
-
-  }
-};
-
+  };
 
   const handleEditBank = (bankData) => {
     setSelectedBankToEdit(bankData); // Save data to state
@@ -656,23 +598,24 @@ const handleSingleLicenseDelete = async (licenseId) => {
           onEdit={
             profileData ? () => navigate("/editBussiness-screen") : undefined
           }
-         // Inside VendorProfileScreen return:
-onAdd={() => {
-  const existingTypes = licenseData?.licenses?.map((l) => l.licenseType.toLowerCase()) || [];
-  if (existingTypes.length >= 3) {
-    toast.error("Maximum 3 licences allowed");
-    return;
-  }
-  navigate("/license-screen", {
-    state: { 
-      existingLicenseTypes: existingTypes,
-      isSubsequentAdd: existingTypes.length > 0 // If we have licenses, it's a subsequent add
-    },
-  });
-}}
+          // Inside VendorProfileScreen return:
+          onAdd={() => {
+            const existingTypes =
+              licenseData?.licenses?.map((l) => l.licenseType.toLowerCase()) ||
+              [];
+            if (existingTypes.length >= 3) {
+              toast.error("Maximum 3 licences allowed");
+              return;
+            }
+            navigate("/license-screen", {
+              state: {
+                existingLicenseTypes: existingTypes,
+                isSubsequentAdd: existingTypes.length > 0, // If we have licenses, it's a subsequent add
+              },
+            });
+          }}
         />
       </div>
-
 
       {/* <div className="cs-card my-7">
         <DetailsCard
@@ -717,186 +660,229 @@ onAdd={() => {
 
       {/* license section */}
 
-<div className="my-10 overflow-hidden border rounded-2xl shadow-sm border-[var(--color-border)] bg-[var(--color-white)]">
-  
-  {/* 1. SECTION HEADER */}
-  <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)] bg-[var(--color-muted)]/30">
-    <div className="flex items-center gap-3">
-      <h3 className="text-sm font-bold tracking-tight uppercase text-[var(--color-black)]">
-        Licence & Compliance
-      </h3>
-      {licenseData?.licenses?.length > 0 && (
-        <span className="border rounded-md px-2 py-0.5 text-[10px] font-bold border-[var(--color-primary)] bg-[var(--color-muted)] text-[var(--color-primary)]">
-          {licenseData.licenses.length} / 3
-        </span>
-      )}
-    </div>
-    
-    {licenseData?.id && (
-      <button
-        onClick={() => setDeleteSection({ type: "license-section", id: licenseData.id })}
-        className="p-1 transition-colors text-[var(--color-error)]"
-        title="Delete Section"
-      >
-        <Trash2 size={16} />
-      </button>
-    )}
-  </div>
+      <div className="my-10 overflow-hidden border rounded-2xl shadow-sm border-[var(--color-border)] bg-[var(--color-white)]">
+        {/* 1. SECTION HEADER */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)] bg-[var(--color-muted)]/30">
+          <div className="flex items-center gap-3">
+            <h3 className="text-sm font-bold tracking-tight uppercase text-[var(--color-black)]">
+              Licence & Compliance
+            </h3>
+            {licenseData?.licenses?.length > 0 && (
+              <span className="border rounded-md px-2 py-0.5 text-[10px] font-bold border-[var(--color-primary)] bg-[var(--color-muted)] text-[var(--color-primary)]">
+                {licenseData.licenses.length} / 3
+              </span>
+            )}
+          </div>
 
-  {/* 2. IDENTITY ROW (GST & PAN) */}
-  {(licenseData?.gstNumber || licenseData?.panNumber) && (
-    <div className="px-6 py-6 border-b border-[var(--color-border)]">
-      <div className="flex flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-8 md:gap-16">
-          
-          {/* GST Block */}
-          {licenseData.gstNumber && (
-            <div className="flex items-start gap-3">
-              <div className="mt-1 text-[var(--color-secondary)]">
-                <ShieldCheck size={18} />
-              </div>
-              <div className="flex flex-col">
-                <span className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
-                  GST Number
-                </span>
-                <span className="font-mono text-sm font-bold text-[var(--color-black)]">
-                  {maskValue(licenseData.gstNumber, 2, 3)}
-                </span>
-              </div>
-            </div>
-          )}
-          
-          <div className="hidden h-8 w-px sm:block bg-[var(--color-border)]"></div>
-          
-          {/* PAN Block */}
-          {licenseData.panNumber && (
-            <div className="flex items-start gap-3">
-              <div className="mt-1 text-[var(--color-secondary)]">
-                <CreditCard size={18} />
-              </div>
-              <div className="flex flex-col">
-                <span className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
-                  PAN Number
-                </span>
-                <span className="font-mono text-sm font-bold text-[var(--color-black)]">
-                  {maskValue(licenseData.panNumber, 2, 2)}
-                </span>
-              </div>
-            </div>
+          {licenseData?.id && (
+            <button
+              onClick={() =>
+                setDeleteSection({
+                  type: "license-section",
+                  id: licenseData.id,
+                })
+              }
+              className="p-1 transition-colors text-[var(--color-error)]"
+              title="Delete Section"
+            >
+              <Trash2 size={16} />
+            </button>
           )}
         </div>
-        
-        <button 
-          onClick={() => navigate("/license-screen", { 
-            state: { editType: "identity", gst: licenseData.gstNumber, pan: licenseData.panNumber } 
-          })}
-          className="flex shrink-0 items-center gap-2 rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs font-bold transition-all text-[var(--color-primary)] hover:bg-[var(--color-muted)]"
-        >
-          <Edit3 size={14} />
-          <span className="hidden sm:inline">Edit IDs</span>
-        </button>
-      </div>
-    </div>
-  )}
 
-  {/* 3. LICENSES TABLE SECTION */}
-  <TableDetailsCard
-    heading="" 
-    hasData={licenseData?.licenses?.length > 0}
-    onAdd={() => {
-      const existingTypes = licenseData?.licenses?.map((l) => l.licenseType.toLowerCase()) || [];
-      if (existingTypes.length >= 3) {
-        toast.error("Limit reached: 3 licences maximum.");
-        return;
-      }
-      navigate("/license-screen", {
-        state: { existingLicenseTypes: existingTypes, isSubsequentAdd: existingTypes.length > 0 },
-      });
-    }}
-    itemName="Licence"
-    emptySubtitle="Get started by adding your first Licence"
-    emptyTitle="No Regulatory Licences"
-    emptyIcon={FileText}
-    
-emptyActionLabel={
-  licenseData?.licenses?.length >= 3
-    ? "All licences added"
-    : "Add Licence"
-}  >
-    <div className="transition-all overflow-x-hidden hover:overflow-x-auto">
-      <table className="w-full min-w-[800px] border-collapse text-left">
-        <thead>
-          <tr className="border-b border-[var(--color-border)]">
-            <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Licence Type</th>
-            <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Number</th>
-            <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Validity</th>
-            <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Document</th>
-            <th className="px-6 py-4 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">Actions</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-[var(--color-border)]">
-          {licenseData?.licenses?.map((license) => (
-            <tr key={license.id} className="transition-colors hover:bg-[var(--color-muted)]">
-              <td className="px-6 py-4 whitespace-nowrap">
-                <div className="flex items-center gap-3">
-                  {/* <div 
+        {/* 2. IDENTITY ROW (GST & PAN) */}
+        {(licenseData?.gstNumber || licenseData?.panNumber) && (
+          <div className="px-6 py-6 border-b border-[var(--color-border)]">
+            <div className="flex flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-8 md:gap-16">
+                {/* GST Block */}
+                {licenseData.gstNumber && (
+                  <div className="flex items-start gap-3">
+                    <div className="mt-1 text-[var(--color-secondary)]">
+                      <ShieldCheck size={18} />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
+                        GST Number
+                      </span>
+                      <span className="font-mono text-sm font-bold text-[var(--color-black)]">
+                        {maskValue(licenseData.gstNumber, 2, 3)}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="hidden h-8 w-px sm:block bg-[var(--color-border)]"></div>
+
+                {/* PAN Block */}
+                {licenseData.panNumber && (
+                  <div className="flex items-start gap-3">
+                    <div className="mt-1 text-[var(--color-secondary)]">
+                      <CreditCard size={18} />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
+                        PAN Number
+                      </span>
+                      <span className="font-mono text-sm font-bold text-[var(--color-black)]">
+                        {maskValue(licenseData.panNumber, 2, 2)}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button
+                onClick={() =>
+                  navigate("/license-screen", {
+                    state: {
+                      editType: "identity",
+                      gst: licenseData.gstNumber,
+                      pan: licenseData.panNumber,
+                    },
+                  })
+                }
+                className="flex shrink-0 items-center gap-2 rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs font-bold transition-all text-[var(--color-primary)] hover:bg-[var(--color-muted)]"
+              >
+                <Edit3 size={14} />
+                <span className="hidden sm:inline">Edit IDs</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 3. LICENSES TABLE SECTION */}
+        <TableDetailsCard
+          heading=""
+          hasData={licenseData?.licenses?.length > 0}
+          onAdd={() => {
+            const existingTypes =
+              licenseData?.licenses?.map((l) => l.licenseType.toLowerCase()) ||
+              [];
+            if (existingTypes.length >= 3) {
+              toast.error("Limit reached: 3 licences maximum.");
+              return;
+            }
+            navigate("/license-screen", {
+              state: {
+                existingLicenseTypes: existingTypes,
+                isSubsequentAdd: existingTypes.length > 0,
+              },
+            });
+          }}
+          itemName="Licence"
+          emptySubtitle="Get started by adding your first Licence"
+          emptyTitle="No Regulatory Licences"
+          emptyIcon={FileText}
+          emptyActionLabel={
+            licenseData?.licenses?.length >= 3
+              ? "All licences added"
+              : "Add Licence"
+          }
+        >
+          <div className="transition-all overflow-x-hidden hover:overflow-x-auto">
+            <table className="w-full min-w-[800px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[var(--color-border)]">
+                  <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
+                    Licence Type
+                  </th>
+                  <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
+                    Number
+                  </th>
+                  <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
+                    Validity
+                  </th>
+                  <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
+                    Document
+                  </th>
+                  <th className="px-6 py-4 text-right text-[10px] font-bold uppercase tracking-widest text-[var(--color-muted-text)]">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--color-border)]">
+                {licenseData?.licenses?.map((license) => (
+                  <tr
+                    key={license.id}
+                    className="transition-colors hover:bg-[var(--color-muted)]"
+                  >
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="flex items-center gap-3">
+                        {/* <div 
                     className={`h-2 w-2 rounded-full ${isExpired(license.expiryDate) ? 'bg-[var(--color-error)]' : 'bg-[var(--color-primary)]'}`}
                   >
 
                   </div> */}
-                  <span className="text-sm font-semibold text-[var(--color-black)]">
-                    {formatLicenseType(license.licenseType)}
-                  </span>
-                </div>
-              </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <span className="rounded px-2 py-1 font-mono text-xs font-medium bg-[var(--color-muted)] text-[var(--color-muted-text)]">
-                  {maskValue(license.licenseNumber, 4, 2)}
-                </span>
-              </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                <span className="text-xs text-[var(--color-muted-text)]">
-                  {formatDate(license.startDate)} — {formatDate(license.expiryDate)}
-                </span>
-              </td>
-              <td className="px-6 py-4 whitespace-nowrap">
-                {license.licenseDocument?.fileUrl ? (
-                  <a 
-                    href={license.licenseDocument.fileUrl} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="inline-flex items-center gap-1.5 text-xs font-bold transition-colors text-[var(--color-primary)]"
-                  >
-                    <Download size={14} />
-                    Download
-                  </a>
-                ) : (
-                  <span className="text-[10px] italic text-[var(--color-muted-text)]">No file</span>
-                )}
-              </td>
-              <td className="px-6 py-4 whitespace-nowrap text-right">
-                <div className="flex justify-end gap-1">
-                  <button 
-                    onClick={() => navigate("/license-screen", { state: { editType: "particular-license", licenseData: license, isSubsequentAdd: true } })} 
-                    className="rounded-lg p-2 transition-all text-[var(--color-muted-text)] hover:bg-[var(--color-muted)] hover:text-[var(--color-secondary)]"
-                  >
-                    <Edit3 size={16} />
-                  </button>
-                  <button 
-                    onClick={() => setDeleteSection({ type: "license", id: license.id })} 
-                    className="rounded-lg p-2 transition-all text-[var(--color-muted-text)] hover:bg-[var(--color-muted)] hover:text-[var(--color-error)]"
-                  >
-                    <Trash2Icon size={16} />
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </TableDetailsCard>
-</div>
+                        <span className="text-sm font-semibold text-[var(--color-black)]">
+                          {formatLicenseType(license.licenseType)}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="rounded px-2 py-1 font-mono text-xs font-medium bg-[var(--color-muted)] text-[var(--color-muted-text)]">
+                        {maskValue(license.licenseNumber, 4, 2)}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className="text-xs text-[var(--color-muted-text)]">
+                        {formatDate(license.startDate)} —{" "}
+                        {formatDate(license.expiryDate)}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      {license.licenseDocument?.fileUrl ? (
+                        <a
+                          href={license.licenseDocument.fileUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold transition-colors text-[var(--color-primary)]"
+                        >
+                          <Download size={14} />
+                          Download
+                        </a>
+                      ) : (
+                        <span className="text-[10px] italic text-[var(--color-muted-text)]">
+                          No file
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-right">
+                      <div className="flex justify-end gap-1">
+                        <button
+                          onClick={() =>
+                            navigate("/license-screen", {
+                              state: {
+                                editType: "particular-license",
+                                licenseData: license,
+                                isSubsequentAdd: true,
+                              },
+                            })
+                          }
+                          className="rounded-lg p-2 transition-all text-[var(--color-muted-text)] hover:bg-[var(--color-muted)] hover:text-[var(--color-secondary)]"
+                        >
+                          <Edit3 size={16} />
+                        </button>
+                        <button
+                          onClick={() =>
+                            setDeleteSection({
+                              type: "license",
+                              id: license.id,
+                            })
+                          }
+                          className="rounded-lg p-2 transition-all text-[var(--color-muted-text)] hover:bg-[var(--color-muted)] hover:text-[var(--color-error)]"
+                        >
+                          <Trash2Icon size={16} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </TableDetailsCard>
+      </div>
 
       <div className="cs-card my-10">
         <DetailsCard
@@ -939,16 +925,13 @@ emptyActionLabel={
               : []
           }
           onEdit={productsData ? () => navigate("/product-screen") : undefined}
-         onDelete={
-  productsData
-    ? () => setDeleteSection("products")
-    : undefined
-}
+          onDelete={
+            productsData ? () => setDeleteSection("products") : undefined
+          }
           onAdd={() => navigate("/product-screen")}
           emptyActionLabel="Add Products"
         />
       </div>
-
 
       <div className="cs-card my-10">
         <DetailsCard
@@ -956,11 +939,11 @@ emptyActionLabel={
           items={
             operationsData
               ? [
-                  {
-                    title: "Average Monthly Sales",
-                    value: operationsData?.avgMonthlySalesVolume || "N/A",
-                    icon: <TrendingUp size={16} color="var(--color-white)" />,
-                  },
+                  // {
+                  //   title: "Average Monthly Sales",
+                  //   value: operationsData?.avgMonthlySalesVolume || "N/A",
+                  //   icon: <TrendingUp size={16} color="var(--color-white)" />,
+                  // },
                   {
                     title: "Years in Business",
                     value: operationsData?.yearsInBusiness || "N/A",
@@ -1001,7 +984,7 @@ emptyActionLabel={
           emptyActionLabel="Add Operational Details"
         />
       </div>
-      
+
       <div className="cs-card my-10">
         <DetailsCard
           heading="Financial Information"
@@ -1054,62 +1037,58 @@ emptyActionLabel={
         </div>
       </div>
 
+      {financialData?.sellingViaZiraat && financialData?.upiAvailable && (
+        <div className="my-10">
+          <TableDetailsCard
+            heading="Account Information"
+            hasData={financialData?.bankDetails?.length > 0}
+            count={financialData?.bankDetails?.length || 0}
+            onAdd={() => {
+              setSelectedBankToEdit(null);
+              setIsBankModalOpen(true);
+            }}
+            itemName="Account"
+            itemNamePlural="Accounts"
+            emptyTitle="No bank accounts added"
+            emptySubtitle="Add your first bank account to start transactions"
+            emptyActionLabel="Add Account"
+            // ✅ ADD THIS
+            emptyIcon={Landmark}
+          >
+            <table className="w-full text-left">
+              {/* HEADER */}
+              <thead>
+                <tr className="text-xs text-gray-500 uppercase border-b">
+                  <th className="px-6 py-3">Account Holder</th>
+                  <th className="px-6 py-3">Account Number</th>
+                  <th className="px-6 py-3">Bank</th>
+                  <th className="px-6 py-3">IFSC</th>
+                  <th className="px-6 py-3 text-center">Status</th>
+                  <th className="px-6 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
 
-{financialData?.sellingViaZiraat && financialData?.upiAvailable && (
-  <div className="my-10">
-    <TableDetailsCard
-      heading="Account Information"
-      hasData={financialData?.bankDetails?.length > 0}
-      count={financialData?.bankDetails?.length || 0}
-      onAdd={() => {
-        setSelectedBankToEdit(null);
-        setIsBankModalOpen(true);
-      }}
-
-      itemName="Account"
-      itemNamePlural="Accounts"
-      emptyTitle="No bank accounts added"
-      emptySubtitle="Add your first bank account to start transactions"
-      emptyActionLabel="Add Account"
-
-      // ✅ ADD THIS
-      emptyIcon={Landmark}
-    >
-      <table className="w-full text-left">
-
-        {/* HEADER */}
-        <thead>
-          <tr className="text-xs text-gray-500 uppercase border-b">
-            <th className="px-6 py-3">Account Holder</th>
-            <th className="px-6 py-3">Account Number</th>
-            <th className="px-6 py-3">Bank</th>
-            <th className="px-6 py-3">IFSC</th>
-            <th className="px-6 py-3 text-center">Status</th>
-            <th className="px-6 py-3 text-right">Actions</th>
-          </tr>
-        </thead>
-
-        {/* BODY */}
-        <tbody className="divide-y divide-gray-100">
-          {financialData.bankDetails.map((bank, i) => (
-            <BankTableRow
-              key={bank.id}
-              index={i}
-              bank={bank}
-              control={control}
-              totalAccounts={financialData.bankDetails.length}
-              handleToggleChange={(val) =>
-                handleToggleBankStatus(bank.id, val)
-              }
-              onEdit={() => handleEditBank(bank)}
-              onDelete={() => onClickDeleteIcon(bank.id)}
-            />
-          ))}
-        </tbody>
-      </table>
-    </TableDetailsCard>
-  </div>
-)}
+              {/* BODY */}
+              <tbody className="divide-y divide-gray-100">
+                {financialData.bankDetails.map((bank, i) => (
+                  <BankTableRow
+                    key={bank.id}
+                    index={i}
+                    bank={bank}
+                    control={control}
+                    totalAccounts={financialData.bankDetails.length}
+                    handleToggleChange={(val) =>
+                      handleToggleBankStatus(bank.id, val)
+                    }
+                    onEdit={() => handleEditBank(bank)}
+                    onDelete={() => onClickDeleteIcon(bank.id)}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </TableDetailsCard>
+        </div>
+      )}
 
       {isBankModalOpen && (
         <TableModal
@@ -1200,30 +1179,20 @@ emptyActionLabel={
       />
 
       {/* ---------- DELETE MODAL ---------- */}
-     <ConfirmDeleteModal
-  visible={!!deleteSection}
-  title="Confirm deletion"
-
-  description={
-
-    deleteSection?.type === "license-section"
-
-      ? "Are you sure you want to delete this section? This will erase your entire licence data including GST and PAN."
-
-      : deleteSection?.type === "license"
-
-      ? "Are you sure you want to delete this licence?"
-
-      : "Are you sure you want to delete this information?"
-
-  }
-
-  onCancel={() => setDeleteSection(null)}
-
-  onConfirm={confirmDelete}
-
-  loading={deleting}
-/>
+      <ConfirmDeleteModal
+        visible={!!deleteSection}
+        title="Confirm deletion"
+        description={
+          deleteSection?.type === "license-section"
+            ? "Are you sure you want to delete this section? This will erase your entire licence data including GST and PAN."
+            : deleteSection?.type === "license"
+              ? "Are you sure you want to delete this licence?"
+              : "Are you sure you want to delete this information?"
+        }
+        onCancel={() => setDeleteSection(null)}
+        onConfirm={confirmDelete}
+        loading={deleting}
+      />
     </ContentWrapper>
   );
 }

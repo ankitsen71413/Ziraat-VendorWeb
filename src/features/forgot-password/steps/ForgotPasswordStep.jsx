@@ -3,7 +3,7 @@ import React from "react";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import FormActions from "../../supplier-registration/vendorProfileCompletion/components/FormActions";
 
-const ForgotPasswordStep = ({ errors, onSubmit, isSubmitting }) => {
+const ForgotPasswordStep = ({ errors, onSubmit, isSubmitting, onCancel }) => {
   return (
     <div className="w-full max-w-md mx-auto bg-[var(--color-white)] ">
       <div className="text-center mb-8">
@@ -30,7 +30,8 @@ const ForgotPasswordStep = ({ errors, onSubmit, isSubmitting }) => {
         <FormActions
           cancelLabel="Back"
           submitLabel="Send OTP"
-          onCancel={() => window.history.back()}
+          onCancel={onCancel}
+          // onCancel={() => window.history.back()}
           onSubmit={onSubmit}
           loading={isSubmitting}
         />

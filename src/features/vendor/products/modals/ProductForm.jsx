@@ -163,35 +163,88 @@
       onSubmit(payload);
     };
 
-    return (
-      <div className="h-[75vh] overflow-y-auto  bg-[var(--color-white)] rounded-xl pr-2">
-        <div className="space-y-6">
-          {initialData?.name && (
+    onSubmit(payload);
+  };
+
+  return (
+    <div className="h-[75vh] overflow-y-auto py-6 bg-[var(--color-white)] rounded-xl pr-2">
+      <div className="space-y-6">
+        {initialData?.name && (
           <div className=" flex items-center justify-between gap-3">
-    
+            <div className="">
+              <h2
+                className="text-sm sm:text-lg font-medium leading-tight tracking-tight"
+                style={{ color: "var(--color-black)" }}
+              >
+                {initialData.name}
+              </h2>
+            </div>
+          </div>
+        )}
+        <FormProvider {...methods}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormPhoneInput
+              name="batchNumber"
+              label="Batch No."
+              type="batchNo"
+              required
+              errors={errors.batchNumber}
+            />
+            <FormDateInput
+              control={control}
+              name="manufacturingDate"
+              label="Manufacturing Date"
+              error={errors.manufacturingDate?.message}
+            />
+          </div>
 
-  <div className="">
-    <h2
-      className="text-sm sm:text-lg font-medium leading-tight tracking-tight"
-      style={{ color: "var(--color-black)" }}
-    >
-      {initialData.name}
-    </h2>
-
-   <p
-  className="text-xs sm:text-sm mt-1 tracking-wide"
-  style={{ color: "var(--color-black)" }}
->
-  Enter product pricing, tax, and stock details
-</p>
-  </div>
-
-  
-
-  </div>
-          )}
-          <FormProvider {...methods}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormPhoneInput
+              name="maximumRetailPrice"
+              label="M.R.P"
+              type="price"
+              required
+              errors={errors.maximumRetailPrice}
+            />
+            <FormPhoneInput
+              name="assignedPrice"
+              label="Sale Price (₹)"
+              type="price"
+              required
+              errors={errors.assignedPrice}
+            />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <SingleSelectInput
+              name="taxRate"
+              label="Tax Rate"
+              options={[
+                { label: "0%", value: 0 },
+                { label: "5%", value: 5 },
+                { label: "12%", value: 12 },
+                { label: "18%", value: 18 },
+                { label: "28%", value: 28 },
+              ]}
+              error={errors.taxRate}
+            />
+            <FormPhoneInput
+              name="stockQuantity"
+              label="Stock Quantity"
+              type="number"
+              errors={errors.stockQuantity}
+            />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <SingleSelectInput
+              name="isAvailableForCreditBuyers"
+              label="Available for Credit Buyers"
+              options={[
+                { value: true, label: "Yes" },
+                { value: false, label: "No" },
+              ]}
+              error={errors.isAvailableForCreditBuyers}
+            />
+            {availableForCredit && (
               <FormPhoneInput
                 name="batchNumber"
                 label="Batch No."
