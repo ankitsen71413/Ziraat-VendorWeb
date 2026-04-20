@@ -125,6 +125,13 @@ const ForgotPasswordPage = () => {
                 errors={errors}
                 isSubmitting={isSubmitting}
                 onSubmit={handleSubmit(onSubmit)}
+                onCancel={() => {
+                  setValue("phoneNumber", "");
+                  setValue("otp", "");
+                  setStep(0);
+                  setTimeLeft(60);
+                  setExpired(false);
+                }}
               />
             )}
 
@@ -138,7 +145,13 @@ const ForgotPasswordPage = () => {
                 formatTime={formatTime}
                 handleResend={handleResend}
                 onSubmit={handleSubmit(onSubmit)}
-                onBack={() => setStep(0)}
+                // onBack={() => setStep(0)}
+                onBack={() => {
+                  setStep(0);
+                  setValue("otp", ""); // clear OTP
+                  setTimeLeft(60); // reset timer
+                  setExpired(false); // reset expiry
+                }}
                 isSubmitting={isSubmitting}
               />
             )}
