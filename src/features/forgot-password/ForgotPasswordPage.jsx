@@ -127,8 +127,7 @@ const ForgotPasswordPage = () => {
                 onSubmit={handleSubmit(onSubmit)}
                 onCancel={() => {
                   setValue("phoneNumber", "");
-                  setValue("otp", "");
-                  setStep(0);
+                  navigate("/login");
                   setTimeLeft(60);
                   setExpired(false);
                 }}

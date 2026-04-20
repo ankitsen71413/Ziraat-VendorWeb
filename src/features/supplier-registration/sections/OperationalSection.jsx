@@ -88,7 +88,7 @@ export default function OperationalSection({ control, errors }) {
             control={control}
             name="AverageCreditRecoveryPeriodInMonths"
             label="Average Credit Recovery Period In (Months)  "
-            placeholder="e,g, 1,45,000"
+            placeholder="e.g. 1,45,000"
             type="pincode"
             errors={errors?.AverageCreditRecoveryPeriodInMonths?.message}
             required
@@ -99,7 +99,7 @@ export default function OperationalSection({ control, errors }) {
             control={control}
             name="NoOfRegularCreditCustomersOrBuyers"
             label=" No of Regular Credit Customers/Buyers"
-            placeholder="e,g, 45"
+            placeholder="e.g. 45"
             type="pincode"
             errors={errors?.NoOfRegularCreditCustomersOrBuyers?.message}
             required

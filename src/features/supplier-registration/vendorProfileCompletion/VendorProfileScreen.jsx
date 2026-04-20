@@ -385,12 +385,10 @@ export default function VendorProfileScreen() {
 
         queryClient.invalidateQueries(["vendorLicense", userId]);
       } else if (deleteSection.type === "license") {
-
-      /* ✅ SINGLE LICENSE DELETE */
+        /* ✅ SINGLE LICENSE DELETE */
         await handleSingleLicenseDelete(deleteSection.id);
       } else {
-
-      /* ✅ OTHER SECTIONS DELETE */
+        /* ✅ OTHER SECTIONS DELETE */
         await handleOtherSectionDelete(deleteSection);
       }
 
@@ -941,11 +939,11 @@ export default function VendorProfileScreen() {
           items={
             operationsData
               ? [
-                  {
-                    title: "Average Monthly Sales",
-                    value: operationsData?.avgMonthlySalesVolume || "N/A",
-                    icon: <TrendingUp size={16} color="var(--color-white)" />,
-                  },
+                  // {
+                  //   title: "Average Monthly Sales",
+                  //   value: operationsData?.avgMonthlySalesVolume || "N/A",
+                  //   icon: <TrendingUp size={16} color="var(--color-white)" />,
+                  // },
                   {
                     title: "Years in Business",
                     value: operationsData?.yearsInBusiness || "N/A",

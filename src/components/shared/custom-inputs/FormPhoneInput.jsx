@@ -45,25 +45,19 @@ export default function FormNumberInput({
           }
         };
 
-        /* ================= NORMAL INPUT ================= */
         const handleChange = (e) => {
           let input = e.target.value;
 
           if (type === "shopName") {
-            // allow alphabets, numbers, spaces and symbols
             input = input.replace(/[^a-zA-Z0-9\s&.,'()/-]/g, "");
 
-            // remove multiple spaces
             input = input.replace(/\s+/g, " ");
 
-            // max length 50
             input = input.slice(0, 50);
           }
           if (type === "price") {
-            // allow only digits and dot
             input = input.replace(/[^0-9.]/g, "");
 
-            // allow only ONE dot
             const firstDotIndex = input.indexOf(".");
             if (firstDotIndex !== -1) {
               const beforeDot = input.slice(0, firstDotIndex + 1);
@@ -73,13 +67,11 @@ export default function FormNumberInput({
               input = beforeDot + afterDot;
             }
 
-            // limit to 2 decimal places
             const parts = input.split(".");
             if (parts[1]?.length > 2) {
               input = parts[0] + "." + parts[1].slice(0, 2);
             }
 
-            // prevent leading zeros like 00012
             if (parts[0]) {
               parts[0] = parts[0].replace(/^0+(?=\d)/, "");
               input = parts.join(".");
