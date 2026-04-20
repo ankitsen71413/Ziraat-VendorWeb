@@ -68,6 +68,7 @@ export default function ProductForm({
           initialData?.id ??
           initialData?.productId ??
           null,
+        isActive: true,
       });
     }
   }, [mode, initialData, reset]);
