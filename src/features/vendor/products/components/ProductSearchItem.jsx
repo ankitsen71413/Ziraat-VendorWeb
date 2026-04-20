@@ -1,6 +1,6 @@
 import Spinner from "@/components/ui/Spinner";
 import clsx from "clsx";
-import { ChevronRight, Package } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 const ProductSearchItem = ({ product, onSelect, disabled, isFetching }) => {
   if (isFetching)
@@ -21,15 +21,10 @@ const ProductSearchItem = ({ product, onSelect, disabled, isFetching }) => {
           "cursor-pointer hover:bg-[var(--color-primary-light)] hover:border-[var(--color-primary)] hover:shadow-sm":
             !disabled,
           "cursor-not-allowed bg-[var(--color-white)] opacity-60": disabled,
-        }
+        },
       )}
     >
-      {/* Left Content */}
       <div className="flex items-start gap-3">
-
-      
-
-        {/* Text */}
         <div className="flex flex-col">
           <span className="font-medium  text-[var(--color-black)] leading-tight">
             {product.name}
@@ -49,7 +44,6 @@ const ProductSearchItem = ({ product, onSelect, disabled, isFetching }) => {
         </div>
       </div>
 
-      {/* Right Arrow */}
       {!disabled && (
         <ChevronRight
           size={18}

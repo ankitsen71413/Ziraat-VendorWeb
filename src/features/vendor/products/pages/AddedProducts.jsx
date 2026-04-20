@@ -2,12 +2,10 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import { Package, Plus } from "lucide-react";
 
-import TopHeader from "../../dashboard/components/DashboardHeader";
 import SectionHeader from "../../dashboard/components/SectionHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import Modal from "@/components/shared/Modal";
 import ConfirmDeleteModal from "@/components/shared/ConfirmDeleteModal";
-import Spinner from "@/components/ui/Spinner";
 
 import ProductFilters from "../components/ProductFilters";
 import ProductSearchItem from "../components/ProductSearchItem";
@@ -166,10 +164,8 @@ export default function AddedProducts() {
           />
         </div>
 
-        {/* ---------------- CONTENT ---------------- */}
         {isFetching ? (
           <>
-            {/* Keep table mounted */}
             <ProductTable
               products={vendorProducts}
               sortBy={vendorSortBy}
@@ -179,10 +175,6 @@ export default function AddedProducts() {
               onEdit={openUpdateForm}
               onRemove={openDeleteModal}
             />
-
-            {/* <div className="flex justify-center py-6">
-              <Spinner />
-            </div> */}
           </>
         ) : vendorProducts.length === 0 && !isVendorSearchActive ? (
           <VendorNoProducts onAddProduct={() => setFiltersOpen(true)} />
@@ -265,14 +257,6 @@ export default function AddedProducts() {
           </div>
         </Modal>
 
-        {/* <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
-          {selectedProduct && (
-            <AddProductForm
-              initialData={selectedProduct}
-              onSubmit={assignVendorProduct}
-            />
-          )}
-        </Modal> */}
         <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
           {selectedProduct && (
             <ProductForm
@@ -297,19 +281,6 @@ export default function AddedProducts() {
             />
           )}
         </Modal>
-
-        {/* <Modal
-          open={updateOpen}
-          onClose={closeUpdateForm}
-          title="Update Product"
-        >
-          {selectedProduct && (
-            <UpdateProductForm
-              initialData={selectedProduct}
-              onSubmit={updateVendorProduct}
-            />
-          )}
-        </Modal> */}
 
         <ConfirmDeleteModal
           open={deleteOpen}
