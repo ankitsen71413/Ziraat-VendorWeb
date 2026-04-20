@@ -167,22 +167,16 @@ export default function ProductForm({
     <div className="h-[75vh] overflow-y-auto py-6 bg-[var(--color-white)] rounded-xl pr-2">
       <div className="space-y-6">
         {initialData?.name && (
-        <div className=" flex items-center justify-between gap-3">
-  
-
-  <div className="">
-    <h2
-      className="text-sm sm:text-lg font-medium leading-tight tracking-tight"
-      style={{ color: "var(--color-black)" }}
-    >
-      {initialData.name}
-    </h2>
-
-  </div>
-
- 
-
-</div>
+          <div className=" flex items-center justify-between gap-3">
+            <div className="">
+              <h2
+                className="text-sm sm:text-lg font-medium leading-tight tracking-tight"
+                style={{ color: "var(--color-black)" }}
+              >
+                {initialData.name}
+              </h2>
+            </div>
+          </div>
         )}
         <FormProvider {...methods}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -83,7 +83,7 @@ export default function OperationalSection({ control, errors }) {
             optional
           />
         </div> */}
-        <div className="col-span-1">
+        {/* <div className="col-span-1">
           <FormPhoneInput
             control={control}
             name="AverageCreditRecoveryPeriodInMonths"
@@ -104,7 +104,7 @@ export default function OperationalSection({ control, errors }) {
             errors={errors?.NoOfRegularCreditCustomersOrBuyers?.message}
             required
           />
-        </div>
+        </div> */}
         <div className="col-span-1">
           <CreatableMultiSelectInput
             control={control}
