@@ -1,8 +1,5 @@
-
-
-
 import { useState } from "react";
-import { Pencil, ArrowUpDown, Trash2, ChevronRight } from "lucide-react";
+import { Pencil, ArrowUpDown, Trash2, ChevronRight, ArrowRight } from "lucide-react";
 
 import ProductDetailsModal from "./ProductDetailsModal";
 
@@ -99,25 +96,25 @@ export default function ProductTable({
                   key={p.id}
                   className="border-b hover:bg-[var(--color-gray)]/40 transition cursor-pointer"
                 >
-                  <td className="px-6 py-4">{p.productName}</td>
+                  <td className="px-6 py-4 text-sm">{p.productName}</td>
 
-                  <td className="px-6 py-4 font-semibold">
+                  <td className="px-6 py-4 font-semibold text-sm">
                     {p.batchNumber}
                   </td>
 
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4  text-sm">
                     {new Date(p.manufacturingDate).toLocaleDateString()}
                   </td>
 
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 text-sm">
                     ₹{p.maximumRetailPrice}
                   </td>
 
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 text-sm">
                     {p.stockQuantity}
                   </td>
 
-                  <td className="px-6 py-4 text-center">
+                  <td className="px-6 py-4 text-center text-sm">
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-semibold ${
                         p.isActive
@@ -144,8 +141,11 @@ export default function ProductTable({
                       </button>
 
                       {/*  VIEW BUTTON */}
-                    <button onClick={() => handleView(p)}>
-  View
+           <button
+  onClick={() => handleView(p)}
+  className="flex items-center justify-center text-[var(--color-primary)]  "
+>
+  <ArrowRight size={16} />
 </button>
                     </div>
                   </td>
