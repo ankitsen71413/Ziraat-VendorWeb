@@ -58,6 +58,9 @@ export default function SignUp() {
   const isLoading = isCheckingUser || isSendingOtp;
 
   const onSubmit = async (data) => {
+
+
+    
     const normalizedData = {
       ...data,
       email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,

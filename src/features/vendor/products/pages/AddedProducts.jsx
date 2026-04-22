@@ -45,8 +45,7 @@ export default function AddedProducts() {
   /* ---------------- ADMIN PRODUCTS ---------------- */
   const {
     products,
-    assignedProductIds,
-        search: adminSearch,
+    search: adminSearch,
     sortBy: adminSortBy,
     reverse: adminReverse,
     setSearch: setAdminSearch,

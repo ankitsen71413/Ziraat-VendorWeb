@@ -245,12 +245,23 @@ export default function CreatableMultiSelectInput({
                   }}
                 >
                   {/* Search + Add */}
-                  <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: 8,
+                      marginBottom: 12,
+                      width: "100%",
+                      maxWidth: "100%",
+                      boxSizing: "border-box",
+                      alignItems: "center",
+                    }}
+                  >
+                    {/* INPUT */}
                     <input
                       ref={inputRef}
                       type="text"
                       value={search}
-                      placeholder={`Add ${label}${options?.length ? " (if not listed)" : ""}`}
+                      placeholder={`Add if not listed`}
                       onChange={(e) => {
                         const value = e.target.value;
                         const cleanValue = value.replace(/[^a-zA-Z0-9]/g, "");
@@ -262,8 +273,9 @@ export default function CreatableMultiSelectInput({
                       maxLength={30}
                       style={{
                         flex: 1,
-                        height: 44,
-                        padding: "0 12px",
+                        minWidth: 0,
+                        height: 40,
+                        padding: "0 10px",
                         borderRadius: 8,
                         border: "1px solid var(--color-black)",
                         outline: "none",
@@ -273,13 +285,13 @@ export default function CreatableMultiSelectInput({
                       }}
                     />
 
-                    {/* Simple + Button */}
                     <button
                       type="button"
                       onClick={() => addCustomOption(onChange)}
                       style={{
-                        height: 44,
-                        width: 44,
+                        flexShrink: 0,
+                        height: 40,
+                        width: 40,
                         borderRadius: 8,
                         border: "1px solid var(--color-border)",
                         background: "var(--color-secondary)",
@@ -297,7 +309,7 @@ export default function CreatableMultiSelectInput({
                         e.currentTarget.style.opacity = "1";
                       }}
                     >
-                      <Plus size={18} />
+                      <Plus size={16} />
                     </button>
                   </div>
 

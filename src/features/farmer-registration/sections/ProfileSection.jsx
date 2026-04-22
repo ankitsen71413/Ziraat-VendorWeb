@@ -19,17 +19,35 @@ export default function ProfileSection({ errors, control }) {
 
   const [openConsent, setOpenConsent] = useState(false);
 
+  // ✅ STORE MODAL STATE (important)
+  const [consentState, setConsentState] = useState({
+    checks: [],
+    confirmed: false,
+    isValid: false,
+  });
+
   const consentValue = watch("consent");
 
   const handleAgree = () => {
-    console.log("consent...");
-
     setValue("consent", true, {
       shouldValidate: true,
       shouldDirty: true,
     });
 
     setOpenConsent(false);
+
+    // ❌ REMOVE THIS (wrong place)
+    // sendOtp();
+  };
+
+  // ✅ HANDLE STATE FROM MODAL
+  const handleConsentStateChange = (state) => {
+    setConsentState(state);
+
+    setValue("consent", state.isValid, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
   };
 
   return (
@@ -101,28 +119,21 @@ export default function ProfileSection({ errors, control }) {
           icon={<LockIcon sx={iconStyle} />}
         />
 
-        {/* RESPONSIVE CONSENT UI */}
+        {/* CONSENT UI */}
         <div className="mt-4">
           <div
             onClick={() => {
-              if (!consentValue) {
-                setOpenConsent(true);
-
-                setValue("consent", false, {
-                  shouldValidate: true,
-                  shouldDirty: true,
-                });
-              }
+              setOpenConsent(true);
             }}
             className="
-      flex gap-3
-      px-3 py-3
-      rounded-lg
-      cursor-pointer
-      transition
-      hover:border-[var(--color-primary)]
-      hover:bg-[var(--color-primary)]/5
-    "
+              flex gap-3
+              px-3 py-3
+              rounded-lg
+              cursor-pointer
+              transition
+              hover:border-[var(--color-primary)]
+              hover:bg-[var(--color-primary)]/5
+            "
           >
             {/* Checkbox */}
             <Controller
@@ -144,7 +155,6 @@ export default function ProfileSection({ errors, control }) {
             />
 
             <div className="flex flex-col gap-1 flex-1">
-              {/* First Row */}
               <div className="flex items-center flex-wrap gap-1.5">
                 <ShieldCheck
                   size={16}
@@ -161,18 +171,17 @@ export default function ProfileSection({ errors, control }) {
                     setOpenConsent(true);
                   }}
                   className="
-            text-xs sm:text-sm
-            font-semibold
-            text-[var(--color-primary)]
-            underline
-            underline-offset-2
-          "
+                    text-xs sm:text-sm
+                    font-semibold
+                    text-[var(--color-primary)]
+                    underline
+                    underline-offset-2
+                  "
                 >
                   User Consent Policy
                 </span>
               </div>
 
-              {/* Description */}
               <p className="text-xs text-[var(--color-overlay)] leading-relaxed">
                 Your data will be securely stored and used only for account
                 verification and service improvement.
@@ -180,7 +189,6 @@ export default function ProfileSection({ errors, control }) {
             </div>
           </div>
 
-          {/* ZOD ERROR MESSAGE */}
           {errors.consent && (
             <p className="text-xs text-[var(--color-error)] mt-1 ml-7">
               {errors.consent.message}
@@ -189,10 +197,14 @@ export default function ProfileSection({ errors, control }) {
         </div>
       </FormLayout>
 
+      {/* MODAL */}
       <ConsentModal
         open={openConsent}
         onClose={() => setOpenConsent(false)}
         onAgree={handleAgree}
+        onStateChange={handleConsentStateChange}
+        initialChecks={consentState.checks}      
+        initialConfirmed={consentState.confirmed} 
       />
     </>
   );

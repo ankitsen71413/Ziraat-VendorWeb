@@ -6,6 +6,7 @@ import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import HelpCategoryCard from "../../dashboard/components/HelpCategoryCard";
 import HelpArticleCard from "../../dashboard/components/HelpArticleCard";
 import VendorFaq from "../../dashboard/components/VendorFaq";
+import HelpArticleModal from "../../dashboard/components/HelpArticleModal";
 
 export default function VendorHelpCenter() {
   const [openModal, setOpenModal] = useState(false);

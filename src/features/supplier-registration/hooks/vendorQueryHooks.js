@@ -39,7 +39,7 @@
 //   updateVendorSupport,
 //   userExists,
 // } from "../services/vendorService";
-// import { 
+// import {
 //  } from "react-toastify";
 
 // export const useLoginMutation = () =>
@@ -435,46 +435,34 @@ export const useVendorLicenseMutation = () => {
 export const useVendorLicenseUpdateMutation = () =>
   useMutation({ mutationFn: updateVendorLicense });
 
-//single license section deletion 
+//single license section deletion
 
 export const useVendorLicenseDeleteMutation = () => {
-
   const queryClient = useQueryClient();
 
   return useMutation({
-
     mutationFn: deleteVendorLicense,
 
     onSuccess: (_, licenseId) => {
-
       // console.log(
       //   "✅ Licence Deleted:",
       //   licenseId
       // );
 
-      queryClient.invalidateQueries([
-        "VendorLicense"
-      ]);
-
+      queryClient.invalidateQueries(["VendorLicense"]);
     },
-
   });
-
 };
-
 
 //entire license section delete
 
 export const useVendorLicenseSectionDeleteMutation = () => {
-
   const queryClient = useQueryClient();
 
   return useMutation({
-
     mutationFn: deleteVendorLicenseSection,
 
     onSuccess: (_, variables) => {
-
       // console.log(
       //   "✅ License Section Deleted:",
       //   variables
@@ -482,39 +470,21 @@ export const useVendorLicenseSectionDeleteMutation = () => {
 
       /* SAME LOGIC AS SUPPORT */
 
-      queryClient.invalidateQueries([
-        "vendor-license",
-        variables.vendorId,
-      ]);
+      queryClient.invalidateQueries(["vendor-license", variables.vendorId]);
 
       /* GLOBAL INVALIDATION */
 
-      invalidateVendorQueries(
-        queryClient,
-        variables.vendorId
-      );
+      invalidateVendorQueries(queryClient, variables.vendorId);
 
-      toast.success(
-        "Licence section deleted successfully"
-      );
-
+      toast.success("Licence section deleted successfully");
     },
 
     onError: (error) => {
+      console.error("❌ Licence Section Delete Failed:", error);
 
-      console.error(
-        "❌ Licence Section Delete Failed:",
-        error
-      );
-
-      toast.error(
-        "Failed to delete licence section"
-      );
-
+      toast.error("Failed to delete licence section");
     },
-
   });
-
 };
 
 /* ----------------------------------------------------

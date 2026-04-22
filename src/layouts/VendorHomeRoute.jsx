@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 export default function VendorHomeRoute() {
   const { isLoading, allowed, status } = useVendorProfileCompletion();
   const [showModal, setShowModal] = useState(false);
+  console.log(status, "status");
 
   useEffect(() => {
     if (allowed === false) setShowModal(true);

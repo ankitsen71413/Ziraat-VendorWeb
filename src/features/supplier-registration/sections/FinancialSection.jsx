@@ -193,7 +193,7 @@ export default function FinancialPaymentSection({ control, errors }) {
         />
 
         {/* Cash Sales */}
-        <FormPhoneInput
+        {/* <FormPhoneInput
           name="averageMonthlyCashSales"
           label="Avg Monthly Cash Sales (₹)"
           placeholder="Enter amount"
@@ -211,7 +211,7 @@ export default function FinancialPaymentSection({ control, errors }) {
             required
             errors={errors?.averageMonthlyCreditSales?.message}
           />
-        )}
+        )} */}
 
         <SingleSelectInput
           control={control}
@@ -226,7 +226,7 @@ export default function FinancialPaymentSection({ control, errors }) {
           error={errors?.sellingViaZiraat?.message}
         />
 
-        {sellingViaZiraat === "yes" && (
+        {/* {sellingViaZiraat === "yes" && (
           <SingleSelectInput
             control={control}
             name="ziraatCreditFacility"
@@ -240,7 +240,7 @@ export default function FinancialPaymentSection({ control, errors }) {
             ]}
             error={errors?.ziraatCreditFacility?.message}
           />
-        )}
+        )} */}
       </div>
 
       <p className="text-sm text-gray-500 mt-4">
