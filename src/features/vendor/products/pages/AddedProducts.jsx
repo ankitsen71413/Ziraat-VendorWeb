@@ -45,7 +45,8 @@ export default function AddedProducts() {
   /* ---------------- ADMIN PRODUCTS ---------------- */
   const {
     products,
-    search: adminSearch,
+    assignedProductIds,
+        search: adminSearch,
     sortBy: adminSortBy,
     reverse: adminReverse,
     setSearch: setAdminSearch,
@@ -54,10 +55,13 @@ export default function AddedProducts() {
     isFetching: isAdminFetching,
   } = useAdminProducts();
 
+  console.log(products,"productsghjkhghjk....");
+  
+
   /* ---------------- VENDOR PRODUCTS ---------------- */
   const {
     vendorProducts,
-    assignedProductIds,
+    assignedProductIds: vendorAssignedProductIds,
     search: vendorSearch,
     sortBy: vendorSortBy,
     reverse: vendorReverse,
@@ -257,7 +261,7 @@ export default function AddedProducts() {
                   <ProductSearchItem
                     product={product}
                     onSelect={openAddForm}
-                    disabled={assignedProductIds.has(product.id)}
+                    disabled={vendorAssignedProductIds.has(product.id)}
                   />
                 </div>
               ))}

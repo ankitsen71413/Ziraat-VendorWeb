@@ -382,7 +382,7 @@ const handleSingleLicenseDelete = async (licenseId) => {
     ]);
 
     toast.success(
-      "License deleted successfully"
+      "Licence deleted successfully"
     );
 
   } catch (error) {
@@ -393,7 +393,7 @@ const handleSingleLicenseDelete = async (licenseId) => {
     // );
 
     toast.error(
-      "Failed to delete license"
+      "Failed to delete licence"
     );
 
   } finally {
@@ -859,7 +859,8 @@ emptyActionLabel={
                   {formatDate(license.startDate)} — {formatDate(license.expiryDate)}
                 </span>
               </td>
-              <td className="px-6 py-4 whitespace-nowrap">
+
+              {/* <td className="px-6 py-4 whitespace-nowrap">
                 {license.licenseDocument?.fileUrl ? (
                   <a 
                     href={license.licenseDocument.fileUrl} 
@@ -873,11 +874,93 @@ emptyActionLabel={
                 ) : (
                   <span className="text-[10px] italic text-[var(--color-muted-text)]">No file</span>
                 )}
-              </td>
+              </td> */}
+
+
+
+<td className="px-6 py-4">
+
+  <div className="flex flex-col gap-2">
+
+   
+
+    {license?.licenseDocument?.fileUrl && (
+
+      <a
+        href={license.licenseDocument.fileUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-primary)] hover:underline"
+      >
+        <Download size={14} />
+
+        Licence
+
+      </a>
+
+    )}
+
+
+    {license?.additionalDocuments?.length > 0 && (
+
+      <div className="flex flex-col gap-1">
+
+        {license.additionalDocuments.map(
+          (doc, index) => (
+
+            <a
+              key={index}
+              href={doc.fileUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 text-[11px] text-[var(--color-secondary)] hover:underline"
+            >
+              <Download size={13} />
+
+              {formatDocType(doc.documentType)}
+
+            </a>
+
+          )
+        )}
+
+      </div>
+
+    )}
+
+    {!license?.licenseDocument?.fileUrl &&
+     (!license?.additionalDocuments ||
+      license.additionalDocuments.length === 0) && (
+
+      <span className="text-[10px] italic text-[var(--color-muted-text)]">
+
+        No file
+
+      </span>
+
+    )}
+
+  </div>
+
+</td>
+              
               <td className="px-6 py-4 whitespace-nowrap text-right">
                 <div className="flex justify-end gap-1">
                   <button 
-                    onClick={() => navigate("/license-screen", { state: { editType: "particular-license", licenseData: license, isSubsequentAdd: true } })} 
+
+                  onClick={() =>
+  navigate("/license-screen", {
+    state: {
+      editType: "particular-license",
+      licenseData: license,
+      isSubsequentAdd: true,
+
+      /* ✅ PASS THIS */
+      existingLicenses: licenseData?.licenses
+    }
+  })
+}
+                    // onClick={() => navigate("/license-screen", { state: { editType: "particular-license", licenseData: license, isSubsequentAdd: true } })} 
                     className="rounded-lg p-2 transition-all text-[var(--color-muted-text)] hover:bg-[var(--color-muted)] hover:text-[var(--color-secondary)]"
                   >
                     <Edit3 size={16} />
