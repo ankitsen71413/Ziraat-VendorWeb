@@ -136,7 +136,7 @@ export default function VendorProfileScreen() {
   const formatDocType = (type) => {
     switch (type) {
       case "PRINCIPAL_AUTHORIZATION":
-        return "Principal Authorization";
+        return "Principle Authorization";
       case "EDUCATION_CERTIFICATE":
         return "Education Certificate";
       case "AFFIDAVIT":
