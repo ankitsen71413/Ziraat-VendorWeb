@@ -259,6 +259,7 @@ export default function FormFileInput({
                       className="text-[var(--color-secondary)]"
                     />
                   ) : (
+                    
                     <UploadCloud
                       size={20}
                       className="text-[var(--color-black)] opacity-40"
@@ -319,7 +320,7 @@ export default function FormFileInput({
                       }}
                       className="p-1 text-[var(--color-secondary)]"
                     >
-                      <Download size={18} />
+                      {/* <Download size={18} /> */}
                     </button>
 
                     <button

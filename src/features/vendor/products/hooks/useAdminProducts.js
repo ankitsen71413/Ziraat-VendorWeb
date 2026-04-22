@@ -40,9 +40,19 @@ export function useAdminProducts(enabled = true) {
     enabled,
   });
 
+  const { data: vendorProducts } = useAllVendorProductsQuery({
+    vendorId,
+    pagination: { start: 0, number: 1000 },
+  });
+
+  const assignedProductIds = useMemo(
+    () => new Set(vendorProducts?.items?.map((vp) => vp.productId)),
+    [vendorProducts],
+  );
+
   return {
     products: data?.items || [],
-    // assignedProductIds,
+    assignedProductIds,
     search,
     sortBy,
     reverse,
