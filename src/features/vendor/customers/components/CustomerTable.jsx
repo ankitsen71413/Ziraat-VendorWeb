@@ -1,7 +1,8 @@
-import { Pencil, Trash2, ArrowUpDown } from "lucide-react";
+import { Pencil, Trash2, ArrowUpDown, EyeIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
-
+  const navigate = useNavigate();
   const getSortIcon = (key) => {
     const isActive = sortConfig?.key === key;
 
@@ -20,18 +21,12 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
 
   return (
     <div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded shadow-sm overflow-hidden">
-
-      
       <div className="w-full overflow-x-auto no-scrollbar">
-
         <table className="w-full text-sm min-w-[800px]">
-
-          
-          <thead className="bg-[var(--color-gray)] font-semibold text-[var(--color-black)]">
+          <thead className="bg-[var(--color-gray)] font-semibold text-[var(--color-black)] ">
             <tr>
-
               <th className={headerClass} onClick={() => onSort?.("name")}>
-                <span className="flex items-center">
+                <span className="flex items-center ">
                   Name {getSortIcon("name")}
                 </span>
               </th>
@@ -62,24 +57,26 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
 
               <th className={headerClass} onClick={() => onSort?.("endDate")}>
                 <span className="flex items-center">
-                  End Date {getSortIcon("endDate")}
+                  Link/Unlink {getSortIcon("endDate")}
+                </span>
+              </th>
+              <th className={headerClass} onClick={() => onSort?.("endDate")}>
+                <span className="flex items-center">
+                  Customer Orders {getSortIcon("endDate")}
                 </span>
               </th>
 
               <th className="p-3 text-right whitespace-nowrap">Actions</th>
-
             </tr>
           </thead>
 
-        
           <tbody>
             {customers.map((c) => (
-              <tr
-                key={c.id}
-                className="border-b border-[var(--color-border)]"
-              >
-
-                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+              <tr key={c.id} className="border-b border-[var(--color-border)]">
+                <td
+                  className="p-3 whitespace-nowrap text-[var(--color-black)] underline cursor-pointer"
+                  onClick={() => navigate("/customer-details")}
+                >
                   {c.name}
                 </td>
 
@@ -103,8 +100,14 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
                   {c.endDate}
                 </td>
 
-                <td className="p-3 text-right whitespace-nowrap">
+                <td
+                  className="p-3 whitespace-nowrap text-[var(--color-black)] cursor-pointer underline"
+                  onClick={() => navigate("/customer-orders")}
+                >
+                  View Orders
+                </td>
 
+                <td className="p-3 text-right whitespace-nowrap">
                   <button
                     type="button"
                     onClick={() => onEdit?.(c)}
@@ -126,17 +129,12 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig }) => {
                       className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
                     />
                   </button>
-
                 </td>
-
               </tr>
             ))}
           </tbody>
-
         </table>
-
       </div>
-
     </div>
   );
 };
