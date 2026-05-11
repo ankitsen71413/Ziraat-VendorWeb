@@ -1,6 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye } from "lucide-react";
+import SearchBar from "@/components/shared/SearchBar";
 
 export const staticOrders = [
   {
@@ -57,63 +58,131 @@ export const staticOrders = [
     payment: "Card",
     status: "Cancelled",
   },
+  {
+    id: "ORD-09945",
+    item: "Brass Candle Holders",
+    qty: 4, 
+    date: "05 Feb 2026",
+    amount: "₹1,600",
+    payment: "Credit",
+    status: "Delivered",
+  },
+
+  {
+    id: "ORD-09876",
+    item: "Hand-painted Ceramic Plate",
+    qty: 2,
+    date: "22 Jan 2026",
+    amount: "₹1,100",
+    payment: "Credit",
+    status: "Shipped",
+  },
+
+  {
+    id: "ORD-09812",
+    item: "Traditional Rajasthani Puppet",
+    qty: 1, 
+    date: "10 Jan 2026",
+    amount: "₹550",
+    payment: "Credit",
+    status: "Processing",
+  },
+
 ];
 
 const statusConfig = {
   Delivered: {
-    bg: "bg-green-100",
-    text: "text-green-700",
-    dot: "bg-green-500",
+    bg: "bg-[var(--color-muted)]",
+    text: "text-[var(--color-primary)]",
+    dot: "bg-[var(--color-primary)]",
   },
   Shipped: {
-    bg: "bg-emerald-50",
-    text: "text-emerald-700",
-    dot: "bg-emerald-400",
+    bg: "bg-[var(--color-muted)]",
+    text: "text-[var(--color-secondary)]",
+    dot: "bg-[var(--color-secondary)]",
   },
-  Processing: { bg: "bg-blue-50", text: "text-blue-600", dot: "bg-blue-500" },
+  Processing: {
+    bg: "bg-[var(--color-muted)]",
+    text: "text-[var(--color-black)]",
+    dot: "bg-[var(--color-black)]",
+  },
   Pending: {
-    bg: "bg-yellow-50",
-    text: "text-yellow-700",
-    dot: "bg-yellow-500",
+    bg: "bg-[var(--color-muted)]",
+    text: "text-[var(--color-muted-text)]",
+    dot: "bg-[var(--color-muted-text)]",
   },
-  Cancelled: { bg: "bg-red-50", text: "text-red-600", dot: "bg-red-500" },
+  Cancelled: {
+    bg: "bg-[var(--color-muted)]",
+    text: "text-[var(--color-error)]",
+    dot: "bg-[var(--color-error)]",
+  },
 };
 
 const StatusBadge = ({ status }) => {
   const cfg = statusConfig[status] || statusConfig.Pending;
+
   return (
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold ${cfg.bg} ${cfg.text}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+
       {status}
     </span>
   );
 };
 
-const CustomerOrdersTable = ({ orders = staticOrders }) => {
+const CustomerOrdersTable = ({
+  orders = staticOrders,
+}) => {
   const navigate = useNavigate();
 
   return (
     <div
-      className="bg-white rounded-2xl shadow-sm overflow-hidden"
-      style={{ fontFamily: "'Poppins', sans-serif" }}
+      className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-border)] shadow-sm overflow-hidden mt-4"
     >
+      {/* Header Title Section */}
+      <div className="px-5 py-4 border-b border-[var(--color-border)]">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-[18px] font-bold text-[var(--color-black)]">
+              Customer Orders
+            </h2>
+
+            <p className="text-[12px] text-[var(--color-muted-text)] mt-1">
+              View and manage all customer order records
+            </p>
+          </div>
+
+          <div className="px-3 py-1.5 rounded-xl bg-[var(--color-muted)]">
+            <span className="text-[12px] font-semibold text-[var(--color-primary)]">
+              {orders.length} Orders
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* Top bar */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100">
-        <p className="text-[13px] font-semibold text-gray-700">
-          Total Orders: <span className="text-[#2d6b06]">{orders.length}</span>
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-white)]">
+        <p className="text-[13px] font-semibold text-[var(--color-black)]">
+          Total Orders:{" "}
+          <span className="text-[var(--color-primary)]">
+            {orders.length}
+          </span>
         </p>
-        {/* <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-1.5 text-[12px] text-gray-400">
-          🔍 Search orders...
-        </div> */}
+<div>
+  <SearchBar/>
+</div> 
       </div>
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="w-full" style={{ minWidth: 580 }}>
+        <table
+          className="w-full"
+          style={{ minWidth: 580 }}
+        >
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-100">
+            <tr className="bg-[var(--color-muted)] border-b border-[var(--color-border)]">
               {[
                 "Order ID",
                 "Item",
@@ -121,54 +190,66 @@ const CustomerOrdersTable = ({ orders = staticOrders }) => {
                 "Amount",
                 "Payment",
                 "Status",
+                
                 "Action",
+                
               ].map((h) => (
                 <th
                   key={h}
-                  className="text-left px-4 py-3 text-[10.5px] font-bold text-gray-400 uppercase tracking-wider whitespace-nowrap"
+                  className="text-left px-4 py-3 text-[10.5px] font-bold text-[var(--color-muted-text)] uppercase tracking-wider whitespace-nowrap"
                 >
                   {h}
                 </th>
               ))}
             </tr>
           </thead>
+
           <tbody>
             {orders.map((order) => (
               <tr
                 key={order.id}
-                className="border-b border-gray-50 hover:bg-[#fafff8] transition-colors last:border-b-0"
+                className="border-b border-[var(--color-border)] hover:bg-[var(--color-muted)] transition-colors last:border-b-0"
               >
                 <td className="px-4 py-3">
-                  <span className="text-[12.5px] font-bold text-[#2d6b06]">
+                  <span className="text-[12.5px] font-bold text-[var(--color-primary)]">
                     #{order.id}
                   </span>
                 </td>
+
                 <td className="px-4 py-3">
-                  <div className="text-[13px] font-medium text-gray-800">
+                  <div className="text-[13px] font-medium text-[var(--color-black)]">
                     {order.item}
                   </div>
-                  <div className="text-[11px] text-gray-400">
+
+                  <div className="text-[11px] text-[var(--color-muted-text)]">
                     Qty: {order.qty}
                   </div>
                 </td>
-                <td className="px-4 py-3 text-[13px] text-gray-600 whitespace-nowrap">
+
+                <td className="px-4 py-3 text-[13px] text-[var(--color-muted-text)] whitespace-nowrap">
                   {order.date}
                 </td>
-                <td className="px-4 py-3 text-[13px] font-bold text-gray-800">
+
+                <td className="px-4 py-3 text-[13px] font-bold text-[var(--color-black)]">
                   {order.amount}
                 </td>
-                <td className="px-4 py-3 text-[13px] text-gray-600">
+
+                <td className="px-4 py-3 text-[13px] text-[var(--color-muted-text)]">
                   {order.payment}
                 </td>
+
                 <td className="px-4 py-3">
                   <StatusBadge status={order.status} />
                 </td>
+
                 <td className="px-4 py-3">
                   <button
                     onClick={() =>
-                      navigate(`/customer-order-details/${order.id}`)
+                      navigate(
+                        `/customer-order-details/${order.id}`,
+                      )
                     }
-                    className="w-[34px] h-[34px] rounded-[9px] border border-gray-200 bg-white flex items-center justify-center text-gray-400 hover:bg-[#2d6b06] hover:border-[#2d6b06] hover:text-white transition-all"
+                    className="w-[36px] h-[36px] rounded-xl border border-[var(--color-border)] bg-[var(--color-white)] flex items-center justify-center text-[var(--color-muted-text)] hover:bg-[var(--color-primary)] hover:border-[var(--color-primary)] hover:text-[var(--color-white)] transition-all shadow-sm"
                     title="View Order"
                   >
                     <Eye size={15} />
@@ -181,15 +262,20 @@ const CustomerOrdersTable = ({ orders = staticOrders }) => {
       </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-between px-5 py-3 border-t border-gray-100">
-        <span className="text-[11.5px] text-gray-400">
+      <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--color-border)] bg-[var(--color-white)]">
+        <span className="text-[11.5px] text-[var(--color-muted-text)]">
           Showing 1–{orders.length} of {orders.length} orders
         </span>
+
         <div className="flex gap-1.5">
           {["‹", "1", "›"].map((p, i) => (
             <button
               key={i}
-              className={`w-[30px] h-[30px] rounded-[8px] text-[12px] border font-medium transition-all ${p === "1" ? "bg-[#2d6b06] border-[#2d6b06] text-white" : "bg-white border-gray-200 text-gray-600 hover:bg-gray-50"}`}
+              className={`w-[32px] h-[32px] rounded-[10px] text-[12px] border font-medium transition-all ${
+                p === "1"
+                  ? "bg-[var(--color-primary)] border-[var(--color-primary)] text-[var(--color-white)] shadow-sm"
+                  : "bg-[var(--color-white)] border-[var(--color-border)] text-[var(--color-black)] hover:bg-[var(--color-muted)]"
+              }`}
             >
               {p}
             </button>

@@ -1,45 +1,86 @@
 import React from "react";
+import {
+  Smartphone,
+  CreditCard,
+  Home,
+  Wallet,
+  Landmark,
+  IndianRupee,
+} from "lucide-react";
 
 const paymentConfig = {
-  UPI: { icon: "📲", bg: "bg-teal-50", bar: "bg-teal-400" },
-  Card: { icon: "💳", bg: "bg-blue-50", bar: "bg-blue-500" },
-  COD: { icon: "🏠", bg: "bg-orange-50", bar: "bg-[#c7611f]" },
-  Wallet: { icon: "👛", bg: "bg-purple-50", bar: "bg-purple-400" },
-  Credit: { icon: "🏦", bg: "bg-indigo-50", bar: "bg-indigo-400" },
+  UPI: {
+    icon: Smartphone,
+  },
+
+  Card: {
+    icon: CreditCard,
+  },
+
+  COD: {
+    icon: Home,
+  },
+
+  Wallet: {
+    icon: Wallet,
+  },
+
+  Credit: {
+    icon: Landmark,
+  },
+
 };
 
 const parseAmount = (str) => Number(str.replace(/[₹,]/g, ""));
+
 const formatAmount = (n) => `₹${n.toLocaleString("en-IN")}`;
 
 const StatCard = ({
   label,
   value,
   valueColor = "text-gray-900",
-  borderColor = "border-gray-200",
 }) => (
-  <div
-    className={`bg-white rounded-2xl p-3.5 shadow-sm flex-1 border-t-[3px] ${borderColor}`}
-  >
-    <div className="text-[10px] text-gray-400 font-semibold uppercase tracking-wider mb-1.5">
+  <div className="border border-gray-200 rounded-lg p-4 bg-white">
+    <div className="text-xs text-gray-500 font-medium mb-1">
       {label}
     </div>
-    <div className={`text-[18px] font-bold ${valueColor} leading-tight`}>
+
+    <div className={`text-lg font-semibold ${valueColor}`}>
       {value}
     </div>
   </div>
 );
 
 const OrdersSummary = ({ orders = [] }) => {
-  const totalRevenue = orders.reduce((s, o) => s + parseAmount(o.amount), 0);
-  const deliveredCount = orders.filter((o) => o.status === "Delivered").length;
-  const shippedCount = orders.filter((o) => o.status === "Shipped").length;
-  const cancelledCount = orders.filter((o) => o.status === "Cancelled").length;
-  const pendingCount = orders.filter((o) => o.status === "Pending").length;
+  const totalRevenue = orders.reduce(
+    (s, o) => s + parseAmount(o.amount),
+    0,
+  );
+
+  const deliveredCount = orders.filter(
+    (o) => o.status === "Delivered",
+  ).length;
+
+  const shippedCount = orders.filter(
+    (o) => o.status === "Shipped",
+  ).length;
+
+  const cancelledCount = orders.filter(
+    (o) => o.status === "Cancelled",
+  ).length;
+
+  const pendingCount = orders.filter(
+    (o) => o.status === "Pending",
+  ).length;
 
   const paymentMap = orders.reduce((acc, o) => {
-    if (!acc[o.payment]) acc[o.payment] = { count: 0, total: 0 };
+    if (!acc[o.payment]) {
+      acc[o.payment] = { count: 0, total: 0 };
+    }
+
     acc[o.payment].count += 1;
     acc[o.payment].total += parseAmount(o.amount);
+
     return acc;
   }, {});
 
@@ -48,101 +89,113 @@ const OrdersSummary = ({ orders = [] }) => {
   );
 
   return (
-    <div className="mt-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
-      {/* ── Top 4 stat cards ── */}
-      <div className="flex gap-2 mb-3">
-        <StatCard
-          label="Total Orders"
-          value={orders.length}
-          valueColor="text-gray-900"
-          borderColor="border-[#2d6b06]"
-        />
-        <StatCard
-          label="Revenue"
-          value={formatAmount(totalRevenue)}
-          valueColor="text-[#2d6b06]"
-          borderColor="border-[#2d6b06]"
-        />
-        <StatCard
-          label="Delivered"
-          value={deliveredCount}
-          valueColor="text-green-600"
-          borderColor="border-green-400"
-        />
-        <StatCard
-          label="Cancelled"
-          value={cancelledCount}
-          valueColor="text-red-500"
-          borderColor="border-red-400"
-        />
-        <StatCard
-          label="Shipped"
-          value={shippedCount}
-          valueColor="text-blue-500"
-          borderColor="border-blue-400"
-        />
-        <StatCard
-          label="Pending"
-          value={pendingCount}
-          valueColor="text-yellow-500"
-          borderColor="border-yellow-400"
-        />
+    <div
+      className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4"
+      style={{ fontFamily: "'Poppins', sans-serif" }}
+    >
+      {/* First Div */}
+      <div className="border border-gray-300 rounded-xl p-4 bg-white">
+        <h2 className="text-sm font-semibold text-gray-700 mb-4">
+          Order Statistics
+        </h2>
+
+        <div className="grid grid-cols-2 sm:grid-cols-2 gap-3">
+          <StatCard
+            label="Total Orders"
+            value={orders.length}
+          />
+
+          <StatCard
+            label="Revenue"
+            value={formatAmount(totalRevenue)}
+            valueColor="text-green-600"
+          />
+
+          <StatCard
+            label="Delivered"
+            value={deliveredCount}
+            valueColor="text-green-600"
+          />
+
+          <StatCard
+            label="Cancelled"
+            value={cancelledCount}
+            valueColor="text-red-500"
+          />
+
+          <StatCard
+            label="Shipped"
+            value={shippedCount}
+            valueColor="text-blue-500"
+          />
+
+          <StatCard
+            label="Pending"
+            value={pendingCount}
+            valueColor="text-yellow-500"
+          />
+        </div>
       </div>
 
-      {/* ── Payment Method Breakdown ── */}
-      <div className="flex items-center gap-2 mb-2.5">
-        <span className="text-[11.5px] font-bold text-[#2d6b06] uppercase tracking-widest">
-          Orders Summary
-        </span>
-        <div className="flex-1 h-[1.5px] bg-gradient-to-r from-[#d1e8c7] to-transparent" />
-      </div>
+      {/* Second Div */}
+      <div className="border border-gray-300 rounded-xl p-4 bg-white">
+        <div className="flex items-center gap-2 mb-4">
+          {/* <IndianRupee size={16} className="text-gray-700" /> */}
 
-      <div className="bg-white rounded-2xl p-4 shadow-sm mb-2.5">
-        <div className="text-[12px] font-bold text-gray-700 mb-4">
-          💳 Payment Method Breakdown
+          <h2 className="text-sm font-semibold text-gray-700">
+            payment Methods
+          </h2>
         </div>
 
-        {paymentEntries.map(([method, { count, total }]) => {
-          const cfg = paymentConfig[method] || {
-            icon: "💵",
-            bg: "bg-gray-50",
-            bar: "bg-gray-400",
-          };
-          const pct =
-            totalRevenue > 0 ? Math.round((total / totalRevenue) * 100) : 0;
+        <div className="space-y-4">
+          {paymentEntries.map(([method, { count, total }]) => {
+            const cfg = paymentConfig[method] || {
+              icon: IndianRupee,
+            };
 
-          return (
-            <div
-              key={method}
-              className="flex items-center gap-3 mb-3 last:mb-0"
-            >
+            const Icon = cfg.icon;
+
+            return (
               <div
-                className={`w-9 h-9 rounded-[10px] ${cfg.bg} flex items-center justify-center text-base flex-shrink-0`}
+                key={method}
+                className="border border-gray-200 rounded-lg p-3"
               >
-                {cfg.icon}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex justify-between items-center mb-0.5">
-                  <span className="text-[12.5px] font-semibold text-gray-700">
-                    {method}
-                  </span>
-                  <span className="text-[10.5px] text-gray-400">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <Icon size={16} className="text-gray-700" />
+
+                    <span className="text-sm font-medium text-gray-700">
+                      {method}
+                    </span>
+                  </div>
+
+                  <span className="text-xs text-gray-500">
                     {count} order{count > 1 ? "s" : ""}
                   </span>
                 </div>
-                <div className="w-full h-[5px] bg-gray-100 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full ${cfg.bar}`}
-                    style={{ width: `${pct}%` }}
-                  />
+
+                <div className="flex items-center justify-between">
+                  <div className="w-full bg-gray-200 h-2 rounded-full mr-3 overflow-hidden">
+                    <div
+                      className="bg-gray-600 h-2 rounded-full"
+                      style={{
+                        width: `${
+                          totalRevenue > 0
+                            ? (total / totalRevenue) * 100
+                            : 0
+                        }%`,
+                      }}
+                    />
+                  </div>
+
+                  <span className="text-sm font-semibold text-gray-800 whitespace-nowrap">
+                    {formatAmount(total)}
+                  </span>
                 </div>
               </div>
-              <div className="text-[13px] font-bold text-gray-900 flex-shrink-0 ml-2">
-                {formatAmount(total)}
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
