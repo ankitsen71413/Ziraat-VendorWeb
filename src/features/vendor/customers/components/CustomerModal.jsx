@@ -3,12 +3,7 @@ import { X } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
-
-const CustomerModal = ({
-  showForm,
-  setShowForm,
-  errors,
-}) => {
+const CustomerModal = ({ showForm, setShowForm, errors }) => {
   const { getValues } = useFormContext(); // ✅ important
 
   const [showCustomerPopup, setShowCustomerPopup] = useState(false);
@@ -62,9 +57,7 @@ const CustomerModal = ({
     <>
       {/* SEARCH MODAL */}
       <div className="fixed inset-0 bg-[var(--color-overlay)] backdrop-blur-sm flex items-center justify-center z-50 px-3">
-
         <div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded-xl w-full max-w-[500px] p-4 sm:p-6 relative shadow-sm">
-
           <button
             onClick={() => setShowForm(false)}
             className="absolute right-3 top-3 text-[var(--color-muted-text)] hover:text-[var(--color-black)] transition"
@@ -76,8 +69,7 @@ const CustomerModal = ({
             Search Customer
           </h3>
 
-        <div className="flex flex-col sm:flex-row sm:items-end gap-3">
-
+          <div className="flex flex-col sm:flex-row sm:items-end gap-3">
             {/* ✅ FIXED INPUT */}
             <div className="w-full">
               <FormNumberInput
@@ -90,25 +82,21 @@ const CustomerModal = ({
             </div>
 
             <button
-  onClick={handleSearch}
-  className="bg-[var(--color-primary)] text-[var(--color-white)]
+              onClick={handleSearch}
+              className="bg-[var(--color-primary)] text-[var(--color-white)]
              px-4 h-[52px] rounded-lg text-sm w-full sm:w-auto
              hover:bg-[var(--color-primary-hover)] transition"
->
-  Search
-</button>
-
+            >
+              Search
+            </button>
           </div>
-
         </div>
       </div>
 
       {/* CUSTOMER DETAILS MODAL */}
       {showCustomerPopup && (
         <div className="fixed inset-0 bg-[var(--color-overlay)] backdrop-blur-sm flex items-center justify-center z-[60] px-3">
-
           <div className="bg-[var(--color-white)] border border-[var(--color-border)] w-full max-w-[480px] rounded-xl p-4 sm:p-6 relative shadow-sm">
-
             <button
               onClick={() => setShowCustomerPopup(false)}
               className="absolute right-3 top-3 text-[var(--color-muted-text)] hover:text-[var(--color-black)] transition"
@@ -121,30 +109,49 @@ const CustomerModal = ({
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-
               <div>
-                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">Name</label>
-                <p className="font-medium text-sm text-[var(--color-black)]">{customer.name}</p>
+                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">
+                  Name
+                </label>
+                <p className="font-medium text-sm text-[var(--color-black)]">
+                  {customer.name}
+                </p>
               </div>
 
               <div>
-                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">Email</label>
-                <p className="font-medium text-sm text-[var(--color-black)]">{customer.email}</p>
+                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">
+                  Email
+                </label>
+                <p className="font-medium text-sm text-[var(--color-black)]">
+                  {customer.email}
+                </p>
               </div>
 
               <div>
-                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">Mobile</label>
-                <p className="font-medium text-sm text-[var(--color-black)]">{customer.mobile}</p>
+                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">
+                  Mobile
+                </label>
+                <p className="font-medium text-sm text-[var(--color-black)]">
+                  {customer.mobile}
+                </p>
               </div>
 
               <div>
-                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">Start Date</label>
-                <p className="font-medium text-sm text-[var(--color-black)]">{customer.startDate}</p>
+                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">
+                  Start Date
+                </label>
+                <p className="font-medium text-sm text-[var(--color-black)]">
+                  {customer.startDate}
+                </p>
               </div>
 
               <div>
-                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">End Date</label>
-                <p className="font-medium text-sm text-[var(--color-black)]">{customer.endDate}</p>
+                <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">
+                  End Date
+                </label>
+                <p className="font-medium text-sm text-[var(--color-black)]">
+                  {customer.endDate}
+                </p>
               </div>
 
               {/* RADIO */}
@@ -154,7 +161,6 @@ const CustomerModal = ({
                 </label>
 
                 <div className="flex gap-4 text-sm text-[var(--color-black)]">
-
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="radio"
@@ -176,14 +182,12 @@ const CustomerModal = ({
                     />
                     No
                   </label>
-
                 </div>
               </div>
 
               {/* CREDIT INPUT */}
               {giveCredit === "yes" && (
                 <div className="col-span-1 sm:col-span-2">
-
                   <label className="text-xs sm:text-sm text-[var(--color-muted-text)]">
                     Max Credit
                   </label>
@@ -197,15 +201,12 @@ const CustomerModal = ({
                                text-[var(--color-black)] placeholder:text-[var(--color-muted-text)]
                                rounded-lg p-2 mt-1 text-sm"
                   />
-
                 </div>
               )}
-
             </div>
 
             {/* BUTTONS */}
             <div className="flex justify-end gap-2 sm:gap-3 mt-4">
-
               <button
                 onClick={() => setShowCustomerPopup(false)}
                 className="px-3 py-1.5 border border-[var(--color-border)]
@@ -223,11 +224,8 @@ const CustomerModal = ({
               >
                 Save
               </button>
-
             </div>
-
           </div>
-
         </div>
       )}
     </>
