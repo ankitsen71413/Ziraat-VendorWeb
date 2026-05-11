@@ -13,8 +13,6 @@ import FarmerProfileCompletion from "@/features/farmers/pages/FarmerProfileCompl
 import Faq from "@/features/FAQ/Faq";
 import FarmingTechniques from "@/features/farming-techniques/FarmingTechniques";
 import CropProtectionPage from "@/features/Protection-info/pages/ProtectionInfo";
-
-import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
 import FeeManagement from "@/features/dashboard/farmer-dashboard/pages/FeeManagement";
@@ -26,9 +24,7 @@ import UserManagementPanel from "@/features/dashboard/farmer-dashboard/pages/Use
 import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/FinancialDashboard";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
-import MyOrders from "@/features/vendor/dashboard/pages/MyOrders";
-
-
+import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
 
 const IndexPage = lazy(() => import("@/features/IndexPage"));
 const CompanyDetails = lazy(
@@ -129,7 +125,6 @@ export default [
       <Route path="/talk-with-expert" element={<TalkWithExpert />} />
       <Route path="/cart" element={<CartPage />} />
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
-
 
       {/* <Route path="/bussiness-screen" element={<BusinessScreen />} /> */}
 

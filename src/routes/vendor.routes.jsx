@@ -43,6 +43,9 @@ import NotificationPage from "@/features/notification/NotificationPage";
 import ForgotPasswordPage from "@/features/forgot-password/ForgotPasswordPage";
 import MyOrders from "@/features/vendor/dashboard/pages/MyOrders";
 import Customers from "@/features/vendor/customers/Customers";
+import CustomerOrders from "@/features/vendor/customers/customerorders/CustomerOrders";
+import CustomerDetaitls from "@/features/vendor/customers/customerdetails/CustomerDetaitls";
+import CustomerOrderDetails from "@/features/vendor/customers/customerorders/CustomerOrderDetails";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -66,7 +69,12 @@ const VendorRoutes = [
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
       <Route path="/customers" element={<Customers />} />
-
+      <Route path="/customer-orders" element={<CustomerOrders />} />
+      <Route path="/customer-details" element={<CustomerDetaitls />} />
+      <Route
+        path="/customer-order-details/:orderId"
+        element={<CustomerOrderDetails />}
+      />
       <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />

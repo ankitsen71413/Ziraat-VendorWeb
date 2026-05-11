@@ -11,10 +11,10 @@ import ConfirmDeleteModal from "@/features/supplier-registration/vendorProfileCo
 
 const Customers = () => {
   const [customers, setCustomers] = useState([
-    { id: 1, name: "Quarat Qadir", email: "quarat@gmail.com", mobile: "7051059559", credit: 5000, startDate: "2026-03-01", endDate: "2026-12-31" },
-    { id: 2, name: "Sumaira", email: "sumaira@gmail.com", mobile: "8491906971", credit: 10000, startDate: "2026-04-01", endDate: "2028-12-31" },
-    { id: 3, name: "Sehrish Bhat", email: "sehrish@gmail.com", mobile: "8899018126", credit: 8000, startDate: "2026-06-01", endDate: "2027-12-31" },
-    { id: 4, name: "Tansha", email: "tansha@gmail.com", mobile: "7006001234", credit: 6000, startDate: "2026-01-10", endDate: "2027-10-10" },
+    { id: 1, name: "Quarat Qadir", email: "quarat@gmail.com", mobile: "7051059559", credit: 5000, startDate: "2026-03-01" },
+    { id: 2, name: "Sumaira", email: "sumaira@gmail.com", mobile: "8491906971", credit: 10000, startDate: "2026-04-01" },
+    { id: 3, name: "Sehrish Bhat", email: "sehrish@gmail.com", mobile: "8899018126", credit: 8000, startDate: "2026-06-01" },
+    { id: 4, name: "Tansha", email: "tansha@gmail.com", mobile: "7006001234", credit: 6000, startDate: "2026-01-10"},
   ]);
 
   const [search, setSearch] = useState("");

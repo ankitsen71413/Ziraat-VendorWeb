@@ -55,15 +55,35 @@ export const useProductByIdQuery = (id) => {
 
 /* ================= ADD VENDOR PRODUCT ================= */
 
+// export const useAddVendorProductMutation = () => {
+//   const queryClient = useQueryClient();
+
+//   return useMutation({
+//     mutationFn: addVendorProduct,
+//     onSuccess: () => {
+//       queryClient.invalidateQueries({
+//         queryKey: ["AllVendorProducts"],
+//         exact: false,
+//       });
+//     },
+//   });
+// };
+
 export const useAddVendorProductMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: addVendorProduct,
-    onSuccess: () => {
+
+    onSuccess: (_, variables) => {
+      const { vendorId } = variables;
+
       queryClient.invalidateQueries({
-        queryKey: ["AllVendorProducts"],
-        exact: false,
+        queryKey: ["AllVendorProducts", vendorId],
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["AllProducts"],
       });
     },
   });
@@ -71,19 +91,54 @@ export const useAddVendorProductMutation = () => {
 
 /* ================= UPDATE PRODUCT ================= */
 
+// export const useUpdateProductMutation = () => {
+//   const queryClient = useQueryClient();
+
+//   return useMutation({
+//     mutationFn: updateProduct,
+//     onSuccess: () => {
+//       queryClient.invalidateQueries({
+//         queryKey: ["AllVendorProducts"],
+//         exact: false,
+//       });
+//     },
+//   });
+// };
+
+
+
 export const useUpdateProductMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: updateProduct,
-    onSuccess: () => {
+
+    onSuccess: (_, variables) => {
+      const { vendorId } = variables;
+
       queryClient.invalidateQueries({
-        queryKey: ["AllVendorProducts"],
-        exact: false,
+        queryKey: ["AllVendorProducts", vendorId],
       });
     },
   });
 };
+
+/* ================= DELETE PRODUCT ================= */
+
+// export const useDeleteProductMutation = () => {
+//   const queryClient = useQueryClient();
+
+//   return useMutation({
+//     mutationFn: deleteProduct,
+//     onSuccess: () => {
+//       queryClient.invalidateQueries({
+//         queryKey: ["AllVendorProducts"],
+//         exact: false,
+//       });
+//     },
+//   });
+// };
+
 
 /* ================= DELETE PRODUCT ================= */
 
@@ -92,10 +147,18 @@ export const useDeleteProductMutation = () => {
 
   return useMutation({
     mutationFn: deleteProduct,
-    onSuccess: () => {
+
+    onSuccess: (_, variables) => {
+      const { vendorId } = variables;
+
+      // Refresh vendor products
       queryClient.invalidateQueries({
-        queryKey: ["AllVendorProducts"],
-        exact: false,
+        queryKey: ["AllVendorProducts", vendorId],
+      });
+
+      // Refresh admin catalog
+      queryClient.invalidateQueries({
+        queryKey: ["AllProducts"],
       });
     },
   });
