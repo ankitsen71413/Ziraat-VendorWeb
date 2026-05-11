@@ -58,6 +58,36 @@ export const staticOrders = [
     payment: "Card",
     status: "Cancelled",
   },
+  {
+    id: "ORD-09945",
+    item: "Brass Candle Holders",
+    qty: 4, 
+    date: "05 Feb 2026",
+    amount: "₹1,600",
+    payment: "Credit",
+    status: "Delivered",
+  },
+
+  {
+    id: "ORD-09876",
+    item: "Hand-painted Ceramic Plate",
+    qty: 2,
+    date: "22 Jan 2026",
+    amount: "₹1,100",
+    payment: "Credit",
+    status: "Shipped",
+  },
+
+  {
+    id: "ORD-09812",
+    item: "Traditional Rajasthani Puppet",
+    qty: 1, 
+    date: "10 Jan 2026",
+    amount: "₹550",
+    payment: "Credit",
+    status: "Processing",
+  },
+
 ];
 
 const statusConfig = {

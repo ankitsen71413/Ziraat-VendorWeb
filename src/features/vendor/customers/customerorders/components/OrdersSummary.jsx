@@ -29,9 +29,6 @@ const paymentConfig = {
     icon: Landmark,
   },
 
-  CreditNote: {
-    icon: Landmark,
-  },
 };
 
 const parseAmount = (str) => Number(str.replace(/[₹,]/g, ""));
@@ -143,10 +140,10 @@ const OrdersSummary = ({ orders = [] }) => {
       {/* Second Div */}
       <div className="border border-gray-300 rounded-xl p-4 bg-white">
         <div className="flex items-center gap-2 mb-4">
-          <IndianRupee size={16} className="text-gray-700" />
+          {/* <IndianRupee size={16} className="text-gray-700" /> */}
 
           <h2 className="text-sm font-semibold text-gray-700">
-            Payment Breakdown
+            payment Methods
           </h2>
         </div>
 
