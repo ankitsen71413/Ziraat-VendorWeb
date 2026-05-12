@@ -1,202 +1,248 @@
-import React from "react";
+import React, { useState } from "react";
 import {
-  Smartphone,
-  CreditCard,
-  Home,
-  Wallet,
-  Landmark,
-  IndianRupee,
+  Smartphone, CreditCard, Home, Wallet, Landmark,
+  IndianRupee, Package, TrendingUp, CheckCircle2,
+  XCircle, Truck, Clock,
 } from "lucide-react";
 
+// ── Config ────────────────────────────────────────────────────────────────────
 const paymentConfig = {
   UPI: {
     icon: Smartphone,
+    color: "var(--color-primary)",
+    bg: "rgba(45, 107, 6, 0.08)",
+    label: "UPI Transfer",
+    sub: "Instant bank transfer",
   },
-
   Card: {
     icon: CreditCard,
+    color: "var(--color-secondary)",
+    bg: "rgba(199, 97, 31, 0.08)",
+    label: "Debit Card",
+    sub: "Visa / Mastercard",
   },
-
   COD: {
     icon: Home,
+    color: "var(--color-black)",
+    bg: "var(--color-muted)",
+    label: "Cash on Delivery",
+    sub: "Pay at doorstep",
   },
-
   Wallet: {
     icon: Wallet,
+    color: "var(--color-primary)",
+    bg: "rgba(45, 107, 6, 0.08)",
+    label: "Wallet",
+    sub: "Prepaid balance",
   },
-
   Credit: {
     icon: Landmark,
+    color: "var(--color-secondary)",
+    bg: "rgba(199, 97, 31, 0.08)",
+    label: "Credit Line",
+    sub: "Buy now, pay later",
   },
-
 };
 
-const parseAmount = (str) => Number(str.replace(/[₹,]/g, ""));
+const statConfig = [
+  {
+    key: "total",
+    label: "Total Orders",
+    icon: Package,
+    color: "var(--color-black)",
+    bg: "rgba(34, 34, 34, 0.05)",
+  },
+  {
+    key: "revenue",
+    label: "Revenue",
+    icon: TrendingUp,
+    color: "var(--color-primary)",
+    bg: "rgba(45, 107, 6, 0.08)",
+  },
+  {
+    key: "delivered",
+    label: "Delivered",
+    icon: CheckCircle2,
+    color: "var(--color-primary)",
+    bg: "rgba(45, 107, 6, 0.08)",
+  },
+  {
+    key: "shipped",
+    label: "Shipped",
+    icon: Truck,
+    color: "var(--color-secondary)",
+    bg: "rgba(199, 97, 31, 0.08)",
+  },
+  {
+    key: "pending",
+    label: "Pending",
+    icon: Clock,
+    color: "var(--color-secondary)",
+    bg: "rgba(199, 97, 31, 0.08)",
+  },
+  {
+    key: "cancelled",
+    label: "Cancelled",
+    icon: XCircle,
+    color: "var(--color-error)",
+    bg: "rgba(244, 67, 54, 0.08)",
+  },
+];
 
+// ── Helpers ───────────────────────────────────────────────────────────────────
+const parseAmount = (str) => Number(str.toString().replace(/[₹,]/g, ""));
 const formatAmount = (n) => `₹${n.toLocaleString("en-IN")}`;
+const shortAmount = (n) => {
+  if (n >= 10000000) return `₹${(n / 10000000).toFixed(1)}Cr`;
+  if (n >= 100000) return `₹${(n / 100000).toFixed(1)}L`;
+  if (n >= 1000) return `₹${(n / 1000).toFixed(1)}K`;
+  return formatAmount(n);
+};
 
-const StatCard = ({
-  label,
-  value,
-  valueColor = "text-gray-900",
-}) => (
-  <div className="border border-gray-200 rounded-lg p-4 bg-white">
-    <div className="text-xs text-gray-500 font-medium mb-1">
-      {label}
-    </div>
-
-    <div className={`text-lg font-semibold ${valueColor}`}>
-      {value}
-    </div>
-  </div>
+// ── Sub-components ────────────────────────────────────────────────────────────
+const VDivider = () => (
+  <div
+    style={{
+      width: 1,
+      background: "var(--color-border)",
+      alignSelf: "stretch",
+      flexShrink: 0,
+    }}
+  />
 );
 
+
+
+// ── Main component ────────────────────────────────────────────────────────────
 const OrdersSummary = ({ orders = [] }) => {
-  const totalRevenue = orders.reduce(
-    (s, o) => s + parseAmount(o.amount),
-    0,
-  );
+  const [hoveredStat, setHoveredStat] = useState(null);
+  const [hoveredPayment, setHoveredPayment] = useState(null);
 
-  const deliveredCount = orders.filter(
-    (o) => o.status === "Delivered",
-  ).length;
+  const totalRevenue = orders.reduce((s, o) => s + parseAmount(o.amount), 0);
+  const delivered = orders.filter((o) => o.status === "Delivered").length;
+  const shipped = orders.filter((o) => o.status === "Shipped").length;
+  const cancelled = orders.filter((o) => o.status === "Cancelled").length;
+  const pending = orders.filter((o) => o.status === "Pending").length;
+  const deliveryRate = orders.length > 0 ? Math.round((delivered / orders.length) * 100) : 0;
 
-  const shippedCount = orders.filter(
-    (o) => o.status === "Shipped",
-  ).length;
-
-  const cancelledCount = orders.filter(
-    (o) => o.status === "Cancelled",
-  ).length;
-
-  const pendingCount = orders.filter(
-    (o) => o.status === "Pending",
-  ).length;
+  const statValues = { total: orders.length, revenue: totalRevenue, delivered, shipped, pending, cancelled };
 
   const paymentMap = orders.reduce((acc, o) => {
-    if (!acc[o.payment]) {
-      acc[o.payment] = { count: 0, total: 0 };
-    }
-
+    if (!acc[o.payment]) acc[o.payment] = { count: 0, total: 0 };
     acc[o.payment].count += 1;
     acc[o.payment].total += parseAmount(o.amount);
-
     return acc;
   }, {});
 
-  const paymentEntries = Object.entries(paymentMap).sort(
-    (a, b) => b[1].total - a[1].total,
-  );
+  const paymentEntries = Object.entries(paymentMap).sort((a, b) => b[1].total - a[1].total);
+  const maxTotal = paymentEntries[0]?.[1]?.total || 1;
 
   return (
-    <div
-      className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4"
-      style={{ fontFamily: "'Poppins', sans-serif" }}
-    >
-      {/* First Div */}
-      <div className="border border-gray-300 rounded-xl p-4 bg-white">
-        <h2 className="text-sm font-semibold text-gray-700 mb-4">
-          Order Statistics
-        </h2>
+    <div style={{ fontFamily: "'Poppins', sans-serif", marginTop: 16, display: "flex", flexDirection: "column", gap: 14 }}>
 
-        <div className="grid grid-cols-2 sm:grid-cols-2 gap-3">
-          <StatCard
-            label="Total Orders"
-            value={orders.length}
-          />
+     {/* ── STAT STRIP ── */}
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+    gap: 14,
+    width: "100%",
+  }}
+>
+  {statConfig.map(({ key, label, icon: Icon, color, bg }) => {
+    const isHov = hoveredStat === key;
+    const val = statValues[key];
 
-          <StatCard
-            label="Revenue"
-            value={formatAmount(totalRevenue)}
-            valueColor="text-green-600"
-          />
+    return (
+      <div
+        key={key}
+        onMouseEnter={() => setHoveredStat(key)}
+        onMouseLeave={() => setHoveredStat(null)}
+        style={{
+          position: "relative",
+          border: "1.5px solid var(--color-border)",
+          borderRadius: 22,
+        
+          padding: "18px",
+          minHeight: 110,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+       
+          overflow: "hidden",
+          cursor: "default",
+        }}
+      >
+       
 
-          <StatCard
-            label="Delivered"
-            value={deliveredCount}
-            valueColor="text-green-600"
-          />
+        {/* top */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            position: "relative",
+            zIndex: 2,
+          }}
+        >
+          <div>
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 500,
+               
+                textTransform: "uppercase",
+                letterSpacing: "0.08em",
+                marginBottom: 8,
+              }}
+            >
+              {label}
+            </div>
 
-          <StatCard
-            label="Cancelled"
-            value={cancelledCount}
-            valueColor="text-red-500"
-          />
+            <div
+              style={{
+                fontSize: "25px",
+                fontWeight: 600,
+                color,
+                letterSpacing: "-0.04em",
+                lineHeight: 1,
+              }}
+            >
+              {key === "revenue"
+                ? shortAmount(val)
+                : val}
+            </div>
+          </div>
 
-          <StatCard
-            label="Shipped"
-            value={shippedCount}
-            valueColor="text-blue-500"
-          />
-
-          <StatCard
-            label="Pending"
-            value={pendingCount}
-            valueColor="text-yellow-500"
-          />
+          <div
+            style={{
+              width: 30,
+              height: 30,
+              borderRadius: 14,
+              background: bg,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+             
+            }}
+          >
+            <Icon
+              size={17}
+              color={color}
+              strokeWidth={2.2}
+            />
+          </div>
         </div>
+
+        
+
+       
       </div>
+    );
+  })}
+</div>
 
-      {/* Second Div */}
-      <div className="border border-gray-300 rounded-xl p-4 bg-white">
-        <div className="flex items-center gap-2 mb-4">
-          {/* <IndianRupee size={16} className="text-gray-700" /> */}
-
-          <h2 className="text-sm font-semibold text-gray-700">
-            payment Methods
-          </h2>
-        </div>
-
-        <div className="space-y-4">
-          {paymentEntries.map(([method, { count, total }]) => {
-            const cfg = paymentConfig[method] || {
-              icon: IndianRupee,
-            };
-
-            const Icon = cfg.icon;
-
-            return (
-              <div
-                key={method}
-                className="border border-gray-200 rounded-lg p-3"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <Icon size={16} className="text-gray-700" />
-
-                    <span className="text-sm font-medium text-gray-700">
-                      {method}
-                    </span>
-                  </div>
-
-                  <span className="text-xs text-gray-500">
-                    {count} order{count > 1 ? "s" : ""}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between">
-                  <div className="w-full bg-gray-200 h-2 rounded-full mr-3 overflow-hidden">
-                    <div
-                      className="bg-gray-600 h-2 rounded-full"
-                      style={{
-                        width: `${
-                          totalRevenue > 0
-                            ? (total / totalRevenue) * 100
-                            : 0
-                        }%`,
-                      }}
-                    />
-                  </div>
-
-                  <span className="text-sm font-semibold text-gray-800 whitespace-nowrap">
-                    {formatAmount(total)}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    
     </div>
   );
 };
