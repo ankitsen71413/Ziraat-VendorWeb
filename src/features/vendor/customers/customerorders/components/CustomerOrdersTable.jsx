@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye } from "lucide-react";
+import { Eye, ShoppingBag } from "lucide-react";
 import SearchBar from "@/components/shared/SearchBar";
 
 export const staticOrders = [
@@ -138,29 +138,78 @@ const CustomerOrdersTable = ({
   const navigate = useNavigate();
 
   return (
-    <div
-      className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-border)] shadow-sm overflow-hidden mt-4"
-    >
-      {/* Header Title Section */}
-      <div className="px-5 py-4 border-b border-[var(--color-border)]">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-[18px] font-bold text-[var(--color-black)]">
-              Customer Orders
-            </h2>
+  <div
+  id="customer-history-table"
+  className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-border)] shadow-sm overflow-hidden mt-4 scroll-mt-24"
+>
+     {/* Header Title Section */}
+<div className="px-5 py-4 border-b border-[var(--color-border)] bg-[var(--color-white)]">
+  <div className="flex items-center justify-between gap-4">
 
-            <p className="text-[12px] text-[var(--color-muted-text)] mt-1">
-              View and manage all customer order records
-            </p>
-          </div>
+    {/* Left */}
+    <div className="flex items-center gap-3 min-w-0">
 
-          <div className="px-3 py-1.5 rounded-xl bg-[var(--color-muted)]">
-            <span className="text-[12px] font-semibold text-[var(--color-primary)]">
-              {orders.length} Orders
+      {/* Icon */}
+      <div
+        className="
+          w-12 h-12 rounded-2xl
+          bg-[var(--color-secondary)]
+          text-[var(--color-white)]
+          flex items-center justify-center
+          shadow-sm shrink-0
+        "
+      >
+        <ShoppingBag size={22} strokeWidth={2.2} />
+      </div>
+
+      {/* Text */}
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 flex-wrap">
+
+          <h2 className="text-[18px] font-bold text-[var(--color-black)] tracking-tight">
+            Customer Orders
+          </h2>
+
+          <div
+            className="
+              px-2.5 py-1
+              rounded-full
+              border border-[var(--color-border)]
+              bg-[var(--color-muted)]
+            "
+          >
+            <span className="text-[11px] font-semibold text-[var(--color-primary)]">
+              Active
             </span>
           </div>
         </div>
+
+        <p className="text-[12px] text-[var(--color-muted-text)] mt-1">
+          View and manage all customer order records
+        </p>
       </div>
+    </div>
+
+    {/* Right Badge */}
+    <div
+      className="
+        px-4 py-2
+        rounded-2xl
+        border border-[var(--color-border)]
+        bg-[var(--color-muted)]
+        flex items-center gap-2
+        shrink-0
+      "
+    >
+      <div className="w-2 h-2 rounded-full bg-[var(--color-primary)]" />
+
+      <span className="text-[12px] font-semibold text-[var(--color-black)]">
+        {orders.length} Orders
+      </span>
+    </div>
+
+  </div>
+</div>
 
       {/* Top bar */}
       <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-white)]">

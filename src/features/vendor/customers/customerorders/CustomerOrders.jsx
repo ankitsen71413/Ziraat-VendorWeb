@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const CustomerOrders = () => {
-  // Replace staticOrders with your API state later
+  
   const orders = staticOrders;
   const navigate = useNavigate();
 
@@ -26,8 +26,8 @@ const CustomerOrders = () => {
           </button>
 
           <div>
-            <h1 className="text-[24px] md:text-[28px] font-bold text-[var(--color-black)] leading-tight">
-              Order Details
+            <h1 className="text-[22px] md:text-[26px] font-bold text-[var(--color-black)] leading-tight">
+              Customer's Order Dashboard
             </h1>
 
             <p className="text-[13px] md:text-[14px] text-[var(--color-muted-text)] mt-1">
@@ -36,8 +36,9 @@ const CustomerOrders = () => {
           </div>
         </div>
       <OrdersSummary orders={orders} />
-      <CustomerOrdersTable orders={orders} />
       <CustomerSettlements />
+      <CustomerOrdersTable orders={orders} />
+     
     </div>
   );
 };

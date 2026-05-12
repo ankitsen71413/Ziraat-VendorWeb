@@ -1,9 +1,9 @@
-import { Pencil, Trash2, ArrowUpDown, EyeIcon } from "lucide-react";
+import {  Trash2, ArrowUpDown, EyeIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const CustomerTable = ({
   customers,
-  onEdit,
+ 
   onDelete,
   onSort,
   sortConfig,
@@ -39,11 +39,7 @@ const CustomerTable = ({
                 </span>
               </th>
 
-              <th className={headerClass} onClick={() => onSort?.("email")}>
-                <span className="flex items-center">
-                  Email {getSortIcon("email")}
-                </span>
-              </th>
+             
 
               <th className={headerClass} onClick={() => onSort?.("mobile")}>
                 <span className="flex items-center">
@@ -51,11 +47,18 @@ const CustomerTable = ({
                 </span>
               </th>
 
-              <th className={headerClass} onClick={() => onSort?.("credit")}>
-                <span className="flex items-center">
-                  Credit {getSortIcon("credit")}
-                </span>
-              </th>
+            <th className={headerClass} onClick={() => onSort?.("credit")}>
+  <span className="flex items-center">
+    Credit {getSortIcon("credit")}
+  </span>
+</th>
+
+<th className={headerClass} onClick={() => onSort?.("balance")}>
+  <span className="flex items-center">
+    Balance {getSortIcon("balance")}
+  </span>
+</th>
+
 
               <th
                 className={headerClass}
@@ -89,21 +92,36 @@ const CustomerTable = ({
                   {c.name}
                 </td>
 
-                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                  {c.email}
-                </td>
+               
 
                 <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
                   {c.mobile}
                 </td>
 
-                <td className="p-3 font-semibold whitespace-nowrap text-[var(--color-black)]">
-                  ₹{c.credit}
-                </td>
+              <td className="p-3 font-semibold whitespace-nowrap text-[var(--color-black)]">
+  ₹{c.credit}
+</td>
 
-                <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                  {c.startDate}
-                </td>
+{/* Balance */}
+<td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+  <span
+    className="
+      inline-flex items-center
+      px-2.5 py-1
+      rounded-full
+     
+      text-[var(--color-secondary)]
+      text-[12px]
+      font-semibold
+    "
+  >
+    ₹{c.balance ?? 0}
+  </span>
+</td>
+
+<td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+  {c.startDate}
+</td>
 
                 <td className="p-3 whitespace-nowrap">
   <div className="flex justify-center">
@@ -123,27 +141,43 @@ const CustomerTable = ({
 </td>
 
                 <td className="p-3 text-center whitespace-nowrap">
-                  <button
-                    type="button"
-                    onClick={() => navigate("/customer-orders")}
-                    className="mr-3 hover:scale-110 transition"
-                  >
-                    <EyeIcon
-                      size={18}
-                      className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
-                    />
-                  </button>
+                 <div className="relative group inline-flex">
+  <button
+    type="button"
+    onClick={() => navigate("/customer-orders")}
+    className="mr-3 hover:scale-110 transition duration-200"
+  >
+    <EyeIcon
+      size={18}
+      className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
+    />
+  </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onEdit?.(c)}
-                    className="mr-3 hover:scale-110 transition"
-                  >
-                    <Pencil
-                      size={18}
-                      className="text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
-                    />
-                  </button>
+  {/* Tooltip */}
+<span
+  className="
+    absolute left-1/2 -translate-x-1/2
+    top-[-34px]
+    whitespace-nowrap
+    rounded-md
+    bg-gray-900
+    text-white
+    text-[10px]
+    px-2 py-1
+    shadow-md
+    opacity-0 invisible
+    group-hover:opacity-100
+    group-hover:visible
+    transition-all duration-200
+    pointer-events-none
+    z-50
+  "
+>
+  View Settlement
+</span>
+</div>
+
+                
 
                   <button
                     type="button"

@@ -96,7 +96,7 @@ const CustomerDetails = () => {
           </button>
 
           <div>
-            <h1 className="text-[24px] md:text-[28px] font-bold text-[var(--color-black)] leading-tight">
+            <h1 className="text-[22px] md:text-[26px] font-bold text-[var(--color-black)] leading-tight">
               Customer Details
             </h1>
 
@@ -106,101 +106,96 @@ const CustomerDetails = () => {
           </div>
         </div>
 
-        {/* Profile Card */}
-        <div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded-[32px] overflow-hidden mb-8 shadow-sm pt-10">
-          <div className="p-6 md:px-7">
-            <div className="flex flex-col lg:flex-row lg:items-end gap-6">
-              {/* Image */}
-              <div className="-mt-14 relative">
-                <div className="p-[4px] rounded-full bg-[var(--color-white)] shadow-md">
-                  <img
-                    src={user.profilePic}
-                    alt={user.fullName}
-                    className="w-[120px] h-[120px] rounded-full object-cover bg-[var(--color-muted)]"
-                    onError={(e) => {
-                      e.target.style.display = "none";
-                      e.target.nextSibling.style.display = "flex";
-                    }}
-                  />
+       {/* Profile Card */}
+<div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded-[36px] shadow-sm overflow-hidden mb-8 min-h-[240px] flex items-center">
+  <div className="w-full px-6 py-8 md:px-10 md:py-10">
+    <div className="flex flex-col items-center text-center">
+      {/* Profile Image */}
+      <div className="relative group">
+        <div className="p-[4px] rounded-full border-2 border-[var(--color-border)] bg-[var(--color-white)] shadow-md transition-all duration-300 group-hover:scale-105">
+          <img
+            src={user.profilePic}
+            alt={user.fullName}
+            className="w-[120px] h-[120px] rounded-full object-cover bg-[var(--color-muted)]"
+            onError={(e) => {
+              e.target.style.display = "none";
+              e.target.nextSibling.style.display = "flex";
+            }}
+          />
 
-                  {/* Fallback */}
-                  <div
-                    className="hidden w-[120px] h-[120px] rounded-full items-center justify-center text-white text-4xl font-bold"
-                    style={{
-                      background: "var(--color-primary)",
-                    }}
-                  >
-                    {user.fullName[0]}
-                  </div>
-                </div>
-              </div>
-
-              {/* User Info */}
-              <div className="flex-1">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-                  <div>
-                    <h2 className="text-[28px] md:text-[32px] font-bold text-[var(--color-black)] leading-tight">
-                      {user.fullName}
-                    </h2>
-
-                    <div className="flex flex-wrap items-center gap-3 mt-3">
-                      <div className="px-3 py-1.5 rounded-full bg-[var(--color-muted)] border border-[var(--color-border)] text-[12px] font-medium text-[var(--color-black)]">
-                        #USR-{String(user.id).padStart(5, "0")}
-                      </div>
-
-                      <div className="px-3 py-1.5 rounded-full bg-[var(--color-muted)] border border-[var(--color-border)] text-[12px] font-medium text-[var(--color-muted-text)]">
-                        Core ID : {user.coreUserId}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Status Button */}
-                  <button
-                    onClick={() => setIsBlocked((p) => !p)}
-                    className={`flex items-center gap-3 px-5 py-4 rounded-3xl border transition-all duration-300 shadow-sm hover:shadow-md ${
-                      isBlocked
-                        ? "border-red-200 bg-red-50"
-                        : "border-[var(--color-primary)] bg-[var(--color-primary)]"
-                    }`}
-                  >
-                    <div
-                      className={`w-11 h-11 rounded-2xl flex items-center justify-center ${
-                        isBlocked
-                          ? "bg-red-100 text-red-600 border border-red-200"
-                          : "bg-white/20 text-white border border-white/20"
-                      }`}
-                    >
-                      {isBlocked ? (
-                        <Lock size={18} />
-                      ) : (
-                        <Unlock size={18} />
-                      )}
-                    </div>
-
-                    <div className="text-left">
-                      <p
-                        className={`text-[14px] font-semibold ${
-                          isBlocked ? "text-red-600" : "text-white"
-                        }`}
-                      >
-                        {isBlocked ? "Blocked User" : "Active User"}
-                      </p>
-
-                      <p
-                        className={`text-[12px] mt-0.5 ${
-                          isBlocked ? "text-red-500" : "text-white/80"
-                        }`}
-                      >
-                        Tap to change status
-                      </p>
-                    </div>
-                  </button>
-                </div>
-              </div>
-            </div>
+          {/* Fallback */}
+          <div
+            className="hidden w-[120px] h-[120px] rounded-full items-center justify-center text-white text-[40px] font-bold"
+            style={{
+              background: "var(--color-primary)",
+            }}
+          >
+            {user.fullName[0]}
           </div>
         </div>
 
+        
+      </div>
+
+      {/* Name */}
+      <h2 className="text-[28px] md:text-[32px] font-bold text-[var(--color-black)] mt-4 leading-tight">
+        {user.fullName}
+      </h2>
+
+      <p className="text-[14px] text-[var(--color-muted-text)] mt-1">
+        Customer Profile
+      </p>
+
+      {/* Stats */}
+      <div className="flex items-center justify-center gap-8 mt-5">
+        <div className="text-center min-w-[70px]">
+          <h3 className="text-[20px] font-bold text-[var(--color-black)]">
+            {user.age}
+          </h3>
+          <p className="text-[12px] text-[var(--color-muted-text)]">
+            Age
+          </p>
+        </div>
+
+        <div className="w-px h-10 bg-[var(--color-border)]" />
+
+        <div className="text-center min-w-[70px]">
+          <h3 className="text-[16px] font-bold text-[var(--color-black)] capitalize">
+            {user.gender}
+          </h3>
+          <p className="text-[12px] text-[var(--color-muted-text)]">
+            Gender
+          </p>
+        </div>
+
+        <div className="w-px h-10 bg-[var(--color-border)]" />
+
+        <div className="text-center min-w-[70px]">
+          <h3 className="text-[20px] font-bold text-[var(--color-black)]">
+            #{user.id}
+          </h3>
+          <p className="text-[12px] text-[var(--color-muted-text)]">
+            User ID
+          </p>
+        </div>
+      </div>
+
+      {/* Badges */}
+      <div className="flex flex-wrap justify-center gap-3 mt-5">
+        <div className="px-4 py-2 rounded-full bg-[var(--color-muted)] border border-[var(--color-border)] text-[12px] font-semibold text-[var(--color-black)]">
+          #USR-{String(user.id).padStart(5, "0")}
+        </div>
+
+        <div className="px-4 py-2 rounded-full bg-[var(--color-muted)] border border-[var(--color-border)] text-[12px] font-medium text-[var(--color-muted-text)]">
+          Core ID :{" "}
+          <span className="font-semibold text-[var(--color-black)]">
+            {user.coreUserId}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
         {/* Personal Information */}
         <SectionTitle title="Personal Information" />
 
@@ -258,11 +253,7 @@ const CustomerDetails = () => {
             value={formatDate(user.createdOn)}
           />
 
-          <InfoCard
-            icon={<ShieldCheck size={18} />}
-            label="Account Status"
-            value={isBlocked ? "Blocked" : "Active"}
-          />
+         
         </div>
       </ContentWrapper>
     </div>

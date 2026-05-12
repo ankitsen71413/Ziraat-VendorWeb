@@ -1,469 +1,126 @@
-import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import React, { useState } from "react";
+import { useForm, FormProvider } from "react-hook-form";
+import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
+import { CircleDollarSign,  Clock3, History, Plus,ReceiptIcon, RotateCcw, Wallet,  } from "lucide-react";
+import RecordSettlementModal from "./RecordSettlementModal";
 
-import {
-  useForm,
-  FormProvider,
-} from "react-hook-form";
-
+// ─── constants ───────────────────────────────────────────────
 const ORDER_TOTAL = 12690;
 
 const initialSettlements = [
-  {
-    id: "S-001",
-    date: "2026-05-01",
-    amount: 5000,
-    method: "Cash",
-    transactionId: "",
-    note: "First advance payment",
-  },
-  {
-    id: "S-002",
-    date: "2026-05-04",
-    amount: 3000,
-    method: "UPI",
-    transactionId: "UPI45896321",
-    note: "Second instalment",
-  },
-  {
-    id: "S-003",
-    date: "2026-05-06",
-    amount: 1500,
-    method: "Bank Transfer",
-    transactionId: "BNK78451236",
-    note: "",
-  },
+  { id: "S-001", date: "2026-05-01", amount: 5000, method: "Cash",         transactionId: "",            note: "First advance payment" },
+  { id: "S-002", date: "2026-05-04", amount: 3000, method: "UPI",          transactionId: "UPI45896321", note: "Second instalment"      },
+  { id: "S-003", date: "2026-05-06", amount: 1500, method: "Bank Transfer", transactionId: "BNK78451236", note: ""                       },
 ];
 
-const PAYMENT_METHODS = [
-  "Cash",
-  "UPI",
-  "Bank Transfer",
-  "Card",
-  "Cheque",
-];
+const PAYMENT_METHODS = ["Cash", "UPI", "Bank Transfer", "Card", "Cheque"];
 
-const fmt = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
+const fmt   = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 
 const getStatus = (collected, total) => {
-  if (collected <= 0)
-    return {
-      label: "Unsettled",
-      cls: "bg-red-100 text-red-600",
-    };
-
-  if (collected >= total)
-    return {
-      label: "Fully Settled",
-      cls: "bg-green-100 text-green-600",
-    };
-
-  return {
-    label: "Partially Settled",
-    cls: "bg-orange-100 text-orange-500",
-  };
+  if (collected <= 0)          return { label: "Unsettled",         cls: "bg-red-50 text-red-700"    };
+  if (collected >= total)      return { label: "Fully Settled",     cls: "bg-green-50 text-green-800" };
+  return                              { label: "Partially Settled", cls: "bg-amber-50 text-amber-800" };
 };
 
-const methodBadgeColor = (m) => {
-  const map = {
-    Cash: "bg-green-100 text-green-600",
-    UPI: "bg-blue-100 text-blue-600",
-    "Bank Transfer": "bg-purple-100 text-purple-600",
-    Card: "bg-teal-100 text-teal-600",
-    Cheque: "bg-orange-100 text-orange-500",
-  };
-
-  return map[m] || "bg-gray-100 text-gray-600";
+const METHOD_BADGE = {
+  Cash:            "bg-green-50  text-green-800",
+  UPI:             "bg-blue-50   text-blue-800",
+  "Bank Transfer": "bg-purple-50 text-purple-800",
+  Card:            "bg-teal-50   text-teal-800",
+  Cheque:          "bg-orange-50 text-orange-800",
 };
 
-const StatCard = ({
-  label,
-  value,
-  sub,
-  valueColor = "text-gray-900",
-}) => (
-  <div className="border border-gray-200 rounded-lg p-4 bg-white">
-    <div className="text-xs text-gray-500 font-medium mb-1">
-      {label}
+// ─── StatCard ────────────────────────────────────────────────
+const StatCard = ({ dot, label, value, sub, valueClass }) => (
+  <div className="bg-gray-50 rounded-lg px-4 py-3">
+    <div className="flex items-center gap-1.5 mb-1.5">
+      <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dot}`} />
+      <span className="text-[11px] text-gray-500 font-medium">{label}</span>
     </div>
-
-    <div className={`text-lg font-semibold ${valueColor}`}>
-      {value}
-    </div>
-
-    {sub && (
-      <div className="text-[11px] text-gray-400 mt-1">
-        {sub}
-      </div>
-    )}
+    <div className={`text-[17px] font-semibold leading-none ${valueClass}`}>{value}</div>
+    {sub && <div className="text-[10px] text-gray-400 mt-1">{sub}</div>}
   </div>
 );
 
-const SectionLabel = ({ title }) => (
-  <h2 className="text-sm font-semibold text-gray-700 mb-4">
-    {title}
-  </h2>
-);
-
-const CustomerSettlements = () => {
-  const [settlements, setSettlements] =
-    useState(initialSettlements);
-
-  const [error, setError] = useState("");
-
-  const methods = useForm({
-    defaultValues: {
-      amount: "",
-      method: "Cash",
-      transactionId: "",
-      date: new Date().toISOString().split("T")[0],
-      note: "",
-    },
-  });
-
-  const {
-    watch,
-    setValue,
-    getValues,
-    reset,
-  } = methods;
-
-  const form = watch();
-
-  const totalCollected = settlements.reduce(
-    (s, e) => s + e.amount,
-    0,
-  );
-
-  const remaining = Math.max(
-    0,
-    ORDER_TOTAL - totalCollected,
-  );
-
-  const refunded = 0;
-
-  const pct = Math.min(
-    100,
-    Math.round((totalCollected / ORDER_TOTAL) * 100),
-  );
-
-  const status = getStatus(
-    totalCollected,
-    ORDER_TOTAL,
-  );
-
+// ─── SlidePanel ──────────────────────────────────────────────
+const SlidePanel = ({ open, onClose, settlements }) => {
   let running = ORDER_TOTAL;
-
   const rows = settlements.map((s) => {
     running -= s.amount;
-
-    return {
-      ...s,
-      balanceAfter: running,
-    };
+    return { ...s, balanceAfter: running };
   });
 
-  const handleAdd = () => {
-    const values = getValues();
-
-    const amt = parseFloat(values.amount);
-
-    if (!amt || amt <= 0)
-      return setError("Enter a valid amount.");
-
-    if (amt > remaining)
-      return setError(
-        `Amount exceeds remaining balance of ${fmt(
-          remaining,
-        )}.`,
-      );
-
-    setError("");
-
-    const newEntry = {
-      id: `S-${String(
-        settlements.length + 1,
-      ).padStart(3, "0")}`,
-      date: values.date,
-      amount: amt,
-      method: values.method,
-      transactionId: values.transactionId,
-      note: values.note,
-    };
-
-    setSettlements((prev) => [...prev, newEntry]);
-
-    reset({
-      amount: "",
-      method: "Cash",
-      transactionId: "",
-      date: new Date().toISOString().split("T")[0],
-      note: "",
-    });
-  };
+  const totalCollected = settlements.reduce((s, e) => s + e.amount, 0);
 
   return (
-    <FormProvider {...methods}>
+    <>
+      {/* backdrop */}
       <div
-        className="mt-4 space-y-4"
+        onClick={onClose}
+        className={`fixed inset-0 bg-black/30 z-40 transition-opacity duration-200 ${
+          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
+
+      {/* drawer */}
+      <div
         style={{ fontFamily: "'Poppins', sans-serif" }}
+        className={`fixed top-0 right-0 bottom-0 w-[560px] max-w-[96vw] bg-white border-l border-gray-200
+          z-50 flex flex-col transition-transform duration-300 ease-in-out
+          ${open ? "translate-x-0" : "translate-x-full"}`}
       >
-        {/* Top Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-          {/* Settlement Summary */}
-          <div className="border border-gray-300 rounded-xl p-4 bg-white">
-            <div className="flex items-center justify-between mb-4">
-              <SectionLabel title="Settlement Summary" />
-
-              <span
-                className={`px-3 py-1 rounded-full text-xs font-medium ${status.cls}`}
-              >
-                {status.label}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 mb-4">
-              <StatCard
-                label="Order Total"
-                value={fmt(ORDER_TOTAL)}
-                sub={`${settlements.length} entries`}
-                valueColor="text-green-600"
-              />
-
-              <StatCard
-                label="Collected"
-                value={fmt(totalCollected)}
-                sub="received"
-                valueColor="text-green-600"
-              />
-
-              <StatCard
-                label="Remaining"
-                value={fmt(remaining)}
-                sub="pending"
-                valueColor="text-orange-500"
-              />
-
-              <StatCard
-                label="Refunded"
-                value={fmt(refunded)}
-                sub="no refunds"
-                valueColor="text-red-500"
-              />
-            </div>
-
-            {/* Progress */}
-            <div className="border border-gray-200 rounded-lg p-4">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-medium text-gray-700">
-                  Collection Progress
-                </span>
-
-                <span className="text-sm font-semibold text-green-600">
-                  {pct}%
-                </span>
-              </div>
-
-              <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
-                <div
-                  className="bg-gray-700 h-2 rounded-full"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-
-              <div className="flex items-center justify-between mt-2">
-                <span className="text-xs text-gray-500">
-                  {fmt(totalCollected)} collected
-                </span>
-
-                <span className="text-xs text-gray-500">
-                  {fmt(remaining)} remaining
-                </span>
-              </div>
-            </div>
+        {/* header */}
+        <div className="flex items-start justify-between px-5 py-4 border-b border-gray-200">
+          <div>
+            <p className="text-sm font-semibold text-gray-800">Settlement history</p>
+            <p className="text-xs text-gray-400 mt-0.5">
+              {settlements.length} entries · {fmt(totalCollected)} collected
+            </p>
           </div>
-
-          {/* Record Settlement */}
-          <div className="border border-gray-300 rounded-xl p-4 bg-white">
-            <SectionLabel title="Record Settlement" />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-
-              {/* Amount */}
-              <FormNumberInput
-                name="amount"
-                label="Amount"
-                type="price"
-                required
-                errors={null}
-                placeholder="0.00"
-              />
-
-              {/* Payment Method */}
-              <div>
-                <label className="text-sm font-medium text-black mb-1 block">
-                  Payment Method
-                </label>
-
-                <select
-                  value={form.method}
-                  onChange={(e) =>
-                    setValue("method", e.target.value)
-                  }
-                  className="w-full border border-gray-300 rounded-[10px] px-3 text-[16px] outline-none"
-                  style={{ height: 52 }}
-                >
-                  {PAYMENT_METHODS.map((m) => (
-                    <option key={m}>{m}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Transaction ID Field */}
-            {form.method !== "Cash" &&
-              form.method !== "COD" && (
-                <div className="mb-3 border border-gray-200 rounded-xl p-3 bg-gray-50">
-
-                  <FormNumberInput
-                    name="transactionId"
-                    label="Transaction ID"
-                    type="text"
-                    required={false}
-                    errors={null}
-                    placeholder="Enter transaction id"
-                  />
-                </div>
-              )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-
-              {/* Date */}
-              <FormNumberInput
-                name="date"
-                label="Date"
-                type="text"
-                required
-                errors={null}
-                placeholder="YYYY-MM-DD"
-              />
-
-              {/* Note */}
-              <FormNumberInput
-                name="note"
-                label="Note"
-                type="text"
-                required={false}
-                errors={null}
-                placeholder="optional note"
-              />
-            </div>
-
-            {error && (
-              <p className="text-sm text-red-500 mb-3">
-                {error}
-              </p>
-            )}
-
-            <button
-              onClick={handleAdd}
-              className="w-full bg-gray-800 hover:bg-black text-white py-2.5 rounded-lg text-sm font-medium"
-            >
-              Record Settlement
-            </button>
-          </div>
+          <button
+            onClick={onClose}
+            className="w-8 h-8 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors"
+          >
+            ✕
+          </button>
         </div>
 
-        {/* Settlement History */}
-        <div className="border border-gray-300 rounded-xl bg-white overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
-            <h2 className="text-sm font-semibold text-gray-700">
-              Settlement History
-            </h2>
-
-            <span className="text-xs text-gray-500">
-              {settlements.length} entries
-            </span>
-          </div>
-
+        {/* body */}
+        <div className="flex-1 overflow-y-auto px-5 py-4">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[850px]">
+            <table className="w-full min-w-[480px] text-xs border-collapse">
               <thead>
-                <tr className="bg-gray-50 border-b border-gray-200">
-                  {[
-                    "#",
-                    "Date",
-                    "Amount",
-                    "Transaction ID",
-                    "Method",
-                    "Balance",
-                    "Note",
-                  ].map((h) => (
-                    <th
-                      key={h}
-                      className="text-left px-4 py-3 text-xs font-semibold text-gray-500"
-                    >
+                <tr className="border-b border-gray-200">
+                  {["#", "Date", "Amount", "Txn ID", "Method", "Balance", "Note"].map((h) => (
+                    <th key={h} className="text-left pb-3 pr-3 font-semibold text-gray-400 whitespace-nowrap">
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-
               <tbody>
                 {rows.map((row) => (
-                  <tr
-                    key={row.id}
-                    className="border-b border-gray-100 last:border-b-0"
-                  >
-                    <td className="px-4 py-3 text-sm font-medium text-gray-700">
-                      {row.id}
+                  <tr key={row.id} className="border-b border-gray-100 last:border-0">
+                    <td className="py-3 pr-3 text-gray-400">{row.id}</td>
+                    <td className="py-3 pr-3 text-gray-700 whitespace-nowrap">
+                      {new Date(row.date).toLocaleDateString("en-IN", {
+                        day: "numeric", month: "short", year: "numeric",
+                      })}
                     </td>
-
-                    <td className="px-4 py-3 text-sm text-gray-700 whitespace-nowrap">
-                      {new Date(row.date).toLocaleDateString(
-                        "en-IN",
-                        {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        },
-                      )}
-                    </td>
-
-                    <td className="px-4 py-3 text-sm font-semibold text-green-600">
-                      {fmt(row.amount)}
-                    </td>
-
-                    <td className="px-4 py-3 text-sm text-gray-700">
+                    <td className="py-3 pr-3 font-semibold text-green-700">{fmt(row.amount)}</td>
+                    <td className="py-3 pr-3 text-gray-400 max-w-[100px] truncate">
                       {row.transactionId || "—"}
                     </td>
-
-                    <td className="px-4 py-3">
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs font-medium ${methodBadgeColor(
-                          row.method,
-                        )}`}
-                      >
+                    <td className="py-3 pr-3">
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${METHOD_BADGE[row.method] || ""}`}>
                         {row.method}
                       </span>
                     </td>
-
-                    <td
-                      className={`px-4 py-3 text-sm font-medium ${
-                        row.balanceAfter <= 0
-                          ? "text-green-600"
-                          : "text-orange-500"
-                      }`}
-                    >
-                      {row.balanceAfter <= 0
-                        ? "Cleared"
-                        : fmt(row.balanceAfter)}
+                    <td className={`py-3 pr-3 font-semibold ${row.balanceAfter <= 0 ? "text-green-700" : "text-amber-700"}`}>
+                      {row.balanceAfter <= 0 ? "Cleared" : fmt(row.balanceAfter)}
                     </td>
-
-                    <td className="px-4 py-3 text-sm text-gray-500">
-                      {row.note || "—"}
-                    </td>
+                    <td className="py-3 text-gray-400">{row.note || "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -471,8 +128,331 @@ const CustomerSettlements = () => {
           </div>
         </div>
       </div>
-    </FormProvider>
+    </>
   );
+};
+
+
+
+// ─── Toast ───────────────────────────────────────────────────
+const Toast = ({ show }) => (
+  <div
+    className={`fixed bottom-6 right-6 z-[999] flex items-center gap-2 bg-green-50 text-[var(--color-primary)]
+      rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300
+      ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"}`}
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Settlement recorded
+  </div>
+);
+
+// ─── Main ────────────────────────────────────────────────────
+const CustomerSettlements = () => {
+  const [settlements, setSettlements] = useState(initialSettlements);
+  const [showPanel,   setShowPanel]   = useState(false);
+  const [showModal,   setShowModal]   = useState(false);
+  const [showToast,   setShowToast]   = useState(false);
+
+  const totalCollected = settlements.reduce((s, e) => s + e.amount, 0);
+  const remaining      = Math.max(0, ORDER_TOTAL - totalCollected);
+  const pct            = Math.min(100, Math.round((totalCollected / ORDER_TOTAL) * 100));
+  const status         = getStatus(totalCollected, ORDER_TOTAL);
+
+  const handleAddSettlement = (entry) => {
+    setSettlements((prev) => [
+      ...prev,
+      {
+        id: `S-${String(prev.length + 1).padStart(3, "0")}`,
+        ...entry,
+      },
+    ]);
+    setShowToast(true);
+    setTimeout(() => setShowToast(false), 2800);
+  };
+
+ 
+  return (
+  <div
+    className="mt-4"
+    style={{ fontFamily: "'Poppins', sans-serif" }}
+  >
+    {/* ── Summary Card ── */}
+    <div
+      className="
+        border border-[var(--color-border)]
+        rounded-[28px]
+        bg-[var(--color-white)]
+        shadow-sm
+        p-5
+      "
+    >
+      {/* Header Row */}
+      <div className="flex items-center justify-between mb-5 gap-4">
+
+        {/* left section */}
+        <div className="flex items-center gap-3 min-w-0">
+
+          <div
+            className="
+              w-11 h-11 rounded-2xl
+              bg-[var(--color-secondary)]
+              flex items-center justify-center
+              text-[var(--color-white)]
+              shadow-sm shrink-0
+            "
+          >
+            <ReceiptIcon size={20} strokeWidth={2} />
+          </div>
+
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+
+              <h2 className="text-[17px] font-semibold text-[var(--color-black)] tracking-tight">
+                Settlement Summary
+              </h2>
+
+              <span
+                className={`
+                  text-[11px]
+                  font-semibold
+                  px-3 py-1
+                  rounded-full
+                  border border-[var(--color-border)]
+                  whitespace-nowrap
+                  ${status.cls}
+                `}
+              >
+                {status.label}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 mt-1">
+              <span className="text-xs text-[var(--color-muted-text)]">
+                Order #
+                <span className="font-semibold text-[var(--color-black)] ml-1">
+                  ORD-2026
+                </span>
+              </span>
+
+              <span className="w-1 h-1 rounded-full bg-[var(--color-border)]" />
+
+              <span className="text-xs text-[var(--color-muted-text)]">
+                {settlements.length} entries
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* right buttons */}
+        <div className="flex items-center gap-2 shrink-0">
+
+          {/* History */}
+          <button
+            onClick={() => {
+              document
+                .getElementById("customer-history-table")
+                ?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                });
+            }}
+            className="
+              h-10 px-4
+              flex items-center gap-2
+              rounded-xl
+              border border-[var(--color-border)]
+              bg-[var(--color-white)]
+              hover:bg-[var(--color-muted)]
+              text-[var(--color-black)]
+              hover:text-[var(--color-primary)]
+              shadow-sm hover:shadow-md
+              transition-all duration-300
+            "
+          >
+            <History size={16} />
+            <span className="text-[13px] font-medium">
+              History
+            </span>
+          </button>
+
+          {/* Add Settlement */}
+          <button
+            onClick={() => setShowModal(true)}
+            className="
+              h-10 px-4
+              flex items-center gap-2
+              rounded-xl
+              bg-[var(--color-secondary)]
+              hover:bg-[var(--color-secondary-hover)]
+              text-[var(--color-white)]
+              shadow-sm hover:shadow-md
+              transition-all duration-300
+            "
+          >
+            <Plus size={16} />
+            <span className="text-[13px] font-medium">
+              Add Settlement
+            </span>
+          </button>
+
+        </div>
+      </div>
+
+      {/* Stat Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-5">
+
+        {/* Order Total */}
+        <div
+          className="
+            h-[138px]
+            rounded-[24px]
+            border border-[var(--color-border)]
+            bg-[var(--color-white)]
+            p-5
+            flex flex-col justify-between
+          "
+        >
+          <div className="flex items-start justify-between">
+
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-muted-text)]">
+                Order Total
+              </p>
+
+              <h3 className="text-[26px] font-bold text-[var(--color-black)] mt-2 leading-none">
+                {fmt(ORDER_TOTAL)}
+              </h3>
+            </div>
+
+            <div
+              className="
+                w-12 h-12 rounded-2xl
+                bg-[var(--color-muted)]
+                flex items-center justify-center
+                shrink-0
+              "
+            >
+              <Wallet
+                size={21}
+                className="text-[var(--color-black)]"
+              />
+            </div>
+          </div>
+
+          <p className="text-[12px] text-[var(--color-muted-text)] font-medium">
+            {settlements.length} payments
+          </p>
+        </div>
+
+        {/* Collected */}
+        <div
+          className="
+            h-[138px]
+            rounded-[24px]
+            border border-[var(--color-border)]
+            bg-[var(--color-white)]
+            p-5
+            flex flex-col justify-between
+          "
+        >
+          <div className="flex items-start justify-between">
+
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-primary)]">
+                Collected
+              </p>
+
+              <h3 className="text-[26px] font-bold text-[var(--color-primary)] mt-2 leading-none">
+                {fmt(totalCollected)}
+              </h3>
+            </div>
+
+            <div
+              className="
+                w-12 h-12 rounded-2xl
+                bg-[var(--color-muted)]
+                flex items-center justify-center
+                shrink-0
+              "
+            >
+              <CircleDollarSign
+                size={21}
+                className="text-[var(--color-primary)]"
+              />
+            </div>
+          </div>
+
+          <p className="text-[12px] text-[var(--color-muted-text)] font-medium">
+            Received payment
+          </p>
+        </div>
+
+        {/* Remaining */}
+        <div
+          className="
+            h-[138px]
+            rounded-[24px]
+            border border-[var(--color-border)]
+            bg-[var(--color-white)]
+            p-5
+            flex flex-col justify-between
+          "
+        >
+          <div className="flex items-start justify-between">
+
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-secondary)]">
+                Remaining
+              </p>
+
+              <h3 className="text-[26px] font-bold text-[var(--color-secondary)] mt-2 leading-none">
+                {fmt(remaining)}
+              </h3>
+            </div>
+
+            <div
+              className="
+                w-12 h-12 rounded-2xl
+                bg-[var(--color-muted)]
+                flex items-center justify-center
+                shrink-0
+              "
+            >
+              <Clock3
+                size={21}
+                className="text-[var(--color-secondary)]"
+              />
+            </div>
+          </div>
+
+          <p className="text-[12px] text-[var(--color-muted-text)] font-medium">
+            Pending collection
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {/* Slide panel */}
+    <SlidePanel
+      open={showPanel}
+      onClose={() => setShowPanel(false)}
+      settlements={settlements}
+    />
+
+   <RecordSettlementModal
+  open={showModal}
+  onClose={() => setShowModal(false)}
+  onSubmit={handleAddSettlement}
+  remaining={remaining}
+/>
+
+    {/* Toast */}
+    <Toast show={showToast} />
+  </div>
+);
+
 };
 
 export default CustomerSettlements;
