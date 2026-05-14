@@ -811,7 +811,7 @@ export default function OrdersTable() {
                                         <td style={{ padding: "12px 14px", textAlign: "center", whiteSpace: "nowrap" }}>
                                             <button
                                                 title="View order"
-                                                onClick={() => navigate("/singleorders-details", { state: { order } })}
+                                                onClick={() => navigate("/single-order-details", { state: { order } })}
                                                 style={{
                                                     display: "inline-flex",
                                                     alignItems: "center",

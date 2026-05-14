@@ -83,7 +83,7 @@ const VendorRoutes = [
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
       <Route path="/change-password" element={<ChangePassword />} />
       <Route path="/my-orders" element={<MyOrders />} />
-       <Route path="/singleorders-details" element={<SingleOrderDetails />} />
+      <Route path="/single-order-details" element={<SingleOrderDetails />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/faq" element={<Faq />} />
