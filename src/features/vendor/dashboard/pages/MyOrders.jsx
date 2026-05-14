@@ -208,7 +208,7 @@ function StatCard({ label, value, sub, subColor, active, onClick }) {
       <p className={`text-xs mt-1 font-medium ${subColor}`}>{sub}</p>
     </button>
   );
-}//this is orders page
+}
 
 function DetailPanel({ product, onClose }) {
   if (!product) return null;
