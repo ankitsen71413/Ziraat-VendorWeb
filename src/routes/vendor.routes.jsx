@@ -46,6 +46,7 @@ import Customers from "@/features/vendor/customers/Customers";
 import CustomerOrders from "@/features/vendor/customers/customerorders/CustomerOrders";
 import CustomerDetaitls from "@/features/vendor/customers/customerdetails/CustomerDetaitls";
 import CustomerOrderDetails from "@/features/vendor/customers/customerorders/CustomerOrderDetails";
+import SingleOrderDetails from "@/features/vendor/dashboard/pages/Singleordersdetails";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -81,7 +82,8 @@ const VendorRoutes = [
       <Route path="/about-us" element={<AboutUs />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
       <Route path="/change-password" element={<ChangePassword />} />
-      {/* <Route path="/my-orders" element={<MyOrders />} /> */}
+      <Route path="/my-orders" element={<MyOrders />} />
+       <Route path="/singleorders-details" element={<SingleOrderDetails />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
       <Route path="/faq" element={<Faq />} />
