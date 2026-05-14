@@ -39,7 +39,7 @@ function StatCard({
       </p>
     </button>
   );
-}//this is orders page
+}
 
 export default function MyOrders() {
   const [products] = useState(INITIAL_PRODUCTS);
