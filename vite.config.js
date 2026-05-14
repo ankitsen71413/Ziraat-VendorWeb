@@ -67,6 +67,10 @@ export default defineConfig({
     },
   },
 
+  build: {
+    outDir: "public_html",
+  },
+
   server: {
     host: true, // expose to network
     port: 5173,

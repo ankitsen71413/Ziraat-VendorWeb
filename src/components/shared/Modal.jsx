@@ -21,7 +21,7 @@ export default function Modal({ open, onClose, title, children }) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 no-scrollbar">
+    <div className="fixed inset-0 z-[200] flex items-center justify-center px-4 no-scrollbar">
       {/* Overlay */}
       <div onClick={onClose} className="absolute inset-0 bg-black/40" />
 

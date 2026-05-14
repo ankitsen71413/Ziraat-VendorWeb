@@ -45,28 +45,19 @@ export default function FormNumberInput({
           }
         };
 
-        /* ================= NORMAL INPUT ================= */
         const handleChange = (e) => {
-
-
           let input = e.target.value;
 
-
           if (type === "shopName") {
-  // allow alphabets, numbers, spaces and symbols
-  input = input.replace(/[^a-zA-Z0-9\s&.,'()/-]/g, "");
+            input = input.replace(/[^a-zA-Z0-9\s&.,'()/-]/g, "");
 
-  // remove multiple spaces
-  input = input.replace(/\s+/g, " ");
+            input = input.replace(/\s+/g, " ");
 
-  // max length 50
-  input = input.slice(0, 50);
-}
+            input = input.slice(0, 50);
+          }
           if (type === "price") {
-            // allow only digits and dot
             input = input.replace(/[^0-9.]/g, "");
 
-            // allow only ONE dot
             const firstDotIndex = input.indexOf(".");
             if (firstDotIndex !== -1) {
               const beforeDot = input.slice(0, firstDotIndex + 1);
@@ -76,13 +67,11 @@ export default function FormNumberInput({
               input = beforeDot + afterDot;
             }
 
-            // limit to 2 decimal places
             const parts = input.split(".");
             if (parts[1]?.length > 2) {
               input = parts[0] + "." + parts[1].slice(0, 2);
             }
 
-            // prevent leading zeros like 00012
             if (parts[0]) {
               parts[0] = parts[0].replace(/^0+(?=\d)/, "");
               input = parts.join(".");
@@ -236,11 +225,6 @@ export default function FormNumberInput({
           field.onChange(input);
         };
 
-        
-
-
-        
-
         const inputType =
           type === "password"
             ? showPassword
@@ -282,8 +266,42 @@ export default function FormNumberInput({
               </div>
             ) : (
               /* ================= NORMAL INPUT UI ================= */
+              // <div
+              //   className="flex items-center w-full rounded-[10px] overflow-hidden"
+              //   style={{
+              //     minHeight: 52,
+              //     backgroundColor: "var(--color-white)",
+              //     border: `1px solid ${
+              //       hasError ? "var(--color-error)" : "rgba(0,0,0,0.4)"
+              //     }`,
+              //   }}
+              // >
+              //   {type === "phone" && (
+              //     <span className="pl-2 text-gray-500 font-medium">
+              //       {countryCode}
+              //     </span>
+              //   )}
+
+              //   <input
+              //     type={inputType}
+              //     value={value}
+              //     placeholder={placeholder}
+              //     onChange={handleChange}
+              //     className="flex-1 px-2 outline-none bg-transparent text-[16px] placeholder:text-[16px] placeholder:text-gray-400"
+              //   />
+
+              //   {type === "password" && (
+              //     <button
+              //       type="button"
+              //       onClick={() => setShowPassword(!showPassword)}
+              //       className="pr-4 text-gray-500"
+              //     >
+              //       {!showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              //     </button>
+              //   )}
+              // </div>
               <div
-                className="flex items-center w-full rounded-[10px] overflow-hidden"
+                className="relative w-full rounded-[10px]"
                 style={{
                   minHeight: 52,
                   backgroundColor: "var(--color-white)",
@@ -292,27 +310,34 @@ export default function FormNumberInput({
                   }`,
                 }}
               >
+                {/* Country Code */}
                 {type === "phone" && (
-                  <span className="pl-2 text-gray-500 font-medium">
+                  <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-500 font-medium">
                     {countryCode}
                   </span>
                 )}
 
+                {/* Input */}
                 <input
                   type={inputType}
                   value={value}
                   placeholder={placeholder}
                   onChange={handleChange}
-                  className="flex-1 px-2 outline-none bg-transparent text-[16px] placeholder:text-[16px] placeholder:text-gray-400"
+                  className={`w-full outline-none bg-transparent text-[16px] placeholder:text-[16px] placeholder:text-gray-400
+      ${type === "phone" ? "pl-12" : "pl-3"}
+      ${type === "password" ? "pr-12" : "pr-3"}
+    `}
+                  style={{ height: 52 }}
                 />
 
+                {/* Eye Icon */}
                 {type === "password" && (
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="pr-4 text-gray-500"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
                   >
-                    {!showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {!showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
                 )}
               </div>

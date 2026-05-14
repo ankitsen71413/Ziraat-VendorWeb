@@ -81,6 +81,7 @@ export default function OperationsScreen() {
       toast.error("Error saving operations", error?.message || "Unknown error");
     }
   };
+  console.log(errors, "errors in operation");
 
   return (
     <div className="min-h-screen bg-white p-4 sm:p-6 lg:p-8">

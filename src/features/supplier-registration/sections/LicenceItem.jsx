@@ -17,6 +17,12 @@ export default function LicenseItem({ index, errors }) {
   const { control } = useFormContext();
   const location = useLocation();
 
+  const editType =
+    location.state?.editType;
+
+  const editingLicense =
+    location.state?.licenseData;
+
   const existingTypes =
     location.state?.existingLicenseTypes || [];
 
@@ -25,13 +31,33 @@ export default function LicenseItem({ index, errors }) {
     name: `licenses.${index}`,
   });
 
+  /* ======================================
+     ✅ FIX OPTION FILTERING
+     Show current type in edit mode
+  ====================================== */
+
   const filteredOptions =
-    licenceOptions.filter(
-      (option) =>
-        !existingTypes.includes(
-          option.value.toLowerCase()
-        )
-    );
+    licenceOptions.filter((option) => {
+
+      if (
+        editType ===
+        "particular-license"
+      ) {
+
+        if (
+          option.value.toLowerCase() ===
+          editingLicense?.licenseType?.toLowerCase()
+        ) {
+          return true;
+        }
+
+      }
+
+      return !existingTypes.includes(
+        option.value.toLowerCase()
+      );
+
+    });
 
   const licenseErrors =
     errors?.licenses?.[index] || {};
@@ -74,12 +100,19 @@ export default function LicenseItem({ index, errors }) {
 
         <div className="sm:col-span-2 lg:col-span-1">
 
+          {/* ✅ MAIN LICENSE FILE FIX */}
+
           <FormFileInput
             name={`licenses.${index}.licenseDocument`}
             label="Upload Licence Copy"
             required
             accept=".pdf,.jpg,.jpeg,.png"
             error={licenseErrors?.licenseDocument?.message}
+
+            /* enable download */
+
+            showDownload={true}
+
           />
 
         </div>
@@ -87,7 +120,9 @@ export default function LicenseItem({ index, errors }) {
       </div>
 
 
-      {/* PESTICIDE */}
+      {/* ===============================
+          PESTICIDE DOCUMENTS
+      =============================== */}
 
       {licenseData?.licenseType === "pesticide" && (
 
@@ -101,23 +136,19 @@ export default function LicenseItem({ index, errors }) {
 
             {pesticideDocs.map((doc) => (
 
-  <FormFileInput
-    key={doc.key}
-    name={`licenses.${index}.documents.${doc.key}`}
-    label={doc.label}
-    optional={true}
+              <FormFileInput
+                key={doc.key}
+                name={`licenses.${index}.documents.${doc.key}`}
+                label={doc.label}
+                optional={true}
 
+                /* enable download */
 
-    // error={
-    //   licenseErrors
-    //     ?.documents
-    //     ?.[doc.key]
-    //     ?.message
-    // }
+                showDownload={true}
 
-  />
+              />
 
-))}
+            ))}
 
           </div>
 
@@ -126,7 +157,9 @@ export default function LicenseItem({ index, errors }) {
       )}
 
 
-      {/* TRADE */}
+      {/* ===============================
+          TRADE DOCUMENTS
+      =============================== */}
 
       {licenseData?.licenseType === "trade" && (
 
@@ -145,9 +178,11 @@ export default function LicenseItem({ index, errors }) {
                 name={`licenses.${index}.documents.${doc.key}`}
                 label={doc.label}
                 optional={true}
-                // error={
-                //   licenseErrors?.documents?.[doc.key]?.message
-                // }
+
+                /* enable download */
+
+                showDownload={true}
+
               />
 
             ))}

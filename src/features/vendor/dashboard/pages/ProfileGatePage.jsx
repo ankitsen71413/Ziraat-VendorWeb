@@ -9,6 +9,8 @@ export default function ProfileGatePage({
   licenseCompleted,
   isModal = false,
 }) {
+  console.log(licenseCompleted, "licensecompleted...");
+
   const completionPercent = Math.round((completedCount / 6) * 100);
   const isMobile = useIsMobile();
   useEffect(() => {
