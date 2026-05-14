@@ -52,7 +52,7 @@ export default function VendorTopHeader() {
     const vendorLinks = [
       { name: "Home", path: "/", icon: <Home size={16} /> },
       { name: "Products", path: "/products", icon: <Package size={16} /> },
-      { name: "Customers", path: "/customers", icon: <User2 size={16} /> },
+      { name: "My Customers", path: "/customers", icon: <User2 size={16} /> },
 
       allowed && {
         name: "Analytics",
