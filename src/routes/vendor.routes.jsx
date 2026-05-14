@@ -46,6 +46,7 @@ import Customers from "@/features/vendor/customers/Customers";
 import CustomerOrders from "@/features/vendor/customers/customerorders/CustomerOrders";
 import CustomerDetaitls from "@/features/vendor/customers/customerdetails/CustomerDetaitls";
 import CustomerOrderDetails from "@/features/vendor/customers/customerorders/CustomerOrderDetails";
+import SingleOrderDetails from "@/features/vendor/dashboard/pages/Singleordersdetails";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">

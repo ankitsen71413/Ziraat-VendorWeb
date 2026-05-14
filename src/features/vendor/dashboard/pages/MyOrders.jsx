@@ -14,6 +14,8 @@ import "react-toastify/dist/ReactToastify.css";
 import SearchBar from "@/components/shared/SearchBar";
 import Pagination from "../../products/components/Pagination";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import OrdersTable from "../components/OrdersTable";
+import { PackageSearch } from "lucide-react";
 
 const INITIAL_PRODUCTS = [
   {
