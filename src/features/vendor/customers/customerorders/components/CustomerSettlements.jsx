@@ -1,3 +1,6 @@
+
+
+
 import React, { useState } from "react";
 import {
   CircleDollarSign,
@@ -6,11 +9,12 @@ import {
   Plus,
   ReceiptIcon,
   Wallet,
-  X,
-  Send,
   ShoppingBag,
+  X,
 } from "lucide-react";
 import RecordSettlementModal from "./RecordSettlementModal";
+import RemindSettlementModal from "./Remindsettlementmodal";
+
 
 // ─── constants ───────────────────────────────────────────────
 const ORDER_TOTAL = 12690;
@@ -86,51 +90,54 @@ const SlidePanel = ({ open, onClose, settlements }) => {
           z-50 flex flex-col transition-transform duration-300 ease-in-out
           ${open ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="flex items-start justify-between px-5 py-4 border-b border-gray-200">
-          <div>
-            <p className="text-sm font-semibold text-gray-800">
-              Settlement history
-            </p>
-            <p className="text-xs text-gray-400 mt-0.5">
-              {settlements.length} entries · {fmt(totalCollected)} collected
-            </p>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors"
-          >
-            ✕
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex items-start justify-between py-4 border-b border-gray-200">
+  <div>
+    <p className="text-sm font-semibold text-gray-800">
+      Settlement history
+    </p>
+
+    <p className="text-xs text-gray-400 mt-0.5">
+      {settlements.length} entries ·{" "}
+      {fmt(totalCollected)} collected
+    </p>
+  </div>
+
+  <button
+    onClick={onClose}
+    className="
+      w-8 h-8
+      flex items-center justify-center
+      rounded-lg
+      bg-gray-100
+      hover:bg-gray-200
+      text-gray-500
+      transition-colors
+      shrink-0
+    "
+  >
+    <X size={16} />
+  </button>
+</div>
+        <div className="flex-1 overflow-y-auto py-4">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[480px] text-xs border-collapse">
               <thead>
                 <tr className="border-b border-gray-200">
-                  {[
-                    "#",
-                    "Date",
-                    "Amount",
-                    "Txn ID",
-                    "Method",
-                    "Balance",
-                    "Note",
-                  ].map((h) => (
-                    <th
-                      key={h}
-                      className="text-left pb-3 pr-3 font-semibold text-gray-400 whitespace-nowrap"
-                    >
-                      {h}
-                    </th>
-                  ))}
+                  {["#", "Date", "Amount", "Txn ID", "Method", "Balance", "Note"].map(
+                    (h) => (
+                      <th
+                        key={h}
+                        className="text-left pb-3 pr-3 font-semibold text-gray-400 whitespace-nowrap"
+                      >
+                        {h}
+                      </th>
+                    ),
+                  )}
                 </tr>
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr
-                    key={row.id}
-                    className="border-b border-gray-100 last:border-0"
-                  >
+                  <tr key={row.id} className="border-b border-gray-100 last:border-0">
                     <td className="py-3 pr-3 text-gray-400">{row.id}</td>
                     <td className="py-3 pr-3 text-gray-700 whitespace-nowrap">
                       {new Date(row.date).toLocaleDateString("en-IN", {
@@ -154,14 +161,10 @@ const SlidePanel = ({ open, onClose, settlements }) => {
                     </td>
                     <td
                       className={`py-3 pr-3 font-semibold ${
-                        row.balanceAfter <= 0
-                          ? "text-green-700"
-                          : "text-amber-700"
+                        row.balanceAfter <= 0 ? "text-green-700" : "text-amber-700"
                       }`}
                     >
-                      {row.balanceAfter <= 0
-                        ? "Cleared"
-                        : fmt(row.balanceAfter)}
+                      {row.balanceAfter <= 0 ? "Cleared" : fmt(row.balanceAfter)}
                     </td>
                     <td className="py-3 text-gray-400">{row.note || "—"}</td>
                   </tr>
@@ -175,212 +178,11 @@ const SlidePanel = ({ open, onClose, settlements }) => {
   );
 };
 
-// ─── RemindSettlementModal ────────────────────────────────────
-const RemindSettlementModal = ({
-  open,
-  onClose,
-  remaining,
-  onSendReminder,
-}) => {
-  const [sent, setSent] = useState(false);
-
-  const remainingAmount = Number(remaining);
-
-  const defaultTitle = "Payment Reminder";
-  const defaultMessage = `You have a pending payment of ₹${remainingAmount.toLocaleString(
-    "en-IN",
-  )} for Order #ORD-2026. Kindly clear the dues at the earliest.`;
-
-  const [title, setTitle] = useState(defaultTitle);
-  const [message, setMessage] = useState(defaultMessage);
-  const [customAmount, setCustomAmount] = useState(String(remainingAmount));
-
-  // Sync if remaining changes (e.g. after new settlement added)
-  React.useEffect(() => {
-    const amt = Number(remaining);
-    setCustomAmount(String(amt));
-    setMessage(
-      `You have a pending payment of ₹${amt.toLocaleString("en-IN")} for Order #ORD-2026. Kindly clear the dues at the earliest.`,
-    );
-  }, [remaining]);
-
-  const handleSend = async () => {
-    const finalAmount = Number(customAmount) || remainingAmount;
-
-    await onSendReminder?.({
-      notification: {
-        title,
-        body: message,
-      },
-      title,
-      body: message,
-      data: {
-        type: "settlement_reminder",
-        orderId: "ORD-2026",
-        remainingAmount: String(finalAmount),
-      },
-    });
-
-    setSent(true);
-    setTimeout(() => {
-      setSent(false);
-      onClose();
-    }, 1800);
-  };
-
-  const handleClose = () => {
-    setSent(false);
-    onClose();
-  };
-
-  if (!open) return null;
-
-  const inputCls = `
-    w-full rounded-xl border border-[var(--color-border)]
-    bg-[var(--color-muted)] text-[var(--color-black)]
-    text-[13px] px-3 py-2.5 outline-none
-    focus:border-[var(--color-secondary)]
-    transition placeholder:text-[var(--color-muted-text)]
-  `;
-
-  const labelCls =
-    "text-[11px] font-semibold text-[var(--color-muted-text)] uppercase tracking-wider mb-1.5 block";
-
-  return (
-    <>
-      <div
-        onClick={handleClose}
-        className="fixed inset-0 bg-black/40 z-40 transition-opacity duration-200"
-      />
-      <div
-        style={{ fontFamily: "'Poppins', sans-serif" }}
-        className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      >
-        <div className="w-full max-w-md bg-[var(--color-white)] rounded-[24px] border border-[var(--color-border)] shadow-xl p-6">
-          {/* Header */}
-          <div className="flex items-start justify-between mb-5">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0">
-                <Bell size={20} className="text-amber-600" />
-              </div>
-              <div>
-                <p className="text-[15px] font-semibold text-[var(--color-black)]">
-                  Remind Settlement
-                </p>
-                <p className="text-xs text-[var(--color-muted-text)] mt-0.5">
-                  Customize and send a payment reminder
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={handleClose}
-              className="w-8 h-8 flex items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors shrink-0"
-            >
-              <X size={15} />
-            </button>
-          </div>
-
-          {/* Pending Amount Input */}
-          <div className="mb-4">
-            <label className={labelCls}>Pending Amount (₹)</label>
-            <input
-              type="number"
-              value={customAmount}
-              onChange={(e) => setCustomAmount(e.target.value)}
-              className={inputCls}
-              placeholder="Enter pending amount"
-            />
-          </div>
-
-          {/* Notification Title Input */}
-          <div className="mb-4">
-            <label className={labelCls}>Notification Title</label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className={inputCls}
-              placeholder="Enter notification title"
-            />
-          </div>
-
-          {/* Message Input */}
-          <div className="mb-5">
-            <label className={labelCls}>Message</label>
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              rows={4}
-              className={`${inputCls} resize-none leading-relaxed`}
-              placeholder="Enter reminder message"
-            />
-          </div>
-
-          {/* Footer */}
-          <div className="flex gap-3">
-            <button
-              onClick={handleClose}
-              className="
-                flex-1 h-11 rounded-xl
-                border border-[var(--color-border)]
-                bg-[var(--color-white)]
-                hover:bg-[var(--color-muted)]
-                text-[var(--color-black)]
-                text-sm font-semibold
-                transition
-              "
-            >
-              Cancel
-            </button>
-            <button
-              onClick={handleSend}
-              disabled={sent}
-              className="
-                flex-[2] h-11 rounded-xl
-                bg-[var(--color-secondary)]
-                hover:bg-[var(--color-secondary-hover)]
-                text-white text-sm font-semibold
-                transition flex items-center justify-center gap-2
-                disabled:opacity-70
-              "
-            >
-              {sent ? (
-                <>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-4 h-4"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
-                  Reminder Sent!
-                </>
-              ) : (
-                <>
-                  <Send size={15} />
-                  Send Reminder
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-    </>
-  );
-};
-
 // ─── Toast ───────────────────────────────────────────────────
 const Toast = ({ show }) => (
   <div
     className={`fixed bottom-6 right-6 z-[999] flex items-center gap-2 bg-green-50 text-[var(--color-primary)]
-      rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300
+      rounded-xl py-2.5 text-sm font-semibold transition-all duration-300
       ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"}`}
   >
     <svg
@@ -431,174 +233,198 @@ const CustomerSettlements = ({ onSendReminder }) => {
 
   return (
     <div className="mt-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
-      <div className="border border-[var(--color-border)] rounded-[28px] bg-[var(--color-white)] shadow-sm p-5">
+      <div className="bg-[var(--color-white)] overflow-hidden">
         {/* Header Row */}
-        <div className="flex items-center justify-between mb-5 gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-5 gap-4">
           {/* Left */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[var(--color-secondary)] flex items-center justify-center text-[var(--color-white)] shadow-sm shrink-0">
-              <ReceiptIcon size={20} strokeWidth={2} />
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[var(--color-secondary)] flex items-center justify-center text-[var(--color-white)] shadow-sm shrink-0">
+              <ReceiptIcon size={18} strokeWidth={2} />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-[17px] font-semibold text-[var(--color-black)] tracking-tight">
+                <h2 className="text-[15px] sm:text-[17px] font-semibold text-[var(--color-black)] tracking-tight">
                   Settlement Summary
                 </h2>
                 <span
-                  className={`text-[11px] font-semibold px-3 py-1 rounded-full border border-[var(--color-border)] whitespace-nowrap ${status.cls}`}
+                  className={`text-[10px] sm:text-[11px] font-semibold py-1 rounded-full border border-[var(--color-border)] whitespace-nowrap ${status.cls}`}
                 >
                   {status.label}
                 </span>
               </div>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-xs text-[var(--color-muted-text)]">
+              <div className="flex items-center flex-wrap gap-2 mt-1">
+                <span className="text-[11px] sm:text-xs text-[var(--color-muted-text)]">
                   Order #
                   <span className="font-semibold text-[var(--color-black)] ml-1">
                     ORD-2026
                   </span>
                 </span>
-                <span className="w-1 h-1 rounded-full bg-[var(--color-border)]" />
-                <span className="text-xs text-[var(--color-muted-text)]">
+                <span className="w-1 h-1 rounded-full bg-[var(--color-border)] hidden sm:block" />
+                <span className="text-[11px] sm:text-xs text-[var(--color-muted-text)]">
                   {settlements.length} entries
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Right buttons */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* View Orders */}
-            <button
-              onClick={() =>
-                document
-                  .getElementById("customer-orders-table")
-                  ?.scrollIntoView({ behavior: "smooth", block: "start" })
-              }
-              className="
-                h-10 px-4
-                flex items-center gap-2
-                rounded-xl
-                border border-[var(--color-border)]
-                bg-[var(--color-white)]
-                hover:bg-[var(--color-muted)]
-                text-[var(--color-black)]
-                hover:text-[var(--color-primary)]
-                shadow-sm hover:shadow-md
-                transition-all duration-300
-              "
-            >
-              <ShoppingBag size={16} />
-              <span className="text-[13px] font-medium">View Orders</span>
-            </button>
+          {/* Right Buttons */}
+         <div className="w-full lg:w-auto flex flex-col gap-3 shrink-0">
+  {/* Top Buttons */}
+  <div className="flex items-center gap-3 overflow-x-auto pb-1 lg:overflow-visible scrollbar-hide">
+    <button
+      onClick={() =>
+        document
+          .getElementById(
+            "customer-orders-table"
+          )
+          ?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          })
+      }
+      className="
+        h-10 sm:h-11
+        min-w-max
+        px-4
+        flex items-center gap-2
+        rounded-xl
+        border border-[var(--color-border)]
+        bg-[var(--color-white)]
+        hover:bg-[var(--color-muted)]
+        text-[var(--color-black)]
+        hover:text-[var(--color-primary)]
+        shadow-sm hover:shadow-md
+        transition-all duration-300
+        shrink-0
+      "
+    >
+      <ShoppingBag size={16} />
 
-            {/* Remind Settlement */}
-            <button
-              onClick={() => setShowRemind(true)}
-              className="
-                h-10 px-4
-                flex items-center gap-2
-                rounded-xl
-                border border-[var(--color-border)]
-                bg-[var(--color-white)]
-                hover:bg-[var(--color-muted)]
-                text-[var(--color-black)]
-                hover:text-[var(--color-primary)]
-                shadow-sm hover:shadow-md
-                transition-all duration-300
-              "
-            >
-              <Bell size={16} />
-              <span className="text-[13px] font-medium">Remind Settlement</span>
-            </button>
+      <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
+        View Orders
+      </span>
+    </button>
 
-            {/* Add Settlement */}
-            <button
-              onClick={() => setShowModal(true)}
-              className="
-                h-10 px-4
-                flex items-center gap-2
-                rounded-xl
-                bg-[var(--color-secondary)]
-                hover:bg-[var(--color-secondary-hover)]
-                text-[var(--color-white)]
-                shadow-sm hover:shadow-md
-                transition-all duration-300
-              "
-            >
-              <Plus size={16} />
-              <span className="text-[13px] font-medium">Add Settlement</span>
-            </button>
-          </div>
+    <button
+      onClick={() =>
+        setShowRemind(true)
+      }
+      className="
+        h-10 sm:h-11
+        min-w-max
+        px-4
+        flex items-center gap-2
+        rounded-xl
+        border border-[var(--color-border)]
+        bg-[var(--color-white)]
+        hover:bg-[var(--color-muted)]
+        text-[var(--color-black)]
+        hover:text-[var(--color-primary)]
+        shadow-sm hover:shadow-md
+        transition-all duration-300
+        shrink-0
+      "
+    >
+      <Bell size={16} />
+
+      <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
+        Remind Settlement
+      </span>
+    </button>
+  </div>
+
+  {/* Bottom Button */}
+  <button
+    onClick={() =>
+      setShowModal(true)
+    }
+    className="
+      h-10 sm:h-11
+      w-full lg:w-auto
+      px-4
+      flex items-center justify-center gap-2
+      rounded-xl
+      bg-[var(--color-secondary)]
+      hover:bg-[var(--color-secondary-hover)]
+      text-[var(--color-white)]
+      shadow-sm hover:shadow-md
+      transition-all duration-300
+    "
+  >
+    <Plus size={16} />
+
+    <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
+      Add Settlement
+    </span>
+  </button>
+</div>
         </div>
 
         {/* Stat Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-5">
           {/* Order Total */}
-          <div className="h-[138px] rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] p-5 flex flex-col justify-between">
+          <div className="min-h-[125px] sm:h-[138px] rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] p-4 sm:p-5 flex flex-col justify-between">
             <div className="flex items-start justify-between">
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-muted-text)]">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-muted-text)]">
                   Order Total
                 </p>
-                <h3 className="text-[26px] font-bold text-[var(--color-black)] mt-2 leading-none">
+                <h3 className="text-[22px] sm:text-[26px] font-bold text-[var(--color-black)] mt-2 leading-none break-words">
                   {fmt(ORDER_TOTAL)}
                 </h3>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-[var(--color-muted)] flex items-center justify-center shrink-0">
-                <Wallet size={21} className="text-[var(--color-black)]" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[var(--color-muted)] flex items-center justify-center shrink-0">
+                <Wallet size={20} className="text-[var(--color-black)]" />
               </div>
             </div>
-            <p className="text-[12px] text-[var(--color-muted-text)] font-medium">
+            <p className="text-[11px] sm:text-[12px] text-[var(--color-muted-text)] font-medium">
               {settlements.length} payments
             </p>
           </div>
 
           {/* Collected */}
-          <div className="h-[138px] rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] p-5 flex flex-col justify-between">
+          <div className="min-h-[125px] sm:h-[138px] rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] p-4 sm:p-5 flex flex-col justify-between">
             <div className="flex items-start justify-between">
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-primary)]">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-primary)]">
                   Collected
                 </p>
-                <h3 className="text-[26px] font-bold text-[var(--color-primary)] mt-2 leading-none">
+                <h3 className="text-[22px] sm:text-[26px] font-bold text-[var(--color-primary)] mt-2 leading-none break-words">
                   {fmt(totalCollected)}
                 </h3>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-[var(--color-muted)] flex items-center justify-center shrink-0">
-                <CircleDollarSign
-                  size={21}
-                  className="text-[var(--color-primary)]"
-                />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[var(--color-muted)] flex items-center justify-center shrink-0">
+                <CircleDollarSign size={20} className="text-[var(--color-primary)]" />
               </div>
             </div>
-            <p className="text-[12px] text-[var(--color-muted-text)] font-medium">
+            <p className="text-[11px] sm:text-[12px] text-[var(--color-muted-text)] font-medium">
               Received payment
             </p>
           </div>
 
           {/* Remaining */}
-          <div className="h-[138px] rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] p-5 flex flex-col justify-between">
+          <div className="min-h-[125px] sm:h-[138px] rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] p-4 sm:p-5 flex flex-col justify-between">
             <div className="flex items-start justify-between">
               <div className="min-w-0">
-                <p className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-secondary)]">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.12em] font-semibold text-[var(--color-secondary)]">
                   Remaining
                 </p>
-                <h3 className="text-[26px] font-bold text-[var(--color-secondary)] mt-2 leading-none">
+                <h3 className="text-[22px] sm:text-[26px] font-bold text-[var(--color-secondary)] mt-2 leading-none break-words">
                   {fmt(remaining)}
                 </h3>
               </div>
-              <div className="w-12 h-12 rounded-2xl bg-[var(--color-muted)] flex items-center justify-center shrink-0">
-                <Clock3 size={21} className="text-[var(--color-secondary)]" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-[var(--color-muted)] flex items-center justify-center shrink-0">
+                <Clock3 size={20} className="text-[var(--color-secondary)]" />
               </div>
             </div>
-            <p className="text-[12px] text-[var(--color-muted-text)] font-medium">
+            <p className="text-[11px] sm:text-[12px] text-[var(--color-muted-text)] font-medium">
               Pending collection
             </p>
           </div>
         </div>
       </div>
 
-      {/* Slide panel */}
+      {/* Slide Panel */}
       <SlidePanel
         open={showPanel}
         onClose={() => setShowPanel(false)}

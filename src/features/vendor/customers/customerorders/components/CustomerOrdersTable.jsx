@@ -123,7 +123,7 @@ const StatusBadge = ({ status }) => {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold ${cfg.bg} ${cfg.text}`}
+      className={`inline-flex items-center gap-1.5  py-1 rounded-full text-[10.5px] font-bold ${cfg.bg} ${cfg.text}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
 
@@ -142,87 +142,124 @@ const CustomerOrdersTable = ({
   id="customer-history-table"
   className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-border)] shadow-sm overflow-hidden mt-4 scroll-mt-24"
 >
-     {/* Header Title Section */}
-<div className="px-5 py-4 border-b border-[var(--color-border)] bg-[var(--color-white)]">
-  <div className="flex items-center justify-between gap-4">
-
+{/* Header Title Section */}
+<div className=" py-4 border-b border-[var(--color-border)] bg-[var(--color-white)]">
+  <div
+    className="
+      flex flex-col
+      sm:flex-row
+      sm:items-center
+      sm:justify-between
+      gap-4
+    "
+  >
     {/* Left */}
-    <div className="flex items-center gap-3 min-w-0">
-
+    <div className="flex items-start sm:items-center gap-3 min-w-0">
       {/* Icon */}
       <div
         className="
-          w-12 h-12 rounded-2xl
+          w-10 h-10
+          sm:w-12 sm:h-12
+          rounded-2xl
           bg-[var(--color-secondary)]
           text-[var(--color-white)]
           flex items-center justify-center
-          shadow-sm shrink-0
+          shadow-sm
+          shrink-0
         "
       >
-        <ShoppingBag size={22} strokeWidth={2.2} />
+        <ShoppingBag
+          size={20}
+          strokeWidth={2.2}
+        />
       </div>
 
       {/* Text */}
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 flex-wrap">
-
-          <h2 className="text-[18px] font-bold text-[var(--color-black)] tracking-tight">
+          <h2
+            className="
+              text-[16px]
+              sm:text-[18px]
+              font-bold
+              text-[var(--color-black)]
+              tracking-tight
+              break-words
+            "
+          >
             Customer Orders
           </h2>
 
           <div
             className="
-              px-2.5 py-1
+             py-1
               rounded-full
               border border-[var(--color-border)]
               bg-[var(--color-muted)]
+              shrink-0
             "
           >
-            <span className="text-[11px] font-semibold text-[var(--color-primary)]">
+            <span className="text-[10px] sm:text-[11px] font-semibold text-[var(--color-primary)] whitespace-nowrap">
               Active
             </span>
           </div>
         </div>
 
-        <p className="text-[12px] text-[var(--color-muted-text)] mt-1">
-          View and manage all customer order records
+        <p
+          className="
+            text-[11px]
+            sm:text-[12px]
+            text-[var(--color-muted-text)]
+            mt-1
+            leading-relaxed
+          "
+        >
+          View and manage all customer
+          order records
         </p>
       </div>
     </div>
 
-    {/* Right Badge */}
-    <div
-      className="
-        px-4 py-2
-        rounded-2xl
-        border border-[var(--color-border)]
-        bg-[var(--color-muted)]
-        flex items-center gap-2
-        shrink-0
-      "
-    >
-      <div className="w-2 h-2 rounded-full bg-[var(--color-primary)]" />
-
-      <span className="text-[12px] font-semibold text-[var(--color-black)]">
-        {orders.length} Orders
-      </span>
-    </div>
-
+   
   </div>
 </div>
 
-      {/* Top bar */}
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-white)]">
-        <p className="text-[13px] font-semibold text-[var(--color-black)]">
-          Total Orders:{" "}
-          <span className="text-[var(--color-primary)]">
-            {orders.length}
-          </span>
-        </p>
-<div>
-  <SearchBar/>
-</div> 
-      </div>
+     {/* Top bar */}
+<div
+  className="
+    flex flex-col
+    sm:flex-row
+    sm:items-center
+    sm:justify-between
+    gap-3
+  
+    py-3.5
+    border-b
+    border-[var(--color-border)]
+    bg-[var(--color-white)]
+  "
+>
+  {/* Left */}
+  <p
+    className="
+      text-[12px]
+      sm:text-[13px]
+      font-semibold
+      text-[var(--color-black)]
+      whitespace-nowrap
+    "
+  >
+    Total Orders:{" "}
+    <span className="text-[var(--color-primary)]">
+      {orders.length}
+    </span>
+  </p>
+
+  {/* Search */}
+  <div className="w-full sm:w-[280px] md:w-[320px] lg:w-[360px]">
+    <SearchBar />
+  </div>
+</div>
 
       {/* Table */}
       <div className="overflow-x-auto">

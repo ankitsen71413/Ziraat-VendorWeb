@@ -12,7 +12,7 @@ const EditCustomerModal = ({
 }) => {
   const { setValue, getValues } = useFormContext();
 
-  // ✅ FIX: move inside useEffect
+  // FIX: move inside useEffect
   useEffect(() => {
     if (showEdit) {
       setValue("name", form.name);

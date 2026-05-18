@@ -1,8 +1,16 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
-  Smartphone, CreditCard, Home, Wallet, Landmark,
-  IndianRupee, Package, TrendingUp, CheckCircle2,
-  XCircle, Truck, Clock,
+  Smartphone,
+  CreditCard,
+  Home,
+  Wallet,
+  Landmark,
+  Package,
+  TrendingUp,
+  CheckCircle2,
+  XCircle,
+  Truck,
+  Clock,
 } from "lucide-react";
 
 // ── Config ────────────────────────────────────────────────────────────────────
@@ -90,159 +98,288 @@ const statConfig = [
 ];
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
-const parseAmount = (str) => Number(str.toString().replace(/[₹,]/g, ""));
-const formatAmount = (n) => `₹${n.toLocaleString("en-IN")}`;
+const parseAmount = (str) =>
+  Number(str.toString().replace(/[₹,]/g, ""));
+
+const formatAmount = (n) =>
+  `₹${n.toLocaleString("en-IN")}`;
+
 const shortAmount = (n) => {
-  if (n >= 10000000) return `₹${(n / 10000000).toFixed(1)}Cr`;
-  if (n >= 100000) return `₹${(n / 100000).toFixed(1)}L`;
-  if (n >= 1000) return `₹${(n / 1000).toFixed(1)}K`;
+  if (n >= 10000000)
+    return `₹${(n / 10000000).toFixed(1)}Cr`;
+  if (n >= 100000)
+    return `₹${(n / 100000).toFixed(1)}L`;
+  if (n >= 1000)
+    return `₹${(n / 1000).toFixed(1)}K`;
   return formatAmount(n);
 };
 
-// ── Sub-components ────────────────────────────────────────────────────────────
-const VDivider = () => (
-  <div
-    style={{
-      width: 1,
-      background: "var(--color-border)",
-      alignSelf: "stretch",
-      flexShrink: 0,
-    }}
-  />
-);
-
-
-
-// ── Main component ────────────────────────────────────────────────────────────
+// ── Main Component ────────────────────────────────────────────────────────────
 const OrdersSummary = ({ orders = [] }) => {
   const [hoveredStat, setHoveredStat] = useState(null);
-  const [hoveredPayment, setHoveredPayment] = useState(null);
+  const [screenWidth, setScreenWidth] = useState(
+    window.innerWidth
+  );
 
-  const totalRevenue = orders.reduce((s, o) => s + parseAmount(o.amount), 0);
-  const delivered = orders.filter((o) => o.status === "Delivered").length;
-  const shipped = orders.filter((o) => o.status === "Shipped").length;
-  const cancelled = orders.filter((o) => o.status === "Cancelled").length;
-  const pending = orders.filter((o) => o.status === "Pending").length;
-  const deliveryRate = orders.length > 0 ? Math.round((delivered / orders.length) * 100) : 0;
+  useEffect(() => {
+    const handleResize = () =>
+      setScreenWidth(window.innerWidth);
 
-  const statValues = { total: orders.length, revenue: totalRevenue, delivered, shipped, pending, cancelled };
+    window.addEventListener(
+      "resize",
+      handleResize
+    );
 
-  const paymentMap = orders.reduce((acc, o) => {
-    if (!acc[o.payment]) acc[o.payment] = { count: 0, total: 0 };
-    acc[o.payment].count += 1;
-    acc[o.payment].total += parseAmount(o.amount);
-    return acc;
-  }, {});
+    return () =>
+      window.removeEventListener(
+        "resize",
+        handleResize
+      );
+  }, []);
 
-  const paymentEntries = Object.entries(paymentMap).sort((a, b) => b[1].total - a[1].total);
-  const maxTotal = paymentEntries[0]?.[1]?.total || 1;
+  const totalRevenue = orders.reduce(
+    (sum, order) =>
+      sum + parseAmount(order.amount),
+    0
+  );
+
+  const delivered = orders.filter(
+    (o) => o.status === "Delivered"
+  ).length;
+
+  const shipped = orders.filter(
+    (o) => o.status === "Shipped"
+  ).length;
+
+  const cancelled = orders.filter(
+    (o) => o.status === "Cancelled"
+  ).length;
+
+  const pending = orders.filter(
+    (o) => o.status === "Pending"
+  ).length;
+
+  const statValues = {
+    total: orders.length,
+    revenue: totalRevenue,
+    delivered,
+    shipped,
+    pending,
+    cancelled,
+  };
+
+  // Responsive Grid
+  const getColumns = () => {
+    if (screenWidth < 768)
+      return "repeat(2, 1fr)";
+    if (screenWidth < 1024)
+      return "repeat(3, 1fr)";
+    return "repeat(6, 1fr)";
+  };
 
   return (
-    <div style={{ fontFamily: "'Poppins', sans-serif", marginTop: 16, display: "flex", flexDirection: "column", gap: 14 }}>
-
-     {/* ── STAT STRIP ── */}
-<div
-  style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-    gap: 14,
-    width: "100%",
-  }}
->
-  {statConfig.map(({ key, label, icon: Icon, color, bg }) => {
-    const isHov = hoveredStat === key;
-    const val = statValues[key];
-
-    return (
+    <div
+      style={{
+        fontFamily:
+          "'Poppins', sans-serif",
+        marginTop: 16,
+        width: "100%",
+      }}
+    >
       <div
-        key={key}
-        onMouseEnter={() => setHoveredStat(key)}
-        onMouseLeave={() => setHoveredStat(null)}
         style={{
-          position: "relative",
-          border: "1.5px solid var(--color-border)",
-          borderRadius: 22,
-        
-          padding: "18px",
-          minHeight: 110,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-       
-          overflow: "hidden",
-          cursor: "default",
+          display: "grid",
+          gridTemplateColumns:
+            getColumns(),
+          gap:
+            screenWidth < 480
+              ? 10
+              : 14,
+          width: "100%",
         }}
       >
-       
+        {statConfig.map(
+          ({
+            key,
+            label,
+            icon: Icon,
+            color,
+            bg,
+          }) => {
+            const val =
+              statValues[key];
 
-        {/* top */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            position: "relative",
-            zIndex: 2,
-          }}
-        >
-          <div>
-            <div
-              style={{
-                fontSize: 11,
-                fontWeight: 500,
-               
-                textTransform: "uppercase",
-                letterSpacing: "0.08em",
-                marginBottom: 8,
-              }}
-            >
-              {label}
-            </div>
+            return (
+              <div
+                key={key}
+                onMouseEnter={() =>
+                  setHoveredStat(
+                    key
+                  )
+                }
+                onMouseLeave={() =>
+                  setHoveredStat(
+                    null
+                  )
+                }
+                style={{
+                  position:
+                    "relative",
+                  border:
+                    "1.5px solid var(--color-border)",
+                  borderRadius:
+                    screenWidth <
+                    480
+                      ? 18
+                      : 24,
+                  padding:
+                    screenWidth <
+                    480
+                      ? "14px"
+                      : screenWidth <
+                        768
+                      ? "16px"
+                      : "20px",
+                  minHeight:
+                    screenWidth <
+                    480
+                      ? 88
+                      : screenWidth <
+                        768
+                      ? 100
+                      : 115,
+                  display:
+                    "flex",
+                  flexDirection:
+                    "column",
+                  justifyContent:
+                    "space-between",
+                  overflow:
+                    "hidden",
+                  transition:
+                    "all 0.25s ease",
+                  background:
+                    hoveredStat ===
+                    key
+                      ? "rgba(0,0,0,0.02)"
+                      : "var(--color-white)",
+                  cursor:
+                    "default",
+                }}
+              >
+                {/* Top */}
+                <div
+                  style={{
+                    display:
+                      "flex",
+                    justifyContent:
+                      "space-between",
+                    alignItems:
+                      "flex-start",
+                    gap: 10,
+                  }}
+                >
+                  <div
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize:
+                          screenWidth <
+                          480
+                            ? 9
+                            : 11,
+                        fontWeight: 500,
+                        textTransform:
+                          "uppercase",
+                        letterSpacing:
+                          "0.08em",
+                        marginBottom: 8,
+                        color:
+                          "var(--color-text-secondary)",
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {label}
+                    </div>
 
-            <div
-              style={{
-                fontSize: "25px",
-                fontWeight: 600,
-                color,
-                letterSpacing: "-0.04em",
-                lineHeight: 1,
-              }}
-            >
-              {key === "revenue"
-                ? shortAmount(val)
-                : val}
-            </div>
-          </div>
+                    <div
+                      style={{
+                        fontSize:
+                          screenWidth <
+                          480
+                            ? 18
+                            : screenWidth <
+                              768
+                            ? 22
+                            : 26,
+                        fontWeight: 600,
+                        color,
+                        letterSpacing:
+                          "-0.04em",
+                        lineHeight: 1,
+                        wordBreak:
+                          "break-word",
+                      }}
+                    >
+                      {key ===
+                      "revenue"
+                        ? shortAmount(
+                            val
+                          )
+                        : val}
+                    </div>
+                  </div>
 
-          <div
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 14,
-              background: bg,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-             
-            }}
-          >
-            <Icon
-              size={17}
-              color={color}
-              strokeWidth={2.2}
-            />
-          </div>
-        </div>
-
-        
-
-       
+                  {/* Icon */}
+                  <div
+                    style={{
+                      width:
+                        screenWidth <
+                        480
+                          ? 36
+                          : 48,
+                      height:
+                        screenWidth <
+                        480
+                          ? 36
+                          : 48,
+                      borderRadius: 12,
+                      background:
+                        bg,
+                      display:
+                        "flex",
+                      alignItems:
+                        "center",
+                      justifyContent:
+                        "center",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Icon
+                      size={
+                        screenWidth <
+                        480
+                          ? 16
+                          : 20
+                      }
+                      color={
+                        color
+                      }
+                      strokeWidth={
+                        2.2
+                      }
+                    />
+                  </div>
+                </div>
+              </div>
+            );
+          }
+        )}
       </div>
-    );
-  })}
-</div>
-
-    
     </div>
   );
 };

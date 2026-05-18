@@ -65,7 +65,7 @@ const SettlementHistory = ({
       className="mt-4"
       style={{ fontFamily: "'Poppins', sans-serif" }}
     >
-      <div className="border border-[var(--color-border)] rounded-[28px] bg-[var(--color-white)] shadow-sm p-5">
+      <div className=" bg-[var(--color-white)]  ">
         {/* Header */}
         <div className="flex items-center gap-3 mb-5">
           <div className="w-11 h-11 rounded-2xl bg-[var(--color-secondary)] flex items-center justify-center text-white shadow-sm shrink-0">
