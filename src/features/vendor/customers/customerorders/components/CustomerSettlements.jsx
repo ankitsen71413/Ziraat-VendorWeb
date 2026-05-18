@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import { useForm, FormProvider } from "react-hook-form";
-import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import {
   CircleDollarSign,
   Clock3,
@@ -155,7 +153,11 @@ const SlidePanel = ({ open, onClose, settlements }) => {
                       </span>
                     </td>
                     <td
-                      className={`py-3 pr-3 font-semibold ${row.balanceAfter <= 0 ? "text-green-700" : "text-amber-700"}`}
+                      className={`py-3 pr-3 font-semibold ${
+                        row.balanceAfter <= 0
+                          ? "text-green-700"
+                          : "text-amber-700"
+                      }`}
                     >
                       {row.balanceAfter <= 0
                         ? "Cleared"
@@ -174,10 +176,51 @@ const SlidePanel = ({ open, onClose, settlements }) => {
 };
 
 // ─── RemindSettlementModal ────────────────────────────────────
-const RemindSettlementModal = ({ open, onClose, remaining }) => {
+const RemindSettlementModal = ({
+  open,
+  onClose,
+  remaining,
+  onSendReminder,
+}) => {
   const [sent, setSent] = useState(false);
 
-  const handleSend = () => {
+  const remainingAmount = Number(remaining);
+
+  const defaultTitle = "Payment Reminder";
+  const defaultMessage = `You have a pending payment of ₹${remainingAmount.toLocaleString(
+    "en-IN",
+  )} for Order #ORD-2026. Kindly clear the dues at the earliest.`;
+
+  const [title, setTitle] = useState(defaultTitle);
+  const [message, setMessage] = useState(defaultMessage);
+  const [customAmount, setCustomAmount] = useState(String(remainingAmount));
+
+  // Sync if remaining changes (e.g. after new settlement added)
+  React.useEffect(() => {
+    const amt = Number(remaining);
+    setCustomAmount(String(amt));
+    setMessage(
+      `You have a pending payment of ₹${amt.toLocaleString("en-IN")} for Order #ORD-2026. Kindly clear the dues at the earliest.`,
+    );
+  }, [remaining]);
+
+  const handleSend = async () => {
+    const finalAmount = Number(customAmount) || remainingAmount;
+
+    await onSendReminder?.({
+      notification: {
+        title,
+        body: message,
+      },
+      title,
+      body: message,
+      data: {
+        type: "settlement_reminder",
+        orderId: "ORD-2026",
+        remainingAmount: String(finalAmount),
+      },
+    });
+
     setSent(true);
     setTimeout(() => {
       setSent(false);
@@ -191,6 +234,17 @@ const RemindSettlementModal = ({ open, onClose, remaining }) => {
   };
 
   if (!open) return null;
+
+  const inputCls = `
+    w-full rounded-xl border border-[var(--color-border)]
+    bg-[var(--color-muted)] text-[var(--color-black)]
+    text-[13px] px-3 py-2.5 outline-none
+    focus:border-[var(--color-secondary)]
+    transition placeholder:text-[var(--color-muted-text)]
+  `;
+
+  const labelCls =
+    "text-[11px] font-semibold text-[var(--color-muted-text)] uppercase tracking-wider mb-1.5 block";
 
   return (
     <>
@@ -214,7 +268,7 @@ const RemindSettlementModal = ({ open, onClose, remaining }) => {
                   Remind Settlement
                 </p>
                 <p className="text-xs text-[var(--color-muted-text)] mt-0.5">
-                  Send a payment reminder to the customer
+                  Customize and send a payment reminder
                 </p>
               </div>
             </div>
@@ -226,28 +280,40 @@ const RemindSettlementModal = ({ open, onClose, remaining }) => {
             </button>
           </div>
 
-          {/* Remaining */}
-          <div className="rounded-2xl bg-amber-50 border border-amber-100 px-4 py-3 mb-5">
-            <p className="text-xs text-amber-600 font-medium">Pending amount</p>
-            <p className="text-[20px] font-bold text-amber-700 mt-1 leading-none">
-              {fmt(remaining)}
-            </p>
+          {/* Pending Amount Input */}
+          <div className="mb-4">
+            <label className={labelCls}>Pending Amount (₹)</label>
+            <input
+              type="number"
+              value={customAmount}
+              onChange={(e) => setCustomAmount(e.target.value)}
+              className={inputCls}
+              placeholder="Enter pending amount"
+            />
           </div>
 
-          {/* Message preview */}
+          {/* Notification Title Input */}
+          <div className="mb-4">
+            <label className={labelCls}>Notification Title</label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className={inputCls}
+              placeholder="Enter notification title"
+            />
+          </div>
+
+          {/* Message Input */}
           <div className="mb-5">
-            <p className="text-[11px] font-semibold text-[var(--color-muted-text)] uppercase tracking-wider mb-2">
-              Message Preview
-            </p>
-            <div className="rounded-2xl bg-[var(--color-muted)] border border-[var(--color-border)] px-4 py-3 text-[13px] text-[var(--color-black)] leading-relaxed">
-              Dear Customer, this is a friendly reminder that a payment of{" "}
-              <span className="font-semibold text-amber-700">
-                {fmt(remaining)}
-              </span>{" "}
-              is pending for Order{" "}
-              <span className="font-semibold">#ORD-2026</span>. Kindly clear the
-              dues at the earliest. Thank you.
-            </div>
+            <label className={labelCls}>Message</label>
+            <textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              rows={4}
+              className={`${inputCls} resize-none leading-relaxed`}
+              placeholder="Enter reminder message"
+            />
           </div>
 
           {/* Footer */}
@@ -336,7 +402,7 @@ const Toast = ({ show }) => (
 );
 
 // ─── Main ────────────────────────────────────────────────────
-const CustomerSettlements = () => {
+const CustomerSettlements = ({ onSendReminder }) => {
   const [settlements, setSettlements] = useState(initialSettlements);
   const [showPanel, setShowPanel] = useState(false);
   const [showModal, setShowModal] = useState(false);
@@ -357,6 +423,10 @@ const CustomerSettlements = () => {
     ]);
     setShowToast(true);
     setTimeout(() => setShowToast(false), 2800);
+  };
+
+  const handleReminder = async (payload) => {
+    await onSendReminder?.(payload);
   };
 
   return (
@@ -548,6 +618,7 @@ const CustomerSettlements = () => {
         open={showRemind}
         onClose={() => setShowRemind(false)}
         remaining={remaining}
+        onSendReminder={handleReminder}
       />
 
       {/* Toast */}
