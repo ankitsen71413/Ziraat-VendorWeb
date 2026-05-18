@@ -7,7 +7,6 @@ import {
   Receipt,
   BadgeDollarSign,
   PackageCheck,
- 
   UserCircle,
 } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -35,10 +34,7 @@ export default function SingleOrderDetails() {
       <div className="min-h-screen flex items-center justify-center bg-[var(--color-muted)] px-4">
         <div className="w-full max-w-md ">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
-            <PackageCheck
-              size={26}
-              className="text-[var(--color-primary)]"
-            />
+            <PackageCheck size={26} className="text-[var(--color-primary)]" />
           </div>
 
           <h2 className="text-xl font-bold text-[var(--color-black)]">
@@ -74,54 +70,99 @@ export default function SingleOrderDetails() {
   }
 
   return (
- <ContentWrapper>
-     <FormProvider {...methods}>
-      <div className="min-h-screen bg-[var(--color-muted)]">
-        {/* HEADER */}
-        <div className="mb-6 rounded-[32px] mt-6">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-           
+    <ContentWrapper>
+      <FormProvider {...methods}>
+        <div className="min-h-screen ">
+          {/* HEADER */}
+          <div className="mb-6 rounded-[32px] mt-6">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
+                    <Receipt
+                      size={22}
+                      className="text-[var(--color-primary)]"
+                    />
+                  </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
-                  <Receipt
-                    size={22}
-                    className="text-[var(--color-primary)]"
-                  />
-                </div>
+                  <div>
+                    <h1 className="text-xl font-bold text-[var(--color-black)] md:text-2xl">
+                      Order Details
+                    </h1>
 
-                <div>
-                  <h1 className="text-xl font-bold text-[var(--color-black)] md:text-2xl">
-                    Order Details
-                  </h1>
-
-                  <p className="text-sm text-[var(--color-muted-text)]">
-                    Order ID:
-                    <span className="ml-1 font-semibold text-[var(--color-primary)]">
-                      #{order.id}
-                    </span>
-                  </p>
+                    <p className="text-sm text-[var(--color-muted-text)]">
+                      Order ID:
+                      <span className="ml-1 font-semibold text-[var(--color-primary)]">
+                        #{order.id}
+                      </span>
+                    </p>
+                  </div>
                 </div>
               </div>
+
+              <button className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)]">
+                <Download size={16} />
+                Download Invoice
+              </button>
             </div>
-
-            <button className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)]">
-              <Download size={16} />
-              Download Invoice
-            </button>
           </div>
-        </div>
 
-        {/* MAIN DETAILS CARD */}
-        <div className="overflow-hidden ">
-          <div className="grid grid-cols-1 gap-5  md:grid-cols-2 mt-6">
-            {/* ORDER CARD */}
-            <div className="overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-[var(--color-white)]">
-              <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-black-hover)] px-5 py-4">
-                <div className="flex items-center gap-3">
+          {/* MAIN DETAILS CARD */}
+          <div className="overflow-hidden ">
+            <div className="grid grid-cols-1 gap-5  md:grid-cols-2 mt-6">
+              {/* ORDER CARD */}
+              <div className="overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-[var(--color-white)]">
+                <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-black-hover)] px-5 py-4">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary)]/10">
+                      <ShoppingBagOutlined
+                        size={18}
+                        className="text-[var(--color-primary)]"
+                      />
+                    </div>
+
+                    <div>
+                      <h3 className="font-semibold text-[var(--color-black)]">
+                        Order #{order.id}
+                      </h3>
+
+                      <p className="text-xs text-[var(--color-muted-text)]">
+                        Order summary
+                      </p>
+                    </div>
+                  </div>
+
+                  <span className="rounded-full bg-[var(--color-primary)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
+                    {order.status}
+                  </span>
+                </div>
+
+                <div className="divide-y divide-[var(--color-border)]">
+                  <InfoRow
+                    icon={CalendarDays}
+                    label="Order Date"
+                    value={formatDate(order.created)}
+                  />
+
+                  <InfoRow
+                    icon={PackageCheck}
+                    label="Order Status"
+                    value={order.status}
+                  />
+
+                  <InfoRow
+                    icon={BadgeDollarSign}
+                    label="Order Total"
+                    value={`$${order.total?.toFixed(2) || "0.00"}`}
+                  />
+                </div>
+              </div>
+
+              {/* CUSTOMER CARD */}
+              <div className="overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-[var(--color-white)]">
+                <div className="flex items-center gap-3 border-b border-[var(--color-border)] bg-[var(--color-black-hover)] px-5 py-4">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary)]/10">
-                    <ShoppingBagOutlined
+                    <UserCircle
                       size={18}
                       className="text-[var(--color-primary)]"
                     />
@@ -129,90 +170,43 @@ export default function SingleOrderDetails() {
 
                   <div>
                     <h3 className="font-semibold text-[var(--color-black)]">
-                      Order #{order.id}
+                      Customer Information
                     </h3>
 
                     <p className="text-xs text-[var(--color-muted-text)]">
-                      Order summary
+                      Customer details
                     </p>
                   </div>
                 </div>
 
-                <span className="rounded-full bg-[var(--color-primary)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
-                  {order.status}
-                </span>
-              </div>
+                <div className="divide-y divide-[var(--color-border)]">
+                  <InfoRow
+                    icon={User}
+                    label="Customer Name"
+                    value={order.customer}
+                  />
 
-              <div className="divide-y divide-[var(--color-border)]">
-                <InfoRow
-                  icon={CalendarDays}
-                  label="Order Date"
-                  value={formatDate(order.created)}
-                />
+                  <InfoRow
+                    icon={PackageCheck}
+                    label="Order Status"
+                    value={order.status}
+                  />
 
-                <InfoRow
-                  icon={PackageCheck}
-                  label="Order Status"
-                  value={order.status}
-                />
-
-                <InfoRow
-                  icon={BadgeDollarSign}
-                  label="Order Total"
-                  value={`$${order.total?.toFixed(2) || "0.00"}`}
-                />
-              </div>
-            </div>
-
-            {/* CUSTOMER CARD */}
-            <div className="overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-[var(--color-white)]">
-              <div className="flex items-center gap-3 border-b border-[var(--color-border)] bg-[var(--color-black-hover)] px-5 py-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary)]/10">
-                  <UserCircle
-                    size={18}
-                    className="text-[var(--color-primary)]"
+                  <InfoRow
+                    icon={Receipt}
+                    label="Order ID"
+                    value={`#${order.id}`}
                   />
                 </div>
-
-                <div>
-                  <h3 className="font-semibold text-[var(--color-black)]">
-                    Customer Information
-                  </h3>
-
-                  <p className="text-xs text-[var(--color-muted-text)]">
-                    Customer details
-                  </p>
-                </div>
-              </div>
-
-              <div className="divide-y divide-[var(--color-border)]">
-                <InfoRow
-                  icon={User}
-                  label="Customer Name"
-                  value={order.customer}
-                />
-
-                <InfoRow
-                  icon={PackageCheck}
-                  label="Order Status"
-                  value={order.status}
-                />
-
-                <InfoRow
-                  icon={Receipt}
-                  label="Order ID"
-                  value={`#${order.id}`}
-                />
               </div>
             </div>
           </div>
+          <OrderInfoSection order={order} />
+          {/* ORDER ACTION */}
+          <OrderTotalAction order={order} />
         </div>
-<OrderInfoSection order={order} />
-        {/* ORDER ACTION */}
-        <OrderTotalAction order={order} />
-      </div>
-    </FormProvider>
- </ContentWrapper>
+      </FormProvider>
+    </ContentWrapper>
   );
 }
 
@@ -222,10 +216,7 @@ function InfoRow({ icon: Icon, label, value }) {
       <div className="flex items-center gap-3">
         {Icon && (
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)]/10">
-            <Icon
-              size={16}
-              className="text-[var(--color-primary)]"
-            />
+            <Icon size={16} className="text-[var(--color-primary)]" />
           </div>
         )}
 
