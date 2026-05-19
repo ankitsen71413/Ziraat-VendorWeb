@@ -54,8 +54,8 @@ export default function AddedProducts() {
     isFetching: isAdminFetching,
   } = useAdminProducts();
 
-  console.log(products,"productsghjkhghjk....");
-  
+  console.log(products, "productsghjkhghjk....");
+
 
   /* ---------------- VENDOR PRODUCTS ---------------- */
   const {
@@ -145,8 +145,6 @@ export default function AddedProducts() {
     setProductToDelete(product);
     setDeleteOpen(true);
   };
-
-  /* ---------------- RENDER ---------------- */
   return (
     <ContentWrapper>
       <div className="min-h-screen flex flex-col bg-[var(--color-white)]">
@@ -155,7 +153,6 @@ export default function AddedProducts() {
           description="Manage, add, and update your products"
         />
 
-        {/* ---------------- SEARCH BAR ---------------- */}
         <div className="w-full flex items-center justify-end">
           <ProductSearch
             search={vendorSearch}
@@ -234,8 +231,6 @@ export default function AddedProducts() {
         >
           <Plus size={26} />
         </button>
-
-        {/* ---------------- MODALS ---------------- */}
         <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
           <div className="flex flex-col h-full">
             <div className="sticky top-0 z-30 bg-[var(--color-white)] pb-3 border-b border-[var(--color-gray)]">

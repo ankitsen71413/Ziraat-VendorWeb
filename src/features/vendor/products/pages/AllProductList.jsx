@@ -105,7 +105,6 @@ export default function AllProductList() {
                 <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[var(--color-primary)]/10 via-transparent to-transparent" />
 
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                  {/* Title */}
                   <div>
                     <h1 className="text-2xl sm:text-3xl  text-[var(--color-black)]">
                       Product List
@@ -116,7 +115,7 @@ export default function AllProductList() {
                     </p>
                   </div>
 
-                  {/* Search */}
+
                   <div className="w-full sm:w-[340px]">
                     <div
                       className="flex items-center gap-2
@@ -128,7 +127,7 @@ export default function AllProductList() {
                     >
                       <Search
                         size={18}
-                        className="text-[var(--color-black)]/50"
+                        className="text-[var(--color-black)]"
                       />
                       <input
                         value={search}
@@ -140,8 +139,6 @@ export default function AllProductList() {
                   </div>
                 </div>
               </div>
-
-              {/* ERROR */}
               {isError && (
                 <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
                   <p className="text-lg font-semibold text-[var(--color-error)]">
@@ -153,7 +150,7 @@ export default function AllProductList() {
                 </div>
               )}
 
-              {/* LOADING */}
+
               {isLoading && (
                 <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
                   <p className="text-lg font-semibold text-[var(--color-black)]">
@@ -162,7 +159,6 @@ export default function AllProductList() {
                 </div>
               )}
 
-              {/* EMPTY */}
               {!isLoading && !isError && paginatedProducts.length === 0 && (
                 <div className="rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] p-10 text-center shadow-sm">
                   <p className="text-lg font-semibold text-[var(--color-black)]">
@@ -173,8 +169,6 @@ export default function AllProductList() {
                   </p>
                 </div>
               )}
-
-              {/* ================== DESKTOP TABLE ================== */}
               {!isLoading && !isError && paginatedProducts.length > 0 && (
                 <div className="hidden lg:block rounded-3xl border border-[var(--color-gray)] bg-[var(--color-white)] shadow-sm overflow-hidden">
                   <div className="overflow-x-auto">
@@ -204,11 +198,10 @@ export default function AllProductList() {
                               className={`
                               border-t border-[var(--color-gray)]
                               transition
-                              ${
-                                index % 2 === 0
+                              ${index % 2 === 0
                                   ? "bg-[var(--color-white)]"
                                   : "bg-[var(--color-black-hover)]/20"
-                              }
+                                }
                               hover:bg-[var(--color-black-hover)]/50
                             `}
                             >
@@ -238,11 +231,10 @@ export default function AllProductList() {
 
                               <td className="px-4 py-4 align-middle">
                                 <span
-                                  className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                                    product.inStock
-                                      ? "text-[var(--color-primary)]"
-                                      : "text-[var(--color-error)]"
-                                  }`}
+                                  className={`text-xs font-semibold px-3 py-1 rounded-full ${product.inStock
+                                    ? "text-[var(--color-primary)]"
+                                    : "text-[var(--color-error)]"
+                                    }`}
                                 >
                                   {product.inStock
                                     ? "In Stock"
@@ -254,11 +246,10 @@ export default function AllProductList() {
                                 <button
                                   onClick={() => handleOpenPopup(product)}
                                   disabled={!product.inStock || adding}
-                                  className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${
-                                    product.inStock && !adding
-                                      ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
-                                      : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
-                                  }`}
+                                  className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${product.inStock && !adding
+                                    ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
+                                    : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
+                                    }`}
                                 >
                                   <Plus size={16} />
                                   {adding ? "Adding..." : "Add to my profile"}
@@ -272,8 +263,6 @@ export default function AllProductList() {
                   </div>
                 </div>
               )}
-
-              {/* ================== MOBILE + MEDIUM CARDS ================== */}
               {!isLoading && !isError && paginatedProducts.length > 0 && (
                 <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {paginatedProducts.map((product) => {
@@ -308,11 +297,10 @@ export default function AllProductList() {
 
                             <div className="mt-2">
                               <span
-                                className={`text-xs font-semibold px-3 py-1 rounded-full ${
-                                  product.inStock
-                                    ? "text-[var(--color-primary)]"
-                                    : "text-[var(--color-error)]"
-                                }`}
+                                className={`text-xs font-semibold px-3 py-1 rounded-full ${product.inStock
+                                  ? "text-[var(--color-primary)]"
+                                  : "text-[var(--color-error)]"
+                                  }`}
                               >
                                 {product.inStock ? "In Stock" : "Out of Stock"}
                               </span>
@@ -333,11 +321,10 @@ export default function AllProductList() {
                           <button
                             onClick={() => handleOpenPopup(product)}
                             disabled={!product.inStock || adding}
-                            className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${
-                              product.inStock && !adding
-                                ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
-                                : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
-                            }`}
+                            className={`inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-semibold transition ${product.inStock && !adding
+                              ? "bg-[var(--color-primary)] text-[var(--color-white)] hover:bg-[var(--color-primary-hover)]"
+                              : "bg-[var(--color-gray)] text-[var(--color-black)] cursor-not-allowed"
+                              }`}
                           >
                             <Plus size={16} />
                             {adding ? "Adding..." : "Add"}
@@ -370,11 +357,10 @@ export default function AllProductList() {
                     <button
                       onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                       disabled={page === 1}
-                      className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
-                        page === 1
-                          ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
-                          : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
-                      }`}
+                      className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${page === 1
+                        ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
+                        : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
+                        }`}
                     >
                       <span className="flex items-center gap-1">
                         <ChevronLeft size={16} /> Prev
@@ -390,11 +376,10 @@ export default function AllProductList() {
                         setPage((prev) => Math.min(prev + 1, totalPages))
                       }
                       disabled={page === totalPages}
-                      className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
-                        page === totalPages
-                          ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
-                          : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
-                      }`}
+                      className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${page === totalPages
+                        ? "bg-[var(--color-white)] text-[var(--color-gray)] cursor-not-allowed"
+                        : "bg-[var(--color-white)] hover:bg-[var(--color-gray)] text-[var(--color-black)]"
+                        }`}
                     >
                       <span className="flex items-center gap-1">
                         Next <ChevronRight size={16} />
