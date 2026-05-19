@@ -95,8 +95,8 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
             {/* Header */}
             <div className="flex items-start justify-between mb-5 gap-3">
               <div className="flex items-start gap-3 min-w-0">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-50 flex items-center justify-center shrink-0">
-                  <Bell size={18} className="text-amber-600" />
+                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl  flex items-center justify-center shrink-0">
+                  <Bell size={18} className="text-[var(--color-secondary)]" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[14px] sm:text-[15px] font-semibold text-[var(--color-black)]">
@@ -109,7 +109,7 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
               </div>
               <button
                 onClick={handleClose}
-                className="w-8 h-8 flex items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-500 transition-colors shrink-0"
+                className="w-8 h-8 flex items-center justify-center rounded-xl  transition-colors shrink-0"
               >
                 <X size={15} />
               </button>
@@ -170,7 +170,7 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
                 className="
                   w-full sm:flex-[2] h-11 rounded-xl
                   bg-[var(--color-secondary)] hover:bg-[var(--color-secondary-hover)]
-                  text-white text-sm font-semibold transition
+                  text-[var(--color-white)] text-sm font-semibold transition
                   flex items-center justify-center gap-2 disabled:opacity-70
                 "
               >
@@ -184,6 +184,7 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
                       stroke="currentColor"
                       strokeWidth={2}
                     >
+
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
