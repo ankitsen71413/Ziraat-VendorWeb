@@ -34,10 +34,14 @@ export const vendorKeys = {
 
 // ─── Customer Queries ───────────────────────────────────────────────────────────
 
-export const useGetAllCustomers = (options = {}) => {
+export const useGetAllCustomers = (vendorId, options = {}) => {
   return useQuery({
-    queryKey: vendorKeys.customers(),
-    queryFn: getAllCustomers,
+    queryKey: vendorKeys.customers(vendorId),
+
+    queryFn: () => getAllCustomers(vendorId),
+
+    enabled: !!vendorId,
+
     ...options,
   });
 };
@@ -60,11 +64,9 @@ export const useGetCustomerOrders = (customerId, options = {}) => {
   });
 };
 
-export const useSearchCustomers = (query, options = {}) => {
-  return useQuery({
-    queryKey: vendorKeys.customerSearch(query),
-    queryFn: () => searchCustomers(query),
-    enabled: !!query,
+export const useSearchCustomers = (options = {}) => {
+  return useMutation({
+    mutationFn: ({ vendorId, payload }) => searchCustomers(vendorId, payload),
     ...options,
   });
 };
@@ -103,13 +105,16 @@ export const useGetSettlementDetails = (settlementId, options = {}) => {
 
 export const useAddCustomer = (options = {}) => {
   const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: ({ customerId, payload }) => addCustomer(customerId, payload),
-    onSuccess: (_, { customerId }) => {
+    mutationFn: ({ vendorId, payload }) => addCustomer(vendorId, payload),
+
+    onSuccess: (_, { vendorId }) => {
       queryClient.invalidateQueries({
-        queryKey: vendorKeys.customer(customerId),
+        queryKey: ["customers", vendorId],
       });
     },
+
     ...options,
   });
 };

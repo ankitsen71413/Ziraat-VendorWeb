@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import OrdersTable from "../components/OrdersTable";
 import { PackageSearch } from "lucide-react";
+import { useGetAllVendorOrders } from "../hooks/useAllVerdorOrders.hooks";
 
 const INITIAL_PRODUCTS = [
   { id: 1, status: "in" },
@@ -36,6 +37,31 @@ export default function MyOrders() {
 
   const countSt = (s) =>
     products.filter((p) => s === "all" || p.status === s).length;
+  const [payload, setPayload] = useState({
+    pagination: {
+      start: 0,
+      totalItemCount: 10,
+      number: 1,
+      numberOfPages: 1,
+    },
+    search: {
+      predicateObject: {
+        additionalProp1: [""],
+        additionalProp2: [""],
+        additionalProp3: [""],
+      },
+    },
+    sort: {
+      predicate: "",
+      reverse: true,
+    },
+  });
+
+  const { data, isLoading, error } = useGetAllVendorOrders(payload);
+
+  if (isLoading) return <p>Loading...</p>;
+
+  if (error) return <p>Error loading orders</p>;
 
   return (
     <ContentWrapper>

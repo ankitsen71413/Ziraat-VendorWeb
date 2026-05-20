@@ -1078,7 +1078,7 @@ export default function OrdersTable() {
                   key={`${order.id}-${i}`}
                   order={order}
                   onView={(o) =>
-                    navigate("/singleorders-details", { state: { order: o } })
+                    navigate("/single-order-details", { state: { order: o } })
                   }
                 />
               ))

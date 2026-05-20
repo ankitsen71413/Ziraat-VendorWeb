@@ -1,10 +1,10 @@
 import axiosInstance from "@/api/client/axiosInstance";
 
-export const getAllVendorOrders = async (vendorId) => {
-  const response = await axiosInstance.get(`/vendor/${vendorId}/orders`);
+export const getAllVendorOrders = async (payload) => {
+  const response = await axiosInstance.post("api/orders/grid", payload);
+
   return response.data;
 };
-
 export const getVendorOrderDetails = async (vendorId, orderId) => {
   const response = await axiosInstance.get(
     `/vendor/${vendorId}/orders/${orderId}`,
