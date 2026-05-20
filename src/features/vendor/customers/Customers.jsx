@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 
-import { Search } from "lucide-react";
+import { Search, UserPlus } from "lucide-react";
 import { toast } from "react-toastify";
 import CustomerTable from "./components/CustomerTable";
 import CustomerModal from "./components/CustomerModal";
@@ -266,41 +266,39 @@ const Customers = () => {
             />
           </div>
 
-          {/* Add Customer */}
-          <button
-            onClick={() => {
-              setEditId(null);
+         {/* Add Customer */}
+<button
+  onClick={() => {
+    setEditId(null);
 
-              setForm({
-                name: "",
-                email: "",
-                mobile: "",
-                credit: "",
-                balance: "",
-                startDate: "",
-                endDate: "",
-              });
+    setForm({
+      name: "",
+      email: "",
+      mobile: "",
+      credit: "",
+      balance: "",
+      startDate: "",
+      endDate: "",
+    });
 
-              setShowForm(true);
-            }}
-            className="
-              h-11 px-5
-              rounded-xl
-              bg-[var(--color-primary)]
-              hover:opacity-90
-              text-white
-              text-sm font-semibold
-              flex items-center justify-center gap-2
-              shadow-sm hover:shadow-md
-              transition-all duration-300
-              whitespace-nowrap
-            "
-          >
-            <span className="text-[18px] leading-none">
-              +
-            </span>
-            Add Customer
-          </button>
+    setShowForm(true);
+  }}
+  className="
+    h-11 px-5
+    rounded-xl
+    bg-[var(--color-primary)]
+    hover:opacity-90
+    text-white
+    text-sm font-semibold
+    flex items-center justify-center gap-2
+    shadow-sm hover:shadow-md
+    transition-all duration-300
+    whitespace-nowrap
+  "
+>
+  <UserPlus size={18} strokeWidth={2.2} />
+  Add Customer
+</button>
         </div>
       </div>
 

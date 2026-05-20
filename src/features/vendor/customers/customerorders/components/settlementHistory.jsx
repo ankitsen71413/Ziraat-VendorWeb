@@ -1,5 +1,5 @@
 import React from "react";
-import { TrendingUp } from "lucide-react";
+import { Minus, TrendingUp } from "lucide-react";
 
 // ─── constants ───────────────────────────────────────────────
 const ORDER_TOTAL = 12690;
@@ -41,11 +41,20 @@ const fmtDate = (d) =>
   });
 
 const METHOD_BADGE = {
-  Cash: "bg-green-50  text-green-800",
-  UPI: "bg-blue-50   text-blue-800",
-  "Bank Transfer": "bg-purple-50 text-purple-800",
-  Card: "bg-teal-50   text-teal-800",
-  Cheque: "bg-orange-50 text-orange-800",
+  Cash:
+    "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/20",
+
+  UPI:
+    "bg-[var(--color-secondary)]/10 text-[var(--color-secondary)] border border-[var(--color-secondary)]/20",
+
+  "Bank Transfer":
+    "bg-[var(--color-black)]/5 text-[var(--color-black)] border border-[var(--color-border)]",
+
+  Card:
+    "bg-[var(--color-muted)] text-[var(--color-black)] border border-[var(--color-border)]",
+
+  Cheque:
+    "bg-[var(--color-secondary)]/5 text-[var(--color-secondary)] border border-[var(--color-secondary)]/20",
 };
 
 // ─── Main ────────────────────────────────────────────────────
@@ -68,11 +77,12 @@ const SettlementHistory = ({
       <div className=" bg-[var(--color-white)]  ">
         {/* Header */}
         <div className="flex items-center gap-3 mb-5">
-          <div className="w-11 h-11 rounded-2xl bg-[var(--color-secondary)] flex items-center justify-center text-white shadow-sm shrink-0">
-            <TrendingUp size={20} strokeWidth={2} />
+          <div className="flex h-11 w-11 items-center justify-center rounded-[14px] text-[var(--color-primary)]">
+            <TrendingUp size={23} strokeWidth={2} />
           </div>
           <div>
-            <h2 className="text-[17px] font-semibold text-[var(--color-black)] tracking-tight">
+          
+                <h2 className="text-[20px]  font-bold text-[var(--color-black)] ">
               Settlement History
             </h2>
             <p className="text-xs text-[var(--color-muted-text)] mt-0.5">
@@ -84,7 +94,7 @@ const SettlementHistory = ({
         {/* Table */}
         <div className="overflow-x-auto rounded-2xl border border-[var(--color-border)]">
           <table className="w-full min-w-[540px] text-xs border-collapse">
-            <thead className="bg-gray-50">
+            <thead className="bg-[var(--color-gray)] font-semibold text-[var(--color-black)] ">
               <tr className="border-b border-[var(--color-border)]">
                 {[
                   "#",
@@ -97,7 +107,7 @@ const SettlementHistory = ({
                 ].map((h) => (
                   <th
                     key={h}
-                    className="text-left py-3 px-4 text-[11px] font-semibold text-gray-400 whitespace-nowrap"
+                    className="text-left py-3 px-4 text-[10.5px] font-bold text-[var(--color-black] whitespace-nowrap"
                   >
                     {h}
                   </th>
@@ -108,15 +118,15 @@ const SettlementHistory = ({
               {rows.map((row) => (
                 <tr
                   key={row.id}
-                  className="border-b border-gray-50 last:border-0 hover:bg-gray-50/60 transition-colors"
+                  className="border-b border-[var(--color-border)] last:border-0  transition-colors"
                 >
                   {/* # */}
-                  <td className="py-3.5 px-4 text-gray-400 font-medium">
+                  <td className="py-3.5 px-4  font-medium">
                     {row.id}
                   </td>
 
                   {/* Date */}
-                  <td className="py-3.5 px-4 text-gray-700 whitespace-nowrap">
+                  <td className="py-3.5 px-4  whitespace-nowrap">
                     {fmtDate(row.date)}
                   </td>
 
@@ -128,7 +138,7 @@ const SettlementHistory = ({
                   {/* Method */}
                   <td className="py-3.5 px-4">
                     <span
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${METHOD_BADGE[row.method] || "bg-gray-50 text-gray-600"}`}
+                      className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${METHOD_BADGE[row.method] || " "}`}
                     >
                       {row.method}
                     </span>
@@ -137,36 +147,40 @@ const SettlementHistory = ({
                   {/* Txn ID */}
                   <td className="py-3.5 px-4">
                     {row.transactionId ? (
-                      <span className="font-mono text-[11px] text-gray-600 bg-gray-100 px-2 py-0.5 rounded-lg">
+                      <span className="font-mono text-[11px]    px-2 py-0.5 rounded-lg">
                         {row.transactionId}
                       </span>
                     ) : (
-                      <span className="text-gray-300">—</span>
+                      <span className="text-[var(--color-muted-text)] inline-flex items-center">
+  <Minus size={14} strokeWidth={2.5} />
+</span>
                     )}
                   </td>
 
                   {/* Balance */}
                   <td className="py-3.5 px-4">
                     {row.balanceAfter <= 0 ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-50 text-green-700">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--color-primary)]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)]" />
                         Cleared
                       </span>
                     ) : (
-                      <span className="font-semibold text-amber-700">
+                      <span className="font-semibold text-[var(--color-secondary)]">
                         {fmt(row.balanceAfter)}
                       </span>
                     )}
                   </td>
 
                   {/* Note */}
-                  <td className="py-3.5 px-4 text-gray-400 max-w-[160px]">
+                  <td className="py-3.5 max-w-[160px]">
                     {row.note ? (
                       <span className="truncate block" title={row.note}>
                         {row.note}
                       </span>
                     ) : (
-                      <span className="text-gray-300">—</span>
+                      <span className="text-[var(--color-muted-text)] inline-flex items-center">
+  <Minus size={14} strokeWidth={2.5} />
+</span>
                     )}
                   </td>
                 </tr>

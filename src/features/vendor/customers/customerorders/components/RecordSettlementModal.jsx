@@ -183,7 +183,7 @@ const RecordSettlementModal = ({ open, onClose, onSubmit, remaining }) => {
                 flex-[2] h-11 rounded-xl
                 bg-[var(--color-secondary)]
                 hover:bg-[var(--color-secondary-hover)]
-                text-white
+                text-[var(--color-white)]
                 text-sm font-semibold
                 transition
               "

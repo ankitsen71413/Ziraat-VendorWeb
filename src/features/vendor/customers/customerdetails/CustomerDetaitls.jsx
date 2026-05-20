@@ -154,7 +154,7 @@ const CustomerDetails = () => {
           </h3>
           <p className="text-[12px] text-[var(--color-muted-text)]">
             Age
-          </p>
+          </p>  
         </div>
 
         <div className="w-px h-10 bg-[var(--color-border)]" />
