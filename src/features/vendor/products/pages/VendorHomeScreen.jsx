@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 
-/* ===================== DATA ===================== */
 
 const stats = [
   {
@@ -97,24 +96,23 @@ const salesReturnMatrix = [
   { label: "Return Pending", value: 0 },
 ];
 
-/* ===================== COMPONENT ===================== */
+
 
 export default function VendorDashboard() {
   return (
     <ContentWrapper>
       <div className="min-h-screen bg-[var(--color-light)] py-6 space-y-8">
 
-        {/* Header */}
+
         <div>
           <h1 className="text-2xl font-semibold text-[var(--color-black)]">
             Ziraat Vendor Dashboard
           </h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[var(--color-black)]">
             Products sales, inventory & agricultural performance overview
           </p>
         </div>
 
-        {/* ===================== STATS ===================== */}
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
           {stats.map((item) => {
@@ -130,10 +128,10 @@ export default function VendorDashboard() {
                     className="w-10 h-10 flex items-center justify-center rounded-lg"
                     style={{ backgroundColor: `${item.color}20` }}
                   >
-                    <Icon size={20} style={{ color: item.color }} />
+                    <Icon size={22} style={{ color: item.color }} />
                   </div>
 
-                  <p className="text-sm font-medium text-gray-600">
+                  <p className="text-sm font-medium text-[var(--color-black)]">
                     {item.label}
                   </p>
                 </div>
@@ -149,17 +147,15 @@ export default function VendorDashboard() {
           })}
         </div>
 
-        {/* ===================== CHART + LOW STOCK ===================== */}
-
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          {/* Chart */}
+
           <div className="lg:col-span-2 bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-semibold mb-1">
               Monthly Product Revenue (₹)
             </h2>
 
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-[var(--color-gray-dark)] mb-4">
               Revenue from products
             </p>
 
@@ -181,7 +177,6 @@ export default function VendorDashboard() {
             </div>
           </div>
 
-          {/* Low Stock */}
           <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-semibold mb-4">
               Low Stock – Products
@@ -197,11 +192,10 @@ export default function VendorDashboard() {
                     <p className="font-medium">{item.name}</p>
 
                     <p
-                      className={`text-xs ${
-                        item.qty === 0
-                          ? "text-red-500"
-                          : "text-green-600"
-                      }`}
+                      className={`text-xs ${item.qty === 0
+                        ? "text-[var(--color-error)]"
+                        : "text-[var(--color-primary)]"
+                        }`}
                     >
                       {item.qty === 0
                         ? "Out of stock"
@@ -209,7 +203,7 @@ export default function VendorDashboard() {
                     </p>
                   </div>
 
-                  <span className="text-xs font-medium text-red-500">
+                  <span className="text-xs font-medium text-[var(--color-error)]">
                     Alert
                   </span>
                 </li>
@@ -218,7 +212,6 @@ export default function VendorDashboard() {
           </div>
         </div>
 
-        {/* ===================== RECENT ORDERS ===================== */}
 
         <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
           <h2 className="text-lg font-semibold mb-4">
@@ -228,7 +221,7 @@ export default function VendorDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b text-gray-600">
+                <tr className="border-b text-[var(--color-secondary)]">
                   <th className="py-3 text-left">Order ID</th>
                   <th className="text-left">Buyer</th>
                   <th className="text-left">Status</th>
@@ -252,7 +245,7 @@ export default function VendorDashboard() {
           </div>
         </div>
 
-        {/* ===================== PENDING + DISPATCH ===================== */}
+
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -265,7 +258,7 @@ export default function VendorDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-gray-600">
+                  <tr className="border-b text-[var(--color-secondary)]">
                     <th className="py-3 text-left">Order</th>
                     <th className="text-left">Buyer</th>
                     <th className="text-left">Days</th>
@@ -309,7 +302,7 @@ export default function VendorDashboard() {
                     </span>
                   </div>
 
-                  <div className="w-full h-2 bg-gray-200 rounded-full">
+                  <div className="w-full h-2 bg-[var(--color-gray)] rounded-full">
                     <div
                       className="h-full rounded-full"
                       style={{
@@ -322,23 +315,21 @@ export default function VendorDashboard() {
               ))}
             </ul>
 
-            <p className="text-xs text-gray-500 mt-5">
+            <p className="text-xs text-[var(--color-black)] mt-5">
               Live overview of current order dispatch stages
             </p>
           </div>
         </div>
 
-        {/* ===================== CREDIT MANAGEMENT ===================== */}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          {/* Credit Buyers */}
           <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-semibold mb-4">
               No. of Credit Buyers
             </h2>
 
-            <p className="text-sm mb-4 text-gray-500">
+            <p className="text-sm mb-4 text-[var(--color-secondary)]">
               Total Buyers on Credit: {creditBuyers.length}
             </p>
 
@@ -350,20 +341,19 @@ export default function VendorDashboard() {
                 >
                   <div>
                     <p className="font-medium">{buyer.name}</p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-[var(--color-secondary)]">
                       Credit: {buyer.amount}
                     </p>
                   </div>
 
                   <span
                     className={`text-xs font-semibold px-2 py-1 rounded-sm
-                    ${
-                      buyer.status === "Active"
-                        ? "bg-[var(--color-primary)] text-white"
+                    ${buyer.status === "Active"
+                        ? "bg-[var(--color-primary)] text-[var(--color-white)]"
                         : buyer.status === "Barred"
-                        ? "bg-[var(--color-secondary)] text-white"
-                        : "bg-[var(--color-error)] text-white"
-                    }`}
+                          ? "bg-[var(--color-secondary)] text-[var(--color-white)]"
+                          : "bg-[var(--color-error)] text-[var(--color-white)]"
+                      }`}
                   >
                     {buyer.status}
                   </span>
@@ -372,7 +362,7 @@ export default function VendorDashboard() {
             </ul>
           </div>
 
-          {/* Credit Matrix */}
+
           <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-semibold mb-4">
               Credit Sale Matrix
@@ -392,15 +382,13 @@ export default function VendorDashboard() {
               ))}
             </ul>
           </div>
-
-          {/* Credit Settlement */}
           <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-semibold mb-4">
               Credit Settlement
             </h2>
 
             <div className="flex items-center justify-between p-4 border border-[var(--color-gray)] rounded-lg">
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-[var(--color-black)]">
                 Total Settled Credit
               </span>
 
@@ -411,7 +399,6 @@ export default function VendorDashboard() {
           </div>
         </div>
 
-        {/* ===================== SALES RETURN ===================== */}
 
         <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
           <h2 className="text-lg font-semibold mb-6">
@@ -424,7 +411,7 @@ export default function VendorDashboard() {
                 key={index}
                 className="border border-[var(--color-gray)] rounded-lg p-4 text-center"
               >
-                <p className="text-sm text-gray-500 mb-1">
+                <p className="text-sm text-[var(--color-black)] mb-1">
                   {item.label}
                 </p>
 
