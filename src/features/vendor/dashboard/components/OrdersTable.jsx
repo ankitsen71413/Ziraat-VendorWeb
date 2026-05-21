@@ -29,114 +29,6 @@ import { DateInput } from "../../products/components/DateInput";
 
 const PER_PAGE = 10;
 
-const ORDERS = [
-  {
-    id: 508,
-    status: "Shipped",
-    customer: "Sameer Ahmad",
-    created: "2026-05-08T10:13:43",
-    total: 1.0,
-  },
-  {
-    id: 507,
-    status: "Delivered",
-    customer: "Ahmad",
-    created: "2026-05-08T10:11:25",
-    total: 1.0,
-  },
-  {
-    id: 506,
-    status: "Onhold",
-    customer: "umar",
-    created: "2026-05-08T10:07:54",
-    total: 1.0,
-  },
-  {
-    id: 505,
-    status: "New",
-    customer: "Waqas",
-    created: "2026-05-07T12:52:25",
-    total: 1.0,
-  },
-  {
-    id: 504,
-    status: "Canceled",
-    customer: "Ahmad",
-    created: "2026-05-07T12:41:40",
-    total: 1.0,
-  },
-  {
-    id: 503,
-    status: "New",
-    customer: "Sameer",
-    created: "2026-05-07T12:37:38",
-    total: 40.0,
-  },
-  {
-    id: 502,
-    status: "Shipped",
-    customer: "Aalim",
-    created: "2026-05-06T09:15:00",
-    total: 25.0,
-  },
-  {
-    id: 501,
-    status: "Delivered",
-    customer: "Ali",
-    created: "2026-05-06T08:30:00",
-    total: 12.5,
-  },
-  {
-    id: 500,
-    status: "Onhold",
-    customer: "Khan",
-    created: "2026-05-05T14:20:00",
-    total: 99.99,
-  },
-  {
-    id: 499,
-    status: "Shipped",
-    customer: "Sara Malik",
-    created: "2026-05-05T11:00:00",
-    total: 5.0,
-  },
-  {
-    id: 498,
-    status: "New",
-    customer: "Sameer",
-    created: "2026-05-07T12:37:38",
-    total: 40.0,
-  },
-  {
-    id: 497,
-    status: "Shipped",
-    customer: "Aalim",
-    created: "2026-05-06T09:15:00",
-    total: 25.0,
-  },
-  {
-    id: 496,
-    status: "Delivered",
-    customer: "Ali",
-    created: "2026-05-06T08:30:00",
-    total: 12.5,
-  },
-  {
-    id: 495,
-    status: "Onhold",
-    customer: "Khan",
-    created: "2026-05-05T14:20:00",
-    total: 99.99,
-  },
-  {
-    id: 494,
-    status: "Shipped",
-    customer: "Sara Malik",
-    created: "2026-05-05T11:00:00",
-    total: 5.0,
-  },
-];
-
 const STATUS_OPTIONS = [
   { value: "New", label: "New" },
   { value: "Shipped", label: "Shipped" },
@@ -153,11 +45,15 @@ function useIsMobile(breakpoint = 640) {
   const [isMobile, setIsMobile] = useState(
     () => window.innerWidth < breakpoint,
   );
+
   useEffect(() => {
     const handler = () => setIsMobile(window.innerWidth < breakpoint);
+
     window.addEventListener("resize", handler);
+
     return () => window.removeEventListener("resize", handler);
   }, [breakpoint]);
+
   return isMobile;
 }
 
@@ -166,7 +62,10 @@ function useIsMobile(breakpoint = 640) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function formatDate(iso) {
+  if (!iso) return "-";
+
   const d = new Date(iso);
+
   return (
     d.toLocaleDateString("en-US", {
       month: "short",
@@ -184,7 +83,7 @@ function formatDate(iso) {
 }
 
 function getTotalRevenue(orders) {
-  return orders.reduce((sum, o) => sum + o.total, 0).toFixed(2);
+  return orders.reduce((sum, o) => sum + Number(o.total || 0), 0).toFixed(2);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -212,6 +111,7 @@ function FilterPill({ label, onRemove }) {
       }}
     >
       {label}
+
       <button
         onClick={onRemove}
         aria-label={`Remove filter: ${label}`}
@@ -249,6 +149,7 @@ function getStatusConfig(status) {
             "1px solid color-mix(in srgb, var(--color-primary) 20%, transparent)",
         },
       };
+
     case "shipped":
       return {
         Icon: Truck,
@@ -258,6 +159,7 @@ function getStatusConfig(status) {
           border: "1px solid var(--color-border)",
         },
       };
+
     case "processing":
     case "pending":
     case "new":
@@ -269,6 +171,7 @@ function getStatusConfig(status) {
           border: "1px solid var(--color-border)",
         },
       };
+
     case "delayed":
       return {
         Icon: AlertTriangle,
@@ -280,6 +183,7 @@ function getStatusConfig(status) {
             "1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent)",
         },
       };
+
     case "cancelled":
     case "canceled":
       return {
@@ -292,6 +196,7 @@ function getStatusConfig(status) {
             "1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent)",
         },
       };
+
     default:
       return {
         Icon: PackageCheck,
@@ -306,6 +211,7 @@ function getStatusConfig(status) {
 
 function StatusBadge({ status }) {
   const { Icon, style } = getStatusConfig(status);
+
   return (
     <span
       style={{
@@ -338,7 +244,9 @@ function CustomerCell({ name }) {
 
 function SortableHeader({ label, sortKey, currentSort, onSort }) {
   const isActive = currentSort.key === sortKey;
+
   const Icon = isActive ? (currentSort.asc ? ArrowUp : ArrowDown) : ArrowUpDown;
+
   return (
     <th
       onClick={() => onSort(sortKey)}
@@ -359,6 +267,7 @@ function SortableHeader({ label, sortKey, currentSort, onSort }) {
     >
       <span style={{ display: "flex", alignItems: "center", gap: 5 }}>
         {label}
+
         <Icon
           size={10}
           style={{ opacity: isActive ? 1 : 0.35, flexShrink: 0 }}
@@ -401,6 +310,7 @@ function StatCard({ label, value, sub, icon: Icon, valueColor, isMobile }) {
           >
             {label}
           </p>
+
           <h3
             style={{
               margin: "10px 0 0 0",
@@ -413,6 +323,7 @@ function StatCard({ label, value, sub, icon: Icon, valueColor, isMobile }) {
           >
             {value}
           </h3>
+
           <div
             style={{
               marginTop: 10,
@@ -431,6 +342,7 @@ function StatCard({ label, value, sub, icon: Icon, valueColor, isMobile }) {
                 flexShrink: 0,
               }}
             />
+
             <p
               style={{
                 fontSize: 11,
@@ -442,6 +354,7 @@ function StatCard({ label, value, sub, icon: Icon, valueColor, isMobile }) {
             </p>
           </div>
         </div>
+
         {Icon && (
           <div
             style={{
@@ -469,6 +382,7 @@ function StatCard({ label, value, sub, icon: Icon, valueColor, isMobile }) {
 
 function MobileOrderCard({ order, onView }) {
   const [hovered, setHovered] = useState(false);
+
   return (
     <div
       onMouseEnter={() => setHovered(true)}
@@ -500,8 +414,10 @@ function MobileOrderCard({ order, onView }) {
           >
             #{order.id}
           </span>
+
           <StatusBadge status={order.status} />
         </div>
+
         <button
           title="View order"
           onClick={() => onView(order)}
@@ -517,18 +433,6 @@ function MobileOrderCard({ order, onView }) {
             color: "var(--color-muted-text)",
             cursor: "pointer",
             flexShrink: 0,
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background =
-              "color-mix(in srgb, var(--color-primary) 10%, transparent)";
-            e.currentTarget.style.borderColor =
-              "color-mix(in srgb, var(--color-primary) 25%, transparent)";
-            e.currentTarget.style.color = "var(--color-primary)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "transparent";
-            e.currentTarget.style.borderColor = "var(--color-border)";
-            e.currentTarget.style.color = "var(--color-muted-text)";
           }}
         >
           <EyeIcon size={15} />
@@ -555,6 +459,7 @@ function MobileOrderCard({ order, onView }) {
           >
             Customer
           </p>
+
           <p
             style={{
               fontSize: 13,
@@ -566,6 +471,7 @@ function MobileOrderCard({ order, onView }) {
             {order.customer}
           </p>
         </div>
+
         <div>
           <p
             style={{
@@ -579,6 +485,7 @@ function MobileOrderCard({ order, onView }) {
           >
             Total
           </p>
+
           <p
             style={{
               fontSize: 13,
@@ -587,9 +494,10 @@ function MobileOrderCard({ order, onView }) {
               fontWeight: 700,
             }}
           >
-            ${order.total.toFixed(2)}
+            {order.totalString || `₹ ${Number(order.total || 0).toFixed(2)}`}
           </p>
         </div>
+
         <div style={{ gridColumn: "1 / -1" }}>
           <p
             style={{
@@ -603,6 +511,7 @@ function MobileOrderCard({ order, onView }) {
           >
             Created
           </p>
+
           <p
             style={{
               fontSize: 11,
@@ -618,11 +527,6 @@ function MobileOrderCard({ order, onView }) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Filter Panel — must be a child of <FormProvider> so custom inputs can call
-// useFormContext() internally without crashing.
-// ─────────────────────────────────────────────────────────────────────────────
-
 function FilterPanel({
   isMobile,
   filterFrom,
@@ -632,16 +536,6 @@ function FilterPanel({
   activeFilters,
   onClearAll,
 }) {
-  //   const labelStyle = {
-  //     display: "block",
-  //     marginBottom: 4,
-  //     fontSize: 10,
-  //     fontWeight: 700,
-  //     textTransform: "uppercase",
-  //     letterSpacing: "0.1em",
-  //     color: "var(--color-primary)",
-  //   };
-
   return (
     <div
       style={{
@@ -659,21 +553,17 @@ function FilterPanel({
           gap: isMobile ? 10 : 12,
         }}
       >
-        {/* Order ID */}
         <div>
-          {/* <label style={labelStyle}>Order ID</label> */}
           <FormNumberInput
             name="filterId"
             label="Order ID"
             type="text"
-            placeholder="e.g. 508"
+            placeholder="e.g. 21"
             showInputLabel={false}
           />
         </div>
 
-        {/* Status */}
         <div>
-          {/* <label style={labelStyle}>Status</label> */}
           <SingleSelectDropdown
             name="filterStatus"
             label="Status"
@@ -683,9 +573,9 @@ function FilterPanel({
           />
         </div>
 
-        {/* Customer — full width on mobile */}
         <div style={{ gridColumn: isMobile ? "1 / -1" : "auto" }}>
           <label>Name</label>
+
           <FormInput
             name="filterCustomer"
             label="Customer"
@@ -695,7 +585,6 @@ function FilterPanel({
           />
         </div>
 
-        {/* Date range — full width on mobile */}
         <div
           style={{
             display: "flex",
@@ -709,6 +598,7 @@ function FilterPanel({
             value={filterFrom}
             onChange={(val) => setFilterFrom(val)}
           />
+
           <DateInput
             label="To"
             value={filterTo}
@@ -746,9 +636,10 @@ function FilterPanel({
           >
             Clear all filters
           </button>
+
           <span style={{ fontSize: 12, color: "var(--color-muted-text)" }}>
-            {activeFilters.length} filter{activeFilters.length > 1 ? "s" : ""}{" "}
-            active
+            {activeFilters.length} filter
+            {activeFilters.length > 1 ? "s" : ""} active
           </span>
         </div>
       )}
@@ -760,18 +651,28 @@ function FilterPanel({
 // Main Component
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function OrdersTable() {
+export default function OrdersTable({
+  orders = [],
+  isLoading,
+  isError,
+  currentPage,
+  setCurrentPage,
+  totalPages = 1,
+  totalRecords = 0,
+}) {
   const isMobile = useIsMobile(640);
+
   const navigate = useNavigate();
 
-  // Date filters stay as plain local state — DateInput is an uncontrolled-style component
   const [filterFrom, setFilterFrom] = useState("");
   const [filterTo, setFilterTo] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
   const [panelOpen, setPanelOpen] = useState(false);
-  const [sort, setSort] = useState({ key: "id", asc: false });
 
-  // react-hook-form instance that powers FormNumberInput, FormInput, SingleSelectDropdown
+  const [sort, setSort] = useState({
+    key: "id",
+    asc: false,
+  });
+
   const methods = useForm({
     defaultValues: {
       filterId: "",
@@ -780,99 +681,106 @@ export default function OrdersTable() {
     },
   });
 
-  // Watch so the table re-filters reactively whenever a custom input changes
   const { filterId, filterStatus, filterCustomer } = useWatch({
     control: methods.control,
   });
 
-  function resetPage() {
-    setCurrentPage(1);
-  }
-
   function clearAllFilters() {
-    methods.reset({ filterId: "", filterStatus: "", filterCustomer: "" });
+    methods.reset({
+      filterId: "",
+      filterStatus: "",
+      filterCustomer: "",
+    });
+
     setFilterFrom("");
     setFilterTo("");
-    resetPage();
   }
 
   function handleSort(key) {
-    setSort((prev) => ({ key, asc: prev.key === key ? !prev.asc : true }));
+    setSort((prev) => ({
+      key,
+      asc: prev.key === key ? !prev.asc : true,
+    }));
   }
 
   const activeFilters = [
     filterId && {
       label: `ID: ${filterId}`,
-      clear: () => {
-        methods.setValue("filterId", "");
-        resetPage();
-      },
+      clear: () => methods.setValue("filterId", ""),
     },
+
     filterStatus && {
       label: `Status: ${filterStatus}`,
-      clear: () => {
-        methods.setValue("filterStatus", "");
-        resetPage();
-      },
+      clear: () => methods.setValue("filterStatus", ""),
     },
+
     filterCustomer && {
       label: `Customer: ${filterCustomer}`,
-      clear: () => {
-        methods.setValue("filterCustomer", "");
-        resetPage();
-      },
+      clear: () => methods.setValue("filterCustomer", ""),
     },
+
     filterFrom && {
       label: `From: ${filterFrom}`,
-      clear: () => {
-        setFilterFrom("");
-        resetPage();
-      },
+      clear: () => setFilterFrom(""),
     },
+
     filterTo && {
       label: `To: ${filterTo}`,
-      clear: () => {
-        setFilterTo("");
-        resetPage();
-      },
+      clear: () => setFilterTo(""),
     },
   ].filter(Boolean);
 
   const filtered = useMemo(() => {
-    return ORDERS.filter((o) => {
-      if (filterId && !String(o.id).includes((filterId ?? "").trim()))
+    return orders.filter((o) => {
+      if (filterId && !String(o.id).includes(filterId.trim())) {
         return false;
-      if (filterStatus && o.status !== filterStatus) return false;
+      }
+
+      if (filterStatus && o.status !== filterStatus) {
+        return false;
+      }
+
       if (
         filterCustomer &&
-        !o.customer
-          .toLowerCase()
-          .includes((filterCustomer ?? "").trim().toLowerCase())
-      )
+        !o.customer?.toLowerCase().includes(filterCustomer.trim().toLowerCase())
+      ) {
         return false;
-      if (filterFrom && o.created.slice(0, 10) < filterFrom) return false;
-      if (filterTo && o.created.slice(0, 10) > filterTo) return false;
+      }
+
+      if (filterFrom && o.created?.slice(0, 10) < filterFrom) {
+        return false;
+      }
+
+      if (filterTo && o.created?.slice(0, 10) > filterTo) {
+        return false;
+      }
+
       return true;
     });
-  }, [filterId, filterStatus, filterCustomer, filterFrom, filterTo]);
+  }, [orders, filterId, filterStatus, filterCustomer, filterFrom, filterTo]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
-      let va = a[sort.key],
-        vb = b[sort.key];
+      let va = a[sort.key];
+      let vb = b[sort.key];
+
       if (typeof va === "string") {
         va = va.toLowerCase();
         vb = vb.toLowerCase();
       }
+
       return sort.asc ? (va > vb ? 1 : -1) : va < vb ? 1 : -1;
     });
   }, [filtered, sort]);
 
-  const totalPages = Math.max(1, Math.ceil(sorted.length / PER_PAGE));
-  const page = Math.min(currentPage, totalPages);
-  const pageRows = sorted.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-  const completeCount = filtered.filter((o) => o.status === "Complete").length;
+  const completeCount = filtered.filter(
+    (o) =>
+      o.status?.toLowerCase() === "complete" ||
+      o.status?.toLowerCase() === "delivered",
+  ).length;
+
   const revenue = getTotalRevenue(filtered);
+
   const filterBtnActive = panelOpen || activeFilters.length > 0;
 
   return (
@@ -884,7 +792,7 @@ export default function OrdersTable() {
         gap: isMobile ? 12 : 16,
       }}
     >
-      {/* ── STAT CARDS ── */}
+      {/* STAT CARDS */}
       <div
         style={{
           display: "grid",
@@ -894,11 +802,12 @@ export default function OrdersTable() {
       >
         <StatCard
           label="Total Orders"
-          value={filtered.length}
+          value={totalRecords || filtered.length}
           sub="matching filters"
           icon={ShoppingBag}
           isMobile={isMobile}
         />
+
         <StatCard
           label="Complete"
           value={completeCount}
@@ -907,10 +816,11 @@ export default function OrdersTable() {
           isMobile={isMobile}
           valueColor="var(--color-primary)"
         />
+
         <div style={{ gridColumn: isMobile ? "1 / -1" : "auto" }}>
           <StatCard
             label="Revenue"
-            value={`$${revenue}`}
+            value={`₹${revenue}`}
             sub="from filtered results"
             icon={Wallet}
             isMobile={isMobile}
@@ -918,7 +828,7 @@ export default function OrdersTable() {
         </div>
       </div>
 
-      {/* ── TABLE CARD ── */}
+      {/* TABLE */}
       <div
         style={{
           background: "var(--color-white)",
@@ -940,7 +850,6 @@ export default function OrdersTable() {
             flexWrap: "wrap",
           }}
         >
-          {/* Left: count badge + active-filter pills */}
           <div
             style={{
               display: "flex",
@@ -967,12 +876,12 @@ export default function OrdersTable() {
             >
               {filtered.length} {filtered.length === 1 ? "record" : "records"}
             </span>
+
             {activeFilters.map((f) => (
               <FilterPill key={f.label} label={f.label} onRemove={f.clear} />
             ))}
           </div>
 
-          {/* Right: filter toggle button */}
           <button
             onClick={() => setPanelOpen((v) => !v)}
             style={{
@@ -998,7 +907,9 @@ export default function OrdersTable() {
             }}
           >
             <SlidersHorizontal size={13} />
+
             {!isMobile && "Filters"}
+
             {activeFilters.length > 0 && (
               <span
                 style={{
@@ -1020,31 +931,47 @@ export default function OrdersTable() {
           </button>
         </div>
 
-        {/* FILTER PANEL — FormProvider gives useFormContext() to the custom inputs */}
+        {/* FILTER PANEL */}
         {panelOpen && (
           <FormProvider {...methods}>
             <FilterPanel
               isMobile={isMobile}
               filterFrom={filterFrom}
               filterTo={filterTo}
-              setFilterFrom={(v) => {
-                setFilterFrom(v);
-                resetPage();
-              }}
-              setFilterTo={(v) => {
-                setFilterTo(v);
-                resetPage();
-              }}
+              setFilterFrom={setFilterFrom}
+              setFilterTo={setFilterTo}
               activeFilters={activeFilters}
               onClearAll={clearAllFilters}
             />
           </FormProvider>
         )}
 
-        {/* ── MOBILE: card list ── */}
-        {isMobile ? (
+        {/* LOADING */}
+        {isLoading ? (
+          <div
+            style={{
+              padding: "40px 16px",
+              textAlign: "center",
+              fontSize: 14,
+              color: "var(--color-muted-text)",
+            }}
+          >
+            Loading orders...
+          </div>
+        ) : isError ? (
+          <div
+            style={{
+              padding: "40px 16px",
+              textAlign: "center",
+              fontSize: 14,
+              color: "red",
+            }}
+          >
+            Failed to load orders
+          </div>
+        ) : isMobile ? (
           <div>
-            {pageRows.length === 0 ? (
+            {sorted.length === 0 ? (
               <div style={{ padding: "40px 16px", textAlign: "center" }}>
                 <p
                   style={{
@@ -1055,37 +982,22 @@ export default function OrdersTable() {
                 >
                   No orders match your filters.
                 </p>
-                <button
-                  onClick={clearAllFilters}
-                  style={{
-                    marginTop: 8,
-                    fontSize: 12,
-                    color: "var(--color-primary)",
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    textDecoration: "underline",
-                    textUnderlineOffset: 2,
-                    padding: 0,
-                  }}
-                >
-                  Clear all filters
-                </button>
               </div>
             ) : (
-              pageRows.map((order, i) => (
+              sorted.map((order, i) => (
                 <MobileOrderCard
                   key={`${order.id}-${i}`}
                   order={order}
                   onView={(o) =>
-                    navigate("/singleorders-details", { state: { order: o } })
+                    navigate(`/single-order-details/${order.id}`, {
+                      state: { order },
+                    })
                   }
                 />
               ))
             )}
           </div>
         ) : (
-          /* ── DESKTOP: scrollable table ── */
           <div
             style={{
               width: "100%",
@@ -1109,30 +1021,35 @@ export default function OrdersTable() {
                     currentSort={sort}
                     onSort={handleSort}
                   />
+
                   <SortableHeader
                     label="Status"
                     sortKey="status"
                     currentSort={sort}
                     onSort={handleSort}
                   />
+
                   <SortableHeader
                     label="Customer"
                     sortKey="customer"
                     currentSort={sort}
                     onSort={handleSort}
                   />
+
                   <SortableHeader
                     label="Created On"
                     sortKey="created"
                     currentSort={sort}
                     onSort={handleSort}
                   />
+
                   <SortableHeader
                     label="Order Total"
                     sortKey="total"
                     currentSort={sort}
                     onSort={handleSort}
                   />
+
                   <th
                     style={{
                       padding: "12px 14px",
@@ -1144,25 +1061,20 @@ export default function OrdersTable() {
                       color: "var(--color-black)",
                       background: "var(--color-gray)",
                       borderBottom: "1px solid var(--color-border)",
-                      whiteSpace: "nowrap",
                     }}
                   >
                     Actions
                   </th>
                 </tr>
               </thead>
+
               <tbody>
-                {pageRows.map((order, i) => (
+                {sorted.map((order, i) => (
                   <tr
                     key={`${order.id}-${i}`}
-                    style={{ borderBottom: "1px solid var(--color-border)" }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.background =
-                        "color-mix(in srgb, var(--color-gray) 60%, transparent)")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.background = "transparent")
-                    }
+                    style={{
+                      borderBottom: "1px solid var(--color-border)",
+                    }}
                   >
                     <td
                       style={{
@@ -1174,12 +1086,15 @@ export default function OrdersTable() {
                     >
                       #{order.id}
                     </td>
-                    <td style={{ padding: "12px 14px", whiteSpace: "nowrap" }}>
+
+                    <td style={{ padding: "12px 14px" }}>
                       <StatusBadge status={order.status} />
                     </td>
-                    <td style={{ padding: "12px 14px", whiteSpace: "nowrap" }}>
+
+                    <td style={{ padding: "12px 14px" }}>
                       <CustomerCell name={order.customer} />
                     </td>
+
                     <td
                       style={{
                         padding: "12px 14px",
@@ -1190,6 +1105,7 @@ export default function OrdersTable() {
                     >
                       {formatDate(order.created)}
                     </td>
+
                     <td
                       style={{
                         padding: "12px 14px",
@@ -1198,19 +1114,20 @@ export default function OrdersTable() {
                         color: "var(--color-black)",
                       }}
                     >
-                      ${order.total.toFixed(2)}
+                      {order.totalString ||
+                        `₹ ${Number(order.total || 0).toFixed(2)}`}
                     </td>
+
                     <td
                       style={{
                         padding: "12px 14px",
                         textAlign: "center",
-                        whiteSpace: "nowrap",
                       }}
                     >
                       <button
                         title="View order"
                         onClick={() =>
-                          navigate("/single-order-details", {
+                          navigate(`/single-order-details/${order.id}`, {
                             state: { order },
                           })
                         }
@@ -1226,19 +1143,6 @@ export default function OrdersTable() {
                           color: "var(--color-muted-text)",
                           cursor: "pointer",
                         }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.background =
-                            "color-mix(in srgb, var(--color-primary) 10%, transparent)";
-                          e.currentTarget.style.borderColor =
-                            "color-mix(in srgb, var(--color-primary) 25%, transparent)";
-                          e.currentTarget.style.color = "var(--color-primary)";
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.background = "transparent";
-                          e.currentTarget.style.borderColor = "transparent";
-                          e.currentTarget.style.color =
-                            "var(--color-muted-text)";
-                        }}
                       >
                         <EyeIcon size={16} />
                       </button>
@@ -1246,37 +1150,16 @@ export default function OrdersTable() {
                   </tr>
                 ))}
 
-                {pageRows.length === 0 && (
+                {sorted.length === 0 && (
                   <tr>
                     <td
                       colSpan={6}
-                      style={{ padding: "48px 16px", textAlign: "center" }}
+                      style={{
+                        padding: "48px 16px",
+                        textAlign: "center",
+                      }}
                     >
-                      <p
-                        style={{
-                          fontSize: 14,
-                          color: "var(--color-muted-text)",
-                          margin: 0,
-                        }}
-                      >
-                        No orders match your filters.
-                      </p>
-                      <button
-                        onClick={clearAllFilters}
-                        style={{
-                          marginTop: 8,
-                          fontSize: 12,
-                          color: "var(--color-primary)",
-                          background: "none",
-                          border: "none",
-                          cursor: "pointer",
-                          textDecoration: "underline",
-                          textUnderlineOffset: 2,
-                          padding: 0,
-                        }}
-                      >
-                        Clear all filters
-                      </button>
+                      No orders found
                     </td>
                   </tr>
                 )}
@@ -1288,10 +1171,10 @@ export default function OrdersTable() {
         {/* PAGINATION */}
         <div style={{ borderTop: "1px solid var(--color-border)" }}>
           <Pagination
-            page={page}
+            page={currentPage}
             totalPages={totalPages}
             onPageChange={setCurrentPage}
-            show={sorted.length > 0}
+            show={totalPages > 1}
           />
         </div>
       </div>

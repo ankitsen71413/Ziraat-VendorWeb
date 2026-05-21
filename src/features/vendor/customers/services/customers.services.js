@@ -1,7 +1,10 @@
 import axiosInstance from "@/api/client/axiosInstance";
 
-export const getAllCustomers = async () => {
-  const response = await axiosInstance.get("/vendor/customers");
+export const getAllCustomers = async (vendorId) => {
+  const response = await axiosInstance.get(
+    `/api/vendors/${vendorId}/customers/all`,
+  );
+
   return response.data;
 };
 
@@ -57,45 +60,49 @@ export const deleteSettlement = async (settlementId) => {
   return response.data;
 };
 
-export const linkUnlinkCustomer = async (customerId, action) => {
+export const linkUnlinkCustomer = async (vendorId, payload) => {
   const response = await axiosInstance.post(
-    `/vendor/customers/${customerId}/${action}`,
+    `api/vendors/${vendorId}/customers/link-unlink`,
+    payload, // ✅ sends { customerId, vendorId, linkUnlink }
+  );
+  return response.data;
+};
+export const blockUnblockCustomer = async (vendorId) => {
+  const response = await axiosInstance.post(
+    `api/vendors/${vendorId}/customers/link-unlink`,
   );
   return response.data;
 };
 
-export const blockUnblockCustomer = async (customerId, action) => {
+export const searchCustomers = async (vendorId, payload) => {
   const response = await axiosInstance.post(
-    `/vendor/customers/${customerId}/${action}`,
-  );
-  return response.data;
-};
-
-export const searchCustomers = async (query) => {
-  const response = await axiosInstance.get(
-    `/vendor/customers/search?q=${query}`,
-  );
-  return response.data;
-};
-
-export const addCustomer = async (customerId, payload) => {
-  const response = await axiosInstance.post(
-    `/vendor/customers/${customerId}/notes`,
+    `/api/vendors/${vendorId}/customers/search`,
     payload,
   );
+
   return response.data;
 };
 
-export const deleteCustomer = async (customerId) => {
-  const response = await axiosInstance.delete(
-    `/vendor/customers/${customerId}`,
+export const addCustomer = async (vendorId, payload) => {
+  const response = await axiosInstance.post(
+    `/api/vendors/${vendorId}/customers/add`,
+    payload,
+  );
+
+  return response.data;
+};
+
+export const deleteCustomer = async (vendorId, payload) => {
+  const response = await axiosInstance.post(
+    `api/vendors/${vendorId}/customers/delete`,
+    payload, // ✅ sends { customerId }
   );
   return response.data;
 };
 
-export const updateCustomer = async (customerId, payload) => {
-  const response = await axiosInstance.put(
-    `/vendor/customers/${customerId}`,
+export const updateCustomer = async (vendorId, customerId, payload) => {
+  const response = await axiosInstance.post(
+    `api/vendors/${vendorId}/customers/update`,
     payload,
   );
   return response.data;

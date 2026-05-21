@@ -34,10 +34,14 @@ export const vendorKeys = {
 
 // ─── Customer Queries ───────────────────────────────────────────────────────────
 
-export const useGetAllCustomers = (options = {}) => {
+export const useGetAllCustomers = (vendorId, options = {}) => {
   return useQuery({
-    queryKey: vendorKeys.customers(),
-    queryFn: getAllCustomers,
+    queryKey: vendorKeys.customers(vendorId),
+
+    queryFn: () => getAllCustomers(vendorId),
+
+    enabled: !!vendorId,
+
     ...options,
   });
 };
@@ -60,11 +64,9 @@ export const useGetCustomerOrders = (customerId, options = {}) => {
   });
 };
 
-export const useSearchCustomers = (query, options = {}) => {
-  return useQuery({
-    queryKey: vendorKeys.customerSearch(query),
-    queryFn: () => searchCustomers(query),
-    enabled: !!query,
+export const useSearchCustomers = (options = {}) => {
+  return useMutation({
+    mutationFn: ({ vendorId, payload }) => searchCustomers(vendorId, payload),
     ...options,
   });
 };
@@ -103,13 +105,16 @@ export const useGetSettlementDetails = (settlementId, options = {}) => {
 
 export const useAddCustomer = (options = {}) => {
   const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: ({ customerId, payload }) => addCustomer(customerId, payload),
-    onSuccess: (_, { customerId }) => {
+    mutationFn: ({ vendorId, payload }) => addCustomer(vendorId, payload),
+
+    onSuccess: (_, { vendorId }) => {
       queryClient.invalidateQueries({
-        queryKey: vendorKeys.customer(customerId),
+        queryKey: ["customers", vendorId],
       });
     },
+
     ...options,
   });
 };
@@ -117,8 +122,9 @@ export const useAddCustomer = (options = {}) => {
 export const useUpdateCustomer = (options = {}) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ customerId, payload }) =>
-      updateCustomer(customerId, payload),
+    // ✅ vendorId now passed through and forwarded to service
+    mutationFn: ({ vendorId, customerId, payload }) =>
+      updateCustomer(vendorId, customerId, payload),
     onSuccess: (_, { customerId }) => {
       queryClient.invalidateQueries({
         queryKey: vendorKeys.customer(customerId),
@@ -132,7 +138,8 @@ export const useUpdateCustomer = (options = {}) => {
 export const useDeleteCustomer = (options = {}) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (customerId) => deleteCustomer(customerId),
+    // ✅ vendorId now passed through, payload { customerId } sent as body
+    mutationFn: ({ vendorId, payload }) => deleteCustomer(vendorId, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: vendorKeys.customers() });
     },
@@ -143,11 +150,11 @@ export const useDeleteCustomer = (options = {}) => {
 export const useLinkUnlinkCustomer = (options = {}) => {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ customerId, action }) =>
-      linkUnlinkCustomer(customerId, action),
-    onSuccess: (_, { customerId }) => {
+    mutationFn: ({ vendorId, payload }) =>
+      linkUnlinkCustomer(vendorId, payload), // ✅ vendorId passed through
+    onSuccess: (_, { payload }) => {
       queryClient.invalidateQueries({
-        queryKey: vendorKeys.customer(customerId),
+        queryKey: vendorKeys.customer(payload.customerId),
       });
       queryClient.invalidateQueries({ queryKey: vendorKeys.customers() });
     },

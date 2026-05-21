@@ -1,11 +1,11 @@
 import React from "react";
-import CustomerOrdersTable from "./components/CustomerOrdersTable";
-import OrdersSummary from "./components/OrdersSummary";
-import { staticOrders } from "./components/CustomerOrdersTable";
-import CustomerSettlements from "./components/CustomerSettlements";
+import CustomerOrdersTable from "../components/components/CustomerOrdersTable";
+import OrdersSummary from "../components/components/OrdersSummary";
+import { staticOrders } from "../components/components/CustomerOrdersTable";
+import CustomerSettlements from "../components/components/CustomerSettlements";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import SettlementHistory from "./components/settlementHistory";
+import SettlementHistory from "../components/components/settlementHistory";
 import {
   useGetNotificationToken,
   useSendNotification,
@@ -21,46 +21,33 @@ const CustomerOrders = () => {
   // Notification Hooks
   // fetch token manually on demand (disabled on mount)
   // ─────────────────────────────────────────
-  const { refetch: fetchToken } =
-    useGetNotificationToken({
-      enabled: false,
-    });
+  const { refetch: fetchToken } = useGetNotificationToken({
+    enabled: false,
+  });
 
-  const { mutate: sendNotification } =
-    useSendNotification();
+  const { mutate: sendNotification } = useSendNotification();
 
   // ─────────────────────────────────────────
   // Send Remind Settlement Notification
   // Step 1: fetch token → Step 2: send notification
   // ─────────────────────────────────────────
-  const handleSendReminder = async (
-    payload
-  ) => {
+  const handleSendReminder = async (payload) => {
     try {
-      const { data: tokenData } =
-        await fetchToken();
+      const { data: tokenData } = await fetchToken();
 
-      console.log(
-        "Token API response:",
-        tokenData
-      );
+      console.log("Token API response:", tokenData);
 
-      const token =
-        tokenData?.tokens?.[0]?.token;
+      const token = tokenData?.tokens?.[0]?.token;
 
       if (!token) {
-        toast.error(
-          "No notification token found for this customer."
-        );
+        toast.error("No notification token found for this customer.");
         return;
       }
 
-      const remainingAmount = Number(
-        payload?.data?.remainingAmount
-      );
+      const remainingAmount = Number(payload?.data?.remainingAmount);
 
       const message = `You have a pending payment of ₹${remainingAmount.toLocaleString(
-        "en-IN"
+        "en-IN",
       )} for Order #ORD-2026. Kindly clear the dues at the earliest.`;
 
       sendNotification(
@@ -73,53 +60,38 @@ const CustomerOrders = () => {
           title: "Payment Reminder",
           body: message,
           data: {
-            type:
-              "settlement_reminder",
+            type: "settlement_reminder",
             orderId: "ORD-2026",
-            remainingAmount:
-              String(
-                remainingAmount
-              ),
+            remainingAmount: String(remainingAmount),
           },
         },
         {
           onSuccess: () => {
-            toast.success(
-              "Reminder sent successfully"
-            );
+            toast.success("Reminder sent successfully");
           },
           onError: (error) => {
             console.error(error);
 
             toast.error(
-              error?.response?.data
-                ?.message ||
-                "Failed to send reminder notification"
+              error?.response?.data?.message ||
+                "Failed to send reminder notification",
             );
           },
-        }
+        },
       );
 
-      console.log(
-        "Notification sent with token:",
-        token
-      );
+      console.log("Notification sent with token:", token);
     } catch (error) {
-      console.error(
-        "Failed to fetch token or send notification:",
-        error
-      );
+      console.error("Failed to fetch token or send notification:", error);
 
-      toast.error(
-        "Something went wrong while sending reminder."
-      );
+      toast.error("Something went wrong while sending reminder.");
     }
   };
 
   return (
-  <ContentWrapper>
+    <ContentWrapper>
       <div
-      className="
+        className="
         min-h-screen
         w-full
         px-3
@@ -128,14 +100,13 @@ const CustomerOrders = () => {
         lg:px-6
         py-4
       "
-      style={{
-        fontFamily:
-          "'Poppins', sans-serif",
-      }}
-    >
-      {/* Header */}
-      <div
-        className="
+        style={{
+          fontFamily: "'Poppins', sans-serif",
+        }}
+      >
+        {/* Header */}
+        <div
+          className="
           flex
           flex-col
           sm:flex-row
@@ -145,9 +116,9 @@ const CustomerOrders = () => {
           mb-5
           md:mb-7
         "
-      >
-        {/* Back Button (Optional) */}
-        {/* 
+        >
+          {/* Back Button (Optional) */}
+          {/* 
         <button
           onClick={() => navigate(-1)}
           className="
@@ -172,9 +143,9 @@ const CustomerOrders = () => {
         </button>
         */}
 
-        <div className="">
-          <h1
-            className="
+          <div className="">
+            <h1
+              className="
               text-[20px]
               sm:text-[22px]
               md:text-[26px]
@@ -183,12 +154,12 @@ const CustomerOrders = () => {
               leading-tight
               break-words
             "
-          >
-            Customer Order's Dashboard
-          </h1>
+            >
+              Customer Order's Dashboard
+            </h1>
 
-          <p
-            className="
+            <p
+              className="
               text-[12px]
               sm:text-[13px]
               md:text-[14px]
@@ -197,49 +168,40 @@ const CustomerOrders = () => {
               leading-relaxed
               max-w-[800px]
             "
-          >
-            Check out the details of your
-            customer's orders and
-            manage them effectively.
-          </p>
+            >
+              Check out the details of your customer's orders and manage them
+              effectively.
+            </p>
+          </div>
         </div>
-      </div>
 
-      {/* Summary */}
-      <div className="mb-4 md:mb-5">
-        <OrdersSummary
-          orders={orders}
-        />
-      </div>
+        {/* Summary */}
+        <div className="mb-4 md:mb-5">
+          <OrdersSummary orders={orders} />
+        </div>
 
-      {/* Settlements */}
-      <div className="mb-4 md:mb-5 overflow-hidden">
-        <CustomerSettlements
-          onSendReminder={
-            handleSendReminder
-          }
-        />
-      </div>
+        {/* Settlements */}
+        <div className="mb-4 md:mb-5 overflow-hidden">
+          <CustomerSettlements onSendReminder={handleSendReminder} />
+        </div>
 
-      {/* Settlement History */}
-      <div className="mb-4 md:mb-5 overflow-hidden">
-        <SettlementHistory />
-      </div>
+        {/* Settlement History */}
+        <div className="mb-4 md:mb-5 overflow-hidden">
+          <SettlementHistory />
+        </div>
 
-      {/* Orders Table */}
-      <div
-        id="customer-orders-table"
-        className="
+        {/* Orders Table */}
+        <div
+          id="customer-orders-table"
+          className="
           w-full
           overflow-hidden
         "
-      >
-        <CustomerOrdersTable
-          orders={orders}
-        />
+        >
+          <CustomerOrdersTable orders={orders} />
+        </div>
       </div>
-    </div>
-  </ContentWrapper>
+    </ContentWrapper>
   );
 };
 
