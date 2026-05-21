@@ -2,49 +2,58 @@ import {
   Download,
   ArrowLeft,
   User,
-  ShoppingBag,
   CalendarDays,
   Receipt,
   BadgeDollarSign,
   PackageCheck,
   UserCircle,
 } from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
 import OrderTotalAction from "../components/OrderTotalAction";
 import OrderInfoSection from "../components/OrderInfoSection";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { ShoppingBagOutlined } from "@mui/icons-material";
+import { useGetVendorOrderDetails } from "@/features/vendor/dashboard/hooks/useAllVerdorOrders.hooks";
 
 export default function SingleOrderDetails() {
   const navigate = useNavigate();
-  const { state } = useLocation();
+  const { id } = useParams();
+  const orderId = Number(id);
 
-  const order = state?.order;
+  const { data: order, isLoading, isError } = useGetVendorOrderDetails(orderId);
 
   const methods = useForm({
     defaultValues: {
-      status: order?.status || "",
+      status: order?.orderStatusString || "",
     },
   });
 
-  // fallback on refresh
-  if (!order) {
+  function formatDate(date) {
+    if (!date) return "—";
+    return new Date(date).toLocaleString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+  }
+
+  if (!orderId) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--color-muted)] px-4">
-        <div className="w-full max-w-md ">
+        <div className="w-full max-w-md text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
             <PackageCheck size={26} className="text-[var(--color-primary)]" />
           </div>
-
           <h2 className="text-xl font-bold text-[var(--color-black)]">
-            No Order Found
+            Invalid Order
           </h2>
-
           <p className="mt-2 text-sm text-[var(--color-muted-text)]">
-            This order data is unavailable or the page was refreshed.
+            No order ID provided.
           </p>
-
           <button
             onClick={() => navigate(-1)}
             className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)]"
@@ -56,23 +65,44 @@ export default function SingleOrderDetails() {
     );
   }
 
-  function formatDate(date) {
-    if (!date) return "—";
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-[var(--color-muted-text)] text-sm">
+          Loading order details...
+        </p>
+      </div>
+    );
+  }
 
-    return new Date(date).toLocaleString("en-US", {
-      month: "long",
-      day: "numeric",
-      year: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      second: "2-digit",
-    });
+  if (isError || !order) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[var(--color-muted)] px-4">
+        <div className="w-full max-w-md text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
+            <PackageCheck size={26} className="text-[var(--color-primary)]" />
+          </div>
+          <h2 className="text-xl font-bold text-[var(--color-black)]">
+            No Order Found
+          </h2>
+          <p className="mt-2 text-sm text-[var(--color-muted-text)]">
+            This order data is unavailable or failed to load.
+          </p>
+          <button
+            onClick={() => navigate(-1)}
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-xl bg-[var(--color-primary)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--color-primary-hover)]"
+          >
+            Go Back
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (
     <ContentWrapper>
       <FormProvider {...methods}>
-        <div className="min-h-screen ">
+        <div className="min-h-screen">
           {/* HEADER */}
           <div className="mb-6 rounded-[32px] mt-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -84,12 +114,10 @@ export default function SingleOrderDetails() {
                       className="text-[var(--color-primary)]"
                     />
                   </div>
-
                   <div>
                     <h1 className="text-xl font-bold text-[var(--color-black)] md:text-2xl">
                       Order Details
                     </h1>
-
                     <p className="text-sm text-[var(--color-muted-text)]">
                       Order ID:
                       <span className="ml-1 font-semibold text-[var(--color-primary)]">
@@ -108,8 +136,8 @@ export default function SingleOrderDetails() {
           </div>
 
           {/* MAIN DETAILS CARD */}
-          <div className="overflow-hidden ">
-            <div className="grid grid-cols-1 gap-5  md:grid-cols-2 mt-6">
+          <div className="overflow-hidden">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 mt-6">
               {/* ORDER CARD */}
               <div className="overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-[var(--color-white)]">
                 <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-black-hover)] px-5 py-4">
@@ -120,20 +148,17 @@ export default function SingleOrderDetails() {
                         className="text-[var(--color-primary)]"
                       />
                     </div>
-
                     <div>
                       <h3 className="font-semibold text-[var(--color-black)]">
                         Order #{order.id}
                       </h3>
-
                       <p className="text-xs text-[var(--color-muted-text)]">
                         Order summary
                       </p>
                     </div>
                   </div>
-
                   <span className="rounded-full bg-[var(--color-primary)]/10 px-3 py-1 text-xs font-semibold text-[var(--color-primary)]">
-                    {order.status}
+                    {order.orderStatusString}
                   </span>
                 </div>
 
@@ -141,19 +166,20 @@ export default function SingleOrderDetails() {
                   <InfoRow
                     icon={CalendarDays}
                     label="Order Date"
-                    value={formatDate(order.created)}
+                    value={formatDate(order.createdOn)}
                   />
-
                   <InfoRow
                     icon={PackageCheck}
                     label="Order Status"
-                    value={order.status}
+                    value={order.orderStatusString}
                   />
-
                   <InfoRow
                     icon={BadgeDollarSign}
                     label="Order Total"
-                    value={`$${order.total?.toFixed(2) || "0.00"}`}
+                    value={
+                      order.orderTotalString ||
+                      `₹${order.orderTotal?.toFixed(2) || "0.00"}`
+                    }
                   />
                 </div>
               </div>
@@ -167,12 +193,10 @@ export default function SingleOrderDetails() {
                       className="text-[var(--color-primary)]"
                     />
                   </div>
-
                   <div>
                     <h3 className="font-semibold text-[var(--color-black)]">
                       Customer Information
                     </h3>
-
                     <p className="text-xs text-[var(--color-muted-text)]">
                       Customer details
                     </p>
@@ -183,15 +207,13 @@ export default function SingleOrderDetails() {
                   <InfoRow
                     icon={User}
                     label="Customer Name"
-                    value={order.customer}
+                    value={order.customerName}
                   />
-
                   <InfoRow
                     icon={PackageCheck}
                     label="Order Status"
-                    value={order.status}
+                    value={order.orderStatusString}
                   />
-
                   <InfoRow
                     icon={Receipt}
                     label="Order ID"
@@ -201,8 +223,8 @@ export default function SingleOrderDetails() {
               </div>
             </div>
           </div>
+
           <OrderInfoSection order={order} />
-          {/* ORDER ACTION */}
           <OrderTotalAction order={order} />
         </div>
       </FormProvider>
@@ -219,12 +241,10 @@ function InfoRow({ icon: Icon, label, value }) {
             <Icon size={16} className="text-[var(--color-primary)]" />
           </div>
         )}
-
         <span className="text-sm font-medium text-[var(--color-muted-text)]">
           {label}
         </span>
       </div>
-
       <div className="max-w-[55%] text-right text-sm text-[var(--color-black)]">
         {value}
       </div>

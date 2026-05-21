@@ -1,6 +1,3 @@
-
-
-
 import React, { useState } from "react";
 import {
   CircleDollarSign,
@@ -16,7 +13,7 @@ import RecordSettlementModal from "./RecordSettlementModal";
 import RemindSettlementModal from "./Remindsettlementmodal";
 
 
-// ─── constants ───────────────────────────────────────────────
+// ─── constants ───
 const ORDER_TOTAL = 12690;
 
 const initialSettlements = [
@@ -50,18 +47,27 @@ const fmt = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 
 const getStatus = (collected, total) => {
   if (collected <= 0)
-    return { label: "Unsettled", cls: "bg-red-50 text-red-700" };
+    return { label: "Unsettled", cls: "text-[var(--color-error)]" };
   if (collected >= total)
-    return { label: "Fully Settled", cls: "bg-green-50 text-green-800" };
-  return { label: "Partially Settled", cls: "bg-amber-50 text-amber-800" };
+    return { label: "Fully Settled", cls: "text-[var(--color-primary)]" };
+  return { label: "Partially Settled", cls: " text-[var(--color-secondary)]" };
 };
 
 const METHOD_BADGE = {
-  Cash: "bg-green-50  text-green-800",
-  UPI: "bg-blue-50   text-blue-800",
-  "Bank Transfer": "bg-purple-50 text-purple-800",
-  Card: "bg-teal-50   text-teal-800",
-  Cheque: "bg-orange-50 text-orange-800",
+  Cash:
+    "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/20",
+
+  UPI:
+    "bg-[var(--color-secondary)]/10 text-[var(--color-secondary)] border border-[var(--color-secondary)]/20",
+
+  "Bank Transfer":
+    "bg-[var(--color-black)]/5 text-[var(--color-black)] border border-[var(--color-border)]",
+
+  Card:
+    "bg-[var(--color-muted)] text-[var(--color-black)] border border-[var(--color-border)]",
+
+  Cheque:
+    "bg-[var(--color-secondary)]/5 text-[var(--color-secondary)] border border-[var(--color-secondary)]/20",
 };
 
 // ─── SlidePanel ──────────────────────────────────────────────
@@ -86,17 +92,17 @@ const SlidePanel = ({ open, onClose, settlements }) => {
       />
       <div
         style={{ fontFamily: "'Poppins', sans-serif" }}
-        className={`fixed top-0 right-0 bottom-0 w-[560px] max-w-[96vw] bg-white border-l border-gray-200
+        className={`fixed top-0 right-0 bottom-0 w-[560px] max-w-[96vw] bg-[var(--color-white)] border-l border-[var(--color-border)]
           z-50 flex flex-col transition-transform duration-300 ease-in-out
           ${open ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="flex items-start justify-between py-4 border-b border-gray-200">
+        <div className="flex items-start justify-between py-4 border-b border-[var(--color-border)]">
   <div>
-    <p className="text-sm font-semibold text-gray-800">
+    <p className="text-sm font-semibold ">
       Settlement history
     </p>
 
-    <p className="text-xs text-gray-400 mt-0.5">
+    <p className="text-xs  mt-0.5">
       {settlements.length} entries ·{" "}
       {fmt(totalCollected)} collected
     </p>
@@ -108,9 +114,8 @@ const SlidePanel = ({ open, onClose, settlements }) => {
       w-8 h-8
       flex items-center justify-center
       rounded-lg
-      bg-gray-100
-      hover:bg-gray-200
-      text-gray-500
+     
+     
       transition-colors
       shrink-0
     "
@@ -122,12 +127,12 @@ const SlidePanel = ({ open, onClose, settlements }) => {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[480px] text-xs border-collapse">
               <thead>
-                <tr className="border-b border-gray-200">
+                <tr className="border-b border-[var(--color-border)]">
                   {["#", "Date", "Amount", "Txn ID", "Method", "Balance", "Note"].map(
                     (h) => (
                       <th
                         key={h}
-                        className="text-left pb-3 pr-3 font-semibold text-gray-400 whitespace-nowrap"
+                        className="text-left pb-3 pr-3 font-semibold  whitespace-nowrap"
                       >
                         {h}
                       </th>
@@ -137,36 +142,42 @@ const SlidePanel = ({ open, onClose, settlements }) => {
               </thead>
               <tbody>
                 {rows.map((row) => (
-                  <tr key={row.id} className="border-b border-gray-100 last:border-0">
-                    <td className="py-3 pr-3 text-gray-400">{row.id}</td>
-                    <td className="py-3 pr-3 text-gray-700 whitespace-nowrap">
+                  <tr key={row.id} className="border-b border-[var(--color-border)] last:border-0">
+                    <td className="py-3 pr-3 ">{row.id}</td>
+                    <td className="py-3 pr-3  whitespace-nowrap">
                       {new Date(row.date).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "short",
                         year: "numeric",
                       })}
                     </td>
-                    <td className="py-3 pr-3 font-semibold text-green-700">
+                    <td className="py-3 pr-3 font-semibold text-[var(--color-primary)]">
                       {fmt(row.amount)}
                     </td>
-                    <td className="py-3 pr-3 text-gray-400 max-w-[100px] truncate">
+                    <td className="py-3 pr-3  max-w-[100px] truncate">
                       {row.transactionId || "—"}
                     </td>
                     <td className="py-3 pr-3">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${METHOD_BADGE[row.method] || ""}`}
-                      >
-                        {row.method}
-                      </span>
+                     <span
+  className={`
+    inline-flex items-center justify-center
+    px-3 py-1 rounded-full
+    text-[10px] font-semibold
+    whitespace-nowrap
+    ${METHOD_BADGE[row.method] || ""}
+  `}
+>
+  {row.method}
+</span>
                     </td>
                     <td
                       className={`py-3 pr-3 font-semibold ${
-                        row.balanceAfter <= 0 ? "text-green-700" : "text-amber-700"
+                        row.balanceAfter <= 0 ? "text-[var(--color-primary)]" : "text-[var(--color-secondary)]"
                       }`}
                     >
                       {row.balanceAfter <= 0 ? "Cleared" : fmt(row.balanceAfter)}
                     </td>
-                    <td className="py-3 text-gray-400">{row.note || "—"}</td>
+                    <td className="py-3 ">{row.note || "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -181,7 +192,7 @@ const SlidePanel = ({ open, onClose, settlements }) => {
 // ─── Toast ───────────────────────────────────────────────────
 const Toast = ({ show }) => (
   <div
-    className={`fixed bottom-6 right-6 z-[999] flex items-center gap-2 bg-green-50 text-[var(--color-primary)]
+    className={`fixed bottom-6 right-6 z-[999] flex items-center gap-2 text-[var(--color-primary)]
       rounded-xl py-2.5 text-sm font-semibold transition-all duration-300
       ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2 pointer-events-none"}`}
   >
@@ -238,16 +249,16 @@ const CustomerSettlements = ({ onSendReminder }) => {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-5 gap-4">
           {/* Left */}
           <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[var(--color-secondary)] flex items-center justify-center text-[var(--color-white)] shadow-sm shrink-0">
-              <ReceiptIcon size={18} strokeWidth={2} />
+            <div className="flex h-11 w-11 items-center justify-center rounded-[14px] text-[var(--color-primary)]">
+              <ReceiptIcon size={23} strokeWidth={2} />
             </div>
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-[15px] sm:text-[17px] font-semibold text-[var(--color-black)] tracking-tight">
+              <div className="flex items-center sm:gap-2 flex-wrap">
+                <h2 className="text-[20px]  font-bold text-[var(--color-black)] ">
                   Settlement Summary
                 </h2>
                 <span
-                  className={`text-[10px] sm:text-[11px] font-semibold py-1 rounded-full border border-[var(--color-border)] whitespace-nowrap ${status.cls}`}
+                  className={`text-[10px] sm:text-[11px] font-semibold py-1 sm:ml-2  whitespace-nowrap ${status.cls}`}
                 >
                   {status.label}
                 </span>
@@ -259,24 +270,31 @@ const CustomerSettlements = ({ onSendReminder }) => {
                     ORD-2026
                   </span>
                 </span>
-                <span className="w-1 h-1 rounded-full bg-[var(--color-border)] hidden sm:block" />
-                <span className="text-[11px] sm:text-xs text-[var(--color-muted-text)]">
+            
+                {/* <span className="text-[11px] sm:text-xs text-[var(--color-primary)] ml-2">
                   {settlements.length} entries
-                </span>
+                </span> */}
               </div>
             </div>
           </div>
 
           {/* Right Buttons */}
-         <div className="w-full lg:w-auto flex flex-col gap-3 shrink-0">
+        
+<div
+  className="
+    w-full lg:w-auto
+    flex flex-col lg:flex-row
+    gap-3
+    shrink-0
+    lg:items-center
+  "
+>
   {/* Top Buttons */}
-  <div className="flex items-center gap-3 overflow-x-auto pb-1 lg:overflow-visible scrollbar-hide">
+  <div className="flex items-center gap-3 overflow-x-auto pb-1 lg:pb-0 lg:overflow-visible scrollbar-hide">
     <button
       onClick={() =>
         document
-          .getElementById(
-            "customer-orders-table"
-          )
+          .getElementById("customer-orders-table")
           ?.scrollIntoView({
             behavior: "smooth",
             block: "start",
@@ -290,25 +308,19 @@ const CustomerSettlements = ({ onSendReminder }) => {
         rounded-xl
         border border-[var(--color-border)]
         bg-[var(--color-white)]
-        hover:bg-[var(--color-muted)]
+       
         text-[var(--color-black)]
-        hover:text-[var(--color-primary)]
-        shadow-sm hover:shadow-md
-        transition-all duration-300
-        shrink-0
+       
       "
     >
       <ShoppingBag size={16} />
-
       <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
         View Orders
       </span>
     </button>
 
     <button
-      onClick={() =>
-        setShowRemind(true)
-      }
+      onClick={() => setShowRemind(true)}
       className="
         h-10 sm:h-11
         min-w-max
@@ -317,46 +329,38 @@ const CustomerSettlements = ({ onSendReminder }) => {
         rounded-xl
         border border-[var(--color-border)]
         bg-[var(--color-white)]
-        hover:bg-[var(--color-muted)]
+     
         text-[var(--color-black)]
-        hover:text-[var(--color-primary)]
-        shadow-sm hover:shadow-md
-        transition-all duration-300
-        shrink-0
+      
       "
     >
       <Bell size={16} />
-
       <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
         Remind Settlement
       </span>
     </button>
   </div>
 
-  {/* Bottom Button */}
-  <button
-    onClick={() =>
-      setShowModal(true)
-    }
-    className="
-      h-10 sm:h-11
-      w-full lg:w-auto
-      px-4
-      flex items-center justify-center gap-2
-      rounded-xl
-      bg-[var(--color-secondary)]
-      hover:bg-[var(--color-secondary-hover)]
-      text-[var(--color-white)]
-      shadow-sm hover:shadow-md
-      transition-all duration-300
-    "
-  >
-    <Plus size={16} />
-
-    <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
-      Add Settlement
-    </span>
-  </button>
+  {/* Add Settlement Button */}
+  {/* Primary CTA — full width on mobile, auto on desktop */}
+            <button
+              onClick={() => setShowModal(true)}
+              className="
+                w-full sm:w-auto
+                h-10 sm:h-11
+                px-4
+                flex items-center justify-center gap-2
+                rounded-xl
+                bg-[var(--color-primary)]
+                text-[var(--color-white)]
+                border border-transparent
+              "
+            >
+              <Plus size={16} />
+              <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
+                Add Settlement
+              </span>
+            </button>
 </div>
         </div>
 

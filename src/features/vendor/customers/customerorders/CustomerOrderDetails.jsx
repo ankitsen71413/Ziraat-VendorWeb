@@ -1,4 +1,5 @@
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { ArrowLeft } from "lucide-react";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -147,13 +148,12 @@ const CustomerOrderDetails = () => {
         {/* HEADER */}
 
         <div className="flex flex-wrap items-center gap-4 mb-6">
-          <button
-            onClick={() => navigate(-1)}
-            className="w-11 h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-white)] flex items-center justify-center hover:bg-[var(--color-muted)] transition"
-          >
-            ←
-          </button>
-
+        <button
+  onClick={() => navigate(-1)}
+  className="w-11 h-11 rounded-xl border border-[var(--color-border)] bg-[var(--color-white)] flex items-center justify-center hover:bg-[var(--color-muted)] transition"
+>
+  <ArrowLeft size={20} strokeWidth={2.2} />
+</button>
           <div>
             <h1 className="text-[22px] font-semibold text-[var(--color-black)]">
               Order #{order.id}

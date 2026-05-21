@@ -5,18 +5,15 @@ export const getAllVendorOrders = async (payload) => {
 
   return response.data;
 };
-export const getVendorOrderDetails = async (vendorId, orderId) => {
-  const response = await axiosInstance.get(
-    `/vendor/${vendorId}/orders/${orderId}`,
-  );
+export const getVendorOrderDetails = async (id) => {
+  const response = await axiosInstance.get(`/api/orders/${id}`);
   return response.data;
 };
 
 export const updateVendorOrderStatus = async (vendorId, orderId, status) => {
-  const response = await axiosInstance.put(
-    `/vendor/${vendorId}/orders/${orderId}/status`,
-    { status },
-  );
+  const response = await axiosInstance.put(`/api/orders/${orderId}/status`, {
+    status,
+  });
   return response.data;
 };
 

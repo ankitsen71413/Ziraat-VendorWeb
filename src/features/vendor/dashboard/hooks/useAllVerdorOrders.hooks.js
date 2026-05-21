@@ -19,12 +19,11 @@ export const useGetAllVendorOrders = (payload) => {
   });
 };
 
-export const useGetVendorOrderDetails = (vendorId, orderId, options = {}) => {
+export const useGetVendorOrderDetails = (id) => {
   return useQuery({
-    queryKey: vendorOrderKeys.detail(vendorId, orderId),
-    queryFn: () => getVendorOrderDetails(vendorId, orderId),
-    enabled: !!vendorId && !!orderId,
-    ...options,
+    queryKey: ["vendor-order-details", id],
+    queryFn: () => getVendorOrderDetails(id),
+    enabled: !!id, // only fires when id is truthy
   });
 };
 

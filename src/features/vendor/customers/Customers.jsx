@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import { Search } from "lucide-react";
+import { Search, UserPlus } from "lucide-react";
 import { toast } from "react-toastify";
 import CustomerTable from "./components/CustomerTable";
 import CustomerModal from "./components/CustomerModal";
@@ -10,49 +10,17 @@ import EditCustomerModal from "./components/EditCustomerModal";
 import { useForm, FormProvider } from "react-hook-form";
 import ConfirmDeleteModal from "@/features/supplier-registration/vendorProfileCompletion/components/ConfirmDeleteModal";
 import Pagination from "../products/components/Pagination";
-import { useAddCustomer, useSearchCustomers } from "./hooks/usecustomerhooks";
+import {
+  useAddCustomer,
+  useSearchCustomers,
+  useGetAllCustomers,
+  useDeleteCustomer,
+  useUpdateCustomer,
+  useLinkUnlinkCustomer, // ✅ added
+} from "./hooks/usecustomerhooks";
 
 const Customers = () => {
   const vendorId = localStorage.getItem("vendor_id");
-
-  const [customers, setCustomers] = useState([
-    {
-      id: 1,
-      name: "Quarat Qadir",
-      email: "quarat@gmail.com",
-      mobile: "7051059559",
-      credit: 5000,
-      balance: 2000,
-      startDate: "2026-03-01",
-    },
-    {
-      id: 2,
-      name: "Sumaira",
-      email: "sumaira@gmail.com",
-      mobile: "8491906971",
-      credit: 10000,
-      balance: 2000,
-      startDate: "2026-04-01",
-    },
-    {
-      id: 3,
-      name: "Sehrish Bhat",
-      email: "sehrish@gmail.com",
-      mobile: "8899018126",
-      credit: 8000,
-      balance: 2000,
-      startDate: "2026-06-01",
-    },
-    {
-      id: 4,
-      name: "Tansha",
-      email: "tansha@gmail.com",
-      mobile: "7006001234",
-      credit: 6000,
-      balance: 2000,
-      startDate: "2026-01-10",
-    },
-  ]);
 
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -79,8 +47,27 @@ const Customers = () => {
   const methods = useForm({
     defaultValues: {
       mobile: "",
+      maxCreditAmount: "",
+      editMaxCreditAmount: "",
     },
   });
+
+  const {
+    data: customersData,
+    isLoading: isLoadingCustomers,
+    refetch: refetchCustomers,
+  } = useGetAllCustomers(vendorId);
+
+  const customers = (customersData?.customers || []).map((c) => ({
+    id: c.customerId,
+    name: c.customerName,
+    mobile: c.customerPhoneNumber,
+    email: c.customerEmail,
+    credit: c.credit,
+    balance: c.balance,
+    startDate: c.startDate,
+    isLinked: c.activeInactive,
+  }));
 
   const { mutate: searchCustomer, isPending: isSearchingCustomer } =
     useSearchCustomers({
@@ -89,16 +76,14 @@ const Customers = () => {
           customerId: data?.customerId || 0,
           name: data?.name || "",
           email: data?.email || "",
-          phoneNumber: data?.phoneNumber || "", // ✅ fixed: was data?.mobile
+          phoneNumber: data?.phoneNumber || "",
           credit: "",
           allowCredit: false,
           startDate: new Date(Date.now()).toISOString(),
         });
-
         setShowForm(false);
         setShowCustomerPopup(true);
       },
-
       onError: () => {
         toast.error("Customer not found");
       },
@@ -106,31 +91,60 @@ const Customers = () => {
 
   const { mutate: addCustomerMutation, isPending: isAddingCustomer } =
     useAddCustomer({
-      onSuccess: (_, variables) => {
+      onSuccess: () => {
         toast.success("Customer added successfully");
-
-        setCustomers((prev) => [
-          ...prev,
-          {
-            id: variables.payload.customerId || Date.now(),
-            name: variables.payload.name,
-            email: variables.payload.email,
-            mobile: variables.payload.mobile,
-            credit: variables.payload.maxCreditAmount,
-            balance: 0,
-            startDate: variables.payload.startDate,
-          },
-        ]);
-
+        refetchCustomers();
         setShowCustomerPopup(false);
         setCustomer(null);
         setGiveCredit("no");
+        methods.setValue("maxCreditAmount", "");
       },
-
       onError: () => {
         toast.error("Failed to add customer");
       },
     });
+
+  const { mutate: deleteCustomerMutation, isPending: isDeletingCustomer } =
+    useDeleteCustomer({
+      onSuccess: () => {
+        toast.success("Customer deleted successfully");
+        refetchCustomers();
+        setShowDeleteModal(false);
+        setDeleteId(null);
+      },
+      onError: () => {
+        toast.error("Failed to delete customer");
+      },
+    });
+
+  const { mutate: updateCustomerMutation, isPending: isUpdatingCustomer } =
+    useUpdateCustomer({
+      onSuccess: () => {
+        toast.success("Customer updated successfully");
+        refetchCustomers();
+        setShowEdit(false);
+        setEditId(null);
+        methods.setValue("editMaxCreditAmount", "");
+      },
+      onError: () => {
+        toast.error("Failed to update customer");
+      },
+    });
+
+  // ✅ Link/Unlink mutation
+  const { mutate: linkUnlinkMutation } = useLinkUnlinkCustomer({
+    onSuccess: (_, { payload }) => {
+      toast.success(
+        payload.linkUnlink
+          ? "Customer linked successfully"
+          : "Customer unlinked successfully",
+      );
+      refetchCustomers();
+    },
+    onError: () => {
+      toast.error("Failed to update customer status");
+    },
+  });
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -138,44 +152,32 @@ const Customers = () => {
 
   const handleSearchCustomer = () => {
     const mobile = methods.getValues("mobile");
-
     if (!mobile) {
       toast.error("Please enter mobile number");
       return;
     }
-
-    searchCustomer({
-      vendorId,
-      payload: {
-        phoneNumber: mobile,
-      },
-    });
+    searchCustomer({ vendorId, payload: { phoneNumber: mobile } });
   };
 
   const handleSaveCustomer = () => {
+    const maxCreditAmount = methods.getValues("maxCreditAmount");
     if (
       giveCredit === "yes" &&
-      (!customer?.maxCreditAmount || Number(customer.maxCreditAmount) <= 0)
+      (!maxCreditAmount || Number(maxCreditAmount) <= 0)
     ) {
       toast.error("Please enter valid credit amount");
       return;
     }
-
     const payload = {
       customerId: customer?.customerId || 0,
       name: customer?.name || "",
       email: customer?.email || "",
-      mobile: customer?.phoneNumber || "", // ✅ fixed: was mobile, now matches API contract
+      mobile: customer?.phoneNumber || "",
       allowCredit: giveCredit === "yes",
-      maxCreditAmount:
-        giveCredit === "yes" ? Number(customer.maxCreditAmount) : 0,
+      maxCreditAmount: giveCredit === "yes" ? Number(maxCreditAmount) : 0,
       startDate: new Date(Date.now()).toISOString(),
     };
-
-    addCustomerMutation({
-      vendorId,
-      payload,
-    });
+    addCustomerMutation({ vendorId, payload });
   };
 
   const handleEdit = (customer) => {
@@ -184,21 +186,43 @@ const Customers = () => {
     setShowEdit(true);
   };
 
+  const handleUpdateSave = ({ allowCredit, maxCreditAmount }) => {
+    if (!editId) return;
+    const payload = {
+      customerId: editId,
+      allowCredit,
+      maxCreditAmount,
+    };
+    updateCustomerMutation({ vendorId, customerId: editId, payload });
+  };
+
   const handleDelete = (id) => {
     setDeleteId(id);
     setShowDeleteModal(true);
   };
 
   const confirmDelete = () => {
-    setCustomers((prev) => prev.filter((c) => c.id !== deleteId));
-    setShowDeleteModal(false);
-    setDeleteId(null);
-    toast.success("Customer deleted successfully");
+    deleteCustomerMutation({
+      vendorId,
+      payload: { customerId: deleteId },
+    });
   };
 
   const cancelDelete = () => {
     setShowDeleteModal(false);
     setDeleteId(null);
+  };
+
+  // ✅ Toggle link/unlink — called from table, executed here
+  const handleToggleLink = (customerId, currentIsLinked) => {
+    linkUnlinkMutation({
+      vendorId,
+      payload: {
+        customerId,
+        vendorId: Number(vendorId),
+        linkUnlink: !currentIsLinked, // ✅ flips current state
+      },
+    });
   };
 
   const handleSort = (key) => {
@@ -220,9 +244,9 @@ const Customers = () => {
 
   const filteredCustomers = sortedCustomers.filter(
     (c) =>
-      c.name.toLowerCase().includes(search.toLowerCase()) ||
-      c.email.toLowerCase().includes(search.toLowerCase()) ||
-      c.mobile.includes(search),
+      c.name?.toLowerCase().includes(search.toLowerCase()) ||
+      c.email?.toLowerCase().includes(search.toLowerCase()) ||
+      c.mobile?.includes(search),
   );
 
   const totalPages = Math.ceil(filteredCustomers.length / itemsPerPage);
@@ -246,7 +270,6 @@ const Customers = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          {/* Search */}
           <div className="relative w-full sm:w-72">
             <Search
               size={18}
@@ -261,21 +284,16 @@ const Customers = () => {
                 setPage(1);
               }}
               className="
-                h-11 w-full
-                rounded-xl
+                h-11 w-full rounded-xl
                 border border-[var(--color-border)]
                 bg-[var(--color-white)]
-                pl-10 pr-3
-                text-sm
-                outline-none
-                focus:ring-2
-                focus:ring-[var(--color-secondary)]
+                pl-10 pr-3 text-sm outline-none
+                focus:ring-2 focus:ring-[var(--color-secondary)]
                 transition
               "
             />
           </div>
 
-          {/* Add Customer */}
           <button
             onClick={() => {
               setEditId(null);
@@ -291,34 +309,35 @@ const Customers = () => {
               setShowForm(true);
             }}
             className="
-              h-11 px-5
-              rounded-xl
-              bg-[var(--color-primary)]
-              hover:opacity-90
-              text-white
-              text-sm font-semibold
+              h-11 px-5 rounded-xl
+              bg-[var(--color-primary)] hover:opacity-90
+              text-white text-sm font-semibold
               flex items-center justify-center gap-2
-              shadow-sm hover:shadow-md
-              transition-all duration-300
-              whitespace-nowrap
+              shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap
             "
           >
-            <span className="text-[18px] leading-none">+</span>
+            <UserPlus size={18} strokeWidth={2.2} />
             Add Customer
           </button>
         </div>
       </div>
 
       {/* TABLE */}
-      <CustomerTable
-        customers={paginatedCustomers}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onSort={handleSort}
-        sortConfig={sortConfig}
-      />
+      {isLoadingCustomers ? (
+        <div className="flex items-center justify-center py-16 text-[var(--color-muted-text)] text-sm">
+          Loading customers...
+        </div>
+      ) : (
+        <CustomerTable
+          customers={paginatedCustomers}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+          onSort={handleSort}
+          sortConfig={sortConfig}
+          onToggleLink={handleToggleLink} // ✅ passes (customerId, currentIsLinked)
+        />
+      )}
 
-      {/* PAGINATION */}
       <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
 
       {/* ADD MODAL */}
@@ -337,6 +356,10 @@ const Customers = () => {
           setGiveCredit={setGiveCredit}
           handleSave={handleSaveCustomer}
           isAddingCustomer={isAddingCustomer}
+          onCancel={() => {
+            setShowCustomerPopup(false);
+            methods.setValue("maxCreditAmount", "");
+          }}
         />
       </FormProvider>
 
@@ -346,8 +369,8 @@ const Customers = () => {
           showEdit={showEdit}
           setShowEdit={setShowEdit}
           form={form}
-          handleChange={handleChange}
-          handleSave={() => {}}
+          handleSave={handleUpdateSave}
+          isUpdatingCustomer={isUpdatingCustomer}
         />
       </FormProvider>
 
@@ -355,7 +378,7 @@ const Customers = () => {
         visible={showDeleteModal}
         title="Delete Customer?"
         description="Are you sure you want to delete this customer? This action cannot be undone."
-        confirmText="Delete"
+        confirmText={isDeletingCustomer ? "Deleting..." : "Delete"}
         cancelText="Cancel"
         onConfirm={confirmDelete}
         onCancel={cancelDelete}

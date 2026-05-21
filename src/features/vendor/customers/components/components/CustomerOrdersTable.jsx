@@ -140,10 +140,10 @@ const CustomerOrdersTable = ({
   return (
   <div
   id="customer-history-table"
-  className="bg-[var(--color-white)] rounded-2xl border border-[var(--color-border)] shadow-sm overflow-hidden mt-4 scroll-mt-24"
+  className="bg-[var(--color-white)] rounded-2xl shadow-sm overflow-hidden mt-4 scroll-mt-24"
 >
 {/* Header Title Section */}
-<div className=" py-4 border-b border-[var(--color-border)] bg-[var(--color-white)]">
+<div className=" py-4border-[var(--color-border)] bg-[var(--color-white)]">
   <div
     className="
       flex flex-col
@@ -158,18 +158,10 @@ const CustomerOrdersTable = ({
       {/* Icon */}
       <div
         className="
-          w-10 h-10
-          sm:w-12 sm:h-12
-          rounded-2xl
-          bg-[var(--color-secondary)]
-          text-[var(--color-white)]
-          flex items-center justify-center
-          shadow-sm
-          shrink-0
-        "
+        flex h-11 w-11 items-center justify-center rounded-[14px] text-[var(--color-primary)]"
       >
         <ShoppingBag
-          size={20}
+          size={23}
           strokeWidth={2.2}
         />
       </div>
@@ -177,25 +169,14 @@ const CustomerOrdersTable = ({
       {/* Text */}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 flex-wrap">
-          <h2
-            className="
-              text-[16px]
-              sm:text-[18px]
-              font-bold
-              text-[var(--color-black)]
-              tracking-tight
-              break-words
-            "
-          >
+         <h2 className="text-[20px]  font-bold text-[var(--color-black)] ">
             Customer Orders
           </h2>
 
           <div
             className="
              py-1
-              rounded-full
-              border border-[var(--color-border)]
-              bg-[var(--color-muted)]
+            ml-2
               shrink-0
             "
           >
@@ -268,7 +249,7 @@ const CustomerOrdersTable = ({
           style={{ minWidth: 580 }}
         >
           <thead>
-            <tr className="bg-[var(--color-muted)] border-b border-[var(--color-border)]">
+            <tr className="border-b border-[var(--color-border)] bg-[var(--color-gray)] font-semibold text-[var(--color-black)] ">
               {[
                 "Order ID",
                 "Item",
@@ -282,7 +263,7 @@ const CustomerOrdersTable = ({
               ].map((h) => (
                 <th
                   key={h}
-                  className="text-left px-4 py-3 text-[10.5px] font-bold text-[var(--color-muted-text)] uppercase tracking-wider whitespace-nowrap"
+                  className="text-left px-4 py-3 text-[10.5px] font-bold  uppercase tracking-wider whitespace-nowrap"
                 >
                   {h}
                 </th>

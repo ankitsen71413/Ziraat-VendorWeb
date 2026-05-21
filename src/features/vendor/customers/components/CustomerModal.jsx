@@ -1,13 +1,9 @@
 // CustomerModal.jsx
 
 import { User2Icon } from "lucide-react";
-
 import { useFormContext } from "react-hook-form";
-
 import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
-
 import Modal from "@/components/shared/Modal";
-import Input from "@/components/shared/Input";
 
 const CustomerModal = ({
   showForm,
@@ -18,20 +14,13 @@ const CustomerModal = ({
   showCustomerPopup,
   setShowCustomerPopup,
   customer,
-  setCustomer,
   giveCredit,
   setGiveCredit,
   handleSave,
   isAddingCustomer,
+  onCancel,
 }) => {
   const { getValues } = useFormContext();
-
-  const handleCreditChange = (e) => {
-    setCustomer({
-      ...customer,
-      maxCreditAmount: e.target.value,
-    });
-  };
 
   return (
     <>
@@ -71,11 +60,7 @@ const CustomerModal = ({
       </Modal>
 
       {/* CUSTOMER DETAILS MODAL */}
-      <Modal
-        open={showCustomerPopup}
-        onClose={() => setShowCustomerPopup(false)}
-        title=""
-      >
+      <Modal open={showCustomerPopup} onClose={onCancel} title="">
         {/* Header */}
         <div className="flex items-center gap-3 pb-5 border-b border-[var(--color-border)]">
           <div
@@ -94,7 +79,6 @@ const CustomerModal = ({
             <h3 className="text-[20px] font-bold text-[var(--color-black)]">
               Customer Details
             </h3>
-
             <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
               View and manage customer information
             </p>
@@ -105,54 +89,44 @@ const CustomerModal = ({
         <div className="pt-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
-              {
-                label: "Customer ID",
-                value: customer?.customerId,
-              },
-              {
-                label: "Name",
-                value: customer?.name,
-              },
-              {
-                label: "Email",
-                value: customer?.email,
-              },
-              {
-                label: "Mobile",
-                value: customer?.phoneNumber,
-              },
+              { label: "Customer ID", value: customer?.customerId },
+              { label: "Name", value: customer?.name },
+              { label: "Email", value: customer?.email },
+              { label: "Mobile", value: customer?.phoneNumber },
               {
                 label: "Start Date",
-                value: new Date(Date.now()).toISOString(),
+                value: new Date(Date.now()).toLocaleDateString("en-IN", {
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                }),
               },
             ].map((item, index) => (
               <div
                 key={index}
                 className="
-                    rounded-2xl
-                    border border-[var(--color-border)]
-                    bg-[var(--color-muted)]
-                    p-4
-                  "
+                  rounded-2xl
+                  border border-[var(--color-border)]
+                  bg-[var(--color-muted)]
+                  p-4
+                "
               >
                 <label className="text-[11px] uppercase tracking-wide font-semibold text-[var(--color-muted-text)]">
                   {item.label}
                 </label>
-
                 <p className="text-[14px] font-semibold text-[var(--color-black)] mt-2 break-words">
                   {item.value || "—"}
                 </p>
               </div>
             ))}
 
-            {/* Credit */}
+            {/* Allow Credit */}
             <div className="sm:col-span-2 rounded-2xl border border-[var(--color-border)] p-4">
               <div className="flex items-center justify-between flex-wrap gap-4">
                 <div>
                   <h4 className="text-[14px] font-semibold text-[var(--color-black)]">
                     Allow Credit
                   </h4>
-
                   <p className="text-[12px] text-[var(--color-muted-text)] mt-1">
                     Enable customer credit access
                   </p>
@@ -163,15 +137,15 @@ const CustomerModal = ({
                     <label
                       key={value}
                       className={`
-                          flex items-center gap-2
-                          px-4 py-2 rounded-xl
-                          border cursor-pointer transition
-                          ${
-                            giveCredit === value
-                              ? "border-[var(--color-secondary)] bg-[var(--color-muted)]"
-                              : "border-[var(--color-border)]"
-                          }
-                        `}
+                        flex items-center gap-2
+                        px-4 py-2 rounded-xl
+                        border cursor-pointer transition
+                        ${
+                          giveCredit === value
+                            ? "border-[var(--color-secondary)] bg-[var(--color-muted)]"
+                            : "border-[var(--color-border)]"
+                        }
+                      `}
                     >
                       <input
                         type="radio"
@@ -179,7 +153,6 @@ const CustomerModal = ({
                         onChange={() => setGiveCredit(value)}
                         className="accent-[var(--color-secondary)]"
                       />
-
                       <span className="text-sm font-medium capitalize">
                         {value}
                       </span>
@@ -188,29 +161,14 @@ const CustomerModal = ({
                 </div>
               </div>
 
-              {/* Credit Input */}
-
+              {/* ✅ FormNumberInput writes to form — getValues("maxCreditAmount") works */}
               {giveCredit === "yes" && (
                 <div className="mt-4">
-                  <label className="text-[12px] font-medium text-[var(--color-muted-text)] block mb-2">
-                    Maximum Credit Amount
-                  </label>
-
-                  <input
+                  <FormNumberInput
+                    name="maxCreditAmount"
+                    label="Maximum Credit Amount"
                     type="number"
-                    value={customer?.maxCreditAmount || ""}
-                    onChange={handleCreditChange}
                     placeholder="Enter credit amount"
-                    className="
-        h-12 w-full rounded-xl
-        border border-[var(--color-border)]
-        bg-[var(--color-white)]
-        px-4 text-sm
-        outline-none
-        focus:ring-2
-        focus:ring-[var(--color-secondary)]
-        transition
-      "
                   />
                 </div>
               )}
@@ -220,14 +178,13 @@ const CustomerModal = ({
           {/* Footer */}
           <div className="flex justify-end gap-3 pt-6">
             <button
-              onClick={() => setShowCustomerPopup(false)}
+              onClick={onCancel}
               className="
                 h-11 px-5 rounded-xl
                 border border-[var(--color-border)]
                 text-[var(--color-black)]
                 hover:bg-[var(--color-muted)]
-                transition-all
-                font-medium
+                transition-all font-medium
               "
             >
               Cancel
@@ -242,8 +199,7 @@ const CustomerModal = ({
                 text-white
                 hover:opacity-90
                 shadow-sm hover:shadow-md
-                transition-all
-                font-medium
+                transition-all font-medium
               "
             >
               {isAddingCustomer ? "Saving..." : "Save Changes"}
