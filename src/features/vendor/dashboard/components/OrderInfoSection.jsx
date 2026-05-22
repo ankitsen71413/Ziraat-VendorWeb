@@ -53,13 +53,13 @@ export default function OrderInfoSection({ order }) {
 
 function InfoRow({ icon: Icon, label, value }) {
   return (
-    <div className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-[var(--color-muted)]">
+    <div className="flex items-center justify-between gap-4  py-4 ">
       <div className="flex items-center gap-3">
         {Icon && (
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-primary)]/10">
+          <div className="flex h-9 w-9 items-center justify-center  bg-[var(--color-primary)]/10">
             <Icon
               size={16}
-              className="text-[var(--color-primary)]"
+              className="text-[var(--color-muted-text)]"
             />
           </div>
         )}
@@ -76,16 +76,14 @@ function InfoRow({ icon: Icon, label, value }) {
   );
 }
   return (
-    <div className="space-y-8">
+    <div className="border-b border-[var(--color-border)]  py-5 ">
       {/* ADDRESS INFORMATION */}
-      <div className="overflow-hidden  mt-6" >
-        {/* Header */}
-       <div className="py-5">
-  <div className="flex items-center gap-3">
-    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary)]/10">
+       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+  <div className="flex items-start gap-4 ">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[28px] border border-[var(--color-white)] bg-[var(--color-primary)] ">
       <MapPinIcon
         size={18}
-        className="text-[var(--color-primary)]"
+        className="text-[var(--color-white)]"
       />
     </div>
 
@@ -102,11 +100,11 @@ function InfoRow({ icon: Icon, label, value }) {
 </div>
 
 {/* Body */}
-<div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+<div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2  ">
   {/* Billing Address */}
-  <div className="group overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-[var(--color-white)] ">
+  <div className=" overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)] ">
     {/* Top */}
-    <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] px-5 py-4">
+    <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-4">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
           <Receipt
@@ -161,7 +159,7 @@ function InfoRow({ icon: Icon, label, value }) {
   {/* Shipping Address */}
   <div className="group overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-[var(--color-white)] ">
     {/* Top */}
-    <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] px-5 py-4">
+    <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)]  py-4">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
           <Package
@@ -213,44 +211,51 @@ function InfoRow({ icon: Icon, label, value }) {
     </div>
   </div>
 </div>
-      </div>
+      
 
       {/* PRODUCT INFORMATION */}
-      <div className="overflow-hidden rounded-[32px] bg-[var(--color-white)] shadow-sm w-full">
+      <div className="overflow-hidden  bg-[var(--color-white)] shadow-sm w-full">
   {/* Header */}
-  <div className="py-4 sm:py-5">
-    <div className="flex items-start sm:items-center gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)]/10">
-        <Package2
-          size={18}
-          className="text-[var(--color-primary)]"
-        />
-      </div>
+  <div className="mt-4">
+  
+  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+  <div className="flex items-start gap-4">
+    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[28px] border border-[var(--color-white)] bg-[var(--color-primary)] ">
+       <Package2
+        size={18}
+        className="text-[var(--color-white)]"
+      />
+    </div>
 
-      <div className="min-w-0">
-        <h2 className="text-[16px] sm:text-[18px] lg:text-[20px] font-bold text-[var(--color-black)] leading-tight">
-          Product Information
-        </h2>
+    <div>
+      <h2 className="text-[20px] font-bold text-[var(--color-black)]">
+           Product Information
+      </h2>
 
-        <p className="text-[11px] sm:text-xs text-[var(--color-muted-text)]">
-          Order product details
-        </p>
-      </div>
+      <p className="text-xs text-[var(--color-muted-text)]">
+     Order product details
+      </p>
     </div>
   </div>
+</div>
+</div>
+
+
+
+
 
   {/* Table */}
-  <div className="mt-4 w-full overflow-hidden">
+  <div className="mt-6 w-full overflow-hidden">
     <div
       className="
         overflow-x-auto
         rounded-[24px]
         border border-[var(--color-border)]
-        [-webkit-overflow-scrolling:touch]
+      
       "
     >
       <table className="w-full min-w-[950px] lg:min-w-full">
-        <thead className="bg-[var(--color-black-hover)]">
+        <thead className="bg-[var(--color-gray)]">
           <tr>
             <th className="whitespace-nowrap px-4 sm:px-5 py-4 text-left text-[11px] sm:text-[12px] font-semibold uppercase text-[var(--color-black)]">
               Product
