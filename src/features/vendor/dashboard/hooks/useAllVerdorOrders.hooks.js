@@ -2,6 +2,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   addVendorOrderNote,
   getAllVendorOrders,
+  getOrderHistory,
+  getorderstatuses,
   getVendorOrderDetails,
   updateVendorOrderStatus,
 } from "../services/getAllVendorOrders.services";
@@ -27,24 +29,36 @@ export const useGetVendorOrderDetails = (id) => {
   });
 };
 
-export const useUpdateVendorOrderStatus = (vendorId, options = {}) => {
+export const useUpdateVendorOrderStatus = (options = {}) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ orderId, status }) =>
-      updateVendorOrderStatus(vendorId, orderId, status),
-    onSuccess: (data, { orderId }) => {
+    mutationFn: ({ orderId, statusId, note }) =>
+      updateVendorOrderStatus(orderId, { statusId, note }),
+    onSuccess: (_, { orderId }) => {
       queryClient.invalidateQueries({
-        queryKey: vendorOrderKeys.all(vendorId),
+        queryKey: ["vendor-order-details", orderId],
       });
-      queryClient.invalidateQueries({
-        queryKey: vendorOrderKeys.detail(vendorId, orderId),
-      });
+      queryClient.invalidateQueries({ queryKey: ["vendor-orders"] });
     },
     ...options,
   });
 };
 
+export const useGetOrderStatuses = () => {
+  return useQuery({
+    queryKey: ["order-statuses"],
+    queryFn: getorderstatuses,
+    staleTime: Infinity, // statuses never change, no need to refetch
+  });
+};
+export const useGetOrderHistory = (id) => {
+  return useQuery({
+    queryKey: ["order-history", id],
+    queryFn: () => getOrderHistory(id),
+    enabled: !!id,
+  });
+};
 export const useAddVendorOrderNote = (vendorId, options = {}) => {
   const queryClient = useQueryClient();
 

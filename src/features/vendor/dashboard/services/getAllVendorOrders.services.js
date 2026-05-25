@@ -10,10 +10,20 @@ export const getVendorOrderDetails = async (id) => {
   return response.data;
 };
 
-export const updateVendorOrderStatus = async (vendorId, orderId, status) => {
-  const response = await axiosInstance.put(`/api/orders/${orderId}/status`, {
-    status,
-  });
+export const updateVendorOrderStatus = async (id, body) => {
+  const response = await axiosInstance.post(
+    `/api/orders/change-order-status/${id}`,
+    body,
+  );
+  return response.data;
+};
+export const getorderstatuses = async () => {
+  const response = await axiosInstance.get("/api/orders/order-status");
+  return response.data;
+};
+
+export const getOrderHistory = async (id) => {
+  const response = await axiosInstance.get(`/api/orders/${id}/history`);
   return response.data;
 };
 
