@@ -13,9 +13,9 @@ export const getCustomerDetails = async (customerId) => {
   return response.data;
 };
 
-export const getCustomerOrders = async (customerId) => {
+export const getCustomerOrders = async (vendorId, customerId) => {
   const response = await axiosInstance.get(
-    `/vendor/customers/${customerId}/orders`,
+    `api/vendors/${vendorId}/customers/${customerId}/orders`,
   );
   return response.data;
 };
@@ -25,21 +25,16 @@ export const getOrderDetails = async (orderId) => {
   return response.data;
 };
 
-export const getAllSettlements = async () => {
-  const response = await axiosInstance.get("/vendor/settlements");
-  return response.data;
-};
-
-export const getSettlementDetails = async (settlementId) => {
+export const getAllSettlements = async (vendorId, customerId) => {
   const response = await axiosInstance.get(
-    `/vendor/settlements/${settlementId}`,
+    `api/vendors/${vendorId}/customers/${customerId}/settlement/summary`,
   );
   return response.data;
 };
 
-export const addSettlement = async (settlementData) => {
+export const addSettlement = async (vendorId, customerId, settlementData) => {
   const response = await axiosInstance.post(
-    "/vendor/settlements",
+    `/api/vendors/${vendorId}/customers/${customerId}/settlement/add`,
     settlementData,
   );
   return response.data;
@@ -104,6 +99,13 @@ export const updateCustomer = async (vendorId, customerId, payload) => {
   const response = await axiosInstance.post(
     `api/vendors/${vendorId}/customers/update`,
     payload,
+  );
+  return response.data;
+};
+
+export const getCustomerProfile = async (userId) => {
+  const response = await axiosInstance.get(
+    `/api/core/userProfile/GetProfileByUserId?userId=${userId}`,
   );
   return response.data;
 };
