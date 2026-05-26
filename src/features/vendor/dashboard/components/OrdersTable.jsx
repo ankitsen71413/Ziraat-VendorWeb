@@ -541,19 +541,22 @@ function FilterPanel({
       style={{
         padding: isMobile ? "12px" : "16px",
         borderBottom: "1px solid var(--color-border)",
-        background: "color-mix(in srgb, var(--color-gray) 40%, transparent)",
+        background:
+          "color-mix(in srgb, var(--color-gray) 40%, transparent)",
       }}
     >
       <div
         style={{
           display: "grid",
           gridTemplateColumns: isMobile
-            ? "1fr 1fr"
-            : "repeat(auto-fit, minmax(160px, 1fr))",
-          gap: isMobile ? 10 : 12,
+            ? "1fr"
+            : "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: 14,
+          alignItems: "end", // aligns all fields nicely
         }}
       >
-        <div>
+        {/* Order ID */}
+        <div style={{ minWidth: 0 }}>
           <FormNumberInput
             name="filterId"
             label="Order ID"
@@ -563,7 +566,8 @@ function FilterPanel({
           />
         </div>
 
-        <div>
+        {/* Status */}
+        <div style={{ minWidth: 0 }}>
           <SingleSelectDropdown
             name="filterStatus"
             label="Status"
@@ -573,71 +577,80 @@ function FilterPanel({
           />
         </div>
 
-        <div style={{ gridColumn: isMobile ? "1 / -1" : "auto" }}>
-          <label>Name</label>
-
+        {/* Customer Name */}
+        <div style={{ minWidth: 0 }}>
           <FormInput
             name="filterCustomer"
             label="Customer"
             type="text"
-            placeholder="Search name"
+            placeholder="Search customer"
             showInputLabel={false}
           />
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            gap: 8,
-            gridColumn: isMobile ? "1 / -1" : "auto",
-            minWidth: 0,
-          }}
-        >
-          <DateInput
-            label="From"
-            value={filterFrom}
-            onChange={(val) => setFilterFrom(val)}
-          />
+        {/* Date Range */}
+      {/* Date Range */}
+<div
+  style={{
+    display: "flex",
+    flexDirection: "column",
+    gap: 10,
+    minWidth: 0,
+  }}
+>
+  <DateInput
+    label="From"
+    value={filterFrom}
+    onChange={(val) => setFilterFrom(val)}
+  />
 
-          <DateInput
-            label="To"
-            value={filterTo}
-            onChange={(val) => setFilterTo(val)}
-          />
-        </div>
+  <DateInput
+    label="To"
+    value={filterTo}
+    onChange={(val) => setFilterTo(val)}
+  />
+</div>
       </div>
 
+      {/* Active Filters */}
       {activeFilters.length > 0 && (
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            marginTop: 12,
+            marginTop: 14,
             paddingTop: 12,
             borderTop: "1px solid var(--color-border)",
             flexWrap: "wrap",
-            gap: 6,
+            gap: 10,
           }}
         >
           <button
             type="button"
             onClick={onClearAll}
             style={{
-              fontSize: 12,
+              fontSize: 13,
               color: "var(--color-muted-text)",
               background: "none",
               border: "none",
               cursor: "pointer",
               textDecoration: "underline",
-              textUnderlineOffset: 2,
+              textUnderlineOffset: 3,
               padding: 0,
+              whiteSpace: "nowrap",
             }}
           >
             Clear all filters
           </button>
 
-          <span style={{ fontSize: 12, color: "var(--color-muted-text)" }}>
+          <span
+            style={{
+              fontSize: 13,
+              color: "var(--color-muted-text)",
+              whiteSpace: "nowrap",
+            }}
+          >
             {activeFilters.length} filter
             {activeFilters.length > 1 ? "s" : ""} active
           </span>

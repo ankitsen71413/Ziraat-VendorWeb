@@ -34,8 +34,8 @@ export default function MyOrders() {
 
   const orders =
     data?.items?.map((item) => ({
-      id: item.id, // ✅ correct
-      status: item.orderStatusString, // ✅ fix: use the string, e.g. "Shipping"
+      id: item.id, 
+      status: item.orderStatusString, 
       customer: item.customerName,
       created: item.createdOn,
       total: item.orderTotal,
