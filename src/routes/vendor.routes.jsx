@@ -73,7 +73,7 @@ const VendorRoutes = [
       <Route path="/customer-orders" element={<CustomerOrders />} />
       <Route path="/customer-details" element={<CustomerDetaitls />} />
       <Route
-        path="/customer-order-details/:orderId"
+        path="/customer-order-details/:id"
         element={<CustomerOrderDetails />}
       />
       <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 const CustomerTable = ({
   customers,
-  onEdit, // ✅ was missing from destructure
+  onEdit,
   onDelete,
   onSort,
   sortConfig,
@@ -50,35 +50,29 @@ const CustomerTable = ({
                   Name {getSortIcon("name")}
                 </span>
               </th>
-
               <th className={headerClass} onClick={() => onSort?.("mobile")}>
                 <span className="flex items-center">
                   Mobile {getSortIcon("mobile")}
                 </span>
               </th>
-
               <th className={headerClass} onClick={() => onSort?.("credit")}>
                 <span className="flex items-center">
                   Credit {getSortIcon("credit")}
                 </span>
               </th>
-
               <th className={headerClass} onClick={() => onSort?.("balance")}>
                 <span className="flex items-center">
                   Balance {getSortIcon("balance")}
                 </span>
               </th>
-
               <th className={headerClass} onClick={() => onSort?.("startDate")}>
                 <span className="flex items-center">
                   Start Date {getSortIcon("startDate")}
                 </span>
               </th>
-
               <th className={headerClass}>
                 <span className="flex justify-center">Active/Inactive</span>
               </th>
-
               <th className="p-3 text-center whitespace-nowrap">Actions</th>
             </tr>
           </thead>
@@ -102,7 +96,11 @@ const CustomerTable = ({
                   {/* Name */}
                   <td
                     className="p-3 whitespace-nowrap text-[var(--color-black)] underline cursor-pointer"
-                    onClick={() => navigate("/customer-details")}
+                    onClick={() =>
+                      navigate("/customer-details", {
+                        state: { customerId: c.id },
+                      })
+                    }
                   >
                     {c.name || "—"}
                   </td>
@@ -119,16 +117,7 @@ const CustomerTable = ({
 
                   {/* Balance */}
                   <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                    <span
-                      className="
-                        inline-flex items-center
-                        px-2.5 py-1
-                        rounded-full
-                        text-[var(--color-secondary)]
-                        text-[12px]
-                        font-semibold
-                      "
-                    >
+                    <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[12px] font-semibold">
                       ₹{c.balance ?? 0}
                     </span>
                   </td>
@@ -139,7 +128,6 @@ const CustomerTable = ({
                   </td>
 
                   {/* Active/Inactive toggle */}
-                  {/* Active/Inactive toggle */}
                   <td className="p-3 whitespace-nowrap">
                     <div className="flex justify-center">
                       <label className="relative inline-flex items-center cursor-pointer">
@@ -147,7 +135,7 @@ const CustomerTable = ({
                           type="checkbox"
                           className="sr-only peer"
                           checked={c.isLinked ?? false}
-                          onChange={() => onToggleLink?.(c.id, c.isLinked)} // ✅ passes both
+                          onChange={() => onToggleLink?.(c.id, c.isLinked)}
                         />
                         <div className="w-11 h-6 bg-gray-300 peer-checked:bg-green-500 rounded-full transition-colors duration-300"></div>
                         <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 peer-checked:translate-x-5"></span>
@@ -161,7 +149,11 @@ const CustomerTable = ({
                     <div className="relative group inline-flex">
                       <button
                         type="button"
-                        onClick={() => navigate("/customer-orders")}
+                        onClick={() =>
+                          navigate("/customer-orders", {
+                            state: { customerId: c.id },
+                          })
+                        }
                         className="mr-3 hover:scale-110 transition duration-200"
                       >
                         <EyeIcon
@@ -169,30 +161,12 @@ const CustomerTable = ({
                           className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
                         />
                       </button>
-                      <span
-                        className="
-                          absolute left-1/2 -translate-x-1/2
-                          top-[-34px]
-                          whitespace-nowrap
-                          rounded-md
-                          bg-gray-900
-                          text-white
-                          text-[10px]
-                          px-2 py-1
-                          shadow-md
-                          opacity-0 invisible
-                          group-hover:opacity-100
-                          group-hover:visible
-                          transition-all duration-200
-                          pointer-events-none
-                          z-50
-                        "
-                      >
+                      <span className="absolute left-1/2 -translate-x-1/2 top-[-34px] whitespace-nowrap rounded-md bg-gray-900 text-white text-[10px] px-2 py-1 shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none z-50">
                         View Settlement
                       </span>
                     </div>
 
-                    {/* ✅ Edit button */}
+                    {/* Edit button */}
                     <button
                       type="button"
                       onClick={() => onEdit?.(c)}

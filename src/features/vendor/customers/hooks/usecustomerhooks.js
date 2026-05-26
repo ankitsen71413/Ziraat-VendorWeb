@@ -9,8 +9,8 @@ import {
   getAllSettlements,
   getCustomerDetails,
   getCustomerOrders,
+  getCustomerProfile,
   getOrderDetails,
-  getSettlementDetails,
   linkUnlinkCustomer,
   searchCustomers,
   updateCustomer,
@@ -56,10 +56,12 @@ export const useGetCustomerDetails = (customerId, options = {}) => {
 };
 
 export const useGetCustomerOrders = (customerId, options = {}) => {
+  const vendorId = localStorage.getItem("vendor_id");
+
   return useQuery({
-    queryKey: vendorKeys.customerOrders(customerId),
-    queryFn: () => getCustomerOrders(customerId),
-    enabled: !!customerId,
+    queryKey: ["customer-orders", vendorId, customerId],
+    queryFn: () => getCustomerOrders(vendorId, customerId),
+    enabled: !!customerId && !!vendorId,
     ...options,
   });
 };
@@ -84,22 +86,25 @@ export const useGetOrderDetails = (orderId, options = {}) => {
 
 // ─── Settlement Queries ─────────────────────────────────────────────────────────
 
-export const useGetAllSettlements = (options = {}) => {
+export const useGetAllSettlements = (customerId, options = {}) => {
+  const vendorId = localStorage.getItem("vendor_id");
+
   return useQuery({
-    queryKey: vendorKeys.settlements(),
-    queryFn: getAllSettlements,
+    queryKey: ["settlements", vendorId, customerId],
+    queryFn: () => getAllSettlements(vendorId, customerId),
+    enabled: !!customerId && !!vendorId,
     ...options,
   });
 };
 
-export const useGetSettlementDetails = (settlementId, options = {}) => {
-  return useQuery({
-    queryKey: vendorKeys.settlement(settlementId),
-    queryFn: () => getSettlementDetails(settlementId),
-    enabled: !!settlementId,
-    ...options,
-  });
-};
+// export const useGetSettlementDetails = (settlementId, options = {}) => {
+//   return useQuery({
+//     queryKey: vendorKeys.settlement(settlementId),
+//     queryFn: () => getSettlementDetails(settlementId),
+//     enabled: !!settlementId,
+//     ...options,
+//   });
+// };
 
 // ─── Customer Mutations ─────────────────────────────────────────────────────────
 
@@ -179,12 +184,17 @@ export const useBlockUnblockCustomer = (options = {}) => {
 
 // ─── Settlement Mutations ───────────────────────────────────────────────────────
 
-export const useAddSettlement = (options = {}) => {
+export const useAddSettlement = (customerId, options = {}) => {
+  const vendorId = localStorage.getItem("vendor_id");
   const queryClient = useQueryClient();
+
   return useMutation({
-    mutationFn: (settlementData) => addSettlement(settlementData),
+    mutationFn: (settlementData) =>
+      addSettlement(vendorId, customerId, settlementData),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: vendorKeys.settlements() });
+      queryClient.invalidateQueries({
+        queryKey: ["settlements", vendorId, customerId],
+      });
     },
     ...options,
   });
@@ -213,5 +223,13 @@ export const useDeleteSettlement = (options = {}) => {
       queryClient.invalidateQueries({ queryKey: vendorKeys.settlements() });
     },
     ...options,
+  });
+};
+
+export const useGetCustomerProfile = (userId) => {
+  return useQuery({
+    queryKey: ["customer-profile", userId],
+    queryFn: () => getCustomerProfile(userId),
+    enabled: !!userId,
   });
 };
