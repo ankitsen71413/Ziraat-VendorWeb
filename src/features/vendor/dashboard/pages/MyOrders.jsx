@@ -32,15 +32,15 @@ export default function MyOrders() {
 
   const { data, isLoading, isError } = useGetAllVendorOrders(payload);
 
-  const orders =
-    data?.items?.map((item) => ({
-      id: item.id, // ✅ correct
-      status: item.orderStatusString, // ✅ fix: use the string, e.g. "Shipping"
-      customer: item.customerName,
-      created: item.createdOn,
-      total: item.orderTotal,
-      totalString: item.orderTotalString,
-    })) || [];
+ const orders =
+  data?.items?.map((item) => ({
+    id: item.id,
+    status: item.orderStatus,        
+    customer: item.customerName,
+    created: item.createdOn,
+    total: item.orderTotal,
+    totalString: item.orderTotalString,
+  })) || [];
 
   return (
     <ContentWrapper>

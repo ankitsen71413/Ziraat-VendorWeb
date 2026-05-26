@@ -56,9 +56,9 @@ export default function OrderInfoSection({ order }) {
             <MapPinIcon size={18} className="text-[var(--color-white)]" />
           </div>
           <div>
-            <h2 className="text-[20px] font-bold text-[var(--color-black)]">
+       <h1 className=" text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
               Address Information
-            </h2>
+            </h1>
             <p className="text-xs text-[var(--color-muted-text)]">
               Customer shipping & billing details
             </p>
@@ -193,9 +193,9 @@ export default function OrderInfoSection({ order }) {
                 <Package2 size={18} className="text-[var(--color-white)]" />
               </div>
               <div>
-                <h2 className="text-[20px] font-bold text-[var(--color-black)]">
+             <h1 className=" text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
                   Product Information
-                </h2>
+                </h1>
                 <p className="text-xs text-[var(--color-muted-text)]">
                   Order product details
                 </p>

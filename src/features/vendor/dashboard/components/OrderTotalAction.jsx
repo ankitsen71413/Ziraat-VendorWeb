@@ -15,6 +15,7 @@ import {
   useGetOrderStatuses,
 } from "@/features/vendor/dashboard/hooks/useAllVerdorOrders.hooks";
 import { useParams } from "react-router-dom";
+import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 
 export default function OrderTotalAction({ order, orderHistory = [] }) {
   const { id } = useParams();
@@ -81,9 +82,9 @@ export default function OrderTotalAction({ order, orderHistory = [] }) {
               <Receipt size={18} className="text-[var(--color-white)]" />
             </div>
             <div>
-              <h2 className="text-[20px] font-bold text-[var(--color-black)]">
+            <h1 className=" text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
                 Order Total & Action
-              </h2>
+              </h1>
               <p className="text-xs text-[var(--color-muted-text)]">
                 Manage order activity and payment summary
               </p>
@@ -95,28 +96,36 @@ export default function OrderTotalAction({ order, orderHistory = [] }) {
           {/* LEFT */}
           <div className="space-y-6">
             {/* HISTORY CARD */}
-            <div className="overflow-hidden rounded-[32px] border border-[var(--color-primary)]/10 bg-[linear-gradient(135deg,rgba(var(--color-primary-rgb),0.025)_0%,#ffffff_45%,rgba(var(--color-primary-rgb),0.015)_100%)] shadow-[0_10px_40px_rgba(15,23,42,0.05)]">
-              <div className="flex items-center justify-between border-b border-[var(--color-border)]/70 px-6 py-5">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                    <ClipboardList
-                      size={24}
-                      className="text-[var(--color-primary)]"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-[20px] font-bold tracking-[-0.03em] text-[var(--color-black)]">
-                      Order History
-                    </h3>
-                    <p className="text-xs text-[var(--color-muted-text)]">
-                      Track updates and changes
-                    </p>
-                  </div>
-                </div>
-                <div className="rounded-2xl bg-[var(--color-primary)]/10 px-4 py-2 text-xs font-semibold text-[var(--color-primary)]">
-                  {history.length} Updates
-                </div>
-              </div>
+            <div className="overflow-hidden rounded-[32px] border border-[var(--color-primary)]/10">
+              <div className="border-b border-[var(--color-border)]/70 px-4 sm:px-6 py-5">
+  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    
+    {/* Left */}
+    <div className="flex items-center gap-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary)]/10">
+        <ClipboardList
+          size={18}
+          className="text-[var(--color-primary)]"
+        />
+      </div>
+
+      <div className="min-w-0">
+        <h3 className="text-[15px] sm:text-[16px] font-semibold text-[var(--color-black)]">
+          Order History
+        </h3>
+
+        <p className="text-[11px] sm:text-xs text-[var(--color-muted-text)]">
+          Track updates and changes
+        </p>
+      </div>
+    </div>
+
+    {/* Updates Badge */}
+    <div className="w-fit rounded-2xl bg-[var(--color-primary)]/10 px-4 py-2 text-[11px] sm:text-xs font-semibold text-[var(--color-primary)]">
+      {history.length} Updates
+    </div>
+  </div>
+</div>
 
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] lg:min-w-full">
@@ -171,8 +180,8 @@ export default function OrderTotalAction({ order, orderHistory = [] }) {
             </div>
 
             {/* UPDATE ORDER CARD */}
-            <div className="overflow-hidden rounded-[32px] border border-[var(--color-primary)]/10 bg-white shadow-[0_10px_40px_rgba(15,23,42,0.05)]">
-              <div className="border-b border-[var(--color-border)]/70 px-6 py-5">
+            <div className="overflow-hidden bg-white ">
+              <div className="border-b border-[var(--color-border)] px-6 py-5">
                 <div className="flex items-center gap-4">
                   <div className="flex shrink-0 items-center justify-center">
                     <ClipboardList
@@ -181,9 +190,9 @@ export default function OrderTotalAction({ order, orderHistory = [] }) {
                     />
                   </div>
                   <div>
-                    <h2 className="text-[18px] font-bold text-[var(--color-black)]">
+                  <h3 className="text-[15px] sm:text-[16px] font-semibold text-[var(--color-black)]">
                       Update Order
-                    </h2>
+                    </h3>
                     <p className="text-xs text-[var(--color-muted-text)]">
                       Update status and add notes
                     </p>
@@ -191,34 +200,26 @@ export default function OrderTotalAction({ order, orderHistory = [] }) {
                 </div>
               </div>
 
-              <div className="space-y-5 p-6">
+              <div className="space-y-5   ">
                 <div>
-                  <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--color-muted-text)]">
-                    Order Status
-                  </label>
-                  <div className="relative">
-                    <select
-                      value={statusId}
-                      onChange={(e) => setStatusId(e.target.value)}
-                      disabled={statusLoading}
-                      className="w-full appearance-none rounded-[20px] border border-[var(--color-border)] bg-[var(--color-muted)]/20 px-4 py-3.5 pr-10 text-sm font-medium text-[var(--color-black)] outline-none transition duration-200 focus:border-[var(--color-primary)] focus:bg-white disabled:opacity-50"
-                    >
-                      <option value="" disabled>
-                        {statusLoading
-                          ? "Loading statuses..."
-                          : "Change status"}
-                      </option>
-                      {statusOptions.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.name}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      size={16}
-                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-muted-text)]"
-                    />
-                  </div>
+                 
+                
+                    <SingleSelectInput
+  name="statusId"
+  label="Order Status"
+  placeholder="Change status"
+  disabled={statusLoading}
+  searchable
+  modalLabel="Change Order Status"
+  options={statusOptions.map((s) => ({
+    label: s.name,
+    value: s.id,
+  }))}
+  onValueChange={(value) => {
+    setStatusId(value);
+  }}
+/>
+                    
                 </div>
 
                 <div>
@@ -234,7 +235,9 @@ export default function OrderTotalAction({ order, orderHistory = [] }) {
                   />
                 </div>
 
-                <button
+               
+              </div>
+               <button
                   onClick={handleSave}
                   disabled={!statusId || isPending}
                   className="inline-flex h-12 items-center gap-2 rounded-[18px] bg-[var(--color-primary)] px-6 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(0,0,0,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(0,0,0,0.16)] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
@@ -242,86 +245,104 @@ export default function OrderTotalAction({ order, orderHistory = [] }) {
                   <SaveAll size={16} />
                   {isPending ? "Saving..." : "Save Changes"}
                 </button>
-              </div>
             </div>
           </div>
 
           {/* RIGHT — Payment Summary */}
-          <div>
-            <div className="overflow-hidden rounded-[32px] border border-[var(--color-primary)]/10 bg-[linear-gradient(135deg,rgba(var(--color-primary-rgb),0.03)_0%,#ffffff_45%,rgba(var(--color-primary-rgb),0.015)_100%)] shadow-[0_10px_40px_rgba(15,23,42,0.05)] transition-all duration-300 hover:shadow-[0_16px_50px_rgba(15,23,42,0.08)]">
-              <div className="flex items-center justify-between border-b border-[var(--color-border)]/70 px-6 py-5">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center">
-                    <CircleDollarSign
-                      size={24}
-                      className="text-[var(--color-primary)]"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-[20px] font-bold tracking-[-0.03em] text-[var(--color-black)]">
-                      Payment Summary
-                    </h3>
-                    <p className="text-xs text-[var(--color-muted-text)]">
-                      Detailed payment breakdown
-                    </p>
-                  </div>
-                </div>
-                <div className="rounded-2xl px-4 py-2 text-xs font-semibold text-[var(--color-primary)]">
-                  Paid
-                </div>
-              </div>
+         
+           <div className="w-full overflow-hidden rounded-[32px] border border-[var(--color-border)] bg-white sm:w-full lg:max-w-[420px]">
+  {/* Header */}
+  <div className="border-b border-[var(--color-border)]  py-5">
+   <div className="flex items-center justify-between gap-3">
+  {/* Left */}
+  <div className="flex min-w-0 flex-1 items-center gap-3">
+    <div className="flex h-11 w-11 sm:h-14 sm:w-14 shrink-0 items-center justify-center rounded-[16px] sm:rounded-[18px] bg-[var(--color-primary)]/[0.06]">
+      <CircleDollarSign
+        size={20}
+        className="text-[var(--color-primary)]"
+      />
+    </div>
 
-              <div className="px-2 py-2">
-                <PriceRow
-                  icon={Receipt}
-                  label="Subtotal"
-                  value={order?.subtotalString || "₹0.00"}
-                />
-                <PriceRow
-                  icon={Truck}
-                  label="Shipping"
-                  value={order?.shippingAmountString || "₹0.00"}
-                />
-                <PriceRow
-                  icon={BadgePercent}
-                  label="Tax"
-                  value={order?.taxAmountString || "₹0.00"}
-                />
-                <PriceRow
-                  icon={BadgePercent}
-                  label="Discount"
-                  value={order?.discountAmountString || "₹0.00"}
-                />
-                <PriceRow
-                  icon={Wallet}
-                  label="Payment Fee"
-                  value={order?.paymentFeeAmountString || "₹0.00"}
-                />
-              </div>
+    <div className="min-w-0">
+      <h3 className="truncate text-[16px] sm:text-[20px] font-bold tracking-[-0.03em] text-[var(--color-black)]">
+        Payment Summary
+      </h3>
 
-              <div className="border-t border-[var(--color-border)] bg-[var(--color-primary)]/[0.03] px-6 py-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-muted-text)]">
-                      Final Amount
-                    </p>
-                    <h4 className="mt-1 text-sm font-medium text-[var(--color-black)]">
-                      Order Total
-                    </h4>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-[30px] font-black tracking-[-0.04em] text-[var(--color-primary)]">
-                      {order?.orderTotalString ||
-                        `₹${order?.orderTotal?.toFixed(2) || "0.00"}`}
-                    </div>
-                    <p className="text-xs text-[var(--color-muted-text)]">
-                      Including taxes & fees
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <p className="truncate text-[10px] sm:text-xs text-[var(--color-muted-text)]">
+        Detailed payment breakdown
+      </p>
+    </div>
+  </div>  
+
+  {/* Right Badge */}
+  <div className="shrink-0 rounded-xl sm:rounded-2xl  sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold text-[var(--color-primary)] whitespace-nowrap">
+    Paid
+  </div>
+</div>
+  </div>
+
+  {/* Rows */}
+  <div className="py-2">
+    <PriceRow
+      icon={Receipt}
+      label="Subtotal"
+      value={order?.subtotalString || "₹0.00"}
+    />
+
+    <PriceRow
+      icon={Truck}
+      label="Shipping"
+      value={order?.shippingAmountString || "₹0.00"}
+    />
+
+    <PriceRow
+      icon={BadgePercent}
+      label="Tax"
+      value={order?.taxAmountString || "₹0.00"}
+    />
+
+    <PriceRow
+      icon={BadgePercent}
+      label="Discount"
+      value={order?.discountAmountString || "₹0.00"}
+    />
+
+    <PriceRow
+      icon={Wallet}
+      label="Payment Fee"
+      value={order?.paymentFeeAmountString || "₹0.00"}
+    />
+  </div>
+
+  {/* Footer */}
+  <div className="border-t border-[var(--color-border)] bg-[var(--color-primary)]/[0.03] px-4 sm:px-6 py-5">
+ <div className="flex items-center justify-between gap-3">
+  {/* Left */}
+  <div className="min-w-0">
+    <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-muted-text)]">
+      Final Amount
+    </p>
+
+    <h4 className="mt-1 text-xs sm:text-sm font-medium text-[var(--color-black)]">
+      Order Total
+    </h4>
+  </div>
+
+  {/* Right */}
+  <div className="min-w-0 text-right">
+    <div className="truncate text-[15px] sm:text-[20px] font-black tracking-[-0.04em] text-[var(--color-primary)] leading-tight">
+      {order?.orderTotalString ||
+        `₹${order?.orderTotal?.toFixed(2) || "0.00"}`}
+    </div>
+
+    <p className="text-[10px] sm:text-xs text-[var(--color-muted-text)] whitespace-nowrap">
+      Including taxes & fees
+    </p>
+  </div>
+</div>
+  </div>
+</div>
+        
         </div>
       </div>
     </ContentWrapper>
@@ -338,16 +359,27 @@ function StatusBadge({ label }) {
 
 function PriceRow({ icon: Icon, label, value }) {
   return (
-    <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-3.5 transition last:border-b-0 hover:bg-[var(--color-muted)]">
-      <div className="flex items-center gap-2.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[var(--color-primary)]/10">
-          <Icon size={14} className="text-[var(--color-muted-text)]" />
+    <div className="flex items-center justify-between gap-4 border-b border-[var(--color-red)]/60 sm:px-6 py-4 last:border-0">
+      {/* Left */}
+      <div className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--color-primary)]/[0.06]">
+          <Icon
+            size={16}
+            className="text-[var(--color-primary)]"
+          />
         </div>
-        <span className="text-sm text-[var(--color-black)]">{label}</span>
+
+        <span className="truncate text-sm font-medium text-[var(--color-black)]">
+          {label}
+        </span>
       </div>
-      <span className="text-sm font-medium text-[var(--color-black)]">
-        {value}
-      </span>
+
+      {/* Value */}
+      <div className="min-w-[110px] shrink-0 text-right">
+        <span className="block break-words text-sm font-bold text-[var(--color-black)]">
+          {value || "₹0.00"}
+        </span>
+      </div>
     </div>
   );
 }
