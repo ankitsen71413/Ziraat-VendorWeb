@@ -847,7 +847,7 @@ export default function OrdersTable({
             label="Revenue"
             value={`₹${revenue}`}
             sub="from filtered results"
-            icon={Wallet}
+            icon={Wallet}           
             isMobile={isMobile}
           />
         </div>

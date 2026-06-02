@@ -48,7 +48,7 @@ export default function OrderInfoSection({ order }) {
   const items = order?.orderItems || [];
 
   return (
-    <div className="border-b border-[var(--color-border)] py-5">
+    <div className=" py-5">
       {/* ── ADDRESS INFORMATION ── */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-4">
@@ -185,8 +185,8 @@ export default function OrderInfoSection({ order }) {
       </div>
 
       {/* ── PRODUCT INFORMATION ── */}
-      <div className="overflow-hidden bg-[var(--color-white)] shadow-sm w-full">
-        <div className="mt-4">
+      <div className="overflow-hidden bg-[var(--color-white)] shadow-sm w-full py-4">
+        <div className="mt-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[28px] border border-[var(--color-white)] bg-[var(--color-primary)]">

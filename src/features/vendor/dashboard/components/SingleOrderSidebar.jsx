@@ -65,9 +65,8 @@ export default function SingleOrderSidebar({
       {/* Main Card */}
       <div className="rounded-[28px] border border-[var(--color-border)] bg-white p-3 shadow-sm">
         {/* Vendor Identity */}
-        <div className="flex items-center gap-3 px-1">
-          <Avatar name={order?.vendorName || "ABC Traders"} />
-
+        <div className="flex items-center gap-3 px-1 text-center">
+        
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-[15px] font-bold tracking-tight text-[var(--color-black)]">
               {order?.vendorName || "ABC Traders"}
