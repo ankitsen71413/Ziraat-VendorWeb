@@ -60,9 +60,38 @@ const CustomerModal = ({
       </Modal>
 
       {/* CUSTOMER DETAILS MODAL */}
-      <Modal open={showCustomerPopup} onClose={onCancel} title="">
+      <Modal
+        open={showCustomerPopup}
+        onClose={onCancel}
+        title={
+          <div className="flex items-center gap-3">
+            <div
+              className="
+          w-12 h-12 rounded-2xl
+          bg-[var(--color-secondary)]
+          text-white
+          flex items-center justify-center
+          shadow-sm
+          shrink-0
+        "
+            >
+              <User2Icon size={22} strokeWidth={2.2} />
+            </div>
+
+            <div>
+              <h3 className="text-[18px] font-semibold text-[var(--color-black)]">
+                Customer Details
+              </h3>
+
+              <p className="text-[12px] text-[var(--color-muted-text)]">
+                View and manage customer information
+              </p>
+            </div>
+          </div>
+        }
+      >
         {/* Header */}
-        <div className="flex items-center gap-3 pb-5 border-b border-[var(--color-border)]">
+        {/* <div className="flex items-center gap-3 pb-5 border-b border-[var(--color-border)]">
           <div
             className="
               w-12 h-12 rounded-2xl
@@ -78,12 +107,13 @@ const CustomerModal = ({
           <div>
             <h3 className="text-[20px] font-bold text-[var(--color-black)]">
               Customer Details
+
             </h3>
             <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
               View and manage customer information
             </p>
           </div>
-        </div>
+        </div> */}
 
         {/* Body */}
         <div className="pt-6">
@@ -140,10 +170,9 @@ const CustomerModal = ({
                         flex items-center gap-2
                         px-4 py-2 rounded-xl
                         border cursor-pointer transition
-                        ${
-                          giveCredit === value
-                            ? "border-[var(--color-secondary)] bg-[var(--color-muted)]"
-                            : "border-[var(--color-border)]"
+                        ${giveCredit === value
+                          ? "border-[var(--color-secondary)] bg-[var(--color-muted)]"
+                          : "border-[var(--color-border)]"
                         }
                       `}
                     >
@@ -206,7 +235,7 @@ const CustomerModal = ({
             </button>
           </div>
         </div>
-      </Modal>
+      </Modal >
     </>
   );
 };
