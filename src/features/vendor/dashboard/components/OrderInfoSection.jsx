@@ -48,7 +48,7 @@ export default function OrderInfoSection({ order }) {
   const items = order?.orderItems || [];
 
   return (
-    <div className="border-b border-[var(--color-border)] py-5">
+    <div className=" py-5">
       {/* ── ADDRESS INFORMATION ── */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-4">
@@ -56,9 +56,9 @@ export default function OrderInfoSection({ order }) {
             <MapPinIcon size={18} className="text-[var(--color-white)]" />
           </div>
           <div>
-            <h2 className="text-[20px] font-bold text-[var(--color-black)]">
+       <h1 className=" text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
               Address Information
-            </h2>
+            </h1>
             <p className="text-xs text-[var(--color-muted-text)]">
               Customer shipping & billing details
             </p>
@@ -185,17 +185,17 @@ export default function OrderInfoSection({ order }) {
       </div>
 
       {/* ── PRODUCT INFORMATION ── */}
-      <div className="overflow-hidden bg-[var(--color-white)] shadow-sm w-full">
-        <div className="mt-4">
+      <div className="overflow-hidden bg-[var(--color-white)] shadow-sm w-full py-4">
+        <div className="mt-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[28px] border border-[var(--color-white)] bg-[var(--color-primary)]">
                 <Package2 size={18} className="text-[var(--color-white)]" />
               </div>
               <div>
-                <h2 className="text-[20px] font-bold text-[var(--color-black)]">
+             <h1 className=" text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
                   Product Information
-                </h2>
+                </h1>
                 <p className="text-xs text-[var(--color-muted-text)]">
                   Order product details
                 </p>
