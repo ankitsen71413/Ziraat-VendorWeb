@@ -11,6 +11,8 @@ import {
   Info,
   Trash2,
   User,
+  PieChart,
+  LineChart,
 } from "lucide-react";
 
 import MenuItem from "../../dashboard/components/MenuItem";
@@ -141,6 +143,11 @@ export default function VendorMenu() {
               icon={ShieldCheck}
               label="Privacy Policy"
               path="/privacy"
+            />
+            <MenuItem
+              icon={LineChart}
+              label="Analytics"
+              path="/dashboard"
             />
           </div>
         </section>
