@@ -13,7 +13,7 @@ import {
   useGetAllSettlements,
   useGetCustomerOrders,
   useAddSettlement,
-} from "../hooks/useCustomerhooks";
+} from "../hooks/usecustomerhooks";
 import { toast } from "react-toastify";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 
@@ -105,7 +105,7 @@ const CustomerOrders = () => {
           onError: (error) => {
             toast.error(
               error?.response?.data?.message ||
-                "Failed to send reminder notification",
+              "Failed to send reminder notification",
             );
           },
         },

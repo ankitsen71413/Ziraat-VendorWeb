@@ -91,14 +91,21 @@ const Customers = () => {
 
   const { mutate: addCustomerMutation, isPending: isAddingCustomer } =
     useAddCustomer({
-      onSuccess: () => {
-        toast.success("Customer added successfully");
-        refetchCustomers();
-        setShowCustomerPopup(false);
-        setCustomer(null);
-        setGiveCredit("no");
-        methods.setValue("maxCreditAmount", "");
-      },
+     onSuccess: () => {
+  toast.success("Customer added successfully");
+
+  refetchCustomers();
+
+  setShowCustomerPopup(false);
+  setCustomer(null);
+  setGiveCredit("no");
+
+  methods.reset({
+    mobile: "",
+    maxCreditAmount: "",
+    editMaxCreditAmount: "",
+  });
+},
       onError: () => {
         toast.error("Failed to add customer");
       },
@@ -267,12 +274,11 @@ const Customers = () => {
           <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
             Manage and track your customer records
           </p>
-        </div>
-
+        </div> 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative w-full sm:w-72">
             <Search
-              size={18}
+              size={20}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted-text)]"
             />
             <input
@@ -295,19 +301,30 @@ const Customers = () => {
           </div>
 
           <button
-            onClick={() => {
-              setEditId(null);
-              setForm({
-                name: "",
-                email: "",
-                mobile: "",
-                credit: "",
-                balance: "",
-                startDate: "",
-                endDate: "",
-              });
-              setShowForm(true);
-            }}
+           onClick={() => {
+  methods.reset({
+    mobile: "",
+    maxCreditAmount: "",
+    editMaxCreditAmount: "",
+  });
+
+  setCustomer(null);
+  setGiveCredit("no");
+
+  setEditId(null);
+
+  setForm({
+    name: "",
+    email: "",
+    mobile: "",
+    credit: "",
+    balance: "",
+    startDate: "",
+    endDate: "",
+  });
+
+  setShowForm(true);
+}}
             className="
               h-11 px-5 rounded-xl
               bg-[var(--color-primary)] hover:opacity-90
@@ -316,7 +333,7 @@ const Customers = () => {
               shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap
             "
           >
-            <UserPlus size={18} strokeWidth={2.2} />
+            <UserPlus size={18} strokeWidth={2.2}/>
             Add Customer
           </button>
         </div>
@@ -356,10 +373,18 @@ const Customers = () => {
           setGiveCredit={setGiveCredit}
           handleSave={handleSaveCustomer}
           isAddingCustomer={isAddingCustomer}
-          onCancel={() => {
-            setShowCustomerPopup(false);
-            methods.setValue("maxCreditAmount", "");
-          }}
+         onCancel={() => {
+  setShowCustomerPopup(false);
+
+  methods.reset({
+    mobile: "",
+    maxCreditAmount: "",
+    editMaxCreditAmount: "",
+  });
+
+  setCustomer(null);
+  setGiveCredit("no");
+}}
         />
       </FormProvider>
 
