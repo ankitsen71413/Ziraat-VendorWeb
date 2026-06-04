@@ -79,16 +79,14 @@ const SectionTitle = ({ title }) => (
     </div>
   </div>
 );
-
-// ── Main component ─────────────────────────────────────────────────────────────
 const CustomerDetails = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
-  const customerId = state?.customerId; // passed from CustomerTable via navigate state
+  const customerId = state?.customerId; 
 
   const { data: user, isLoading, isError } = useGetCustomerProfile(customerId);
 
-  // ── No ID guard ──────────────────────────────────────────────────────────────
+
   if (!customerId) {
     return (
       <div className="min-h-screen bg-[var(--color-muted)] py-8">
@@ -111,7 +109,7 @@ const CustomerDetails = () => {
     );
   }
 
-  // ── Error guard ──────────────────────────────────────────────────────────────
+  
   if (isError) {
     return (
       <div className="min-h-screen bg-[var(--color-muted)] py-8">
@@ -195,7 +193,7 @@ const CustomerDetails = () => {
                       {user.fullName?.[0] ?? "?"}
                     </div>
                   </div>
-                </div>
+                </div>  
 
                 {/* Name */}
                 <h2 className="text-[28px] md:text-[32px] font-bold text-[var(--color-black)] mt-4 leading-tight">

@@ -1,9 +1,10 @@
 // CustomerModal.jsx
 
-import { User2Icon } from "lucide-react";
+import { Phone, Search, User, User2Icon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import Modal from "@/components/shared/Modal";
+import { People } from "@mui/icons-material";
 
 const CustomerModal = ({
   showForm,
@@ -25,48 +26,72 @@ const CustomerModal = ({
   return (
     <>
       {/* SEARCH MODAL */}
-      <Modal
-        open={showForm}
-        onClose={() => setShowForm(false)}
-        title="Search Customer"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end gap-3">
-          <div className="w-full">
-            <FormNumberInput
-              name="mobile"
-              label="Enter Mobile Number"
-              type="phone"
-              errors={errors?.mobile}
-              required
-            />
-          </div>
+  
+<Modal
+  open={showForm}
+  onClose={() => setShowForm(false)}
+  maxWidth="max-w-md"
+  title={
+    <div className="flex items-center gap-2">
+      <User
+        size={22}
+        strokeWidth={2.5}
+        className="text-[var(--color-secondary)]"
+      />
+      <span>Search Customers</span>
+    </div>
+  }
+>
+    <div className="flex items-center gap-3">
+    
 
-          <button
-            onClick={handleSearch}
-            disabled={isSearchingCustomer}
-            className="
-              bg-[var(--color-primary)]
-              text-[var(--color-white)]
-              px-4 h-[52px]
-              rounded-lg text-sm
-              w-full sm:w-auto
-              hover:bg-[var(--color-primary-hover)]
-              transition
-            "
-          >
-            {isSearchingCustomer ? "Searching..." : "Search"}
-          </button>
-        </div>
-      </Modal>
+    
+    </div>
+  
+  <div className="max-w-md mx-auto">
+    <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-muted)] p-4">
+      
+
+      <FormNumberInput
+        name="mobile"
+        label="Enter Mobile Number"
+        type="phone"
+        errors={errors?.mobile}
+        required
+      />
+    </div>
+
+    <button
+      onClick={handleSearch}
+      disabled={isSearchingCustomer}
+      className="
+        mt-4 w-full h-11
+        rounded-xl
+        bg-[var(--color-primary)]
+        text-white
+        text-sm font-semibold
+        flex items-center justify-center gap-2
+        hover:opacity-90
+        transition-all
+        shadow-sm hover:shadow-md
+        disabled:opacity-60
+      "
+    >
+      <Search size={16} />
+
+      {isSearchingCustomer ? "Searching..." : "Search Customer"}
+    </button>
+  </div>
+</Modal>
 
       {/* CUSTOMER DETAILS MODAL */}
-      <Modal
-        open={showCustomerPopup}
-        onClose={onCancel}
-        title={
-          <div className="flex items-center gap-3">
-            <div
-              className="
+     <Modal
+  open={showCustomerPopup}
+  onClose={onCancel}
+  title={
+    <div className="flex items-center gap-3">
+      <div
+        className="
           w-12 h-12 rounded-2xl
           bg-[var(--color-secondary)]
           text-white
@@ -74,22 +99,53 @@ const CustomerModal = ({
           shadow-sm
           shrink-0
         "
-            >
-              <User2Icon size={22} strokeWidth={2.2} />
-            </div>
-
-            <div>
-              <h3 className="text-[18px] font-semibold text-[var(--color-black)]">
-                Customer Details
-              </h3>
-
-              <p className="text-[12px] text-[var(--color-muted-text)]">
-                View and manage customer information
-              </p>
-            </div>
-          </div>
-        }
       >
+        <User2Icon size={22} strokeWidth={2.2} />
+      </div>
+
+      <div>
+        <h3 className="text-[18px] font-semibold text-[var(--color-black)]">
+          Customer Details
+        </h3>
+
+        <p className="text-[12px] text-[var(--color-muted-text)]">
+          View and manage customer information
+        </p>
+      </div>
+    </div>
+  }
+  footer={
+    <div className="flex justify-end gap-3">
+      <button
+        onClick={onCancel}
+        className="
+          h-11 px-5 rounded-xl
+          border border-[var(--color-border)]
+          text-[var(--color-black)]
+          hover:bg-[var(--color-muted)]
+          transition-all font-medium
+        "
+      >
+        Cancel
+      </button>
+
+      <button
+        onClick={handleSave}
+        disabled={isAddingCustomer}
+        className="
+          h-11 px-6 rounded-xl
+          bg-[var(--color-secondary)]
+          text-white
+          hover:opacity-90
+          shadow-sm hover:shadow-md
+          transition-all font-medium
+        "
+      >
+        {isAddingCustomer ? "Saving..." : "Save Changes"}
+      </button>
+    </div>
+  }
+>
         {/* Header */}
         {/* <div className="flex items-center gap-3 pb-5 border-b border-[var(--color-border)]">
           <div
@@ -205,7 +261,7 @@ const CustomerModal = ({
           </div>
 
           {/* Footer */}
-          <div className="flex justify-end gap-3 pt-6">
+          {/* <div className="flex justify-end gap-3 pt-6">
             <button
               onClick={onCancel}
               className="
@@ -233,7 +289,7 @@ const CustomerModal = ({
             >
               {isAddingCustomer ? "Saving..." : "Save Changes"}
             </button>
-          </div>
+          </div> */}
         </div>
       </Modal >
     </>
