@@ -16,11 +16,17 @@ import {
   useGetAllCustomers,
   useDeleteCustomer,
   useUpdateCustomer,
-  useLinkUnlinkCustomer, // ✅ added
+  useLinkUnlinkCustomer,
 } from "./hooks/usecustomerhooks";
+import { useProfileQuery } from "@/hooks/useFarmerProfileMutations";
 
 const Customers = () => {
   const vendorId = localStorage.getItem("vendor_id");
+  const userId = localStorage.getItem("user_id"); // ← whatever key you use for userId
+
+  // ── Fetch vendor profile to get their phone number ──
+  const { data: profileData } = useProfileQuery(userId);
+  const vendorPhone = profileData?.phone || "";
 
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -91,21 +97,18 @@ const Customers = () => {
 
   const { mutate: addCustomerMutation, isPending: isAddingCustomer } =
     useAddCustomer({
-     onSuccess: () => {
-  toast.success("Customer added successfully");
-
-  refetchCustomers();
-
-  setShowCustomerPopup(false);
-  setCustomer(null);
-  setGiveCredit("no");
-
-  methods.reset({
-    mobile: "",
-    maxCreditAmount: "",
-    editMaxCreditAmount: "",
-  });
-},
+      onSuccess: () => {
+        toast.success("Customer added successfully");
+        refetchCustomers();
+        setShowCustomerPopup(false);
+        setCustomer(null);
+        setGiveCredit("no");
+        methods.reset({
+          mobile: "",
+          maxCreditAmount: "",
+          editMaxCreditAmount: "",
+        });
+      },
       onError: () => {
         toast.error("Failed to add customer");
       },
@@ -138,7 +141,6 @@ const Customers = () => {
       },
     });
 
-  // ✅ Link/Unlink mutation
   const { mutate: linkUnlinkMutation } = useLinkUnlinkCustomer({
     onSuccess: (_, { payload }) => {
       toast.success(
@@ -163,6 +165,13 @@ const Customers = () => {
       toast.error("Please enter mobile number");
       return;
     }
+
+    // ── Self-assignment guard ──
+    if (vendorPhone && mobile.trim() === vendorPhone.trim()) {
+      toast.error("You can't add yourself as a customer");
+      return;
+    }
+
     searchCustomer({ vendorId, payload: { phoneNumber: mobile } });
   };
 
@@ -220,14 +229,13 @@ const Customers = () => {
     setDeleteId(null);
   };
 
-  // ✅ Toggle link/unlink — called from table, executed here
   const handleToggleLink = (customerId, currentIsLinked) => {
     linkUnlinkMutation({
       vendorId,
       payload: {
         customerId,
         vendorId: Number(vendorId),
-        linkUnlink: !currentIsLinked, // ✅ flips current state
+        linkUnlink: !currentIsLinked,
       },
     });
   };
@@ -274,7 +282,7 @@ const Customers = () => {
           <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
             Manage and track your customer records
           </p>
-        </div> 
+        </div>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative w-full sm:w-72">
             <Search
@@ -301,30 +309,26 @@ const Customers = () => {
           </div>
 
           <button
-           onClick={() => {
-  methods.reset({
-    mobile: "",
-    maxCreditAmount: "",
-    editMaxCreditAmount: "",
-  });
-
-  setCustomer(null);
-  setGiveCredit("no");
-
-  setEditId(null);
-
-  setForm({
-    name: "",
-    email: "",
-    mobile: "",
-    credit: "",
-    balance: "",
-    startDate: "",
-    endDate: "",
-  });
-
-  setShowForm(true);
-}}
+            onClick={() => {
+              methods.reset({
+                mobile: "",
+                maxCreditAmount: "",
+                editMaxCreditAmount: "",
+              });
+              setCustomer(null);
+              setGiveCredit("no");
+              setEditId(null);
+              setForm({
+                name: "",
+                email: "",
+                mobile: "",
+                credit: "",
+                balance: "",
+                startDate: "",
+                endDate: "",
+              });
+              setShowForm(true);
+            }}
             className="
               h-11 px-5 rounded-xl
               bg-[var(--color-primary)] hover:opacity-90
@@ -333,7 +337,7 @@ const Customers = () => {
               shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap
             "
           >
-            <UserPlus size={18} strokeWidth={2.2}/>
+            <UserPlus size={18} strokeWidth={2.2} />
             Add Customer
           </button>
         </div>
@@ -351,7 +355,7 @@ const Customers = () => {
           onDelete={handleDelete}
           onSort={handleSort}
           sortConfig={sortConfig}
-          onToggleLink={handleToggleLink} // ✅ passes (customerId, currentIsLinked)
+          onToggleLink={handleToggleLink}
         />
       )}
 
@@ -373,18 +377,16 @@ const Customers = () => {
           setGiveCredit={setGiveCredit}
           handleSave={handleSaveCustomer}
           isAddingCustomer={isAddingCustomer}
-         onCancel={() => {
-  setShowCustomerPopup(false);
-
-  methods.reset({
-    mobile: "",
-    maxCreditAmount: "",
-    editMaxCreditAmount: "",
-  });
-
-  setCustomer(null);
-  setGiveCredit("no");
-}}
+          onCancel={() => {
+            setShowCustomerPopup(false);
+            methods.reset({
+              mobile: "",
+              maxCreditAmount: "",
+              editMaxCreditAmount: "",
+            });
+            setCustomer(null);
+            setGiveCredit("no");
+          }}
         />
       </FormProvider>
 
