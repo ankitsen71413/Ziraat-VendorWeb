@@ -549,7 +549,15 @@ const CustomerTable = ({
                 </th>
                 <th className={headerClass} onClick={() => onSort?.("credit")}>
                   <span className="flex items-center">
-                    Max Credit Amt. {getSortIcon("credit")}
+                    Max Credit Allowed{getSortIcon("credit")}
+                  </span>
+                </th>
+                <th
+                  className={headerClass}
+                  onClick={() => onSort?.("credittotal")}
+                >
+                  <span className="flex items-center">
+                    Credit Total {getSortIcon("credittotal")}
                   </span>
                 </th>
                 <th className={headerClass} onClick={() => onSort?.("balance")}>
@@ -614,9 +622,12 @@ const CustomerTable = ({
                     <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
                       ₹{c.credit ?? 0}
                     </td>
+                    <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                      ₹{c.totalOrderAmount ?? 0}
+                    </td>
 
                     <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[12px] font-semibold">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[20px] font-semibold">
                         ₹{c.balance ?? 0}
                       </span>
                     </td>

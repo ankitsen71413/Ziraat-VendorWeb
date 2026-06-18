@@ -1,8 +1,13 @@
 import { useState } from "react";
-import { Pencil, ArrowUpDown, Trash2, ChevronRight, ArrowRight } from "lucide-react";
+import {
+  Pencil,
+  ArrowUpDown,
+  Trash2,
+  ChevronRight,
+  ArrowRight,
+} from "lucide-react";
 
 import ProductDetailsModal from "./ProductDetailsModal";
-
 
 export default function ProductTable({
   products = [],
@@ -76,6 +81,9 @@ export default function ProductTable({
                 <th className="px-6 py-4 text-left">
                   <SortHeader label="MRP" sortKey="MaximumRetailPrice" />
                 </th>
+                <th className="px-6 py-4 text-left">
+                  <SortHeader label="Sale Price" sortKey="discountPrice" />
+                </th>
 
                 <th className="px-6 py-4 text-left">
                   <SortHeader label="Stock" sortKey="StockQuantity" />
@@ -106,13 +114,10 @@ export default function ProductTable({
                     {new Date(p.manufacturingDate).toLocaleDateString()}
                   </td>
 
-                  <td className="px-6 py-4 text-sm">
-                    ₹{p.maximumRetailPrice}
-                  </td>
+                  <td className="px-6 py-4 text-sm">₹{p.maximumRetailPrice}</td>
+                  <td className="px-10 py-4 text-sm">₹{p.discountPrice}</td>
 
-                  <td className="px-6 py-4 text-sm">
-                    {p.stockQuantity}
-                  </td>
+                  <td className="px-6 py-4 text-sm">{p.stockQuantity}</td>
 
                   <td className="px-6 py-4 text-center text-sm">
                     <span
@@ -141,12 +146,12 @@ export default function ProductTable({
                       </button>
 
                       {/*  VIEW BUTTON */}
-           <button
-  onClick={() => handleView(p)}
-  className="flex items-center justify-center text-[var(--color-primary)]  "
->
-  <ArrowRight size={16} />
-</button>
+                      <button
+                        onClick={() => handleView(p)}
+                        className="flex items-center justify-center text-[var(--color-primary)]  "
+                      >
+                        <ArrowRight size={16} />
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -159,11 +164,12 @@ export default function ProductTable({
       {/* ================= MODAL ================= */}
       {open && (
         <ProductDetailsModal
-  open={open}
-  product={selectedProduct}
-  onClose={() => setOpen(false)}
-/>
+          open={open}
+          product={selectedProduct}
+          onClose={() => setOpen(false)}
+        />
       )}
     </>
   );
 }
+21;

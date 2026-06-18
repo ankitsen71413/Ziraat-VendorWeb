@@ -1,7 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, ShoppingBag } from "lucide-react";
-import SearchBar from "@/components/shared/SearchBar";
 
 const statusConfig = {
   New: {
@@ -38,9 +37,10 @@ const statusConfig = {
 
 const StatusBadge = ({ status }) => {
   const cfg = statusConfig[status] || statusConfig.New;
+
   return (
     <span
-      className={`inline-flex items-center gap-1.5 py-1 rounded-full text-[10.5px] font-bold ${cfg.bg} ${cfg.text}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold ${cfg.bg} ${cfg.text}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
       {status}
@@ -57,7 +57,11 @@ const formatDate = (dateStr) => {
   });
 };
 
-const CustomerOrdersTable = ({ orders = [], isLoading = false }) => {
+const CustomerOrdersTable = ({
+  orders = [],
+  isLoading = false,
+  customerId,
+}) => {
   const navigate = useNavigate();
 
   return (
@@ -65,41 +69,45 @@ const CustomerOrdersTable = ({ orders = [], isLoading = false }) => {
       id="customer-history-table"
       className="bg-[var(--color-white)] rounded-2xl shadow-sm overflow-hidden mt-4 scroll-mt-24"
     >
-      {/* Header Title Section */}
-      <div className="py-4 border-[var(--color-border)] bg-[var(--color-white)]">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-3 min-w-0">
-            <div className="flex h-11 w-11 items-center justify-center rounded-[14px] text-[var(--color-primary)]">
-              <ShoppingBag size={23} strokeWidth={2.2} />
+      {/* Header — icon + title on left, button on right, always side-by-side */}
+      <div className="flex flex-row items-start sm:items-center justify-between gap-3 p-4 sm:p-5">
+        {/* Left: icon + title */}
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] text-[var(--color-primary)]">
+            <ShoppingBag size={23} strokeWidth={2.2} />
+          </div>
+
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-[18px] sm:text-[20px] font-bold text-[var(--color-black)] leading-tight">
+                Customer Credit Orders
+              </h2>
+              <span className="text-[10px] sm:text-[11px] font-semibold text-[var(--color-primary)] whitespace-nowrap">
+                Active
+              </span>
             </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-[20px] font-bold text-[var(--color-black)]">
-                  Customer Orders
-                </h2>
-                <div className="py-1 ml-2 shrink-0">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-[var(--color-primary)] whitespace-nowrap">
-                    Active
-                  </span>
-                </div>
-              </div>
-              <p className="text-[11px] sm:text-[12px] text-[var(--color-muted-text)] mt-1 leading-relaxed">
-                View and manage all customer order records
-              </p>
-            </div>
+            <p className="text-[11px] sm:text-[12px] text-[var(--color-muted-text)] mt-0.5 leading-relaxed">
+              View and manage all customer credit order records
+            </p>
           </div>
         </div>
+
+        {/* Right: View All Orders button — shrinks to icon-only on very small screens */}
+        <button
+          onClick={() => navigate(`/all-customer-orders/${customerId}`)}
+          className="shrink-0 h-10 px-3 sm:px-4 rounded-xl bg-[var(--color-primary)] text-white text-sm font-medium hover:opacity-90 transition whitespace-nowrap"
+        >
+          <span className="hidden sm:inline">View All Orders</span>
+          <span className="sm:hidden">View All</span>
+        </button>
       </div>
 
-      {/* Top bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-3.5 border-b border-[var(--color-border)] bg-[var(--color-white)]">
-        <p className="text-[12px] sm:text-[13px] font-semibold text-[var(--color-black)] whitespace-nowrap">
+      {/* Top bar — total orders count */}
+      <div className="flex flex-row items-center justify-between gap-3 px-4 sm:px-5 py-3 border-t border-b border-[var(--color-border)] bg-[var(--color-white)]">
+        <p className="text-[12px] sm:text-[13px] font-semibold text-[var(--color-black)]">
           Total Orders:{" "}
           <span className="text-[var(--color-primary)]">{orders.length}</span>
         </p>
-        <div className="w-full sm:w-[280px] md:w-[320px] lg:w-[360px]">
-          <SearchBar />
-        </div>
       </div>
 
       {/* Table */}
@@ -191,7 +199,7 @@ const CustomerOrdersTable = ({ orders = [], isLoading = false }) => {
       </div>
 
       {/* Pagination */}
-      <div className="flex items-center justify-between px-5 py-3 border-t border-[var(--color-border)] bg-[var(--color-white)]">
+      <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-t border-[var(--color-border)] bg-[var(--color-white)]">
         <span className="text-[11.5px] text-[var(--color-muted-text)]">
           Showing 1–{orders.length} of {orders.length} orders
         </span>

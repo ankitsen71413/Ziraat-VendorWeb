@@ -8,9 +8,11 @@ import {
   Wallet,
   ShoppingBag,
   X,
+  History,
 } from "lucide-react";
 import RecordSettlementModal from "./RecordSettlementModal";
 import RemindSettlementModal from "./Remindsettlementmodal";
+import SettlementHistory from "./settlementHistory";
 
 const fmt = (n) => `₹${Number(n).toLocaleString("en-IN")}`;
 
@@ -20,16 +22,6 @@ const getStatus = (collected, total) => {
   if (collected >= total)
     return { label: "Fully Settled", cls: "text-[var(--color-primary)]" };
   return { label: "Partially Settled", cls: "text-[var(--color-secondary)]" };
-};
-
-const METHOD_BADGE = {
-  Cash: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/20",
-  UPI: "bg-[var(--color-secondary)]/10 text-[var(--color-secondary)] border border-[var(--color-secondary)]/20",
-  "Bank Transfer":
-    "bg-[var(--color-black)]/5 text-[var(--color-black)] border border-[var(--color-border)]",
-  Card: "bg-[var(--color-muted)] text-[var(--color-black)] border border-[var(--color-border)]",
-  Cheque:
-    "bg-[var(--color-secondary)]/5 text-[var(--color-secondary)] border border-[var(--color-secondary)]/20",
 };
 
 const Toast = ({ show }) => (
@@ -56,6 +48,79 @@ const Toast = ({ show }) => (
   </div>
 );
 
+// ── Settlement History Modal ───────────────────────────────────────────────────
+const SettlementHistoryModal = ({
+  open,
+  onClose,
+  settlements,
+  orderTotal,
+  isLoading,
+}) => {
+  if (!open) return null;
+
+  return (
+    <>
+      {/* Overlay */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-black/40 z-40 transition-opacity duration-200"
+      />
+
+      {/* Modal */}
+      <div
+        style={{ fontFamily: "'Poppins', sans-serif" }}
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
+      >
+        <div
+          className="
+            w-full max-w-4xl
+            bg-[var(--color-white)]
+            rounded-[30px]
+            border border-[var(--color-border)]
+            shadow-[0_25px_80px_rgba(0,0,0,0.15)]
+            max-h-[90vh]
+            overflow-hidden
+            flex flex-col
+            animate-[fadeIn_0.25s_ease]
+          "
+        >
+          {/* Modal Header */}
+          <div className="flex items-center justify-between px-5 sm:px-6 pt-5 pb-4 border-b border-[var(--color-border)] shrink-0">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-[14px] text-[var(--color-primary)]">
+                <History size={20} strokeWidth={2} />
+              </div>
+              <div>
+                <h2 className="text-[16px] sm:text-[18px] font-bold text-[var(--color-black)]">
+                  Credit Settlement History
+                </h2>
+                <p className="text-[11px] text-[var(--color-muted-text)] mt-0.5">
+                  {settlements.length} entries
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-[var(--color-muted)] transition-colors shrink-0"
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          {/* Scrollable Content */}
+          <div className="overflow-y-auto px-5 sm:px-6 py-4">
+            <SettlementHistory
+              settlements={settlements}
+              orderTotal={orderTotal}
+              isLoading={isLoading}
+            />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
 const CustomerSettlements = ({
   onSendReminder,
   onAddSettlement,
@@ -67,6 +132,7 @@ const CustomerSettlements = ({
   const [showModal, setShowModal] = useState(false);
   const [showRemind, setShowRemind] = useState(false);
   const [showToast, setShowToast] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
 
   const totalCollected = totalAmount - remainingAmount;
   const status = getStatus(totalCollected, totalAmount);
@@ -94,7 +160,7 @@ const CustomerSettlements = ({
             <div className="min-w-0">
               <div className="flex items-center sm:gap-2 flex-wrap">
                 <h2 className="text-[20px] font-bold text-[var(--color-black)]">
-                  Settlement Summary
+                  Credit Settlement Summary
                 </h2>
                 <span
                   className={`text-[10px] sm:text-[11px] font-semibold py-1 sm:ml-2 whitespace-nowrap ${status.cls}`}
@@ -113,7 +179,7 @@ const CustomerSettlements = ({
           {/* Right Buttons */}
           <div className="w-full lg:w-auto flex flex-col lg:flex-row gap-3 shrink-0 lg:items-center">
             <div className="flex items-center gap-3 overflow-x-auto pb-1 lg:pb-0 lg:overflow-visible scrollbar-hide">
-              <button
+              {/* <button
                 onClick={() =>
                   document
                     .getElementById("customer-orders-table")
@@ -123,7 +189,18 @@ const CustomerSettlements = ({
               >
                 <ShoppingBag size={16} />
                 <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
-                  View Orders
+                  View Credit Orders
+                </span>
+              </button> */}
+
+              {/* ── View History Button ── */}
+              <button
+                onClick={() => setShowHistory(true)}
+                className="h-10 sm:h-11 min-w-max px-4 flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-black)]"
+              >
+                <History size={16} />
+                <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
+                  View Settlement History
                 </span>
               </button>
 
@@ -231,6 +308,15 @@ const CustomerSettlements = ({
         onClose={() => setShowRemind(false)}
         remaining={remainingAmount}
         onSendReminder={handleReminder}
+      />
+
+      {/* Settlement History Modal */}
+      <SettlementHistoryModal
+        open={showHistory}
+        onClose={() => setShowHistory(false)}
+        settlements={settlements}
+        orderTotal={totalAmount}
+        isLoading={isLoading}
       />
 
       {/* Toast */}

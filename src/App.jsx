@@ -33,7 +33,11 @@ function App() {
         </Routes>
       </Suspense>
       <CookieBanner />
-      <ToastContainer autoClose={2000} transition={Slide} />
+      <ToastContainer
+        autoClose={2000}
+        transition={Slide}
+        style={{ zIndex: 99999 }}
+      />
     </GoogleOAuthProvider>
   );
 }

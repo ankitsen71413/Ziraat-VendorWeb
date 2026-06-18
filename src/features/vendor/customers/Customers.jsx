@@ -17,14 +17,14 @@ import {
   useDeleteCustomer,
   useUpdateCustomer,
   useLinkUnlinkCustomer,
+  useUpdateCustomerBalance,
 } from "./hooks/usecustomerhooks";
 import { useProfileQuery } from "@/hooks/useFarmerProfileMutations";
 
 const Customers = () => {
   const vendorId = localStorage.getItem("vendor_id");
-  const userId = localStorage.getItem("user_id"); // ← whatever key you use for userId
+  const userId = localStorage.getItem("user_id");
 
-  // ── Fetch vendor profile to get their phone number ──
   const { data: profileData } = useProfileQuery(userId);
   const vendorPhone = profileData?.phone || "";
 
@@ -71,6 +71,7 @@ const Customers = () => {
     email: c.customerEmail,
     credit: c.credit,
     balance: c.balance,
+    totalOrderAmount: c.totalOrderAmount,
     startDate: c.startDate,
     isLinked: c.activeInactive,
   }));
@@ -95,12 +96,28 @@ const Customers = () => {
       },
     });
 
+  const { mutate: updateBalanceMutation } = useUpdateCustomerBalance({
+    onSuccess: () => {
+      refetchCustomers();
+    },
+    onError: () => {},
+  });
+
   const { mutate: addCustomerMutation, isPending: isAddingCustomer } =
     useAddCustomer({
-      onSuccess: () => {
+      onSuccess: (_, { payload }) => {
         toast.success("Customer added successfully");
         refetchCustomers();
         setShowCustomerPopup(false);
+
+        updateBalanceMutation({
+          vendorId,
+          payload: {
+            customerId: payload.customerId,
+            currentBalance: 0,
+          },
+        });
+
         setCustomer(null);
         setGiveCredit("no");
         methods.reset({
@@ -165,13 +182,10 @@ const Customers = () => {
       toast.error("Please enter mobile number");
       return;
     }
-
-    // ── Self-assignment guard ──
     if (vendorPhone && mobile.trim() === vendorPhone.trim()) {
       toast.error("You can't add yourself as a customer");
       return;
     }
-
     searchCustomer({ vendorId, payload: { phoneNumber: mobile } });
   };
 
@@ -275,16 +289,20 @@ const Customers = () => {
     <ContentWrapper>
       {/* HEADER */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+        {/* Title block */}
         <div>
           <h2 className="text-[22px] font-bold text-[var(--color-black)]">
-            My Customers
+            Credit Customers
           </h2>
           <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
-            Manage and track your customer records
+            Manage and track your credit customer records
           </p>
         </div>
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div className="relative w-full sm:w-72">
+
+        {/* Search + Button row — side-by-side on ALL screen sizes */}
+        <div className="flex flex-row items-center gap-3">
+          {/* Search — grows to fill available space */}
+          <div className="relative flex-1 min-w-0">
             <Search
               size={20}
               className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted-text)]"
@@ -308,6 +326,7 @@ const Customers = () => {
             />
           </div>
 
+          {/* Add Customer button — fixed width, never shrinks */}
           <button
             onClick={() => {
               methods.reset({
@@ -330,15 +349,18 @@ const Customers = () => {
               setShowForm(true);
             }}
             className="
-              h-11 px-5 rounded-xl
+              h-11 px-4 sm:px-5 rounded-xl shrink-0
               bg-[var(--color-primary)] hover:opacity-90
               text-white text-sm font-semibold
               flex items-center justify-center gap-2
-              shadow-sm hover:shadow-md transition-all duration-300 whitespace-nowrap
+              shadow-sm hover:shadow-md transition-all duration-300
             "
           >
             <UserPlus size={18} strokeWidth={2.2} />
-            Add Customer
+            {/* Hide label text on very small screens, show icon only */}
+            <span className="hidden xs:inline sm:inline whitespace-nowrap">
+              Add Customer
+            </span>
           </button>
         </div>
       </div>

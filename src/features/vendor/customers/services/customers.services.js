@@ -20,6 +20,13 @@ export const getCustomerOrders = async (vendorId, customerId) => {
   return response.data;
 };
 
+export const getcustomerCreditOrders = async (vendorId, customerId) => {
+  const response = await axiosInstance.get(
+    `api/vendors/${vendorId}/customers/${customerId}/BuyOnCredit/orders`,
+  );
+  return response.data;
+};
+
 export const getOrderDetails = async (orderId) => {
   const response = await axiosInstance.get(`/vendor/orders/${orderId}`);
   return response.data;
@@ -106,6 +113,14 @@ export const updateCustomer = async (vendorId, customerId, payload) => {
 export const getCustomerProfile = async (userId) => {
   const response = await axiosInstance.get(
     `/api/core/userProfile/GetProfileByUserId?userId=${userId}`,
+  );
+  return response.data;
+};
+
+export const updateCustomerBalance = async (vendorId, payload) => {
+  const response = await axiosInstance.post(
+    `/api/vendors/${vendorId}/customers/updateCustomerBalance`,
+    payload,
   );
   return response.data;
 };
