@@ -42,13 +42,13 @@ export default function OrderInfoSection({ order }) {
         state: sa.stateOrProvinceName || "—",
         postalCode: sa.zipCode || "—",
       }
-    : null; // null = show "no address" UI
+    : null;
 
   // ── Order items from API ───────────────────────────────────────────────────
   const items = order?.orderItems || [];
 
   return (
-    <div className=" py-5">
+    <div className="py-5">
       {/* ── ADDRESS INFORMATION ── */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-4">
@@ -56,7 +56,7 @@ export default function OrderInfoSection({ order }) {
             <MapPinIcon size={18} className="text-[var(--color-white)]" />
           </div>
           <div>
-       <h1 className=" text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
+            <h1 className="text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
               Address Information
             </h1>
             <p className="text-xs text-[var(--color-muted-text)]">
@@ -67,7 +67,7 @@ export default function OrderInfoSection({ order }) {
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
-        {/* Billing Address — API has no separate billing, reuse shipping or show empty */}
+        {/* Billing Address */}
         <div className="overflow-hidden rounded-[24px] border border-[var(--color-border)] bg-[var(--color-white)]">
           <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-4">
             <div className="flex items-center gap-3">
@@ -193,7 +193,7 @@ export default function OrderInfoSection({ order }) {
                 <Package2 size={18} className="text-[var(--color-white)]" />
               </div>
               <div>
-             <h1 className=" text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
+                <h1 className="text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
                   Product Information
                 </h1>
                 <p className="text-xs text-[var(--color-muted-text)]">
@@ -253,9 +253,9 @@ export default function OrderInfoSection({ order }) {
                         </button>
                       </td>
 
+                      {/* ✅ All prices use numeric fields formatted in ₹ */}
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
-                        {item.productPriceString ||
-                          `₹ ${item.productPrice?.toFixed(2)}`}
+                        ₹ {item.productPrice?.toFixed(2) ?? "0.00"}
                       </td>
 
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
@@ -263,12 +263,11 @@ export default function OrderInfoSection({ order }) {
                       </td>
 
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
-                        {item.totalString || `₹ ${item.total?.toFixed(2)}`}
+                        ₹ {item.total?.toFixed(2) ?? "0.00"}
                       </td>
 
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
-                        {item.taxAmountString ||
-                          `₹ ${item.taxAmount?.toFixed(2)}`}
+                        ₹ {item.taxAmount?.toFixed(2) ?? "0.00"}
                       </td>
 
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
@@ -276,13 +275,11 @@ export default function OrderInfoSection({ order }) {
                       </td>
 
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
-                        {item.discountAmountString ||
-                          `₹ ${item.discountAmount?.toFixed(2)}`}
+                        ₹ {item.discountAmount?.toFixed(2) ?? "0.00"}
                       </td>
 
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-right text-sm font-semibold text-[var(--color-black)]">
-                        {item.rowTotalString ||
-                          `₹ ${item.rowTotal?.toFixed(2)}`}
+                        ₹ {item.rowTotal?.toFixed(2) ?? "0.00"}
                       </td>
                     </tr>
                   ))

@@ -7,9 +7,7 @@ import {
 } from "lucide-react";
 
 export default function PaymentSummary({ order }) {
-  const total =
-    order?.orderTotalString ||
-    `₹${order?.orderTotal?.toFixed(2) || "0.00"}`;
+  const total = `₹${order?.orderTotal?.toFixed(2) ?? "0.00"}`;
 
   return (
     <div className="overflow-hidden rounded-[32px] border border-[var(--color-primary)]/10  ">
@@ -39,32 +37,32 @@ export default function PaymentSummary({ order }) {
         <SummaryRow
           icon={Receipt}
           label="Subtotal"
-          value={order?.subtotalString || "₹0.00"}
+          value={`₹${order?.subtotal?.toFixed(2) ?? "0.00"}`}
         />
 
         <SummaryRow
           icon={Truck}
           label="Shipping"
-          value={order?.shippingAmountString || "₹0.00"}
+          value={`₹${order?.shippingAmount?.toFixed(2) ?? "0.00"}`}
         />
 
         <SummaryRow
           icon={BadgePercent}
           label="Tax"
-          value={order?.taxAmountString || "₹0.00"}
+          value={`₹${order?.taxAmount?.toFixed(2) ?? "0.00"}`}
         />
 
         <SummaryRow
           icon={BadgePercent}
           label="Discount"
-          value={order?.discountAmountString || "₹0.00"}
+          value={`₹${order?.discountAmount?.toFixed(2) ?? "0.00"}`}
           negative
         />
 
         <SummaryRow
           icon={Wallet}
           label="Payment Fee"
-          value={order?.paymentFeeAmountString || "₹0.00"}
+          value={`₹${order?.paymentFeeAmount?.toFixed(2) ?? "0.00"}`}
         />
       </div>
 
@@ -92,20 +90,12 @@ export default function PaymentSummary({ order }) {
   );
 }
 
-function SummaryRow({
-  icon: Icon,
-  label,
-  value,
-  negative = false,
-}) {
+function SummaryRow({ icon: Icon, label, value, negative = false }) {
   return (
-    <div className="group flex items-center justify-between  bg-white]">
+    <div className="group flex items-center justify-between bg-white]">
       <div className="flex items-center gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-primary)]/10 transition-all duration-200 group-hover:bg-[var(--color-primary)]/15">
-          <Icon
-            size={16}
-            className="text-[var(--color-primary)]"
-          />
+          <Icon size={16} className="text-[var(--color-primary)]" />
         </div>
 
         <div>
@@ -117,9 +107,7 @@ function SummaryRow({
 
       <span
         className={`text-sm font-bold ${
-          negative
-            ? "text-red-500"
-            : "text-[var(--color-black)]"
+          negative ? "text-red-500" : "text-[var(--color-black)]"
         }`}
       >
         {negative ? "-" : ""}

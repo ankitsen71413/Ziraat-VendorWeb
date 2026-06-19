@@ -60,6 +60,11 @@ const formatDate = (dateStr) => {
   });
 };
 
+const formatPaymentMethod = (str) => {
+  if (!str) return "—";
+  return str.replace(/([A-Z])/g, " $1").trim();
+};
+
 const AllCustomerOrders = () => {
   const navigate = useNavigate();
   const { customerId } = useParams();
@@ -110,19 +115,25 @@ const AllCustomerOrders = () => {
 
         {/* Table */}
         <div className="overflow-x-auto">
-          <table className="w-full" style={{ minWidth: 580 }}>
+          <table className="w-full" style={{ minWidth: 680 }}>
             <thead>
               <tr className="border-b border-[var(--color-border)] bg-[var(--color-gray)]">
-                {["Order ID", "Item", "Date", "Amount", "Status", "Action"].map(
-                  (heading) => (
-                    <th
-                      key={heading}
-                      className="text-left px-4 py-3 text-[10.5px] font-bold uppercase tracking-wider"
-                    >
-                      {heading}
-                    </th>
-                  ),
-                )}
+                {[
+                  "Order ID",
+                  "Item",
+                  "Date",
+                  "Amount",
+                  "Payment Method",
+                  "Status",
+                  "Action",
+                ].map((heading) => (
+                  <th
+                    key={heading}
+                    className="text-left px-4 py-3 text-[10.5px] font-bold uppercase tracking-wider"
+                  >
+                    {heading}
+                  </th>
+                ))}
               </tr>
             </thead>
 
@@ -130,7 +141,7 @@ const AllCustomerOrders = () => {
               {isLoading ? (
                 <tr>
                   <td
-                    colSpan={6}
+                    colSpan={7}
                     className="py-16 text-center text-sm text-[var(--color-muted-text)]"
                   >
                     Loading orders...
@@ -139,7 +150,7 @@ const AllCustomerOrders = () => {
               ) : orders.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={6}
+                    colSpan={7}
                     className="py-16 text-center text-sm text-[var(--color-muted-text)]"
                   >
                     No orders found.
@@ -172,6 +183,10 @@ const AllCustomerOrders = () => {
 
                     <td className="px-4 py-3 text-[13px] font-bold text-[var(--color-black)]">
                       ₹{Number(order.orderAmount).toLocaleString("en-IN")}
+                    </td>
+
+                    <td className="px-4 py-3 text-[13px] text-[var(--color-black)]">
+                      {formatPaymentMethod(order.paymentMethod)}
                     </td>
 
                     <td className="px-4 py-3">

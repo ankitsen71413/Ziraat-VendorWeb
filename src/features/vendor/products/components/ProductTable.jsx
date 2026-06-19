@@ -1,13 +1,18 @@
 import { useState } from "react";
-import {
-  Pencil,
-  ArrowUpDown,
-  Trash2,
-  ChevronRight,
-  ArrowRight,
-} from "lucide-react";
+import { Pencil, ArrowUpDown, Trash2, ArrowRight } from "lucide-react";
 
 import ProductDetailsModal from "./ProductDetailsModal";
+
+// ================= SKELETON ROW =================
+const SkeletonRow = () => (
+  <tr className="border-b">
+    {Array.from({ length: 8 }).map((_, i) => (
+      <td key={i} className="px-6 py-4">
+        <div className="h-4 rounded-md bg-[var(--color-muted)] animate-pulse w-full" />
+      </td>
+    ))}
+  </tr>
+);
 
 export default function ProductTable({
   products = [],
@@ -17,6 +22,7 @@ export default function ProductTable({
   setSortBy,
   reverse,
   setReverse,
+  isLoading = false,
 }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [open, setOpen] = useState(false);
@@ -81,6 +87,7 @@ export default function ProductTable({
                 <th className="px-6 py-4 text-left">
                   <SortHeader label="MRP" sortKey="MaximumRetailPrice" />
                 </th>
+
                 <th className="px-6 py-4 text-left">
                   <SortHeader label="Sale Price" sortKey="discountPrice" />
                 </th>
@@ -99,63 +106,82 @@ export default function ProductTable({
 
             {/* BODY */}
             <tbody>
-              {products.map((p) => (
-                <tr
-                  key={p.id}
-                  className="border-b hover:bg-[var(--color-gray)]/40 transition cursor-pointer"
-                >
-                  <td className="px-6 py-4 text-sm">{p.productName}</td>
-
-                  <td className="px-6 py-4 font-semibold text-sm">
-                    {p.batchNumber}
-                  </td>
-
-                  <td className="px-6 py-4  text-sm">
-                    {new Date(p.manufacturingDate).toLocaleDateString()}
-                  </td>
-
-                  <td className="px-6 py-4 text-sm">₹{p.maximumRetailPrice}</td>
-                  <td className="px-10 py-4 text-sm">₹{p.discountPrice}</td>
-
-                  <td className="px-6 py-4 text-sm">{p.stockQuantity}</td>
-
-                  <td className="px-6 py-4 text-center text-sm">
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                        p.isActive
-                          ? "bg-green-100 text-[var(--color-primary)]"
-                          : "bg-red-100 text-[var(--color-error)]"
-                      }`}
-                    >
-                      {p.isActive ? "Active" : "Inactive"}
-                    </span>
-                  </td>
-
-                  {/* ACTIONS */}
-                  <td className="px-6 py-4 text-right">
-                    <div className="flex justify-end items-center gap-2">
-                      <button onClick={() => onEdit(p)}>
-                        <Pencil size={16} />
-                      </button>
-
-                      <button
-                        onClick={() => onRemove(p)}
-                        className="text-[var(--color-error)]"
-                      >
-                        <Trash2 size={16} />
-                      </button>
-
-                      {/*  VIEW BUTTON */}
-                      <button
-                        onClick={() => handleView(p)}
-                        className="flex items-center justify-center text-[var(--color-primary)]  "
-                      >
-                        <ArrowRight size={16} />
-                      </button>
-                    </div>
+              {isLoading ? (
+                // ── Skeleton rows while loading ──
+                Array.from({ length: 6 }).map((_, i) => <SkeletonRow key={i} />)
+              ) : products.length === 0 ? (
+                // ── Empty / still syncing state ──
+                <tr>
+                  <td
+                    colSpan={8}
+                    className="py-16 text-center text-sm text-[var(--color-muted-text)]"
+                  >
+                    Loading...
                   </td>
                 </tr>
-              ))}
+              ) : (
+                // ── Data rows ──
+                products.map((p) => (
+                  <tr
+                    key={p.id}
+                    className="border-b hover:bg-[var(--color-gray)]/40 transition cursor-pointer"
+                  >
+                    <td className="px-6 py-4 text-sm">{p.productName}</td>
+
+                    <td className="px-6 py-4 font-semibold text-sm">
+                      {p.batchNumber}
+                    </td>
+
+                    <td className="px-6 py-4 text-sm">
+                      {new Date(p.manufacturingDate).toLocaleDateString()}
+                    </td>
+
+                    <td className="px-6 py-4 text-sm">
+                      ₹{p.maximumRetailPrice}
+                    </td>
+
+                    <td className="px-10 py-4 text-sm">₹{p.discountPrice}</td>
+
+                    <td className="px-6 py-4 text-sm">{p.stockQuantity}</td>
+
+                    <td className="px-6 py-4 text-center text-sm">
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                          p.isActive
+                            ? "bg-green-100 text-[var(--color-primary)]"
+                            : "bg-red-100 text-[var(--color-error)]"
+                        }`}
+                      >
+                        {p.isActive ? "Active" : "Inactive"}
+                      </span>
+                    </td>
+
+                    {/* ACTIONS */}
+                    <td className="px-6 py-4 text-right">
+                      <div className="flex justify-end items-center gap-2">
+                        <button onClick={() => onEdit(p)}>
+                          <Pencil size={16} />
+                        </button>
+
+                        <button
+                          onClick={() => onRemove(p)}
+                          className="text-[var(--color-error)]"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+
+                        {/* VIEW BUTTON */}
+                        <button
+                          onClick={() => handleView(p)}
+                          className="flex items-center justify-center text-[var(--color-primary)]"
+                        >
+                          <ArrowRight size={16} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
@@ -172,4 +198,3 @@ export default function ProductTable({
     </>
   );
 }
-21;
