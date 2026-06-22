@@ -257,7 +257,6 @@ export default function SingleOrderDetails() {
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
     if (section) {
-      // offset for mobile sticky header (~110px)
       const offset = window.innerWidth < 1024 ? 110 : 0;
       const top = section.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "smooth" });
@@ -287,14 +286,12 @@ export default function SingleOrderDetails() {
   return (
     <>
       <FormProvider {...methods}>
-        {/* ── Mobile sticky header (replaces hamburger + drawer) ── */}
         <MobileStickyHeader
           order={order}
           total={total}
           scrollToSection={scrollToSection}
         />
 
-        {/* ── Desktop fixed sidebar ── */}
         <div className="hidden lg:block fixed top-5 left-5 z-20 w-[240px]">
           <SingleOrderSidebar
             order={order}
@@ -306,7 +303,6 @@ export default function SingleOrderDetails() {
         </div>
 
         <ContentWrapper>
-          {/* Extra top padding on mobile to clear the sticky header */}
           <main className="flex-1 min-w-0 max-w-full flex flex-col gap-4 sm:gap-5 lg:gap-6 pb-8 overflow-x-hidden lg:ml-[260px] pt-[110px] lg:pt-0">
             {/* ORDER DETAILS */}
             <div
@@ -314,8 +310,9 @@ export default function SingleOrderDetails() {
               className="scroll-mt-28 overflow-hidden rounded-[24px] sm:rounded-[28px]"
               style={fadeUp(0)}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 flex-1 items-center gap-3 lg:mt-6">
+              {/* ✅ FIX: mt-6 moved to the whole row, badge wrapper uses lg:flex + items-start */}
+              <div className="flex items-start justify-between gap-3 lg:mt-6">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-[20px] sm:rounded-[22px] bg-[var(--color-primary)]">
                     <ShoppingBagOutlined
                       style={{ fontSize: 18, color: "var(--color-white)" }}
@@ -331,8 +328,8 @@ export default function SingleOrderDetails() {
                   </div>
                 </div>
 
-                {/* Status badge — hidden on mobile (shown in sticky header) */}
-                <div className="shrink-0 hidden lg:block">
+                {/* ✅ FIX: use lg:flex + items-start + pt-1 so badge sits flush with top of heading */}
+                <div className="shrink-0 hidden lg:flex items-start pt-1">
                   <div className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-black-hover)] px-3 py-1.5 text-xs font-semibold text-[var(--color-black)] whitespace-nowrap">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" />
                     {order.orderStatusString}
@@ -347,7 +344,7 @@ export default function SingleOrderDetails() {
                   id="address-information"
                   className="overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-white"
                 >
-                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5  sm:py-4">
+                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5 sm:py-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--color-primary)]/10">
                         <Receipt
@@ -386,7 +383,7 @@ export default function SingleOrderDetails() {
 
                 {/* CUSTOMER INFO */}
                 <div className="overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-white">
-                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5  sm:py-4">
+                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5 sm:py-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--color-primary)]/10">
                         <User

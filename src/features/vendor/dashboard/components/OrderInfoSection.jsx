@@ -258,8 +258,8 @@ export default function OrderInfoSection({ order }) {
                         ₹ {item.productPrice?.toFixed(2) ?? "0.00"}
                       </td>
 
-                      <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
-                        Ordered {item.quantity}
+                      <td className="whitespace-nowrap px-2 sm:px-5 py-4 sm:py-5 text-center text-sm text-[var(--color-black)]">
+                        {item.quantity}
                       </td>
 
                       <td className="whitespace-nowrap px-4 sm:px-5 py-4 sm:py-5 text-sm text-[var(--color-black)]">
