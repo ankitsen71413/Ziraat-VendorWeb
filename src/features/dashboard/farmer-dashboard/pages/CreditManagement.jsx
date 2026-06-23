@@ -1,40 +1,65 @@
 import React from "react";
-import creditData from "@/data/creditManagementData.json";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { useCreditManagement } from "@/hooks/HomeHooks/AnalyticsHoooks/useCreditManagement"; // adjust path
+
+const inr = (amount) =>
+  `₹${Number(amount).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+const formatDate = (iso) => {
+  if (!iso) return "—";
+  return new Date(iso).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+};
 
 export default function CreditManagement() {
-  const {
-    creditClientList = [],
-    billingAndStatements = { individualBills: [] },
-    paymentReminderSystem = { reminderRules: [] },
-    settlementDiscountControls = {},
-  } = creditData || {};
+  const { data, isLoading, isError } = useCreditManagement();
 
-  const riskBadge = (risk) => {
-    switch (risk) {
-      case "RED":
-        return "bg-[var(--color-error)] text-white";
-      case "YELLOW":
-        return "bg-[var(--color-secondary)] text-white";
-      default:
-        return "bg-[var(--color-primary)] text-white";
-    }
-  };
+  if (isLoading) {
+    return (
+      <ContentWrapper>
+        <div className="min-h-screen flex items-center justify-center text-[var(--color-black)]">
+          Loading credit data...
+        </div>
+      </ContentWrapper>
+    );
+  }
 
-  const paymentStatusBadge = (status) =>
-    status === "PAID"
+  if (isError || !data) {
+    return (
+      <ContentWrapper>
+        <div className="min-h-screen flex items-center justify-center text-[var(--color-error)]">
+          Failed to load credit data.
+        </div>
+      </ContentWrapper>
+    );
+  }
+
+  const cardBase =
+    "bg-white border border-[var(--color-gray)] rounded-xl transition-all";
+
+  const statusBadge = (status) =>
+    status === "Active"
       ? "bg-[var(--color-primary)] text-white"
       : "bg-[var(--color-secondary)] text-white";
 
-  const formatOffset = (days) => {
-    if (days === 0) return "Same Day";
-    if (days > 0) return `+${days} Days`;
-    return `${days} Days`;
-  };
+  const paymentStatusBadge = (status) =>
+    status === "Settled"
+      ? "bg-[var(--color-primary)] text-white"
+      : "bg-[var(--color-secondary)] text-white";
 
-  const cardBase =
-    "bg-white border border-[var(--color-gray)] rounded-xl  transition-all";
+  const {
+    creditClients,
+    billingStatements,
+    paymentReminderRules,
+    settlementDiscountControls,
+  } = data;
 
   return (
     <ContentWrapper>
@@ -47,24 +72,20 @@ export default function CreditManagement() {
         {/* CREDIT CLIENTS */}
         <section>
           <h3 className="text-lg font-semibold mb-4">Credit Clients</h3>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {creditClientList.map((client) => (
-              <div key={client.id} className={`${cardBase} p-4`}>
+            {creditClients.map((client) => (
+              <div key={client.customerId} className={`${cardBase} p-4`}>
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="font-semibold">{client.buyerName}</p>
-                    <p className="text-xs text-[var(--color-secondary)]">
+                    <p className="font-semibold">{client.customerName}</p>
+                    {/* <p className="text-xs text-[var(--color-secondary)]">
                       Vendor Code • {client.vendorCode}
-                    </p>
+                    </p> */}
                   </div>
-
                   <span
-                    className={`py-0.5 px-2 rounded-full text-xs font-semibold ${riskBadge(
-                      client.riskCategory,
-                    )}`}
+                    className={`py-0.5 px-2 rounded-full text-xs font-semibold ${statusBadge(client.status)}`}
                   >
-                    {client.riskCategory}
+                    {client.status}
                   </span>
                 </div>
 
@@ -73,32 +94,26 @@ export default function CreditManagement() {
                     Credit Limit
                   </p>
                   <p className="text-lg font-semibold text-[var(--color-primary)]">
-                    ₹{client.creditLimit.toLocaleString()} {client.currency}
+                    {inr(client.creditLimit)}
                   </p>
                 </div>
 
                 <div className="mt-3 flex justify-between text-xs text-[var(--color-secondary)]">
-                  <span>From: {client.validFrom}</span>
-                  <span>Till: {client.validTill}</span>
-                </div>
-
-                <p className="mt-2 text-xs text-[var(--color-secondary)]">
-                  Status:
-                  <span className="font-medium ml-2 text-[var(--color-black)]">
-                    {client.status}
+                  <span>From: {formatDate(client.from)}</span>
+                  <span>
+                    Till: {client.till ? formatDate(client.till) : "—"}
                   </span>
-                </p>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
         {/* BILLING */}
-        <section className={`${cardBase}`}>
+        <section className={cardBase}>
           <div className="p-4 border-b border-[var(--color-gray)]">
             <h3 className="text-lg font-semibold">Billing & Statements</h3>
           </div>
-
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-sm">
               <thead className="bg-[var(--color-black-hover)]">
@@ -118,51 +133,48 @@ export default function CreditManagement() {
                   ))}
                 </tr>
               </thead>
-
               <tbody>
-                {billingAndStatements.individualBills.map((bill) => (
+                {billingStatements.map((bill) => (
                   <tr
-                    key={bill.invoiceId}
+                    key={bill.invoice}
                     className="border-t border-[var(--color-gray)]"
                   >
-                    <td className="px-4 py-3">{bill.buyerName}</td>
-                    <td className="px-4 py-3 font-medium">{bill.invoiceId}</td>
-
+                    <td className="px-4 py-3 font-medium">{bill.buyer}</td>
+                    <td className="px-4 py-3">#{bill.invoice}</td>
                     <td className="px-4 py-3 text-xs">
-                      <div>Invoice: {bill.invoiceDate}</div>
-                      <div>Due: {bill.dueDate}</div>
+                      <div>Invoice: {formatDate(bill.invoiceDate)}</div>
+                      <div>Due: {formatDate(bill.dueDate)}</div>
                     </td>
-
                     <td className="px-4 py-3 font-semibold">
-                      ₹{bill.amount.toLocaleString()} {bill.currency}
+                      {inr(bill.amount)}
                     </td>
-
                     <td className="px-4 py-3">
                       <span
-                        className={`py-0.5 px-2 rounded-full text-xs font-semibold ${paymentStatusBadge(
-                          bill.paymentStatus,
-                        )}`}
+                        className={`py-0.5 px-2 rounded-full text-xs font-semibold ${paymentStatusBadge(bill.status)}`}
                       >
-                        {bill.paymentStatus}
+                        {bill.status}
                       </span>
                     </td>
-
-                    <td className="px-4 py-3 text-xs">
-                      {bill.settlementMode.join(", ")}
+                    <td className="px-4 py-3 font-semibold text-[var(--color-primary)]">
+                      {inr(bill.settlement)}
                     </td>
-
-                    <td className="px-4 py-3 flex gap-2 text-xs">
-                      {bill.actions?.pdfDownload && (
-                        <button className="text-[var(--color-primary)]">
-                          PDF
-                        </button>
-                      )}
-                      {bill.actions?.shareViaWhatsApp && (
-                        <button className="text-[var(--color-secondary)]">
-                          WhatsApp
-                        </button>
-                      )}
-                      {bill.actions?.shareViaSMS && <button>SMS</button>}
+                    <td className="px-4 py-3">
+                      <div className="flex gap-2 text-xs">
+                        {bill.actions.map((action) => (
+                          <button
+                            key={action}
+                            className={
+                              action === "PDF"
+                                ? "text-[var(--color-primary)] font-medium hover:underline"
+                                : action === "WhatsApp"
+                                  ? "text-[var(--color-secondary)] font-medium hover:underline"
+                                  : "text-[var(--color-black)] font-medium hover:underline"
+                            }
+                          >
+                            {action}
+                          </button>
+                        ))}
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -174,17 +186,13 @@ export default function CreditManagement() {
         {/* REMINDERS */}
         <section className={`${cardBase} p-4`}>
           <h3 className="text-lg font-semibold mb-4">Payment Reminder Rules</h3>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {paymentReminderSystem.reminderRules.map((rule, i) => (
+            {paymentReminderRules.map((rule, i) => (
               <div key={i} className={`${cardBase} p-4`}>
                 <div className="flex justify-between mb-2">
-                  <p className="font-semibold text-sm">
-                    {rule.trigger.replaceAll("_", " ")}
-                  </p>
-
+                  <p className="font-semibold text-sm">{rule.name}</p>
                   <span className="py-0.5 px-2 rounded-full text-xs bg-[var(--color-black-hover)]">
-                    {formatOffset(rule.offsetDays)}
+                    {rule.timing}
                   </span>
                 </div>
 
@@ -197,14 +205,13 @@ export default function CreditManagement() {
                 <p className="text-xs text-[var(--color-secondary)] mb-1">
                   Channels
                 </p>
-
                 <div className="flex flex-wrap gap-2">
-                  {rule.messageType.map((type) => (
+                  {rule.channels.map((channel) => (
                     <span
-                      key={type}
+                      key={channel}
                       className="py-0.5 px-2 rounded-md text-xs bg-[var(--color-black-hover)]"
                     >
-                      {type}
+                      {channel}
                     </span>
                   ))}
                 </div>
@@ -218,13 +225,14 @@ export default function CreditManagement() {
           <h3 className="text-lg font-semibold mb-4">
             Settlement Discount Controls
           </h3>
-
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
               {
                 label: "Discount Enabled",
-                value: settlementDiscountControls.enabled ? "N/A" : "N/A",
-                color: settlementDiscountControls.enabled
+                value: settlementDiscountControls.discountEnabled
+                  ? "Yes"
+                  : "No",
+                color: settlementDiscountControls.discountEnabled
                   ? "text-[var(--color-primary)]"
                   : "text-[var(--color-secondary)]",
               },
@@ -235,9 +243,9 @@ export default function CreditManagement() {
               },
               {
                 label: "Validity Window",
-                value: `${settlementDiscountControls.discountValidityDays ?? 0} Days`,
+                value: `${settlementDiscountControls.validityWindowDays ?? 0} Days`,
                 extra: `Auto Deduction: ${
-                  settlementDiscountControls.autoDeduction
+                  settlementDiscountControls.autoDeductionEnabled
                     ? "Enabled"
                     : "Disabled"
                 }`,
@@ -248,11 +256,9 @@ export default function CreditManagement() {
                 <p className="text-xs text-[var(--color-secondary)]">
                   {item.label}
                 </p>
-
                 <p className={`text-lg font-semibold ${item.color}`}>
                   {item.value}
                 </p>
-
                 {item.extra && (
                   <p className="text-xs mt-1 text-[var(--color-secondary)]">
                     {item.extra}

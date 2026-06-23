@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  Storefront,
+  // Storefront,
   Inventory2,
   PointOfSale,
   CreditScore,
@@ -30,7 +30,7 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
 
   /* ===================== NAV ITEMS ===================== */
   const sidebarNavItems = [
-    { key: "vendors", label: "Vendor Onboarding", icon: <Storefront /> },
+    // { key: "vendors", label: "Vendor Onboarding", icon: <Storefront /> },
     { key: "product", label: "Product Management", icon: <Inventory2 /> },
     { key: "sales", label: "Sales Management", icon: <PointOfSale /> },
     { key: "credit", label: "Credit Management", icon: <CreditScore /> },

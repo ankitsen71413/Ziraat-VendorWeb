@@ -20,10 +20,10 @@ export default function VendorOnboarding() {
   return (
     <ContentWrapper>
       <div className="space-y-6 pt-4 pb-4">
-        <VendorDashboardHeader
+        {/* <VendorDashboardHeader
           title="Customer Dashboard"
           description="Track customer growth, onboarding progress, activity, and regional distribution"
-        />
+        /> */}
 
         {/* KPI CARDS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

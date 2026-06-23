@@ -7,28 +7,73 @@ import {
   FileText,
   Bell,
 } from "lucide-react";
-
 import { Card, CardContent, CardHeader, CardTitle } from "../components/Card";
-import salesData from "@/data/salesManagementData.json";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { usesalesManagement } from "@/hooks/HomeHooks/AnalyticsHoooks/useSalesManagement";
 
-const iconMap = {
-  Wallet,
-  IndianRupee,
-  CreditCard,
-  AlertTriangle,
-  FileText,
-};
+const inr = (amount) =>
+  `₹${Number(amount).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 
 const SalesManagement = () => {
-  const {
-    kpis,
-    cashSalesTrend,
-    creditSalesTrend,
-    creditClientStatus,
-    creditClients,
-  } = salesData;
+  const { data, isLoading, isError } = usesalesManagement();
+
+  if (isLoading) {
+    return (
+      <ContentWrapper>
+        <div className="min-h-screen flex items-center justify-center text-[var(--color-black)]">
+          Loading sales data...
+        </div>
+      </ContentWrapper>
+    );
+  }
+
+  if (isError || !data) {
+    return (
+      <ContentWrapper>
+        <div className="min-h-screen flex items-center justify-center text-[var(--color-error)]">
+          Failed to load sales data.
+        </div>
+      </ContentWrapper>
+    );
+  }
+
+  const kpis = [
+    {
+      icon: Wallet,
+      label: "Cash Sales (Monthly)",
+      value: inr(data.cashSalesMonthly),
+    },
+    {
+      icon: CreditCard,
+      label: "Credit Sales (Monthly)",
+      value: inr(data.creditSalesMonthly),
+    },
+    {
+      icon: IndianRupee,
+      label: "Outstanding Credit",
+      value: inr(data.outstandingCredit),
+    },
+    {
+      icon: AlertTriangle,
+      label: "Cash Discount Applied",
+      value: inr(data.cashDiscountApplied),
+    },
+    {
+      icon: FileText,
+      label: "Invoices Generated",
+      value: data.invoicesGenerated,
+    },
+  ];
+
+  const creditClientStatus = [
+    { name: "Within Limit", value: data.creditClientStatus.withinLimit },
+    { name: "Near Limit", value: data.creditClientStatus.nearLimit },
+    { name: "Over Limit", value: data.creditClientStatus.overLimit },
+  ];
 
   return (
     <ContentWrapper>
@@ -39,14 +84,13 @@ const SalesManagement = () => {
         />
 
         {/* KPI GRID */}
-        <div className="grid grid-cols-2 sm:grid-cols-3  md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
           {kpis.map((kpi, index) => {
-            const Icon = iconMap[kpi.icon];
+            const Icon = kpi.icon;
             return (
               <Card
                 key={index}
-                className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                           rounded-xl sm:rounded-2xl transition p-2 sm:p-4"
+                className="bg-[var(--color-white)] border border-[var(--color-gray)] rounded-xl sm:rounded-2xl transition p-2 sm:p-4"
               >
                 <div className="flex items-center gap-2">
                   <div className="p-0 rounded-md bg-[var(--color-primary)/10]">
@@ -54,8 +98,7 @@ const SalesManagement = () => {
                   </div>
                   <span className="text-sm font-semibold">{kpi.label}</span>
                 </div>
-
-                <p className="text-md sm:text-md  mt-2 text-[var(--color-secondary)]">
+                <p className="text-md sm:text-md mt-2 text-[var(--color-secondary)]">
                   {kpi.value}
                 </p>
               </Card>
@@ -74,12 +117,10 @@ const SalesManagement = () => {
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-                {cashSalesTrend.map((item, index) => (
-                  <li key={index} className="flex justify-between">
+                {data.cashSalesByMonth.map((item) => (
+                  <li key={item.monthNumber} className="flex justify-between">
                     <span>{item.month}</span>
-                    <span className="font-semibold">
-                      ₹{item.value.toLocaleString()}
-                    </span>
+                    <span className="font-semibold">{inr(item.amount)}</span>
                   </li>
                 ))}
               </ul>
@@ -95,12 +136,10 @@ const SalesManagement = () => {
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
-                {creditSalesTrend.map((item, index) => (
-                  <li key={index} className="flex justify-between">
+                {data.creditSalesByMonth.map((item) => (
+                  <li key={item.monthNumber} className="flex justify-between">
                     <span>{item.month}</span>
-                    <span className="font-semibold">
-                      ₹{item.value.toLocaleString()}
-                    </span>
+                    <span className="font-semibold">{inr(item.amount)}</span>
                   </li>
                 ))}
               </ul>
@@ -122,7 +161,7 @@ const SalesManagement = () => {
                     className="border rounded-lg p-3 sm:p-4 flex flex-col items-center"
                   >
                     <span className="text-[10px] sm:text-xs">{item.name}</span>
-                    <span className="text-base sm:text-lg  mt-1">
+                    <span className="text-base sm:text-lg mt-1">
                       {item.value}
                     </span>
                   </li>
@@ -156,21 +195,20 @@ const SalesManagement = () => {
                   ))}
                 </tr>
               </thead>
-
               <tbody>
-                {creditClients.map((c, i) => (
-                  <tr key={i} className="border-t ">
+                {data.creditClientTracking.map((c) => (
+                  <tr key={c.customerId} className="border-t">
                     <td className="px-3 sm:px-4 py-3 font-semibold text-left">
                       {c.client}
                     </td>
                     <td className="px-3 sm:px-4 py-3 text-center">
-                      ₹{c.limit.toLocaleString()}
+                      {inr(c.creditLimit)}
                     </td>
                     <td className="px-3 sm:px-4 py-3 text-center">
-                      ₹{c.outstanding.toLocaleString()}
+                      {inr(c.outstanding)}
                     </td>
                     <td className="px-3 sm:px-4 py-3 text-center text-[var(--color-error)] font-semibold">
-                      ₹{c.overdue.toLocaleString()}
+                      {inr(c.overdue)}
                     </td>
                     <td className="px-3 sm:px-4 py-3 flex items-center justify-center gap-1">
                       <Bell size={12} /> {c.reminders}

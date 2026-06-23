@@ -148,30 +148,14 @@
 // }
 
 import { NavLink, useNavigate } from "react-router-dom";
-import {
-  Package,
-  HelpCircle,
-  Bell,
-  Menu,
-  Home,
-  Users,
-  Info,
-  LineChart,
-  BarChart,
-  User,
-  User2,
-} from "lucide-react";
-import { Dashboard, InfoOutline } from "@mui/icons-material";
+import { Package, Bell, Menu, Home, Info, BarChart, User2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import VendorDropdownPanel from "./VendorDropdownPanel";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useAuth } from "@/providers/AuthContext";
 import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
-import SectionHeader from "./SectionHeader";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
-import { Avatar } from "@mui/material";
 
-// ✅ Moved OUTSIDE the component — no more hook rule violation
 function useVendorLinks() {
   const { allowed } = useVendorProfileCompletion();
 
@@ -192,7 +176,7 @@ function useVendorLinks() {
         },
         { name: "About", path: "/about-us", icon: <Info size={16} /> },
       ].filter(Boolean),
-    [], // add `allowed` here if you re-enable the Analytics link
+    [allowed], // ✅ fixed: allowed is now a dependency
   );
 
   return vendorLinks;
@@ -204,7 +188,6 @@ export default function VendorTopHeader() {
   const { userId } = useAuth();
   const { data: userProfileData } = useProfileQuery(userId);
 
-  // ✅ Called at top level of component, not inside a nested function
   const vendorLinks = useVendorLinks();
 
   const dropdownRef = useRef(null);
@@ -232,7 +215,7 @@ export default function VendorTopHeader() {
     <header className="sticky top-0 z-50 bg-[var(--color-white)] border-b py-2">
       <ContentWrapper>
         <div className="flex items-center justify-between h-16">
-          <NavLink to="/" className="flex items-center gap-2 ">
+          <NavLink to="/" className="flex items-center gap-2">
             <img
               src="assets/images/ziraat.jpeg"
               alt="ziraat"
