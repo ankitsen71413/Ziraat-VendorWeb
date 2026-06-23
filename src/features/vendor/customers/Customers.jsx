@@ -20,6 +20,7 @@ import {
   useUpdateCustomerBalance,
 } from "./hooks/usecustomerhooks";
 import { useProfileQuery } from "@/hooks/useFarmerProfileMutations";
+import SectionHeader from "../dashboard/components/SectionHeader";
 
 const Customers = () => {
   const vendorId = localStorage.getItem("vendor_id");
@@ -290,14 +291,11 @@ const Customers = () => {
       {/* HEADER */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
         {/* Title block */}
-        <div>
-          <h2 className="text-[22px] font-bold text-[var(--color-black)]">
-            Credit Customers
-          </h2>
-          <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
-            Manage and track your credit customer records
-          </p>
-        </div>
+        <SectionHeader
+                  title="  Credit Customers"
+                  description="Manage and track your credit customer records"
+                />
+       
 
         {/* Search + Button row — side-by-side on ALL screen sizes */}
         <div className="flex flex-row items-center gap-3">
