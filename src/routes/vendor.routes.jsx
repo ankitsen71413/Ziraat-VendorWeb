@@ -47,6 +47,10 @@ import CustomerOrders from "@/features/vendor/customers/customerorders/CustomerO
 import CustomerDetaitls from "@/features/vendor/customers/customerdetails/CustomerDetaitls";
 import CustomerOrderDetails from "@/features/vendor/customers/customerorders/CustomerOrderDetails";
 import SingleOrderDetails from "@/features/vendor/dashboard/pages/Singleordersdetails";
+import SeasonalDiscounts from "@/features/dashboard/farmer-dashboard/pages/SeasonalDiscounts";
+import VolumeBasedSchemes from "@/features/dashboard/farmer-dashboard/pages/VolumeBasedSchemes";
+import CashOnlySales from "@/features/dashboard/farmer-dashboard/pages/CashOnlySales";
+import LoyaltyOffers from "@/features/dashboard/farmer-dashboard/pages/LoyaltyOffers";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -98,6 +102,25 @@ const VendorRoutes = [
         <Route path="resources" element={<FeeManagement />} />
         <Route path="alerts" element={<ReportAnalystic />} />
         <Route path="offers" element={<OffersPromotion />} />
+      <Route
+  path="offers/seasonal-discounts"
+  element={<SeasonalDiscounts />}
+/>
+
+<Route
+  path="offers/volume-based-schemes"
+  element={<VolumeBasedSchemes />}
+/>
+
+<Route
+  path="offers/cash-only-sales"
+  element={<CashOnlySales />}
+/>
+
+<Route
+  path="offers/loyalty-offers"
+  element={<LoyaltyOffers />}
+/>
         <Route
           path="vendor-financialdashboard"
           element={<FinancialDashboard />}
