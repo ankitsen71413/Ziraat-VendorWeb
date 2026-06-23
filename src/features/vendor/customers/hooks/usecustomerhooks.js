@@ -7,6 +7,7 @@ import {
   deleteSettlement,
   getAllCustomers,
   getAllSettlements,
+  getcustomerCreditOrders,
   getCustomerDetails,
   getCustomerOrders,
   getCustomerProfile,
@@ -14,6 +15,7 @@ import {
   linkUnlinkCustomer,
   searchCustomers,
   updateCustomer,
+  updateCustomerBalance,
   updateSettlement,
 } from "../services/customers.services";
 
@@ -61,6 +63,17 @@ export const useGetCustomerOrders = (customerId, options = {}) => {
   return useQuery({
     queryKey: ["customer-orders", vendorId, customerId],
     queryFn: () => getCustomerOrders(vendorId, customerId),
+    enabled: !!customerId && !!vendorId,
+    ...options,
+  });
+};
+
+export const useGetCustomerCreditOrders = (customerId, options = {}) => {
+  const vendorId = localStorage.getItem("vendor_id");
+
+  return useQuery({
+    queryKey: ["customer-credit-orders", vendorId, customerId],
+    queryFn: () => getcustomerCreditOrders(vendorId, customerId),
     enabled: !!customerId && !!vendorId,
     ...options,
   });
@@ -231,5 +244,13 @@ export const useGetCustomerProfile = (userId) => {
     queryKey: ["customer-profile", userId],
     queryFn: () => getCustomerProfile(userId),
     enabled: !!userId,
+  });
+};
+
+export const useUpdateCustomerBalance = (options = {}) => {
+  return useMutation({
+    mutationFn: ({ vendorId, payload }) =>
+      updateCustomerBalance(vendorId, payload),
+    ...options,
   });
 };

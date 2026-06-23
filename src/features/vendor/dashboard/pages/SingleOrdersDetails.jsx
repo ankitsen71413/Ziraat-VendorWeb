@@ -1,4 +1,3 @@
-
 import {
   ArrowLeft,
   User,
@@ -13,12 +12,14 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useState } from "react";
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
 import OrderTotalAction from "../components/OrderTotalAction";
 import OrderInfoSection from "../components/OrderInfoSection";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { ShoppingBagOutlined } from "@mui/icons-material";
+
 import {
   useGetVendorOrderDetails,
   useGetOrderHistory,
@@ -76,10 +77,10 @@ const skeletonStyle = {
 ───────────────────────────────────────────── */
 
 const navButtons = [
-  { label: "Details",        id: "order-details",       Icon: LayoutList },
-  { label: "Address",        id: "address-information", Icon: User       },
-  { label: "Products",       id: "product-information", Icon: MapPin     },
-  { label: "Total & Action", id: "order-action",        Icon: Box        },
+  { label: "Details", id: "order-details", Icon: LayoutList },
+  { label: "Address", id: "address-information", Icon: User },
+  { label: "Products", id: "product-information", Icon: MapPin },
+  { label: "Total & Action", id: "order-action", Icon: Box },
 ];
 
 /* ─────────────────────────────────────────────
@@ -183,9 +184,16 @@ function EmptyState({ title, desc, onBack }) {
   return (
     <div className="min-h-screen grid place-items-center px-5 py-10">
       <div className="text-center max-w-sm">
-        <PackageCheck size={48} className="text-[var(--color-primary)] mx-auto mb-4" />
-        <h2 className="text-[22px] sm:text-[26px] font-extrabold text-[var(--color-black)] mb-2">{title}</h2>
-        <p className="text-sm text-[var(--color-muted-text)] leading-relaxed mb-6">{desc}</p>
+        <PackageCheck
+          size={48}
+          className="text-[var(--color-primary)] mx-auto mb-4"
+        />
+        <h2 className="text-[22px] sm:text-[26px] font-extrabold text-[var(--color-black)] mb-2">
+          {title}
+        </h2>
+        <p className="text-sm text-[var(--color-muted-text)] leading-relaxed mb-6">
+          {desc}
+        </p>
         <button
           onClick={onBack}
           className="inline-flex items-center gap-2 rounded-[14px] bg-[var(--color-primary)] px-5 py-3 text-sm font-semibold text-white"
@@ -206,12 +214,18 @@ function SkeletonLoader() {
     <div className="flex min-h-screen">
       <div className="hidden lg:block w-[240px] shrink-0 p-6">
         {[42, 180, 120, 60].map((h, i) => (
-          <div key={i} style={{ ...skeletonStyle, height: h, marginBottom: 20 }} />
+          <div
+            key={i}
+            style={{ ...skeletonStyle, height: h, marginBottom: 20 }}
+          />
         ))}
       </div>
       <div className="flex-1 p-4 sm:p-6 pt-32 lg:pt-6">
         {[180, 140, 180].map((h, i) => (
-          <div key={i} style={{ ...skeletonStyle, height: h, marginBottom: 20 }} />
+          <div
+            key={i}
+            style={{ ...skeletonStyle, height: h, marginBottom: 20 }}
+          />
         ))}
       </div>
     </div>
@@ -231,13 +245,18 @@ export default function SingleOrderDetails() {
   const { data: orderHistory = [] } = useGetOrderHistory(orderId);
 
   const methods = useForm({
-    defaultValues: { status: order?.orderStatusString || "" },
+    defaultValues: { status: "" },
   });
+
+  useEffect(() => {
+    if (order?.orderStatusString) {
+      methods.reset({ status: order.orderStatusString });
+    }
+  }, [order?.orderStatusString]);
 
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
     if (section) {
-      // offset for mobile sticky header (~110px)
       const offset = window.innerWidth < 1024 ? 110 : 0;
       const top = section.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "smooth" });
@@ -245,24 +264,34 @@ export default function SingleOrderDetails() {
   };
 
   if (!orderId)
-    return <EmptyState title="Invalid Order" desc="No valid order ID was provided." onBack={() => navigate(-1)} />;
+    return (
+      <EmptyState
+        title="Invalid Order"
+        desc="No valid order ID was provided."
+        onBack={() => navigate(-1)}
+      />
+    );
   if (isLoading) return <SkeletonLoader />;
   if (isError || !order)
-    return <EmptyState title="Order Not Found" desc="We couldn't load this order." onBack={() => navigate(-1)} />;
+    return (
+      <EmptyState
+        title="Order Not Found"
+        desc="We couldn't load this order."
+        onBack={() => navigate(-1)}
+      />
+    );
 
-  const total = order.orderTotalString || `₹${order.orderTotal?.toFixed(2) || "0.00"}`;
+  const total = `₹${order.orderTotal?.toFixed(2) || "0.00"}`;
 
   return (
     <>
       <FormProvider {...methods}>
-        {/* ── Mobile sticky header (replaces hamburger + drawer) ── */}
         <MobileStickyHeader
           order={order}
           total={total}
           scrollToSection={scrollToSection}
         />
 
-        {/* ── Desktop fixed sidebar ── */}
         <div className="hidden lg:block fixed top-5 left-5 z-20 w-[240px]">
           <SingleOrderSidebar
             order={order}
@@ -274,15 +303,20 @@ export default function SingleOrderDetails() {
         </div>
 
         <ContentWrapper>
-          {/* Extra top padding on mobile to clear the sticky header */}
           <main className="flex-1 min-w-0 max-w-full flex flex-col gap-4 sm:gap-5 lg:gap-6 pb-8 overflow-x-hidden lg:ml-[260px] pt-[110px] lg:pt-0">
-
             {/* ORDER DETAILS */}
-            <div id="order-details" className="scroll-mt-28 overflow-hidden rounded-[24px] sm:rounded-[28px]" style={fadeUp(0)}>
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 flex-1 items-center gap-3 lg:mt-6">
+            <div
+              id="order-details"
+              className="scroll-mt-28 overflow-hidden rounded-[24px] sm:rounded-[28px]"
+              style={fadeUp(0)}
+            >
+              {/* ✅ FIX: mt-6 moved to the whole row, badge wrapper uses lg:flex + items-start */}
+              <div className="flex items-start justify-between gap-3 lg:mt-6">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
                   <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-[20px] sm:rounded-[22px] bg-[var(--color-primary)]">
-                    <ShoppingBagOutlined style={{ fontSize: 18, color: "var(--color-white)" }} />
+                    <ShoppingBagOutlined
+                      style={{ fontSize: 18, color: "var(--color-white)" }}
+                    />
                   </div>
                   <div className="min-w-0">
                     <h1 className="text-[15px] sm:text-[17px] lg:text-[20px] font-semibold leading-tight text-[var(--color-black)]">
@@ -294,8 +328,8 @@ export default function SingleOrderDetails() {
                   </div>
                 </div>
 
-                {/* Status badge — hidden on mobile (shown in sticky header) */}
-                <div className="shrink-0 hidden lg:block">
+                {/* ✅ FIX: use lg:flex + items-start + pt-1 so badge sits flush with top of heading */}
+                <div className="shrink-0 hidden lg:flex items-start pt-1">
                   <div className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-black-hover)] px-3 py-1.5 text-xs font-semibold text-[var(--color-black)] whitespace-nowrap">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" />
                     {order.orderStatusString}
@@ -306,58 +340,101 @@ export default function SingleOrderDetails() {
               {/* Summary + Customer grid */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
                 {/* ORDER SUMMARY */}
-                <div id="address-information" className="overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-white">
-                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5  sm:py-4">
+                <div
+                  id="address-information"
+                  className="overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-white"
+                >
+                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5 sm:py-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--color-primary)]/10">
-                        <Receipt size={16} className="text-[var(--color-primary)]" />
+                        <Receipt
+                          size={16}
+                          className="text-[var(--color-primary)]"
+                        />
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-[14px] sm:text-[15px] font-semibold text-[var(--color-black)] truncate">
                           Order Summary
                         </h3>
-                        <p className="text-[11px] text-[var(--color-muted-text)]">Complete order overview</p>
+                        <p className="text-[11px] text-[var(--color-muted-text)]">
+                          Complete order overview
+                        </p>
                       </div>
                     </div>
                   </div>
                   <div className="p-1.5 sm:p-2">
-                    <InfoRow icon={CalendarDays} label="Placed On" value={formatDate(order.createdOn)} />
-                    <InfoRow icon={PackageCheck} label="Status" value={order.orderStatusString} />
-                    <InfoRow icon={BadgeDollarSign} label="Order Total" value={total} />
+                    <InfoRow
+                      icon={CalendarDays}
+                      label="Placed On"
+                      value={formatDate(order.createdOn)}
+                    />
+                    <InfoRow
+                      icon={PackageCheck}
+                      label="Status"
+                      value={order.orderStatusString}
+                    />
+                    <InfoRow
+                      icon={BadgeDollarSign}
+                      label="Order Total"
+                      value={total}
+                    />
                   </div>
                 </div>
 
                 {/* CUSTOMER INFO */}
                 <div className="overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-white">
-                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5  sm:py-4">
+                  <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5 sm:py-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--color-primary)]/10">
-                        <User size={16} className="text-[var(--color-primary)]" />
+                        <User
+                          size={16}
+                          className="text-[var(--color-primary)]"
+                        />
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-[14px] sm:text-[15px] font-semibold text-[var(--color-black)] truncate">
                           Customer Information
                         </h3>
-                        <p className="text-[11px] text-[var(--color-muted-text)]">Buyer details</p>
+                        <p className="text-[11px] text-[var(--color-muted-text)]">
+                          Buyer details
+                        </p>
                       </div>
                     </div>
                   </div>
                   <div className="p-1.5 sm:p-2">
-                    <InfoRow icon={User} label="Customer Name" value={order.customerName} />
-                    <InfoRow icon={Receipt} label="Order ID" value={`#${order.id}`} />
-                    <InfoRow icon={PackageCheck} label="Current Status" value={order.orderStatusString} />
+                    <InfoRow
+                      icon={User}
+                      label="Customer Name"
+                      value={order.customerName}
+                    />
+                    <InfoRow
+                      icon={Receipt}
+                      label="Order ID"
+                      value={`#${order.id}`}
+                    />
+                    <InfoRow
+                      icon={PackageCheck}
+                      label="Current Status"
+                      value={order.orderStatusString}
+                    />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* ORDER ITEMS */}
-            <div id="product-information" className="w-full min-w-0 overflow-hidden scroll-mt-24">
+            <div
+              id="product-information"
+              className="w-full min-w-0 overflow-hidden scroll-mt-24"
+            >
               <OrderInfoSection order={order} />
             </div>
 
             {/* TOTALS + ACTION */}
-            <div id="order-action" className="w-full min-w-0 overflow-hidden scroll-mt-24">
+            <div
+              id="order-action"
+              className="w-full min-w-0 overflow-hidden scroll-mt-24"
+            >
               <OrderTotalAction order={order} orderHistory={orderHistory} />
             </div>
           </main>

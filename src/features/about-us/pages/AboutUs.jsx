@@ -29,7 +29,7 @@ export default function AboutUs() {
       <WhyChooseZiraat />
       <TrustAndCertification />
       <ProductLifecycle />
-      <SupportCTA />
+      {/* <SupportCTA /> */}
     </div>
   );
 }

@@ -328,9 +328,6 @@
 
 // export default CustomerDetails;
 
-
-
-
 import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import ContentWrapper from "@/components/shared/ContentWrapper";
@@ -366,17 +363,16 @@ const formatDate = (iso) => {
 
 // ── Skeleton ───────────────────────────────────────────────────────────────────
 const Skeleton = ({ className = "" }) => (
-  <div className={`animate-pulse bg-[var(--color-border)] rounded-xl ${className}`} />
+  <div
+    className={`animate-pulse bg-[var(--color-border)] rounded-xl ${className}`}
+  />
 );
 
 // ── InfoCard ───────────────────────────────────────────────────────────────────
 const InfoCard = ({ icon, label, value, accent = "primary" }) => {
   const isPrimary = accent === "primary";
   return (
-    <div
-      className="group bg-[var(--color-white)] border border-[var(--color-border)] rounded-2xl p-4 flex items-start gap-3 transition-all duration-200 hover:-translate-y-[1px]"
-
-    >
+    <div className="group bg-[var(--color-white)] border border-[var(--color-border)] rounded-2xl p-4 flex items-start gap-3 transition-all duration-200 hover:-translate-y-[1px]">
       <div
         className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
         style={{
@@ -428,7 +424,9 @@ const SectionTitle = ({ title, accent = "primary" }) => {
 
 // ── Stat Item ──────────────────────────────────────────────────────────────────
 const StatItem = ({ label, value, last }) => (
-  <div className={`flex-1 text-center py-3 ${!last ? "border-r border-[var(--color-border)]" : ""}`}>
+  <div
+    className={`flex-1 text-center py-3 ${!last ? "border-r border-[var(--color-border)]" : ""}`}
+  >
     <div className="text-[17px] font-bold text-[var(--color-black)] capitalize">
       {value ?? "—"}
     </div>
@@ -464,7 +462,9 @@ const CustomerDetails = () => {
         <ContentWrapper>
           <div className="min-h-[60vh] flex items-center justify-center">
             <div className="text-center space-y-4">
-              <p className="text-[var(--color-muted-text)]">No customer selected.</p>
+              <p className="text-[var(--color-muted-text)]">
+                No customer selected.
+              </p>
               <GoBackButton />
             </div>
           </div>
@@ -479,7 +479,9 @@ const CustomerDetails = () => {
         <ContentWrapper>
           <div className="min-h-[60vh] flex items-center justify-center">
             <div className="text-center space-y-4">
-              <p className="text-[var(--color-muted-text)]">Failed to load customer details.</p>
+              <p className="text-[var(--color-muted-text)]">
+                Failed to load customer details.
+              </p>
               <GoBackButton />
             </div>
           </div>
@@ -491,9 +493,6 @@ const CustomerDetails = () => {
   return (
     <div className="min-h-screen bg-[var(--color-muted)]">
       <ContentWrapper>
-
-      
-
         {/* ── Profile Card ── */}
         {isLoading ? (
           <div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded-3xl overflow-hidden mb-8">
@@ -511,12 +510,12 @@ const CustomerDetails = () => {
           </div>
         ) : (
           <div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded-3xl overflow-hidden mb-8">
-
             {/* Banner — primary green with subtle diagonal stripes */}
             <div
               className="h-[60px] relative"
               style={{
-                background: "linear-gradient(135deg, #2d6b06 0%, #3d8f08 60%, #4aaa09 100%)",
+                background:
+                  "linear-gradient(135deg, #2d6b06 0%, #3d8f08 60%, #4aaa09 100%)",
               }}
             >
               {/* Subtle stripe texture */}
@@ -532,15 +531,13 @@ const CustomerDetails = () => {
               <div
                 className="absolute bottom-0 right-0 w-32 h-full opacity-30"
                 style={{
-                  background:
-                    "linear-gradient(to left, #c7611f, transparent)",
+                  background: "linear-gradient(to left, #c7611f, transparent)",
                 }}
               />
             </div>
 
             {/* Body */}
             <div className="px-6 pb-8 flex flex-col items-center text-center -mt-10">
-
               {/* Avatar */}
               <div className="relative">
                 <div
@@ -623,33 +620,70 @@ const CustomerDetails = () => {
         {/* ── Personal Information ── */}
         <SectionTitle title="Personal Information" accent="primary" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-8">
-          {isLoading
-            ? Array.from({ length: 5 }).map((_, i) => <InfoCardSkeleton key={i} />)
-            : (
-              <>
-                <InfoCard icon={<User size={17} />} label="Full Name" value={user.fullName} accent="primary" />
-                <InfoCard icon={<Mail size={17} />} label="Email Address" value={user.email} accent="primary" />
-                <InfoCard icon={<Phone size={17} />} label="Phone Number" value={user.phone ? `+91 ${user.phone}` : "—"} accent="primary" />
-                <InfoCard icon={<Cake size={17} />} label="Age" value={user.age ? `${user.age} Years` : "—"} accent="primary" />
-                <InfoCard icon={<Users size={17} />} label="Gender" value={<span className="capitalize">{user.gender ?? "—"}</span>} accent="primary" />
-              </>
-            )}
+          {isLoading ? (
+            Array.from({ length: 5 }).map((_, i) => (
+              <InfoCardSkeleton key={i} />
+            ))
+          ) : (
+            <>
+              <InfoCard
+                icon={<User size={17} />}
+                label="Full Name"
+                value={user.fullName}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Mail size={17} />}
+                label="Email Address"
+                value={user.email}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Phone size={17} />}
+                label="Phone Number"
+                value={user.phone ? `+91 ${user.phone}` : "—"}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Cake size={17} />}
+                label="Age"
+                value={user.age ? `${user.age} Years` : "—"}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Users size={17} />}
+                label="Gender"
+                value={<span className="capitalize">{user.gender ?? "—"}</span>}
+                accent="primary"
+              />
+            </>
+          )}
         </div>
 
         {/* ── Account Information ── */}
         <SectionTitle title="Account Information" accent="secondary" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {isLoading
-            ? Array.from({ length: 3 }).map((_, i) => <InfoCardSkeleton key={i} />)
-            : (
-              <>
-            
-                <InfoCard icon={<Link2 size={17} />} label="Core User ID" value={user.coreUserId} accent="secondary" />
-                <InfoCard icon={<CalendarDays size={17} />} label="Registered On" value={formatDate(user.createdOn)} accent="secondary" />
-              </>
-            )}
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <InfoCardSkeleton key={i} />
+            ))
+          ) : (
+            <>
+              <InfoCard
+                icon={<Link2 size={17} />}
+                label="Core User ID"
+                value={user.coreUserId}
+                accent="secondary"
+              />
+              <InfoCard
+                icon={<CalendarDays size={17} />}
+                label="Registered On"
+                value={formatDate(user.createdOn)}
+                accent="secondary"
+              />
+            </>
+          )}
         </div>
-
       </ContentWrapper>
     </div>
   );

@@ -99,7 +99,7 @@
 //                     onClick={() =>
 //                       navigate("/customer-details", {
 //                         state: { customerId: c.id },
-//                       })   
+//                       })
 //                     }
 //                   >
 //                     {c.name || "—"}
@@ -202,8 +202,19 @@
 
 // export default CustomerTable;
 
-
-import { Trash2, ArrowUpDown, EyeIcon, PencilIcon, User, Users, Mail, Phone, Cake, Link2, CalendarDays } from "lucide-react";
+import {
+  Trash2,
+  ArrowUpDown,
+  EyeIcon,
+  PencilIcon,
+  User,
+  Users,
+  Mail,
+  Phone,
+  Cake,
+  Link2,
+  CalendarDays,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useGetCustomerProfile } from "../hooks/usecustomerhooks";
@@ -214,14 +225,20 @@ const formatDate = (iso) => {
   if (!iso) return "—";
   const d = new Date(iso);
   return (
-    d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) +
+    d.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }) +
     ` • ${d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`
   );
 };
 
 // ── Skeleton ───────────────────────────────────────────────────────────────────
 const Skeleton = ({ className = "" }) => (
-  <div className={`animate-pulse bg-[var(--color-border)] rounded-xl ${className}`} />
+  <div
+    className={`animate-pulse bg-[var(--color-border)] rounded-xl ${className}`}
+  />
 );
 
 // ── InfoCard ───────────────────────────────────────────────────────────────────
@@ -264,16 +281,27 @@ const SectionTitle = ({ title, accent = "primary" }) => {
   const color = accent === "primary" ? "#2d6b06" : "#c7611f";
   return (
     <div className="flex items-center gap-3 mb-4 mt-1">
-      <div className="w-1 h-7 rounded-full shrink-0" style={{ background: color }} />
-      <h2 className="text-[16px] font-bold text-[var(--color-black)]">{title}</h2>
+      <div
+        className="w-1 h-7 rounded-full shrink-0"
+        style={{ background: color }}
+      />
+      <h2 className="text-[16px] font-bold text-[var(--color-black)]">
+        {title}
+      </h2>
     </div>
   );
 };
 
 const StatItem = ({ label, value, last }) => (
-  <div className={`flex-1 text-center py-3 ${!last ? "border-r border-[var(--color-border)]" : ""}`}>
-    <div className="text-[16px] font-bold text-[var(--color-black)] capitalize">{value ?? "—"}</div>
-    <div className="text-[10px] text-[var(--color-muted-text)] uppercase tracking-wide mt-0.5">{label}</div>
+  <div
+    className={`flex-1 text-center py-3 ${!last ? "border-r border-[var(--color-border)]" : ""}`}
+  >
+    <div className="text-[16px] font-bold text-[var(--color-black)] capitalize">
+      {value ?? "—"}
+    </div>
+    <div className="text-[10px] text-[var(--color-muted-text)] uppercase tracking-wide mt-0.5">
+      {label}
+    </div>
   </div>
 );
 
@@ -284,7 +312,9 @@ const CustomerProfileContent = ({ customerId }) => {
   if (isError) {
     return (
       <div className="py-8 text-center">
-        <p className="text-[var(--color-muted-text)] text-sm">Failed to load customer details.</p>
+        <p className="text-[var(--color-muted-text)] text-sm">
+          Failed to load customer details.
+        </p>
       </div>
     );
   }
@@ -308,8 +338,6 @@ const CustomerProfileContent = ({ customerId }) => {
         </div>
       ) : (
         <div className="bg-[var(--color-muted)] border border-[var(--color-border)] rounded-3xl overflow-hidden">
-          
-
           {/* Body */}
           <div className="px-5 pb-6 flex flex-col items-center text-center mt-6">
             {/* Avatar */}
@@ -323,7 +351,10 @@ const CustomerProfileContent = ({ customerId }) => {
                     src={user.profilePic}
                     alt={user.fullName}
                     className="w-[76px] h-[76px] object-cover bg-[var(--color-muted)]"
-                    onError={(e) => { e.target.style.display = "none"; e.target.nextSibling.style.display = "flex"; }}
+                    onError={(e) => {
+                      e.target.style.display = "none";
+                      e.target.nextSibling.style.display = "flex";
+                    }}
                   />
                 ) : null}
                 <div
@@ -342,22 +373,34 @@ const CustomerProfileContent = ({ customerId }) => {
             <h3 className="text-[20px] font-bold text-[var(--color-black)] mt-3 leading-tight">
               {user.fullName}
             </h3>
-            <p className="text-[12px] text-[var(--color-muted-text)] mt-0.5">Customer Profile</p>
+            <p className="text-[12px] text-[var(--color-muted-text)] mt-0.5">
+              Customer Profile
+            </p>
 
             {/* Badges */}
             <div className="flex flex-wrap justify-center gap-2 mt-3">
               <span
                 className="px-3 py-1.5 rounded-full text-[11px] font-semibold border"
-                style={{ background: "#eef5e9", borderColor: "#b5d6a0", color: "#2d6b06" }}
+                style={{
+                  background: "#eef5e9",
+                  borderColor: "#b5d6a0",
+                  color: "#2d6b06",
+                }}
               >
                 #USR-{String(user.id).padStart(5, "0")}
               </span>
               <span
                 className="px-3 py-1.5 rounded-full text-[11px] font-medium border"
-                style={{ background: "#fdf0e8", borderColor: "#e8bfa0", color: "#7a3d10" }}
+                style={{
+                  background: "#fdf0e8",
+                  borderColor: "#e8bfa0",
+                  color: "#7a3d10",
+                }}
               >
                 Core ID :{" "}
-                <span className="font-semibold" style={{ color: "#c7611f" }}>{user.coreUserId}</span>
+                <span className="font-semibold" style={{ color: "#c7611f" }}>
+                  {user.coreUserId}
+                </span>
               </span>
             </div>
 
@@ -379,14 +422,41 @@ const CustomerProfileContent = ({ customerId }) => {
         <SectionTitle title="Personal Information" accent="primary" />
         <div className="grid grid-cols-1 gap-3">
           {isLoading ? (
-            Array.from({ length: 5 }).map((_, i) => <InfoCardSkeleton key={i} />)
+            Array.from({ length: 5 }).map((_, i) => (
+              <InfoCardSkeleton key={i} />
+            ))
           ) : (
             <>
-              <InfoCard icon={<User size={16} />} label="Full Name" value={user.fullName} accent="primary" />
-              <InfoCard icon={<Mail size={16} />} label="Email Address" value={user.email} accent="primary" />
-              <InfoCard icon={<Phone size={16} />} label="Phone Number" value={user.phone ? `+91 ${user.phone}` : "—"} accent="primary" />
-              <InfoCard icon={<Cake size={16} />} label="Age" value={user.age ? `${user.age} Years` : "—"} accent="primary" />
-              <InfoCard icon={<Users size={16} />} label="Gender" value={<span className="capitalize">{user.gender ?? "—"}</span>} accent="primary" />
+              <InfoCard
+                icon={<User size={16} />}
+                label="Full Name"
+                value={user.fullName}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Mail size={16} />}
+                label="Email Address"
+                value={user.email}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Phone size={16} />}
+                label="Phone Number"
+                value={user.phone ? `+91 ${user.phone}` : "—"}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Cake size={16} />}
+                label="Age"
+                value={user.age ? `${user.age} Years` : "—"}
+                accent="primary"
+              />
+              <InfoCard
+                icon={<Users size={16} />}
+                label="Gender"
+                value={<span className="capitalize">{user.gender ?? "—"}</span>}
+                accent="primary"
+              />
             </>
           )}
         </div>
@@ -397,11 +467,23 @@ const CustomerProfileContent = ({ customerId }) => {
         <SectionTitle title="Account Information" accent="secondary" />
         <div className="grid grid-cols-1 gap-3">
           {isLoading ? (
-            Array.from({ length: 2 }).map((_, i) => <InfoCardSkeleton key={i} />)
+            Array.from({ length: 2 }).map((_, i) => (
+              <InfoCardSkeleton key={i} />
+            ))
           ) : (
             <>
-              <InfoCard icon={<Link2 size={16} />} label="Core User ID" value={user.coreUserId} accent="secondary" />
-              <InfoCard icon={<CalendarDays size={16} />} label="Registered On" value={formatDate(user.createdOn)} accent="secondary" />
+              <InfoCard
+                icon={<Link2 size={16} />}
+                label="Core User ID"
+                value={user.coreUserId}
+                accent="secondary"
+              />
+              <InfoCard
+                icon={<CalendarDays size={16} />}
+                label="Registered On"
+                value={formatDate(user.createdOn)}
+                accent="secondary"
+              />
             </>
           )}
         </div>
@@ -411,7 +493,14 @@ const CustomerProfileContent = ({ customerId }) => {
 };
 
 // ── CustomerTable ──────────────────────────────────────────────────────────────
-const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig, onToggleLink }) => {
+const CustomerTable = ({
+  customers,
+  onEdit,
+  onDelete,
+  onSort,
+  sortConfig,
+  onToggleLink,
+}) => {
   const navigate = useNavigate();
   const [popupCustomerId, setPopupCustomerId] = useState(null);
 
@@ -419,9 +508,13 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig, onTogg
     if (!dateStr) return "—";
     try {
       return new Date(dateStr).toLocaleDateString("en-IN", {
-        day: "2-digit", month: "short", year: "numeric",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
       });
-    } catch { return dateStr; }
+    } catch {
+      return dateStr;
+    }
   };
 
   const getSortIcon = (key) => {
@@ -434,7 +527,8 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig, onTogg
     );
   };
 
-  const headerClass = "p-3 text-left cursor-pointer transition whitespace-nowrap";
+  const headerClass =
+    "p-3 text-left cursor-pointer transition whitespace-nowrap";
 
   return (
     <>
@@ -444,19 +538,40 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig, onTogg
             <thead className="bg-[var(--color-gray)] font-semibold text-[var(--color-black)]">
               <tr>
                 <th className={headerClass} onClick={() => onSort?.("name")}>
-                  <span className="flex items-center">Name {getSortIcon("name")}</span>
+                  <span className="flex items-center">
+                    Name {getSortIcon("name")}
+                  </span>
                 </th>
                 <th className={headerClass} onClick={() => onSort?.("mobile")}>
-                  <span className="flex items-center">Mobile {getSortIcon("mobile")}</span>
+                  <span className="flex items-center">
+                    Mobile {getSortIcon("mobile")}
+                  </span>
                 </th>
                 <th className={headerClass} onClick={() => onSort?.("credit")}>
-                  <span className="flex items-center">Credit {getSortIcon("credit")}</span>
+                  <span className="flex items-center">
+                    Max Credit Allowed{getSortIcon("credit")}
+                  </span>
+                </th>
+                <th
+                  className={headerClass}
+                  onClick={() => onSort?.("credittotal")}
+                >
+                  <span className="flex items-center">
+                    Credit Total {getSortIcon("credittotal")}
+                  </span>
                 </th>
                 <th className={headerClass} onClick={() => onSort?.("balance")}>
-                  <span className="flex items-center">Balance {getSortIcon("balance")}</span>
+                  <span className="flex items-center">
+                    Balance {getSortIcon("balance")}
+                  </span>
                 </th>
-                <th className={headerClass} onClick={() => onSort?.("startDate")}>
-                  <span className="flex items-center">Start Date {getSortIcon("startDate")}</span>
+                <th
+                  className={headerClass}
+                  onClick={() => onSort?.("startDate")}
+                >
+                  <span className="flex items-center">
+                    Start Date {getSortIcon("startDate")}
+                  </span>
                 </th>
                 <th className={headerClass}>
                   <span className="flex justify-center">Active/Inactive</span>
@@ -468,7 +583,10 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig, onTogg
             <tbody>
               {customers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-16 text-center text-sm text-[var(--color-muted-text)]">
+                  <td
+                    colSpan={7}
+                    className="py-16 text-center text-sm text-[var(--color-muted-text)]"
+                  >
                     No customers found.
                   </td>
                 </tr>
@@ -486,24 +604,37 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig, onTogg
                       <span
                         className="font-semibold transition-colors"
                         style={{ color: "#2d6b06" }}
-                        onMouseEnter={(e) => (e.currentTarget.style.color = "#245805")}
-                        onMouseLeave={(e) => (e.currentTarget.style.color = "#2d6b06")}
+                        onMouseEnter={(e) =>
+                          (e.currentTarget.style.color = "#245805")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.currentTarget.style.color = "#2d6b06")
+                        }
                       >
                         {c.name || "—"}
                       </span>
                     </td>
 
-                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">{c.mobile || "—"}</td>
+                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                      {c.mobile || "—"}
+                    </td>
 
-                    <td className="p-3 font-semibold whitespace-nowrap text-[var(--color-black)]">₹{c.credit ?? 0}</td>
+                    <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                      ₹{c.credit ?? 0}
+                    </td>
+                    <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                      ₹{c.totalOrderAmount ?? 0}
+                    </td>
 
                     <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[12px] font-semibold">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[20px] font-semibold">
                         ₹{c.balance ?? 0}
                       </span>
                     </td>
 
-                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">{formatDate(c.startDate)}</td>
+                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                      {formatDate(c.startDate)}
+                    </td>
 
                     {/* Toggle */}
                     <td className="p-3 whitespace-nowrap">
@@ -526,22 +657,43 @@ const CustomerTable = ({ customers, onEdit, onDelete, onSort, sortConfig, onTogg
                       <div className="relative group inline-flex">
                         <button
                           type="button"
-                          onClick={() => navigate("/customer-orders", { state: { customerId: c.id } })}
+                          onClick={() =>
+                            navigate("/customer-orders", {
+                              state: { customerId: c.id },
+                            })
+                          }
                           className="mr-3 hover:scale-110 transition duration-200"
                         >
-                          <EyeIcon size={18} className="text-[var(--color-black)] hover:text-[var(--color-primary)]" />
+                          <EyeIcon
+                            size={18}
+                            className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
+                          />
                         </button>
                         <span className="absolute left-1/2 -translate-x-1/2 top-[-34px] whitespace-nowrap rounded-md bg-gray-900 text-white text-[10px] px-2 py-1 shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none z-50">
                           View Settlement
                         </span>
                       </div>
 
-                      <button type="button" onClick={() => onEdit?.(c)} className="mr-3 hover:scale-110 transition">
-                        <PencilIcon size={16} className="text-[var(--color-black)] hover:text-[var(--color-primary)]" />
+                      <button
+                        type="button"
+                        onClick={() => onEdit?.(c)}
+                        className="mr-3 hover:scale-110 transition"
+                      >
+                        <PencilIcon
+                          size={16}
+                          className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
+                        />
                       </button>
 
-                      <button type="button" onClick={() => onDelete?.(c.id)} className="hover:scale-110 transition">
-                        <Trash2 size={18} className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]" />
+                      <button
+                        type="button"
+                        onClick={() => onDelete?.(c.id)}
+                        className="hover:scale-110 transition"
+                      >
+                        <Trash2
+                          size={18}
+                          className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
+                        />
                       </button>
                     </td>
                   </tr>

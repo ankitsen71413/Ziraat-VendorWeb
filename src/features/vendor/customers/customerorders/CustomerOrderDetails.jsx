@@ -105,7 +105,7 @@ const OrderDetailsSkeleton = () => (
 // ── Main component ─────────────────────────────────────────────────────────────
 const CustomerOrderDetails = () => {
   const navigate = useNavigate();
-  const { id } = useParams(); // reads from /customer-order-details/:id
+  const { id } = useParams();
 
   const { data, isLoading, isError } = useGetVendorOrderDetails(id);
 
@@ -230,7 +230,7 @@ const CustomerOrderDetails = () => {
                             Price
                           </span>
                           <span className="text-[14px] font-medium text-[var(--color-black)]">
-                            {item.productPriceString}
+                            ₹{item.productPrice?.toFixed(2) ?? "0.00"}
                           </span>
                         </div>
 
@@ -248,7 +248,7 @@ const CustomerOrderDetails = () => {
                             Discount
                           </span>
                           <span className="text-[14px] font-medium text-[var(--color-secondary)]">
-                            −{item.discountAmountString}
+                            −₹{item.discountAmount?.toFixed(2) ?? "0.00"}
                           </span>
                         </div>
 
@@ -260,7 +260,7 @@ const CustomerOrderDetails = () => {
                               : ""}
                           </span>
                           <span className="text-[14px] font-medium text-[var(--color-black)]">
-                            {item.taxAmountString}
+                            ₹{item.taxAmount?.toFixed(2) ?? "0.00"}
                           </span>
                         </div>
 
@@ -269,7 +269,7 @@ const CustomerOrderDetails = () => {
                             Row Total
                           </span>
                           <span className="text-[14px] font-bold text-[var(--color-primary)]">
-                            {item.rowTotalString}
+                            ₹{item.rowTotal?.toFixed(2) ?? "0.00"}
                           </span>
                         </div>
                       </div>
@@ -348,7 +348,7 @@ const CustomerOrderDetails = () => {
                       Payment Fee
                     </span>
                     <span className="text-[13px] font-medium text-[var(--color-black)]">
-                      {order.paymentFeeAmountString}
+                      ₹{order.paymentFeeAmount?.toFixed(2) ?? "0.00"}
                     </span>
                   </div>
                 </div>
@@ -381,7 +381,7 @@ const CustomerOrderDetails = () => {
                     Items Subtotal
                   </span>
                   <span className="text-[14px] font-medium text-[var(--color-black)]">
-                    {order.subtotalString}
+                    ₹{order.subtotal?.toFixed(2) ?? "0.00"}
                   </span>
                 </div>
 
@@ -390,7 +390,7 @@ const CustomerOrderDetails = () => {
                     Discount
                   </span>
                   <span className="text-[14px] font-medium text-[var(--color-secondary)]">
-                    −{order.discountAmountString}
+                    −₹{order.discountAmount?.toFixed(2) ?? "0.00"}
                   </span>
                 </div>
 
@@ -399,7 +399,7 @@ const CustomerOrderDetails = () => {
                     Tax
                   </span>
                   <span className="text-[14px] font-medium text-[var(--color-black)]">
-                    {order.taxAmountString}
+                    ₹{order.taxAmount?.toFixed(2) ?? "0.00"}
                   </span>
                 </div>
 
@@ -408,7 +408,7 @@ const CustomerOrderDetails = () => {
                     Shipping
                   </span>
                   <span className="text-[14px] font-medium text-[var(--color-black)]">
-                    {order.shippingAmountString}
+                    ₹{order.shippingAmount?.toFixed(2) ?? "0.00"}
                   </span>
                 </div>
 
@@ -417,7 +417,7 @@ const CustomerOrderDetails = () => {
                     Order Total
                   </span>
                   <span className="text-[22px] font-bold text-[var(--color-primary)]">
-                    {order.orderTotalString}
+                    ₹{order.orderTotal?.toFixed(2) ?? "0.00"}
                   </span>
                 </div>
               </div>

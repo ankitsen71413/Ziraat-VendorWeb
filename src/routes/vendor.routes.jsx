@@ -51,6 +51,8 @@ import SeasonalDiscounts from "@/features/dashboard/farmer-dashboard/pages/Seaso
 import VolumeBasedSchemes from "@/features/dashboard/farmer-dashboard/pages/VolumeBasedSchemes";
 import CashOnlySales from "@/features/dashboard/farmer-dashboard/pages/CashOnlySales";
 import LoyaltyOffers from "@/features/dashboard/farmer-dashboard/pages/LoyaltyOffers";
+import VendorCustomerRoute from "@/layouts/VendorCustomerRoute";
+import AllCustomerOrders from "@/features/vendor/customers/customerorders/AllCustomerOrders";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -73,9 +75,13 @@ const VendorRoutes = [
       <Route path="/analytics" element={<VendorHomeScreen />} />
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
-      <Route path="/customers" element={<Customers />} />
+      <Route path="/customers" element={<VendorCustomerRoute />} />
       <Route path="/customer-orders" element={<CustomerOrders />} />
       <Route path="/customer-details" element={<CustomerDetaitls />} />
+      <Route
+        path="/all-customer-orders/:customerId"
+        element={<AllCustomerOrders />}
+      />
       <Route
         path="/customer-order-details/:id"
         element={<CustomerOrderDetails />}

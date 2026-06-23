@@ -35,11 +35,14 @@ export const useUpdateVendorOrderStatus = (options = {}) => {
   return useMutation({
     mutationFn: ({ orderId, statusId, note }) =>
       updateVendorOrderStatus(orderId, { statusId, note }),
-    onSuccess: (_, { orderId }) => {
+    onSuccess: (data, variables, context) => {
       queryClient.invalidateQueries({
-        queryKey: ["vendor-order-details", orderId],
+        queryKey: ["vendor-order-details", variables.orderId], // ← match your GET hook's key exactly
       });
       queryClient.invalidateQueries({ queryKey: ["vendor-orders"] });
+
+      // ← call the onSuccess passed from the component (for local history update)
+      options.onSuccess?.(data, variables, context);
     },
     ...options,
   });

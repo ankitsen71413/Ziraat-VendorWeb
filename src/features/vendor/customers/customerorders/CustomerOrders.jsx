@@ -4,15 +4,16 @@ import OrdersSummary from "../components/components/OrdersSummary";
 import CustomerSettlements from "../components/components/CustomerSettlements";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
-import SettlementHistory from "../components/components/settlementHistory";
+
 import {
   useGetNotificationToken,
   useSendNotification,
 } from "../hooks/usenotificationhooks";
 import {
   useGetAllSettlements,
-  useGetCustomerOrders,
   useAddSettlement,
+  useGetCustomerCreditOrders,
+  useUpdateCustomerBalance,
 } from "../hooks/usecustomerhooks";
 import { toast } from "react-toastify";
 import ContentWrapper from "@/components/shared/ContentWrapper";
@@ -27,9 +28,12 @@ const CustomerOrders = () => {
     useGetAllSettlements(customerId);
 
   const { data: customerOrdersData, isLoading: ordersLoading } =
-    useGetCustomerOrders(customerId);
+    useGetCustomerCreditOrders(customerId);
 
   const { mutate: addSettlementMutate } = useAddSettlement(customerId);
+
+  // ── Silent balance updater ─────────────────────────────────
+  const { mutate: updateBalanceMutate } = useUpdateCustomerBalance();
 
   // ── Derived data ───────────────────────────────────────────
   const settlementSummary = settlementData?.getSettlementSummary || {};
@@ -67,7 +71,23 @@ const CustomerOrders = () => {
     };
 
     addSettlementMutate(payload, {
-      onSuccess: () => toast.success("Settlement recorded successfully"),
+      onSuccess: () => {
+        toast.success("Settlement recorded successfully");
+
+        // ── Silently call update balance right after settlement is added ──
+        updateBalanceMutate(
+          {
+            vendorId,
+            payload: {
+              customerId: Number(customerId),
+              currentBalance: remainingAmount - formData.amount, // ← remaining after this payment
+            },
+          },
+          {
+            onError: () => {}, // suppress any error — silent
+          },
+        );
+      },
       onError: () => toast.error("Failed to record settlement"),
     });
   };
@@ -105,7 +125,7 @@ const CustomerOrders = () => {
           onError: (error) => {
             toast.error(
               error?.response?.data?.message ||
-              "Failed to send reminder notification",
+                "Failed to send reminder notification",
             );
           },
         },
@@ -145,11 +165,11 @@ const CustomerOrders = () => {
         <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 mb-5 md:mb-7">
           <div>
             <h1 className="text-[20px] sm:text-[22px] md:text-[26px] font-bold text-[var(--color-black)] leading-tight break-words">
-              Customer Order's Dashboard
+              Customer Credit Order's Dashboard
             </h1>
             <p className="text-[12px] sm:text-[13px] md:text-[14px] text-[var(--color-muted-text)] mt-1 leading-relaxed max-w-[800px]">
-              Check out the details of your customer's orders and manage them
-              effectively.
+              Check out the details of your customer's credit orders and manage
+              them effectively.
             </p>
           </div>
         </div>
@@ -178,17 +198,21 @@ const CustomerOrders = () => {
         </div>
 
         {/* Settlement History */}
-        <div className="mb-4 md:mb-5 overflow-hidden">
+        {/* <div className="mb-4 md:mb-5 overflow-hidden">
           <SettlementHistory
             settlements={settlements}
             orderTotal={totalAmount}
             isLoading={settlementsLoading}
           />
-        </div>
+        </div> */}
 
         {/* Orders Table */}
         <div id="customer-orders-table" className="w-full overflow-hidden">
-          <CustomerOrdersTable orders={orders} isLoading={ordersLoading} />
+          <CustomerOrdersTable
+            orders={orders}
+            isLoading={ordersLoading}
+            customerId={customerId}
+          />
         </div>
       </div>
     </ContentWrapper>

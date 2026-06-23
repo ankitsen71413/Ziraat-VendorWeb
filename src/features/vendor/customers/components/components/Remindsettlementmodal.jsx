@@ -9,24 +9,24 @@ import FormInput from "@/components/shared/custom-inputs/FormInput";
 import FormTextArea from "@/components/shared/custom-inputs/FormTextArea";
 import { remindSettlementSchema } from "../../schema/remindSettlementSchems";
 
-
-const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => {
+const RemindSettlementModal = ({
+  open,
+  onClose,
+  remaining,
+  onSendReminder,
+}) => {
   const [sent, setSent] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
   const remainingAmount = Number(remaining);
 
   const defaultTitle = "Payment Reminder";
-  const defaultMessage = `You have a pending payment of ₹${remainingAmount.toLocaleString(
-    "en-IN",
-  )} for Order #ORD-2026. Kindly clear the dues at the earliest.`;
 
-  // ── Zod form wired to the schema (same pattern as LoginPage) ──────────────
   const methods = useZodForm(remindSettlementSchema, {
     defaultValues: {
       pendingAmount: String(remainingAmount),
       title: defaultTitle,
-      message: defaultMessage,
+      message: "",
     },
   });
 
@@ -36,19 +36,15 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
     reset,
   } = methods;
 
-  // Keep default values in sync when `remaining` prop changes
   React.useEffect(() => {
     const amt = Number(remaining);
     reset({
       pendingAmount: String(amt),
       title: defaultTitle,
-      message: `You have a pending payment of ₹${amt.toLocaleString(
-        "en-IN",
-      )} for Order #ORD-2026. Kindly clear the dues at the earliest.`,
+      message: "",
     });
   }, [remaining]);
 
-  // ── Submit handler — same pattern as LoginPage's onSubmit ─────────────────
   const onSubmit = async (data) => {
     try {
       setIsPending(true);
@@ -69,7 +65,6 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
         },
       });
 
-      // If result is undefined/null OR explicitly failed, treat as error
       if (!result || !result?.success) {
         toast.error(result?.message || "Failed to send reminder");
         return;
@@ -98,9 +93,6 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
   };
 
   if (!open) return null;
-
-  const labelCls =
-    "text-[11px] font-semibold text-[var(--color-muted-text)] uppercase tracking-wider mb-1.5 block";
 
   return (
     <>
@@ -156,9 +148,8 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
 
             {/* Form */}
             <FormProvider {...methods}>
-              {/* Pending Amount — pre-filled with `remaining`, user can edit */}
+              {/* Pending Amount */}
               <div className="mb-4">
-
                 <FormPhoneInput
                   name="pendingAmount"
                   required
@@ -170,7 +161,6 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
 
               {/* Notification Title */}
               <div className="mb-4">
-
                 <FormInput
                   name="title"
                   label="Notification Title"
@@ -181,7 +171,6 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
 
               {/* Message */}
               <div className="mb-5">
-                <label className={labelCls}>Message</label>
                 <FormTextArea
                   name="message"
                   label="Message"
@@ -219,7 +208,10 @@ const RemindSettlementModal = ({ open, onClose, remaining, onSendReminder }) => 
                 "
               >
                 {isPending ? (
-                  <CircularProgress size={20} sx={{ color: "var(--color-white)" }} />
+                  <CircularProgress
+                    size={20}
+                    sx={{ color: "var(--color-white)" }}
+                  />
                 ) : sent ? (
                   <>
                     <svg

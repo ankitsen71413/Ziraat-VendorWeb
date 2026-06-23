@@ -93,6 +93,21 @@ export default function VendorMenu() {
           </div>
         </section>
 
+        {/* ================= Total Orders ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Total Orders
+          </p>
+          <div className="space-y-1">
+            {/* <MenuItem icon={Store} label="Store Details" path="/vendor/store" /> */}
+            <MenuItem icon={Package} label="All Orders" path="/my-orders" />
+            {/* <MenuItem
+              icon={Bell}
+              label="Store Notifications"
+              path="/vendor/notifications"
+            /> */}
+          </div>
+        </section>
         {/* ================= PAYMENTS ================= */}
         <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
@@ -144,11 +159,7 @@ export default function VendorMenu() {
               label="Privacy Policy"
               path="/privacy"
             />
-            <MenuItem
-              icon={LineChart}
-              label="Analytics"
-              path="/dashboard"
-            />
+            <MenuItem icon={LineChart} label="Analytics" path="/dashboard" />
           </div>
         </section>
 

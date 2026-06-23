@@ -1,5 +1,12 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { Package2Icon, Menu, Home, BarChart, UserCog, Contact } from "lucide-react";
+import {
+  Package2Icon,
+  Menu,
+  Home,
+  BarChart,
+  UserCog,
+  Contact,
+} from "lucide-react";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
 
 export default function MobileVendorTabs() {
@@ -13,7 +20,7 @@ export default function MobileVendorTabs() {
     { label: "Products", icon: Package2Icon, path: "/products" },
 
     //  Profile NOT completed → show Analytics
-    !allowed && {
+    allowed && {
       label: "customers",
       icon: Contact,
       path: "/customers",

@@ -63,11 +63,16 @@ function useIsMobile(breakpoint = 640) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function normalizeOrder(o) {
+  const rawTotalString = o.totalString ?? o.orderTotalString ?? null;
+  const fixedTotalString = rawTotalString
+    ? "₹" + rawTotalString.replace(/^\$/, "")
+    : null;
+
   return {
     ...o,
     customer: o.customer ?? o.customerName ?? "-",
     total: o.total ?? o.orderTotal ?? 0,
-    totalString: o.totalString ?? o.orderTotalString ?? null,
+    totalString: fixedTotalString,
     status: o.status ?? o.orderStatus ?? "-",
     created: o.created ?? o.createdOn ?? null,
   };
@@ -235,7 +240,8 @@ function StatusBadge({ status }) {
   const { Icon, style } = getStatusConfig(status);
 
   // Make "PaymentReceived" display as "Payment Received"
-  const displayStatus = status === "PaymentReceived" ? "Payment Received" : status;
+  const displayStatus =
+    status === "PaymentReceived" ? "Payment Received" : status;
 
   return (
     <span
@@ -511,7 +517,7 @@ function MobileOrderCard({ order, onView }) {
               fontWeight: 700,
             }}
           >
-            {order.totalString || `₹ ${Number(order.total || 0).toFixed(2)}`}
+            {order.orderTotal || `₹ ${Number(order.total || 0).toFixed(2)}`}
           </p>
         </div>
 
@@ -732,10 +738,7 @@ export default function OrdersTable({
   });
 
   // ── Normalize all incoming orders once ──
-  const normalizedOrders = useMemo(
-    () => orders.map(normalizeOrder),
-    [orders],
-  );
+  const normalizedOrders = useMemo(() => orders.map(normalizeOrder), [orders]);
 
   function clearAllFilters() {
     methods.reset({ filterId: "", filterStatus: "", filterCustomer: "" });
@@ -786,7 +789,14 @@ export default function OrdersTable({
       if (filterTo && o.created?.slice(0, 10) > filterTo) return false;
       return true;
     });
-  }, [normalizedOrders, filterId, filterStatus, filterCustomer, filterFrom, filterTo]);
+  }, [
+    normalizedOrders,
+    filterId,
+    filterStatus,
+    filterCustomer,
+    filterFrom,
+    filterTo,
+  ]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
@@ -847,7 +857,7 @@ export default function OrdersTable({
             label="Revenue"
             value={`₹${revenue}`}
             sub="from filtered results"
-            icon={Wallet}           
+            icon={Wallet}
             isMobile={isMobile}
           />
         </div>
