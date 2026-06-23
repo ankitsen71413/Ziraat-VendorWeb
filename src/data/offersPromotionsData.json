@@ -10,22 +10,26 @@
       {
         "id": 1,
         "title": "Seasonal Discounts",
-        "description": "Offer limited-time discounts during festivals or seasonal demand peaks."
+        "description": "Offer limited-time discounts during festivals or seasonal demand peaks.",
+      "path": "/dashboard/offers/seasonal-discounts"
       },
       {
         "id": 2,
         "title": "Volume-Based Schemes",
-        "description": "Encourage bulk purchases with quantity-based pricing benefits."
+        "description": "Encourage bulk purchases with quantity-based pricing benefits.",
+      "path": "/dashboard/offers/volume-based-schemes"
       },
       {
         "id": 3,
         "title": "Cash-Only Sales Offers",
-        "description": "Provide special pricing for customers paying with cash."
+        "description": "Provide special pricing for customers paying with cash.",
+      "path": "/dashboard/offers/cash-only-sales"
       },
       {
         "id": 4,
         "title": "Loyalty Offers",
-        "description": "Reward repeat customers with exclusive discounts and benefits."
+        "description": "Reward repeat customers with exclusive discounts and benefits.",
+       "path": "/dashboard/offers/loyalty-offers"
       }
     ]
   },

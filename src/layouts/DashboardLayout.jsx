@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "@/features/dashboard/farmer-dashboard/components/Sidebar";
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
@@ -18,6 +19,7 @@ export default function DashboardLayout() {
   const [collapsed, setCollapsed] = useState(true);
   const [activeView, setActiveView] = useState("vendors");
   const isMobile = useIsMobile();
+  const location = useLocation();
 
   const renderView = () => {
     switch (activeView) {
@@ -42,6 +44,10 @@ export default function DashboardLayout() {
     }
   };
 
+  const isNestedOfferRoute =
+    location.pathname !== "/dashboard" &&
+    location.pathname.startsWith("/dashboard/offers/");
+
   return (
     <div className="flex min-h-screen">
       <div className={!isMobile ? "mr-16" : ""}>
@@ -52,8 +58,11 @@ export default function DashboardLayout() {
           setActiveView={setActiveView}
         />
       </div>
+
       <ContentWrapper>
-        <main className="flex-1 overflow-y-auto">{renderView()}</main>
+        <main className="flex-1 overflow-y-auto">
+          {isNestedOfferRoute ? <Outlet /> : renderView()}
+        </main>
       </ContentWrapper>
     </div>
   );

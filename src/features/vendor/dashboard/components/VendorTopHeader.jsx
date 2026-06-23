@@ -185,6 +185,11 @@ function useVendorLinks() {
           path: "/customers",
           icon: <User2 size={16} />,
         },
+        allowed && {
+          name: "Analytics",
+          path: "/dashboard",
+          icon: <BarChart size={16} />,
+        },
         { name: "About", path: "/about-us", icon: <Info size={16} /> },
       ].filter(Boolean),
     [], // add `allowed` here if you re-enable the Analytics link
