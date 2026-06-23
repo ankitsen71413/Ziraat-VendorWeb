@@ -1,4 +1,3 @@
-import useIsMobile from "@/hooks/useInMobile";
 import React from "react";
 
 export default function SectionHeader({
@@ -7,15 +6,11 @@ export default function SectionHeader({
   icon,
   onIconClick,
 }) {
-  const isMobile = useIsMobile();
-
-  if (!isMobile) return null;
-
   return (
     <div className="flex items-center justify-between py-4 bg-[var(--color-primary)]/10 rounded-2xl">
       {/* Left: Title & Description */}
       <div>
-        <h2 className="text-base  text-[var(--color-primary)]">{title}</h2>
+        <h2 className="text-base text-[var(--color-primary)]">{title}</h2>
         {description && (
           <p className="text-xs text-[var(--color-black)]/60 mt-0.5">
             {description}
