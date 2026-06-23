@@ -375,128 +375,119 @@ const CustomerTable = ({
                   </td>
                 </tr>
               ) : (
-                customers.map((c) => {
-                  // If balance is 0 and creditTotal > 0, show creditTotal in the balance cell
-                  const displayBalance =
-                    (c.balance === 0 || c.balance == null) &&
-                    (c.totalOrderAmount ?? 0) > 0
-                      ? c.totalOrderAmount
-                      : (c.balance ?? 0);
-
-                  return (
-                    <tr
-                      key={c.id}
-                      className="border-b border-[var(--color-border)] hover:bg-[var(--color-muted)] transition-colors"
+                customers.map((c) => (
+                  <tr
+                    key={c.id}
+                    className="border-b border-[var(--color-border)] hover:bg-[var(--color-muted)] transition-colors"
+                  >
+                    {/* Name */}
+                    <td
+                      className="p-3 whitespace-nowrap cursor-pointer"
+                      onClick={() => setPopupCustomerId(c.id)}
                     >
-                      {/* Name */}
-                      <td
-                        className="p-3 whitespace-nowrap cursor-pointer"
-                        onClick={() => setPopupCustomerId(c.id)}
+                      <span
+                        className="font-semibold transition-colors"
+                        style={{ color: "#2d6b06" }}
+                        onMouseEnter={(e) =>
+                          (e.currentTarget.style.color = "#245805")
+                        }
+                        onMouseLeave={(e) =>
+                          (e.currentTarget.style.color = "#2d6b06")
+                        }
                       >
-                        <span
-                          className="font-semibold transition-colors"
-                          style={{ color: "#2d6b06" }}
-                          onMouseEnter={(e) =>
-                            (e.currentTarget.style.color = "#245805")
-                          }
-                          onMouseLeave={(e) =>
-                            (e.currentTarget.style.color = "#2d6b06")
-                          }
-                        >
-                          {c.name || "—"}
-                        </span>
-                      </td>
+                        {c.name || "—"}
+                      </span>
+                    </td>
 
-                      {/* Mobile */}
-                      <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                        {c.mobile || "—"}
-                      </td>
+                    {/* Mobile */}
+                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                      {c.mobile || "—"}
+                    </td>
 
-                      {/* Max Credit Allowed */}
-                      <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
-                        ₹{c.credit ?? 0}
-                      </td>
+                    {/* Max Credit Allowed */}
+                    <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                      ₹{c.credit ?? 0}
+                    </td>
 
-                      {/* Credit Total */}
-                      <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
-                        ₹{c.totalOrderAmount ?? 0}
-                      </td>
+                    {/* Credit Total */}
+                    <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                      ₹{c.totalOrderAmount ?? 0}
+                    </td>
 
-                      {/* Balance — shows creditTotal if balance is 0 and creditTotal > 0 */}
-                      <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[20px] font-semibold">
-                          ₹{displayBalance}
-                        </span>
-                      </td>
+                    {/* Balance */}
+                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[20px] font-semibold">
+                        ₹{c.balance ?? 0}
+                      </span>
+                    </td>
 
-                      {/* Start Date */}
-                      <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                        {formatDate(c.startDate)}
-                      </td>
+                    {/* Start Date */}
+                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                      {formatDate(c.startDate)}
+                    </td>
 
-                      {/* Toggle */}
-                      <td className="p-3 whitespace-nowrap">
-                        <div className="flex justify-center">
-                          <label className="relative inline-flex items-center cursor-pointer">
-                            <input
-                              type="checkbox"
-                              className="sr-only peer"
-                              checked={c.isLinked ?? false}
-                              onChange={() => onToggleLink?.(c.id, c.isLinked)}
-                            />
-                            <div className="w-11 h-6 bg-gray-300 peer-checked:bg-green-500 rounded-full transition-colors duration-300"></div>
-                            <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 peer-checked:translate-x-5"></span>
-                          </label>
-                        </div>
-                      </td>
+                    {/* Toggle */}
+                    <td className="p-3 whitespace-nowrap">
+                      <div className="flex justify-center">
+                        <label className="relative inline-flex items-center cursor-pointer">
+                          <input
+                            type="checkbox"
+                            className="sr-only peer"
+                            checked={c.isLinked ?? false}
+                            onChange={() => onToggleLink?.(c.id, c.isLinked)}
+                          />
+                          <div className="w-11 h-6 bg-gray-300 peer-checked:bg-green-500 rounded-full transition-colors duration-300"></div>
+                          <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 peer-checked:translate-x-5"></span>
+                        </label>
+                      </div>
+                    </td>
 
-                      {/* Actions */}
-                      <td className="p-3 text-center whitespace-nowrap">
-                        <div className="relative group inline-flex">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              navigate("/customer-orders", {
-                                state: { customerId: c.id },
-                              })
-                            }
-                            className="mr-3 hover:scale-110 transition duration-200"
-                          >
-                            <EyeIcon
-                              size={18}
-                              className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
-                            />
-                          </button>
-                          <span className="absolute left-1/2 -translate-x-1/2 top-[-34px] whitespace-nowrap rounded-md bg-gray-900 text-white text-[10px] px-2 py-1 shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none z-50">
-                            View Settlement
-                          </span>
-                        </div>
-
+                    {/* Actions */}
+                    <td className="p-3 text-center whitespace-nowrap">
+                      <div className="relative group inline-flex">
                         <button
                           type="button"
-                          onClick={() => onEdit?.(c)}
-                          className="mr-3 hover:scale-110 transition"
+                          onClick={() =>
+                            navigate("/customer-orders", {
+                              state: { customerId: c.id },
+                            })
+                          }
+                          className="mr-3 hover:scale-110 transition duration-200"
                         >
-                          <PencilIcon
-                            size={16}
+                          <EyeIcon
+                            size={18}
                             className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
                           />
                         </button>
+                        <span className="absolute left-1/2 -translate-x-1/2 top-[-34px] whitespace-nowrap rounded-md bg-gray-900 text-white text-[10px] px-2 py-1 shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none z-50">
+                          View Settlement
+                        </span>
+                      </div>
 
-                        <button
-                          type="button"
-                          onClick={() => onDelete?.(c.id)}
-                          className="hover:scale-110 transition"
-                        >
-                          <Trash2
-                            size={18}
-                            className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
-                          />
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })
+                      <button
+                        type="button"
+                        onClick={() => onEdit?.(c)}
+                        className="mr-3 hover:scale-110 transition"
+                      >
+                        <PencilIcon
+                          size={16}
+                          className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
+                        />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => onDelete?.(c.id)}
+                        className="hover:scale-110 transition"
+                      >
+                        <Trash2
+                          size={18}
+                          className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
+                        />
+                      </button>
+                    </td>
+                  </tr>
+                ))
               )}
             </tbody>
           </table>

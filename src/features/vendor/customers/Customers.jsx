@@ -140,8 +140,14 @@ const Customers = () => {
         setShowDeleteModal(false);
         setDeleteId(null);
       },
-      onError: () => {
-        toast.error("Failed to delete customer");
+      onError: (error) => {
+        const message =
+          error?.response?.data?.error ||
+          error?.response?.data?.message ||
+          "Failed to delete customer";
+        toast.error(message);
+        setShowDeleteModal(false);
+        setDeleteId(null);
       },
     });
 
@@ -292,10 +298,9 @@ const Customers = () => {
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
         {/* Title block */}
         <SectionHeader
-                  title="  Credit Customers"
-                  description="Manage and track your credit customer records"
-                />
-       
+          title="  Credit Customers"
+          description="Manage and track your credit customer records"
+        />
 
         {/* Search + Button row — side-by-side on ALL screen sizes */}
         <div className="flex flex-row items-center gap-3">
