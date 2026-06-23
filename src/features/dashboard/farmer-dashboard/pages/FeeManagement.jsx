@@ -1,29 +1,52 @@
 import React from "react";
-import feeData from "@/data/feeData.json";
-import { Wallet, CreditCard, Receipt, Calendar, Download } from "lucide-react";
+import { Wallet, CreditCard, Receipt, Calendar } from "lucide-react";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { useVendorFees } from "@/hooks/HomeHooks/AnalyticsHoooks/useFeeManagement";
 
 export default function FeeManagement() {
+  const { data, isLoading, isError } = useVendorFees();
+
+  if (isLoading)
+    return (
+      <ContentWrapper>
+        <p className="p-6 text-sm">Loading...</p>
+      </ContentWrapper>
+    );
+  if (isError)
+    return (
+      <ContentWrapper>
+        <p className="p-6 text-sm text-[var(--color-error)]">
+          Failed to load fee data.
+        </p>
+      </ContentWrapper>
+    );
+
+  const {
+    cashSaleFeeRate,
+    creditSaleFeeRate,
+    totalFeeAccumulated,
+    feeSettledThisWeek,
+    feeChargedPerOrder,
+    weeklyFeeStatements,
+    weeklyFeeSettlementNote,
+  } = data;
+
   const metrics = [
+    { label: "Cash Sale Fee Rate", value: `${cashSaleFeeRate}%`, icon: Wallet },
     {
-      label: feeData.feeRates.cash.label,
-      value: feeData.feeRates.cash.rate,
-      icon: Wallet,
-    },
-    {
-      label: feeData.feeRates.credit.label,
-      value: feeData.feeRates.credit.rate,
+      label: "Credit Sale Fee Rate",
+      value: `${creditSaleFeeRate}%`,
       icon: CreditCard,
     },
     {
       label: "Total Fee Accumulated",
-      value: feeData.summary.totalFeeAccumulated,
+      value: `₹${totalFeeAccumulated.toFixed(2)}`,
       icon: Receipt,
     },
     {
       label: "Fee Settled This Week",
-      value: feeData.summary.weeklyFeeSettled,
+      value: `₹${feeSettledThisWeek.toFixed(2)}`,
       icon: Calendar,
     },
   ];
@@ -42,14 +65,11 @@ export default function FeeManagement() {
             <div
               key={i}
               className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                         rounded-xl p-4 sm:p-5 shadow-sm
-                       
-                         transition-all flex gap-3"
+                         rounded-xl p-4 sm:p-5 shadow-sm transition-all flex gap-3"
             >
               <div className="p-2 rounded-md bg-[var(--color-secondary)/10]">
                 <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--color-secondary)]" />
               </div>
-
               <div>
                 <p className="text-[10px] sm:text-xs text-[var(--color-secondary)]">
                   {item.label}
@@ -65,7 +85,7 @@ export default function FeeManagement() {
         {/* ================= FEE PER ORDER ================= */}
         <section
           className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                            rounded-xl sm:rounded-2xl shadow-sm"
+                     rounded-xl sm:rounded-2xl shadow-sm"
         >
           <div className="p-4 sm:p-5 border-b border-[var(--color-gray)]">
             <h3 className="text-base sm:text-lg font-semibold">
@@ -95,32 +115,29 @@ export default function FeeManagement() {
               </thead>
 
               <tbody>
-                {feeData.orders.map((o, i) => (
+                {feeChargedPerOrder.map((o) => (
                   <tr
-                    key={i}
-                    className="border-t border-[var(--color-gray)]
-                             "
+                    key={o.orderId}
+                    className="border-t border-[var(--color-gray)]"
                   >
                     <td className="p-5 whitespace-nowrap">{o.orderId}</td>
 
                     <td className="py-3 whitespace-nowrap">
                       <span
                         className="px-2 py-0.5 rounded-full text-[10px]
-                                       bg-[var(--color-secondary)/10]
-                                       text-[var(--color-secondary)]"
+                                   bg-[var(--color-secondary)/10]
+                                   text-[var(--color-secondary)]"
                       >
                         {o.paymentType}
                       </span>
                     </td>
 
-                    <td className="py-3 whitespace-nowrap">₹{o.orderAmount}</td>
-                    <td className="py-3 whitespace-nowrap">{o.feeRate}</td>
-
-                    <td
-                      className="py-3 font-semibold whitespace-nowrap
-                                   text-[var(--color-primary)]"
-                    >
-                      ₹{o.feeCharged}
+                    <td className="py-3 whitespace-nowrap">
+                      ₹{o.orderAmount.toFixed(2)}
+                    </td>
+                    <td className="py-3 whitespace-nowrap">{o.feeRate}%</td>
+                    <td className="py-3 font-semibold whitespace-nowrap text-[var(--color-primary)]">
+                      ₹{o.feeCharged.toFixed(2)}
                     </td>
                   </tr>
                 ))}
@@ -136,26 +153,19 @@ export default function FeeManagement() {
           </h3>
 
           <div className="space-y-3">
-            {feeData.weeklyStatements.map((w, i) => (
+            {weeklyFeeStatements.map((w, i) => (
               <div
                 key={i}
                 className="flex flex-col sm:flex-row justify-between
                            bg-[var(--color-white)] border border-[var(--color-gray)]
-                           rounded-xl p-4 shadow-sm gap-3
-                        "
+                           rounded-xl p-4 shadow-sm gap-3"
               >
                 <div>
                   <p className="font-semibold text-sm sm:text-base">{w.week}</p>
                   <p className="text-[10px] sm:text-xs text-[var(--color-secondary)]">
-                    Orders: {w.totalOrders} • Total Fee: {w.totalFee}
+                    Orders: {w.orders} • Total Fee: ₹{w.totalFee.toFixed(2)}
                   </p>
                 </div>
-
-                {/* <button className="flex items-center gap-1 text-xs sm:text-sm
-                                   text-[var(--color-secondary)] hover:underline">
-                  <Download className="w-3 h-3 sm:w-4 sm:h-4" />
-                  Download
-                </button> */}
               </div>
             ))}
           </div>
@@ -164,14 +174,13 @@ export default function FeeManagement() {
         {/* ================= SETTLEMENT INFO ================= */}
         <section
           className="bg-[var(--color-black-hover)] border border-[var(--color-gray)]
-                            rounded-xl sm:rounded-2xl p-4 sm:p-5"
+                     rounded-xl sm:rounded-2xl p-4 sm:p-5"
         >
           <h3 className="text-base sm:text-lg font-semibold mb-2">
             Weekly Fee Settlement
           </h3>
           <p className="text-xs sm:text-sm leading-relaxed">
-            Platform fees are applied per order based on payment type and are
-            automatically settled weekly against vendor payouts.
+            {weeklyFeeSettlementNote}
           </p>
         </section>
       </div>

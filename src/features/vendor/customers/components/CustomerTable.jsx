@@ -1,207 +1,3 @@
-// import { Trash2, ArrowUpDown, EyeIcon, PencilIcon } from "lucide-react";
-// import { useNavigate } from "react-router-dom";
-
-// const CustomerTable = ({
-//   customers,
-//   onEdit,
-//   onDelete,
-//   onSort,
-//   sortConfig,
-//   onToggleLink,
-// }) => {
-//   const navigate = useNavigate();
-
-//   const formatDate = (dateStr) => {
-//     if (!dateStr) return "—";
-//     try {
-//       return new Date(dateStr).toLocaleDateString("en-IN", {
-//         day: "2-digit",
-//         month: "short",
-//         year: "numeric",
-//       });
-//     } catch {
-//       return dateStr;
-//     }
-//   };
-
-//   const getSortIcon = (key) => {
-//     const isActive = sortConfig?.key === key;
-//     return (
-//       <ArrowUpDown
-//         size={14}
-//         className={`ml-1 transition-transform duration-200
-//         ${isActive && sortConfig.direction === "desc" ? "rotate-180" : ""}
-//         `}
-//       />
-//     );
-//   };
-
-//   const headerClass =
-//     "p-3 text-left cursor-pointer transition whitespace-nowrap ";
-
-//   return (
-//     <div className="bg-[var(--color-white)] border border-[var(--color-border)] rounded shadow-sm overflow-hidden">
-//       <div className="w-full overflow-x-auto no-scrollbar">
-//         <table className="w-full text-sm min-w-[800px]">
-//           <thead className="bg-[var(--color-gray)] font-semibold text-[var(--color-black)]">
-//             <tr>
-//               <th className={headerClass} onClick={() => onSort?.("name")}>
-//                 <span className="flex items-center">
-//                   Name {getSortIcon("name")}
-//                 </span>
-//               </th>
-//               <th className={headerClass} onClick={() => onSort?.("mobile")}>
-//                 <span className="flex items-center">
-//                   Mobile {getSortIcon("mobile")}
-//                 </span>
-//               </th>
-//               <th className={headerClass} onClick={() => onSort?.("credit")}>
-//                 <span className="flex items-center">
-//                   Credit {getSortIcon("credit")}
-//                 </span>
-//               </th>
-//               <th className={headerClass} onClick={() => onSort?.("balance")}>
-//                 <span className="flex items-center">
-//                   Balance {getSortIcon("balance")}
-//                 </span>
-//               </th>
-//               <th className={headerClass} onClick={() => onSort?.("startDate")}>
-//                 <span className="flex items-center">
-//                   Start Date {getSortIcon("startDate")}
-//                 </span>
-//               </th>
-//               <th className={headerClass}>
-//                 <span className="flex justify-center">Active/Inactive</span>
-//               </th>
-//               <th className="p-3 text-center whitespace-nowrap">Actions</th>
-//             </tr>
-//           </thead>
-
-//           <tbody>
-//             {customers.length === 0 ? (
-//               <tr>
-//                 <td
-//                   colSpan={7}
-//                   className="py-16 text-center text-sm text-[var(--color-muted-text)]"
-//                 >
-//                   No customers found.
-//                 </td>
-//               </tr>
-//             ) : (
-//               customers.map((c) => (
-//                 <tr
-//                   key={c.id}
-//                   className="border-b border-[var(--color-border)] hover:bg-[var(--color-muted)] transition-colors"
-//                 >
-//                   {/* Name */}
-//                   <td
-//                     className="p-3 whitespace-nowrap text-[var(--color-black)] underline cursor-pointer"
-//                     onClick={() =>
-//                       navigate("/customer-details", {
-//                         state: { customerId: c.id },
-//                       })
-//                     }
-//                   >
-//                     {c.name || "—"}
-//                   </td>
-
-//                   {/* Mobile */}
-//                   <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-//                     {c.mobile || "—"}
-//                   </td>
-
-//                   {/* Credit */}
-//                   <td className="p-3 font-semibold whitespace-nowrap text-[var(--color-black)]">
-//                     ₹{c.credit ?? 0}
-//                   </td>
-
-//                   {/* Balance */}
-//                   <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-//                     <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[12px] font-semibold">
-//                       ₹{c.balance ?? 0}
-//                     </span>
-//                   </td>
-
-//                   {/* Start Date */}
-//                   <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-//                     {formatDate(c.startDate)}
-//                   </td>
-
-//                   {/* Active/Inactive toggle */}
-//                   <td className="p-3 whitespace-nowrap">
-//                     <div className="flex justify-center">
-//                       <label className="relative inline-flex items-center cursor-pointer">
-//                         <input
-//                           type="checkbox"
-//                           className="sr-only peer"
-//                           checked={c.isLinked ?? false}
-//                           onChange={() => onToggleLink?.(c.id, c.isLinked)}
-//                         />
-//                         <div className="w-11 h-6 bg-gray-300 peer-checked:bg-green-500 rounded-full transition-colors duration-300"></div>
-//                         <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 peer-checked:translate-x-5"></span>
-//                       </label>
-//                     </div>
-//                   </td>
-
-//                   {/* Actions */}
-//                   <td className="p-3 text-center whitespace-nowrap">
-//                     {/* View Settlement */}
-//                     <div className="relative group inline-flex">
-//                       <button
-//                         type="button"
-//                         onClick={() =>
-//                           navigate("/customer-orders", {
-//                             state: { customerId: c.id },
-//                           })
-//                         }
-//                         className="mr-3 hover:scale-110 transition duration-200"
-//                       >
-//                         <EyeIcon
-//                           size={18}
-//                           className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
-//                         />
-//                       </button>
-//                       <span className="absolute left-1/2 -translate-x-1/2 top-[-34px] whitespace-nowrap rounded-md bg-gray-900 text-white text-[10px] px-2 py-1 shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none z-50">
-//                         View Settlement
-//                       </span>
-//                     </div>
-
-//                     {/* Edit button */}
-//                     <button
-//                       type="button"
-//                       onClick={() => onEdit?.(c)}
-//                       className="mr-3 hover:scale-110 transition"
-//                     >
-//                       <PencilIcon
-//                         size={16}
-//                         className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
-//                       />
-//                     </button>
-
-//                     {/* Delete button */}
-//                     <button
-//                       type="button"
-//                       onClick={() => onDelete?.(c.id)}
-//                       className="hover:scale-110 transition"
-//                     >
-//                       <Trash2
-//                         size={18}
-//                         className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
-//                       />
-//                     </button>
-//                   </td>
-//                 </tr>
-//               ))
-//             )}
-//           </tbody>
-//         </table>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default CustomerTable;
-
 import {
   Trash2,
   ArrowUpDown,
@@ -220,7 +16,6 @@ import { useState } from "react";
 import { useGetCustomerProfile } from "../hooks/usecustomerhooks";
 import Modal from "@/components/shared/Modal";
 
-// ── Helpers ────────────────────────────────────────────────────────────────────
 const formatDate = (iso) => {
   if (!iso) return "—";
   const d = new Date(iso);
@@ -234,14 +29,12 @@ const formatDate = (iso) => {
   );
 };
 
-// ── Skeleton ───────────────────────────────────────────────────────────────────
 const Skeleton = ({ className = "" }) => (
   <div
     className={`animate-pulse bg-[var(--color-border)] rounded-xl ${className}`}
   />
 );
 
-// ── InfoCard ───────────────────────────────────────────────────────────────────
 const InfoCard = ({ icon, label, value, accent = "primary" }) => {
   const isPrimary = accent === "primary";
   return (
@@ -305,7 +98,6 @@ const StatItem = ({ label, value, last }) => (
   </div>
 );
 
-// ── Customer Profile Modal Content ─────────────────────────────────────────────
 const CustomerProfileContent = ({ customerId }) => {
   const { data: user, isLoading, isError } = useGetCustomerProfile(customerId);
 
@@ -321,7 +113,6 @@ const CustomerProfileContent = ({ customerId }) => {
 
   return (
     <div className="space-y-5 max-h-[70vh] overflow-y-auto no-scrollbar">
-      {/* Profile Card */}
       {isLoading ? (
         <div className="bg-[var(--color-muted)] border border-[var(--color-border)] rounded-3xl overflow-hidden">
           <Skeleton className="w-full h-[60px] rounded-none" />
@@ -338,9 +129,7 @@ const CustomerProfileContent = ({ customerId }) => {
         </div>
       ) : (
         <div className="bg-[var(--color-muted)] border border-[var(--color-border)] rounded-3xl overflow-hidden">
-          {/* Body */}
           <div className="px-5 pb-6 flex flex-col items-center text-center mt-6">
-            {/* Avatar */}
             <div className="relative">
               <div
                 className="rounded-full border-4 border-white overflow-hidden"
@@ -377,7 +166,6 @@ const CustomerProfileContent = ({ customerId }) => {
               Customer Profile
             </p>
 
-            {/* Badges */}
             <div className="flex flex-wrap justify-center gap-2 mt-3">
               <span
                 className="px-3 py-1.5 rounded-full text-[11px] font-semibold border"
@@ -404,7 +192,6 @@ const CustomerProfileContent = ({ customerId }) => {
               </span>
             </div>
 
-            {/* Stats row */}
             <div
               className="flex items-stretch mt-4 w-full max-w-[300px] rounded-2xl overflow-hidden border border-[var(--color-border)]"
               style={{ background: "#f9fafb" }}
@@ -417,7 +204,6 @@ const CustomerProfileContent = ({ customerId }) => {
         </div>
       )}
 
-      {/* Personal Info */}
       <div>
         <SectionTitle title="Personal Information" accent="primary" />
         <div className="grid grid-cols-1 gap-3">
@@ -462,7 +248,6 @@ const CustomerProfileContent = ({ customerId }) => {
         </div>
       </div>
 
-      {/* Account Info */}
       <div className="pb-2">
         <SectionTitle title="Account Information" accent="secondary" />
         <div className="grid grid-cols-1 gap-3">
@@ -492,7 +277,6 @@ const CustomerProfileContent = ({ customerId }) => {
   );
 };
 
-// ── CustomerTable ──────────────────────────────────────────────────────────────
 const CustomerTable = ({
   customers,
   onEdit,
@@ -549,7 +333,7 @@ const CustomerTable = ({
                 </th>
                 <th className={headerClass} onClick={() => onSort?.("credit")}>
                   <span className="flex items-center">
-                    Max Credit Allowed{getSortIcon("credit")}
+                    Max Credit Allowed {getSortIcon("credit")}
                   </span>
                 </th>
                 <th
@@ -584,127 +368,141 @@ const CustomerTable = ({
               {customers.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={7}
+                    colSpan={8}
                     className="py-16 text-center text-sm text-[var(--color-muted-text)]"
                   >
                     No customers found.
                   </td>
                 </tr>
               ) : (
-                customers.map((c) => (
-                  <tr
-                    key={c.id}
-                    className="border-b border-[var(--color-border)] hover:bg-[var(--color-muted)] transition-colors"
-                  >
-                    {/* Name — opens modal */}
-                    <td
-                      className="p-3 whitespace-nowrap cursor-pointer"
-                      onClick={() => setPopupCustomerId(c.id)}
+                customers.map((c) => {
+                  // If balance is 0 and creditTotal > 0, show creditTotal in the balance cell
+                  const displayBalance =
+                    (c.balance === 0 || c.balance == null) &&
+                    (c.totalOrderAmount ?? 0) > 0
+                      ? c.totalOrderAmount
+                      : (c.balance ?? 0);
+
+                  return (
+                    <tr
+                      key={c.id}
+                      className="border-b border-[var(--color-border)] hover:bg-[var(--color-muted)] transition-colors"
                     >
-                      <span
-                        className="font-semibold transition-colors"
-                        style={{ color: "#2d6b06" }}
-                        onMouseEnter={(e) =>
-                          (e.currentTarget.style.color = "#245805")
-                        }
-                        onMouseLeave={(e) =>
-                          (e.currentTarget.style.color = "#2d6b06")
-                        }
+                      {/* Name */}
+                      <td
+                        className="p-3 whitespace-nowrap cursor-pointer"
+                        onClick={() => setPopupCustomerId(c.id)}
                       >
-                        {c.name || "—"}
-                      </span>
-                    </td>
+                        <span
+                          className="font-semibold transition-colors"
+                          style={{ color: "#2d6b06" }}
+                          onMouseEnter={(e) =>
+                            (e.currentTarget.style.color = "#245805")
+                          }
+                          onMouseLeave={(e) =>
+                            (e.currentTarget.style.color = "#2d6b06")
+                          }
+                        >
+                          {c.name || "—"}
+                        </span>
+                      </td>
 
-                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                      {c.mobile || "—"}
-                    </td>
+                      {/* Mobile */}
+                      <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                        {c.mobile || "—"}
+                      </td>
 
-                    <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
-                      ₹{c.credit ?? 0}
-                    </td>
-                    <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
-                      ₹{c.totalOrderAmount ?? 0}
-                    </td>
+                      {/* Max Credit Allowed */}
+                      <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                        ₹{c.credit ?? 0}
+                      </td>
 
-                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[20px] font-semibold">
-                        ₹{c.balance ?? 0}
-                      </span>
-                    </td>
+                      {/* Credit Total */}
+                      <td className="pl-10 font-semibold whitespace-nowrap text-[var(--color-black)]">
+                        ₹{c.totalOrderAmount ?? 0}
+                      </td>
 
-                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
-                      {formatDate(c.startDate)}
-                    </td>
+                      {/* Balance — shows creditTotal if balance is 0 and creditTotal > 0 */}
+                      <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[20px] font-semibold">
+                          ₹{displayBalance}
+                        </span>
+                      </td>
 
-                    {/* Toggle */}
-                    <td className="p-3 whitespace-nowrap">
-                      <div className="flex justify-center">
-                        <label className="relative inline-flex items-center cursor-pointer">
-                          <input
-                            type="checkbox"
-                            className="sr-only peer"
-                            checked={c.isLinked ?? false}
-                            onChange={() => onToggleLink?.(c.id, c.isLinked)}
-                          />
-                          <div className="w-11 h-6 bg-gray-300 peer-checked:bg-green-500 rounded-full transition-colors duration-300"></div>
-                          <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 peer-checked:translate-x-5"></span>
-                        </label>
-                      </div>
-                    </td>
+                      {/* Start Date */}
+                      <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                        {formatDate(c.startDate)}
+                      </td>
 
-                    {/* Actions */}
-                    <td className="p-3 text-center whitespace-nowrap">
-                      <div className="relative group inline-flex">
+                      {/* Toggle */}
+                      <td className="p-3 whitespace-nowrap">
+                        <div className="flex justify-center">
+                          <label className="relative inline-flex items-center cursor-pointer">
+                            <input
+                              type="checkbox"
+                              className="sr-only peer"
+                              checked={c.isLinked ?? false}
+                              onChange={() => onToggleLink?.(c.id, c.isLinked)}
+                            />
+                            <div className="w-11 h-6 bg-gray-300 peer-checked:bg-green-500 rounded-full transition-colors duration-300"></div>
+                            <span className="absolute left-1 top-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 peer-checked:translate-x-5"></span>
+                          </label>
+                        </div>
+                      </td>
+
+                      {/* Actions */}
+                      <td className="p-3 text-center whitespace-nowrap">
+                        <div className="relative group inline-flex">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              navigate("/customer-orders", {
+                                state: { customerId: c.id },
+                              })
+                            }
+                            className="mr-3 hover:scale-110 transition duration-200"
+                          >
+                            <EyeIcon
+                              size={18}
+                              className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
+                            />
+                          </button>
+                          <span className="absolute left-1/2 -translate-x-1/2 top-[-34px] whitespace-nowrap rounded-md bg-gray-900 text-white text-[10px] px-2 py-1 shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none z-50">
+                            View Settlement
+                          </span>
+                        </div>
+
                         <button
                           type="button"
-                          onClick={() =>
-                            navigate("/customer-orders", {
-                              state: { customerId: c.id },
-                            })
-                          }
-                          className="mr-3 hover:scale-110 transition duration-200"
+                          onClick={() => onEdit?.(c)}
+                          className="mr-3 hover:scale-110 transition"
                         >
-                          <EyeIcon
-                            size={18}
+                          <PencilIcon
+                            size={16}
                             className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
                           />
                         </button>
-                        <span className="absolute left-1/2 -translate-x-1/2 top-[-34px] whitespace-nowrap rounded-md bg-gray-900 text-white text-[10px] px-2 py-1 shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none z-50">
-                          View Settlement
-                        </span>
-                      </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onEdit?.(c)}
-                        className="mr-3 hover:scale-110 transition"
-                      >
-                        <PencilIcon
-                          size={16}
-                          className="text-[var(--color-black)] hover:text-[var(--color-primary)]"
-                        />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => onDelete?.(c.id)}
-                        className="hover:scale-110 transition"
-                      >
-                        <Trash2
-                          size={18}
-                          className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
-                        />
-                      </button>
-                    </td>
-                  </tr>
-                ))
+                        <button
+                          type="button"
+                          onClick={() => onDelete?.(c.id)}
+                          className="hover:scale-110 transition"
+                        >
+                          <Trash2
+                            size={18}
+                            className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
+                          />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
         </div>
       </div>
 
-      {/* Modal */}
       <Modal
         open={popupCustomerId !== null}
         onClose={() => setPopupCustomerId(null)}

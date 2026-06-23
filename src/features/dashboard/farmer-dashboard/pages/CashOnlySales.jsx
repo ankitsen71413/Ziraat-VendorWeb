@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  Plus,
-  Pencil,
-  Trash2,
-  Banknote,
-  ArrowUpDown,
-} from "lucide-react";
+import { Plus, Pencil, Trash2, Banknote, ArrowUpDown } from "lucide-react";
 
 import Modal from "@/components/shared/Modal";
 import ConfirmDeleteModal from "@/features/supplier-registration/vendorProfileCompletion/components/ConfirmDeleteModal";
@@ -32,13 +26,10 @@ const initialOffers = [
 export default function CashOnlySalesOffers() {
   const [offers, setOffers] = useState(initialOffers);
 
-  const [showOfferModal, setShowOfferModal] =
-    useState(false);
-  const [showDeleteModal, setShowDeleteModal] =
-    useState(false);
+  const [showOfferModal, setShowOfferModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
-  const [selectedOffer, setSelectedOffer] =
-    useState(null);
+  const [selectedOffer, setSelectedOffer] = useState(null);
 
   const [sortBy, setSortBy] = useState("name");
   const [reverse, setReverse] = useState(false);
@@ -79,26 +70,20 @@ export default function CashOnlySalesOffers() {
     );
   };
 
-  const sortedOffers = [...offers].sort(
-    (a, b) => {
-      const valueA = a[sortBy];
-      const valueB = b[sortBy];
+  const sortedOffers = [...offers].sort((a, b) => {
+    const valueA = a[sortBy];
+    const valueB = b[sortBy];
 
-      if (sortBy === "discount") {
-        return reverse
-          ? Number(valueB) - Number(valueA)
-          : Number(valueA) - Number(valueB);
-      }
-
+    if (sortBy === "discount") {
       return reverse
-        ? String(valueB).localeCompare(
-            String(valueA)
-          )
-        : String(valueA).localeCompare(
-            String(valueB)
-          );
+        ? Number(valueB) - Number(valueA)
+        : Number(valueA) - Number(valueB);
     }
-  );
+
+    return reverse
+      ? String(valueB).localeCompare(String(valueA))
+      : String(valueA).localeCompare(String(valueB));
+  });
 
   const handleAddOffer = () => {
     setSelectedOffer(null);
@@ -144,8 +129,8 @@ export default function CashOnlySalesOffers() {
                 ...offer,
                 ...formData,
               }
-            : offer
-        )
+            : offer,
+        ),
       );
     } else {
       setOffers((prev) => [
@@ -162,12 +147,7 @@ export default function CashOnlySalesOffers() {
   };
 
   const handleDeleteOffer = () => {
-    setOffers((prev) =>
-      prev.filter(
-        (offer) =>
-          offer.id !== selectedOffer.id
-      )
-    );
+    setOffers((prev) => prev.filter((offer) => offer.id !== selectedOffer.id));
 
     setShowDeleteModal(false);
     setSelectedOffer(null);
@@ -184,8 +164,7 @@ export default function CashOnlySalesOffers() {
             </h1>
 
             <p className="text-gray-500 text-sm md:text-base">
-              Special discounts for customers
-              paying in cash.
+              Special discounts for customers paying in cash.
             </p>
           </div>
 
@@ -204,43 +183,26 @@ export default function CashOnlySalesOffers() {
               <thead className="bg-gray-100">
                 <tr>
                   <th className="p-4 text-left">
-                    <SortHeader
-                      label="Offer Name"
-                      sortKey="name"
-                    />
+                    <SortHeader label="Offer Name" sortKey="name" />
                   </th>
 
                   <th className="p-4 text-left">
-                    <SortHeader
-                      label="Discount"
-                      sortKey="discount"
-                    />
+                    <SortHeader label="Discount" sortKey="discount" />
                   </th>
 
                   <th className="p-4 text-left">
-                    <SortHeader
-                      label="Start Date"
-                      sortKey="startDate"
-                    />
+                    <SortHeader label="Start Date" sortKey="startDate" />
                   </th>
 
                   <th className="p-4 text-left">
-                    <SortHeader
-                      label="End Date"
-                      sortKey="endDate"
-                    />
+                    <SortHeader label="End Date" sortKey="endDate" />
                   </th>
 
                   <th className="p-4 text-left">
-                    <SortHeader
-                      label="Status"
-                      sortKey="status"
-                    />
+                    <SortHeader label="Status" sortKey="status" />
                   </th>
 
-                  <th className="p-4 text-left">
-                    Actions
-                  </th>
+                  <th className="p-4 text-left">Actions</th>
                 </tr>
               </thead>
 
@@ -250,21 +212,13 @@ export default function CashOnlySalesOffers() {
                     key={offer.id}
                     className="border-t hover:bg-gray-50 transition"
                   >
-                    <td className="p-4">
-                      {offer.name}
-                    </td>
+                    <td className="p-4">{offer.name}</td>
 
-                    <td className="p-4">
-                      {offer.discount}%
-                    </td>
+                    <td className="p-4">{offer.discount}%</td>
 
-                    <td className="p-4">
-                      {offer.startDate}
-                    </td>
+                    <td className="p-4">{offer.startDate}</td>
 
-                    <td className="p-4">
-                      {offer.endDate}
-                    </td>
+                    <td className="p-4">{offer.endDate}</td>
 
                     <td className="p-4">
                       <span className="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">
@@ -275,11 +229,7 @@ export default function CashOnlySalesOffers() {
                     <td className="p-4">
                       <div className="flex items-center gap-4">
                         <button
-                          onClick={() =>
-                            handleEditOffer(
-                              offer
-                            )
-                          }
+                          onClick={() => handleEditOffer(offer)}
                           className="text-blue-600 hover:text-blue-700"
                         >
                           <Pencil size={18} />
@@ -287,12 +237,8 @@ export default function CashOnlySalesOffers() {
 
                         <button
                           onClick={() => {
-                            setSelectedOffer(
-                              offer
-                            );
-                            setShowDeleteModal(
-                              true
-                            );
+                            setSelectedOffer(offer);
+                            setShowDeleteModal(true);
                           }}
                           className="text-red-600 hover:text-red-700"
                         >
@@ -305,10 +251,7 @@ export default function CashOnlySalesOffers() {
 
                 {sortedOffers.length === 0 && (
                   <tr>
-                    <td
-                      colSpan={6}
-                      className="p-8 text-center text-gray-500"
-                    >
+                    <td colSpan={6} className="p-8 text-center text-gray-500">
                       No cash offers found.
                     </td>
                   </tr>
@@ -322,9 +265,7 @@ export default function CashOnlySalesOffers() {
       {/* Add/Edit Offer Modal */}
       <Modal
         open={showOfferModal}
-        onClose={() =>
-          setShowOfferModal(false)
-        }
+        onClose={() => setShowOfferModal(false)}
         title=""
       >
         <div className="flex items-center gap-3 border-b pb-5">
@@ -334,14 +275,11 @@ export default function CashOnlySalesOffers() {
 
           <div>
             <h3 className="text-xl font-bold">
-              {selectedOffer
-                ? "Edit Cash Offer"
-                : "Add Cash Offer"}
+              {selectedOffer ? "Edit Cash Offer" : "Add Cash Offer"}
             </h3>
 
             <p className="text-sm text-gray-500">
-              Configure cash-only discount
-              offers.
+              Configure cash-only discount offers.
             </p>
           </div>
         </div>
@@ -400,9 +338,7 @@ export default function CashOnlySalesOffers() {
 
         <div className="flex justify-end gap-3 pt-6">
           <button
-            onClick={() =>
-              setShowOfferModal(false)
-            }
+            onClick={() => setShowOfferModal(false)}
             className="px-5 py-2 border rounded-xl"
           >
             Cancel
