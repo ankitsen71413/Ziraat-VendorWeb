@@ -39,6 +39,7 @@ export default function VendorMenu() {
 
   const handleLogout = () => {
     logoutAll();
+    navigate("/login");
     // logout(undefined, {
     //   onSuccess: () => {
     //     logoutAll(); // clear local storage / tokens
