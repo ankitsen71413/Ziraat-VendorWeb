@@ -38,17 +38,18 @@ export default function VendorMenu() {
   // };
 
   const handleLogout = () => {
-    logout(undefined, {
-      onSuccess: () => {
-        logoutAll(); // clear local storage / tokens
-        toast.success("Logged out successfully!");
-        navigate("/login");
-        // onClose();
-      },
-      onError: () => {
-        toast.error("Logout failed. Please try again.");
-      },
-    });
+    logoutAll();
+    // logout(undefined, {
+    //   onSuccess: () => {
+    //     logoutAll(); // clear local storage / tokens
+    //     toast.success("Logged out successfully!");
+    //     navigate("/login");
+    //     // onClose();
+    //   },
+    //   onError: () => {
+    //     toast.error("Logout failed. Please try again.");
+    //   },
+    // });
   };
   return (
     <ContentWrapper>

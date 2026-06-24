@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Handle React Router (SPA fallback)
+RewriteBase /
+RewriteRule ^index\.html$ - [L]
+
+# If file or directory exists, serve it
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Otherwise redirect to index.html
+RewriteRule . /index.html [L]
