@@ -127,8 +127,12 @@ const Customers = () => {
           editMaxCreditAmount: "",
         });
       },
-      onError: () => {
-        toast.error("Failed to add customer");
+      onError: (error) => {
+        const message =
+          error?.response?.data?.error ||
+          error?.response?.data?.message ||
+          "Failed to add customer";
+        toast.error(message);
       },
     });
 
@@ -360,7 +364,6 @@ const Customers = () => {
             "
           >
             <UserPlus size={18} strokeWidth={2.2} />
-            {/* Hide label text on very small screens, show icon only */}
             <span className="hidden xs:inline sm:inline whitespace-nowrap">
               Add Customer
             </span>

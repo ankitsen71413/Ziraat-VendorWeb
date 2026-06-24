@@ -245,7 +245,7 @@ const CustomerSettlements = ({
               </div>
             </div>
             <p className="text-[11px] sm:text-[12px] text-[var(--color-muted-text)] font-medium">
-              {settlements.length} payments
+              {settlements.length} payments Received
             </p>
           </div>
 

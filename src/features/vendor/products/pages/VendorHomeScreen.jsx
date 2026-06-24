@@ -14,6 +14,14 @@ import { useVendorDashboard } from "@/hooks/HomeHooks/useHomeData";
 const inr = (amount) =>
   `₹${Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
+// Short label for Y-axis ticks
+const shortInr = (value) => {
+  if (value >= 10000000) return `₹${(value / 10000000).toFixed(1)}Cr`;
+  if (value >= 100000) return `₹${(value / 100000).toFixed(1)}L`;
+  if (value >= 1000) return `₹${(value / 1000).toFixed(1)}K`;
+  return `₹${value}`;
+};
+
 export default function VendorDashboard() {
   const { data, isLoading, isError } = useVendorDashboard();
 
@@ -174,13 +182,11 @@ export default function VendorDashboard() {
             <p className="text-sm text-[var(--color-gray-dark)] mb-4">
               Revenue from products
             </p>
-            <div className="h-64">
+            <div className="h-64" style={{ outline: "none" }} tabIndex={-1}>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={monthlyData}>
+                <LineChart data={monthlyData} style={{ outline: "none" }}>
                   <XAxis dataKey="month" />
-                  <YAxis
-                    tickFormatter={(v) => `₹${v.toLocaleString("en-IN")}`}
-                  />
+                  <YAxis tickFormatter={shortInr} width={70} />
                   <Tooltip formatter={(v) => [inr(v), "Revenue"]} />
                   <Line
                     type="monotone"
@@ -194,7 +200,7 @@ export default function VendorDashboard() {
             </div>
           </div>
 
-          {/* Low Stock — fixed: productName & stock instead of name & qty */}
+          {/* Low Stock */}
           <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-semibold mb-4">Low Stock – Products</h2>
             {lowStock.length === 0 ? (
