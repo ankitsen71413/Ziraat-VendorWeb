@@ -66,17 +66,16 @@ export default function SingleOrderSidebar({
       <div className="rounded-[28px] border border-[var(--color-border)] bg-white p-3 shadow-sm">
         {/* Vendor Identity */}
         <div className="flex items-center gap-3 px-1 text-center">
-        
           <div className="min-w-0 flex-1">
             <h3 className="truncate text-[15px] font-bold tracking-tight text-[var(--color-black)]">
-              {order?.vendorName || "ABC Traders"}
+              {order?.customerName || "ABC Traders"}
             </h3>
 
             <div className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)]/10 px-2.5 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" />
 
               <span className="text-[10px] font-semibold tracking-wide text-[var(--color-primary)]">
-                Verified Vendor
+                Verified Customer
               </span>
             </div>
           </div>
@@ -105,10 +104,7 @@ export default function SingleOrderSidebar({
             >
               <div className="mb-2 flex items-center justify-between">
                 <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--color-primary)]/10">
-                  <Icon
-                    size={15}
-                    className="text-[var(--color-primary)]"
-                  />
+                  <Icon size={15} className="text-[var(--color-primary)]" />
                 </div>
 
                 <span className="h-[6px] w-[6px] rounded-full bg-[var(--color-primary)]/35" />
@@ -160,10 +156,10 @@ export default function SingleOrderSidebar({
       </div>
 
       {/* Download Button */}
-      <button className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[20px] bg-[var(--color-primary)] text-[13px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:scale-[0.98]">
+      {/* <button className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[20px] bg-[var(--color-primary)] text-[13px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:scale-[0.98]">
         <Download size={15} />
         Download Invoice
-      </button>
+      </button> */}
     </aside>
   );
 }

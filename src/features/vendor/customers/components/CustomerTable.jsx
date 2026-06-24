@@ -344,11 +344,11 @@ const CustomerTable = ({
                     Credit Total {getSortIcon("credittotal")}
                   </span>
                 </th>
-                <th className={headerClass} onClick={() => onSort?.("balance")}>
+                {/* <th className={headerClass} onClick={() => onSort?.("balance")}>
                   <span className="flex items-center">
                     Balance {getSortIcon("balance")}
                   </span>
-                </th>
+                </th> */}
                 <th
                   className={headerClass}
                   onClick={() => onSort?.("startDate")}
@@ -415,11 +415,11 @@ const CustomerTable = ({
                     </td>
 
                     {/* Balance */}
-                    <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
+                    {/* <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
                       <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[var(--color-secondary)] text-[20px] font-semibold">
                         ₹{c.balance ?? 0}
                       </span>
-                    </td>
+                    </td> */}
 
                     {/* Start Date */}
                     <td className="p-3 whitespace-nowrap text-[var(--color-black)]">
@@ -475,7 +475,7 @@ const CustomerTable = ({
                         />
                       </button>
 
-                      <button
+                      {/* <button
                         type="button"
                         onClick={() => onDelete?.(c.id)}
                         className="hover:scale-110 transition"
@@ -484,7 +484,7 @@ const CustomerTable = ({
                           size={18}
                           className="text-[var(--color-secondary)] hover:text-[var(--color-secondary-hover)]"
                         />
-                      </button>
+                      </button> */}
                     </td>
                   </tr>
                 ))
