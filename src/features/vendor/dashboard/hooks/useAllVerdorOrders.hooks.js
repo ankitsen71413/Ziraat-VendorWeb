@@ -5,6 +5,8 @@ import {
   getOrderHistory,
   getorderstatuses,
   getVendorOrderDetails,
+  getVendorPaymentReleaseStatus,
+  releaseVendorPayment,
   updateVendorOrderStatus,
 } from "../services/getAllVendorOrders.services";
 
@@ -45,6 +47,27 @@ export const useUpdateVendorOrderStatus = (options = {}) => {
       options.onSuccess?.(data, variables, context);
     },
     ...options,
+  });
+};
+
+export const useReleaseVendorPayment = () => {
+  return useMutation({
+    mutationFn: ({ orderId, force = true }) =>
+      releaseVendorPayment(orderId, force),
+    onSuccess: (data) => {
+      // e.g. toast.success("Vendor payment released");
+    },
+    onError: (error) => {
+      // e.g. toast.error(error?.response?.data?.message || "Failed to release payment");
+    },
+  });
+};
+
+export const useGetVendorPaymentReleaseStatus = (orderId) => {
+  return useQuery({
+    queryKey: ["vendor-payment-release-status", orderId],
+    queryFn: () => getVendorPaymentReleaseStatus(orderId),
+    enabled: !!orderId,
   });
 };
 

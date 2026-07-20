@@ -10,9 +10,15 @@ import {
   MapPin,
   Box,
   ChevronRight,
+  CreditCard,
+  CheckCircle2,
+  Loader2,
+  Wallet,
+  AlertTriangle,
+  RefreshCw,
 } from "lucide-react";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
 import OrderTotalAction from "../components/OrderTotalAction";
@@ -23,6 +29,8 @@ import { ShoppingBagOutlined } from "@mui/icons-material";
 import {
   useGetVendorOrderDetails,
   useGetOrderHistory,
+  useReleaseVendorPayment,
+  useGetVendorPaymentReleaseStatus,
 } from "@/features/vendor/dashboard/hooks/useAllVerdorOrders.hooks";
 import SingleOrderSidebar from "../components/SingleOrderSidebar";
 
@@ -39,6 +47,37 @@ const formatDate = (date) => {
     hour: "numeric",
     minute: "2-digit",
   });
+};
+
+/**
+ * Derives the vendor-payment UI state from the payment record
+ * returned by the backend, e.g:
+ * {
+ *   id, orderId, vendorId, financialPaymentId, bankDetailId,
+ *   amount, currency, paymentMethod,
+ *   status: "Failed" | "Success" | "Pending" | "Released" | ...,
+ *   razorpayPayoutId, razorpayPayoutStatus,
+ *   failureMessage, createdOn, latestUpdatedOn, releasedOn
+ * }
+ */
+const getPaymentReleaseState = (payment) => {
+  if (!payment) {
+    return { isReleased: false, isFailed: false, failureMessage: null };
+  }
+
+  const isReleased =
+    Boolean(payment.releasedOn) ||
+    payment.status === "Success" ||
+    payment.status === "Completed" ||
+    payment.status === "Released";
+
+  const isFailed = !isReleased && payment.status === "Failed";
+
+  return {
+    isReleased,
+    isFailed,
+    failureMessage: payment.failureMessage || null,
+  };
 };
 
 /* ─────────────────────────────────────────────
@@ -233,6 +272,119 @@ function SkeletonLoader() {
 }
 
 /* ─────────────────────────────────────────────
+   RELEASE PAYMENT CARD
+───────────────────────────────────────────── */
+
+function ReleasePaymentCard({
+  order,
+  onRelease,
+  isReleasing,
+  isReleased,
+  isFailed,
+  failureMessage,
+}) {
+  // Only relevant once the order is Complete and was paid via Razorpay
+  const shouldShow =
+    order?.orderStatusString === "Complete" &&
+    order?.paymentMethod === "Razorpay";
+
+  if (!shouldShow) return null;
+
+  return (
+    <div className="overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-white">
+      <div className="border-b border-[var(--color-border)] bg-[var(--color-black-hover)] py-3.5 sm:py-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-[var(--color-primary)]/10">
+            <Wallet size={16} className="text-[var(--color-primary)]" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-[14px] sm:text-[15px] font-semibold text-[var(--color-black)] truncate">
+              Vendor Payment
+            </h3>
+            <p className="text-[11px] text-[var(--color-muted-text)]">
+              {isReleased
+                ? "Payment has been released to the vendor"
+                : isFailed
+                  ? "The last payout attempt failed"
+                  : "Release the held payment for this completed order"}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="p-4 sm:p-5 flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[12px] sm:text-[13px] text-[var(--color-muted-text)]">
+            Status:{" "}
+            <span
+              className={`font-semibold ${
+                isReleased
+                  ? "text-green-700"
+                  : isFailed
+                    ? "text-red-600"
+                    : "text-[var(--color-black)]"
+              }`}
+            >
+              {isReleased
+                ? "Released"
+                : isFailed
+                  ? "Failed"
+                  : "Pending release"}
+            </span>
+          </span>
+
+          <button
+            type="button"
+            onClick={onRelease}
+            disabled={isReleasing || isReleased}
+            className={`inline-flex items-center gap-2 rounded-[14px] px-4 py-2.5 text-[12px] sm:text-[13px] font-semibold transition-all duration-200 ${
+              isReleased
+                ? "bg-green-50 text-green-700 border border-green-200 cursor-default"
+                : isReleasing
+                  ? "bg-[var(--color-primary)]/60 text-white cursor-not-allowed"
+                  : isFailed
+                    ? "bg-red-600 text-white hover:opacity-90"
+                    : "bg-[var(--color-primary)] text-white hover:opacity-90"
+            }`}
+          >
+            {isReleased ? (
+              <>
+                <CheckCircle2 size={14} />
+                Payment Released
+              </>
+            ) : isReleasing ? (
+              <>
+                <Loader2 size={14} className="animate-spin" />
+                Releasing Payment...
+              </>
+            ) : isFailed ? (
+              <>
+                <RefreshCw size={14} />
+                Retry Release Payment
+              </>
+            ) : (
+              <>
+                <BadgeDollarSign size={14} />
+                Release Payment
+              </>
+            )}
+          </button>
+        </div>
+
+        {isFailed && failureMessage && (
+          <div className="flex items-start gap-2 rounded-[12px] bg-red-50 border border-red-100 px-3 py-2.5">
+            <AlertTriangle size={13} className="text-red-500 shrink-0 mt-0.5" />
+            <p className="text-[11px] leading-relaxed text-red-700 break-words">
+              {failureMessage}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────
    MAIN
 ───────────────────────────────────────────── */
 
@@ -244,6 +396,17 @@ export default function SingleOrderDetails() {
   const { data: order, isLoading, isError } = useGetVendorOrderDetails(orderId);
   const { data: orderHistory = [] } = useGetOrderHistory(orderId);
 
+  const { mutate: releasePayment } = useReleaseVendorPayment();
+
+  // Source of truth for the vendor payment/payout status — fetched from
+  // GET /api/paymentRazor/orders/{orderId}/vendor-payment-release.
+  // React Query keeps this correct on refresh (fresh fetch on mount) and
+  // useReleaseVendorPayment's onSuccess invalidates this query so it
+  // refetches immediately after a successful release too.
+  const { data: paymentRecord } = useGetVendorPaymentReleaseStatus(orderId);
+
+  const [isReleasing, setIsReleasing] = useState(false);
+
   const methods = useForm({
     defaultValues: { status: "" },
   });
@@ -253,6 +416,35 @@ export default function SingleOrderDetails() {
       methods.reset({ status: order.orderStatusString });
     }
   }, [order?.orderStatusString]);
+
+  const { isReleased, isFailed, failureMessage } =
+    getPaymentReleaseState(paymentRecord);
+
+  const handleReleasePayment = () => {
+    if (!order || isReleasing || isReleased) return;
+
+    setIsReleasing(true);
+    releasePayment(
+      { orderId: order.id, force: true },
+      {
+        onSuccess: () => {
+          setIsReleasing(false);
+          // useReleaseVendorPayment already invalidates the
+          // vendor-payment-release-status query, so paymentRecord
+          // refetches automatically and the card updates.
+          toast.success("Vendor payment released successfully");
+        },
+        onError: (error) => {
+          setIsReleasing(false);
+          const message =
+            error?.response?.data?.error ||
+            error?.response?.data?.message ||
+            "Failed to release vendor payment";
+          toast.error(message);
+        },
+      },
+    );
+  };
 
   const scrollToSection = (id) => {
     const section = document.getElementById(id);
@@ -310,7 +502,6 @@ export default function SingleOrderDetails() {
               className="scroll-mt-28 overflow-hidden rounded-[24px] sm:rounded-[28px]"
               style={fadeUp(0)}
             >
-              {/* ✅ FIX: mt-6 moved to the whole row, badge wrapper uses lg:flex + items-start */}
               <div className="flex items-start justify-between gap-3 lg:mt-6">
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-[20px] sm:rounded-[22px] bg-[var(--color-primary)]">
@@ -328,7 +519,6 @@ export default function SingleOrderDetails() {
                   </div>
                 </div>
 
-                {/* ✅ FIX: use lg:flex + items-start + pt-1 so badge sits flush with top of heading */}
                 <div className="shrink-0 hidden lg:flex items-start pt-1">
                   <div className="inline-flex items-center gap-2 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-black-hover)] px-3 py-1.5 text-xs font-semibold text-[var(--color-black)] whitespace-nowrap">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-primary)]" />
@@ -372,6 +562,11 @@ export default function SingleOrderDetails() {
                       icon={PackageCheck}
                       label="Status"
                       value={order.orderStatusString}
+                    />
+                    <InfoRow
+                      icon={CreditCard}
+                      label="Payment Method"
+                      value={order.paymentMethod}
                     />
                     <InfoRow
                       icon={BadgeDollarSign}
@@ -418,6 +613,18 @@ export default function SingleOrderDetails() {
                       value={order.orderStatusString}
                     />
                   </div>
+                </div>
+
+                {/* RELEASE PAYMENT — only rendered when Complete + Razorpay */}
+                <div className="lg:col-span-2">
+                  <ReleasePaymentCard
+                    order={order}
+                    onRelease={handleReleasePayment}
+                    isReleasing={isReleasing}
+                    isReleased={isReleased}
+                    isFailed={isFailed}
+                    failureMessage={failureMessage}
+                  />
                 </div>
               </div>
             </div>
