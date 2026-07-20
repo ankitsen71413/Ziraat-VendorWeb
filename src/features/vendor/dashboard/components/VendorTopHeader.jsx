@@ -217,7 +217,7 @@ export default function VendorTopHeader() {
         <div className="flex items-center justify-between h-16">
           <NavLink to="/" className="flex items-center gap-2">
             <img
-              src="assets/images/ziraat.jpeg"
+              src="/assets/images/ziraat.jpeg"
               alt="ziraat"
               width={80}
               height={80}
