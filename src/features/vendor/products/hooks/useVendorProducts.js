@@ -84,8 +84,6 @@
 //   };
 // }
 
-
-
 import { useEffect, useMemo, useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAllVendorProductsQuery } from "@/hooks/useProductsQuery";
@@ -125,11 +123,7 @@ export function useVendorProducts() {
 
   /* ---------------- QUERY ---------------- */
 
-  const {
-    data,
-    isFetching,
-    isError,
-  } = useAllVendorProductsQuery(
+  const { data, isFetching, isError } = useAllVendorProductsQuery(
     vendorId,
     payload,
   );
@@ -140,16 +134,9 @@ export function useVendorProducts() {
 
   // ✅ Always rebuild fresh set from latest data
   const assignedProductIds = useMemo(() => {
+    if (!vendorProducts.length) return new Set();
 
-    if (!vendorProducts.length)
-      return new Set();
-
-    return new Set(
-      vendorProducts.map(
-        (vp) => vp.productId
-      ),
-    );
-
+    return new Set(vendorProducts.map((vp) => vp.productId));
   }, [vendorProducts]);
 
   /* ---------------- RESET WHEN VENDOR CHANGES ---------------- */
@@ -161,14 +148,9 @@ export function useVendorProducts() {
   /* ---------------- PAGE SAFETY ---------------- */
 
   useEffect(() => {
-
-    if (
-      data?.numberOfPages > 0 &&
-      page > data?.numberOfPages
-    ) {
+    if (data?.numberOfPages > 0 && page > data?.numberOfPages) {
       setPage(data.numberOfPages);
     }
-
   }, [data?.numberOfPages, page]);
 
   return {

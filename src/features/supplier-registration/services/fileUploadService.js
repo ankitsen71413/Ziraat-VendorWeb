@@ -1,13 +1,11 @@
 import axiosInstance from "@/api/client/axiosInstance";
 
- 
 // export const uploadFile = async ({ file, UserType, UserId, FileCategory }) => {
 
-  
 //   console.log(file, "file...");
- 
+
 //   const formData = new FormData();
- 
+
 //   formData.append("File", {
 //     uri: file.uri,
 //     name: file.name,
@@ -16,7 +14,7 @@ import axiosInstance from "@/api/client/axiosInstance";
 //   formData.append("UserType", UserType);
 //   formData.append("UserId", UserId);
 //   formData.append("FileCategory", FileCategory);
- 
+
 //   return axiosInstance.post("/api/FileUpload/upload", formData, {
 //     headers: {
 //       "Content-Type": "multipart/form-data",
@@ -26,31 +24,23 @@ import axiosInstance from "@/api/client/axiosInstance";
 //     },
 //   });
 // };
- 
 
 // fileUploadService.js
 
-
 export const uploadFile = async ({ file, UserType, UserId, FileCategory }) => {
   const formData = new FormData();
-
-  // In Web, 'file' should be the actual File object from the input
-  // If your 'file' variable is the object { uri, name, file }, 
-  // make sure you are passing the actual File/Blob part.
-  
-  // If 'file' is the raw File object from <input type="file">:
-  formData.append("File", file); 
-  
+  formData.append("File", file);
   formData.append("UserType", UserType);
   formData.append("UserId", UserId);
   formData.append("FileCategory", FileCategory);
 
-  return axiosInstance.post("/api/FileUpload/upload", formData, {
+  const res = await axiosInstance.post("/api/FileUpload/upload", formData, {
     headers: {
-      // IMPORTANT: Let the browser set the Content-Type with the boundary automatically
-      "Content-Type": undefined, 
+      "Content-Type": undefined,
     },
   });
+
+  return res.data; // ✅ now returns just the URL string
 };
 export const deleteUploadedFile = async ({ blobName }) =>
   (
