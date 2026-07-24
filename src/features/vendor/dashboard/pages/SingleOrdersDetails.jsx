@@ -16,11 +16,13 @@ import {
   Wallet,
   AlertTriangle,
   RefreshCw,
+  Info,
 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useNavigate, useParams } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
+import { useQueryClient } from "@tanstack/react-query";
 import OrderTotalAction from "../components/OrderTotalAction";
 import OrderInfoSection from "../components/OrderInfoSection";
 import ContentWrapper from "@/components/shared/ContentWrapper";
@@ -30,7 +32,7 @@ import {
   useGetVendorOrderDetails,
   useGetOrderHistory,
   useReleaseVendorPayment,
-  useGetVendorPaymentReleaseStatus,
+  useGetVendorRazorpayPaymentStatus,
 } from "@/features/vendor/dashboard/hooks/useAllVerdorOrders.hooks";
 import SingleOrderSidebar from "../components/SingleOrderSidebar";
 
@@ -49,34 +51,58 @@ const formatDate = (date) => {
   });
 };
 
+// Statuses that mean the vendor has actually received the money.
+// NOTE: `releasedOn` can be stamped by the backend as soon as a payout is
+// *initiated*, even while it's still sitting in "Processing" — so we
+// deliberately do NOT use `releasedOn` to decide whether payment is
+// released. `status` is the only source of truth for that.
+const RELEASED_STATUSES = ["Success", "Completed", "Released"];
+
+// Must exactly match the queryKey used inside
+// useGetVendorRazorpayPaymentStatus, otherwise setQueryData/invalidateQueries
+// below will silently miss the cache entry the card is actually reading from.
+const vendorPaymentStatusQueryKey = (orderId) => [
+  "vendor-razorpay-payment-status",
+  orderId,
+];
+
 /**
  * Derives the vendor-payment UI state from the payment record
  * returned by the backend, e.g:
  * {
  *   id, orderId, vendorId, financialPaymentId, bankDetailId,
  *   amount, currency, paymentMethod,
- *   status: "Failed" | "Success" | "Pending" | "Released" | ...,
+ *   status: "Pending" | "Processing" | "Success" | "Failed" | "Released" | ...,
  *   razorpayPayoutId, razorpayPayoutStatus,
  *   failureMessage, createdOn, latestUpdatedOn, releasedOn
  * }
  */
 const getPaymentReleaseState = (payment) => {
   if (!payment) {
-    return { isReleased: false, isFailed: false, failureMessage: null };
+    return {
+      isReleased: false,
+      isProcessing: false,
+      isFailed: false,
+      isPending: false,
+      failureMessage: null,
+      releasedOn: null,
+    };
   }
 
-  const isReleased =
-    Boolean(payment.releasedOn) ||
-    payment.status === "Success" ||
-    payment.status === "Completed" ||
-    payment.status === "Released";
+  const status = payment.status;
 
-  const isFailed = !isReleased && payment.status === "Failed";
+  const isReleased = RELEASED_STATUSES.includes(status);
+  const isFailed = !isReleased && status === "Failed";
+  const isProcessing = !isReleased && !isFailed && status === "Processing";
+  const isPending = !isReleased && !isFailed && !isProcessing;
 
   return {
     isReleased,
+    isProcessing,
     isFailed,
+    isPending,
     failureMessage: payment.failureMessage || null,
+    releasedOn: payment.releasedOn || null,
   };
 };
 
@@ -280,8 +306,11 @@ function ReleasePaymentCard({
   onRelease,
   isReleasing,
   isReleased,
+  isProcessing,
   isFailed,
+  isPending,
   failureMessage,
+  releasedOn,
 }) {
   // Only relevant once the order is Complete and was paid via Razorpay
   const shouldShow =
@@ -289,6 +318,11 @@ function ReleasePaymentCard({
     order?.paymentMethod === "Razorpay";
 
   if (!shouldShow) return null;
+
+  // Button is disabled whenever we're actively releasing, already
+  // released, or the payout is currently being processed by Razorpay
+  // (there's nothing to retry yet — it's still in-flight).
+  const isButtonDisabled = isReleasing || isReleased || isProcessing;
 
   return (
     <div className="overflow-hidden rounded-[20px] sm:rounded-[24px] border border-[var(--color-border)] bg-white">
@@ -306,45 +340,72 @@ function ReleasePaymentCard({
                 ? "Payment has been released to the vendor"
                 : isFailed
                   ? "The last payout attempt failed"
-                  : "Release the held payment for this completed order"}
+                  : isProcessing
+                    ? "Payout has been initiated and is being processed"
+                    : "Release the held payment for this completed order"}
             </p>
           </div>
         </div>
       </div>
 
       <div className="p-4 sm:p-5 flex flex-col gap-3">
+        {/* Special note: sets the right expectation up front so a
+            "Processing" status right after release doesn't look broken. */}
+        {!isReleased && (
+          <div className="flex items-start gap-2 rounded-[12px] bg-[var(--color-primary)]/6 border border-[var(--color-primary)]/15 px-3 py-2.5">
+            <Info
+              size={13}
+              className="text-[var(--color-primary)] shrink-0 mt-0.5"
+            />
+            <p className="text-[15px] font-bold leading-relaxed text-[var(--color-black)]/80">
+              Once released, payment is usually credited to the vendor's bank
+              account within 2 business days. The status below may show
+              "Processing" for a while during this time — that's expected and
+              doesn't need any action.
+            </p>
+          </div>
+        )}
+
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[12px] sm:text-[13px] text-[var(--color-muted-text)]">
-            Status:{" "}
+          <div className="flex items-center gap-2">
+            <span className="text-[12px] sm:text-[13px] text-[var(--color-muted-text)]">
+              Status:
+            </span>
             <span
-              className={`font-semibold ${
+              className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] sm:text-[12px] font-bold tracking-wide ${
                 isReleased
-                  ? "text-green-700"
+                  ? "bg-green-50 text-green-700 border-green-200"
                   : isFailed
-                    ? "text-red-600"
-                    : "text-[var(--color-black)]"
+                    ? "bg-red-50 text-red-600 border-red-200"
+                    : isProcessing
+                      ? "bg-amber-50 text-amber-700 border-amber-200"
+                      : "bg-[var(--color-black-hover)] text-[var(--color-black)] border-[var(--color-border)]"
               }`}
             >
               {isReleased
                 ? "Released"
                 : isFailed
                   ? "Failed"
-                  : "Pending release"}
+                  : isProcessing
+                    ? "Processing"
+                    : "Pending release"}
             </span>
-          </span>
+          </div>
 
           <button
             type="button"
             onClick={onRelease}
-            disabled={isReleasing || isReleased}
+            disabled={isButtonDisabled}
             className={`inline-flex items-center gap-2 rounded-[14px] px-4 py-2.5 text-[12px] sm:text-[13px] font-semibold transition-all duration-200 ${
               isReleased
                 ? "bg-green-50 text-green-700 border border-green-200 cursor-default"
                 : isReleasing
                   ? "bg-[var(--color-primary)]/60 text-white cursor-not-allowed"
-                  : isFailed
-                    ? "bg-red-600 text-white hover:opacity-90"
-                    : "bg-[var(--color-primary)] text-white hover:opacity-90"
+                  : isProcessing
+                    ? "bg-amber-50 text-amber-700 border border-amber-200 cursor-not-allowed"
+                    : isFailed
+                      ? "bg-red-600 text-white hover:opacity-90"
+                      : "bg-[var(--color-primary)] text-white hover:opacity-90"
             }`}
           >
             {isReleased ? (
@@ -356,6 +417,11 @@ function ReleasePaymentCard({
               <>
                 <Loader2 size={14} className="animate-spin" />
                 Releasing Payment...
+              </>
+            ) : isProcessing ? (
+              <>
+                <Loader2 size={14} className="animate-spin" />
+                Processing...
               </>
             ) : isFailed ? (
               <>
@@ -370,6 +436,12 @@ function ReleasePaymentCard({
             )}
           </button>
         </div>
+
+        {isReleased && releasedOn && (
+          <p className="text-[11px] text-[var(--color-muted-text)]">
+            Released on {formatDate(releasedOn)}
+          </p>
+        )}
 
         {isFailed && failureMessage && (
           <div className="flex items-start gap-2 rounded-[12px] bg-red-50 border border-red-100 px-3 py-2.5">
@@ -392,18 +464,19 @@ export default function SingleOrderDetails() {
   const navigate = useNavigate();
   const { id } = useParams();
   const orderId = Number(id);
+  const queryClient = useQueryClient();
 
   const { data: order, isLoading, isError } = useGetVendorOrderDetails(orderId);
   const { data: orderHistory = [] } = useGetOrderHistory(orderId);
 
   const { mutate: releasePayment } = useReleaseVendorPayment();
 
-  // Source of truth for the vendor payment/payout status — fetched from
-  // GET /api/paymentRazor/orders/{orderId}/vendor-payment-release.
-  // React Query keeps this correct on refresh (fresh fetch on mount) and
-  // useReleaseVendorPayment's onSuccess invalidates this query so it
-  // refetches immediately after a successful release too.
-  const { data: paymentRecord } = useGetVendorPaymentReleaseStatus(orderId);
+  // Source of truth for the vendor payout status — fetched from
+  // GET /api/paymentRazor/orders/{orderId}/vendor-payment-release/status.
+  // This hook polls automatically (every 5s) while the payout is still
+  // Pending/Processing, and useReleaseVendorPayment's onSuccess also
+  // invalidates this query so it refetches immediately after a release.
+  const { data: paymentRecord } = useGetVendorRazorpayPaymentStatus(orderId);
 
   const [isReleasing, setIsReleasing] = useState(false);
 
@@ -417,22 +490,47 @@ export default function SingleOrderDetails() {
     }
   }, [order?.orderStatusString]);
 
-  const { isReleased, isFailed, failureMessage } =
-    getPaymentReleaseState(paymentRecord);
+  const {
+    isReleased,
+    isProcessing,
+    isFailed,
+    isPending,
+    failureMessage,
+    releasedOn,
+  } = getPaymentReleaseState(paymentRecord);
 
   const handleReleasePayment = () => {
-    if (!order || isReleasing || isReleased) return;
+    if (!order || isReleasing || isReleased || isProcessing) return;
 
     setIsReleasing(true);
     releasePayment(
       { orderId: order.id, force: true },
       {
-        onSuccess: () => {
+        onSuccess: (response) => {
           setIsReleasing(false);
-          // useReleaseVendorPayment already invalidates the
-          // vendor-payment-release-status query, so paymentRecord
-          // refetches automatically and the card updates.
-          toast.success("Vendor payment released successfully");
+
+          // The release-payment API returns the fresh payment record
+          // directly (id, status, releasedOn, etc). Write it straight into
+          // the vendor-razorpay-payment-status query cache so the card
+          // reflects it immediately, instead of waiting on an invalidation
+          // + refetch round trip (which is what was causing the button to
+          // keep showing "Release Payment" / "Pending release" even after
+          // a successful release).
+          const freshPayment = response?.data ?? response;
+          if (freshPayment?.status) {
+            queryClient.setQueryData(
+              vendorPaymentStatusQueryKey(orderId),
+              freshPayment,
+            );
+          }
+
+          // Also invalidate so a background refetch reconciles with the
+          // server as a safety net in case the response shape ever differs.
+          queryClient.invalidateQueries({
+            queryKey: vendorPaymentStatusQueryKey(orderId),
+          });
+
+          toast.success("Vendor payment release initiated");
         },
         onError: (error) => {
           setIsReleasing(false);
@@ -622,8 +720,11 @@ export default function SingleOrderDetails() {
                     onRelease={handleReleasePayment}
                     isReleasing={isReleasing}
                     isReleased={isReleased}
+                    isProcessing={isProcessing}
                     isFailed={isFailed}
+                    isPending={isPending}
                     failureMessage={failureMessage}
+                    releasedOn={releasedOn}
                   />
                 </div>
               </div>

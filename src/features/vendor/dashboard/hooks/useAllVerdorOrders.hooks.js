@@ -6,6 +6,7 @@ import {
   getorderstatuses,
   getVendorOrderDetails,
   getVendorPaymentReleaseStatus,
+  getVendorRazorpayPaymentStatus,
   releaseVendorPayment,
   updateVendorOrderStatus,
 } from "../services/getAllVendorOrders.services";
@@ -68,6 +69,19 @@ export const useGetVendorPaymentReleaseStatus = (orderId) => {
     queryKey: ["vendor-payment-release-status", orderId],
     queryFn: () => getVendorPaymentReleaseStatus(orderId),
     enabled: !!orderId,
+  });
+};
+
+export const useGetVendorRazorpayPaymentStatus = (orderId, options = {}) => {
+  return useQuery({
+    queryKey: ["vendor-razorpay-payment-status", orderId],
+    queryFn: () => getVendorRazorpayPaymentStatus(orderId),
+    enabled: Boolean(orderId),
+    refetchInterval: (data) => {
+      const status = data?.status;
+      return status === "Pending" || status === "Processing" ? 5000 : false;
+    },
+    ...options,
   });
 };
 
