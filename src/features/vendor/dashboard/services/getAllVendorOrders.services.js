@@ -36,6 +36,13 @@ export const getVendorPaymentReleaseStatus = async (orderId) => {
   return response.data;
 };
 
+export const getVendorRazorpayPaymentStatus = async (orderId) => {
+  const response = await axiosInstance.get(
+    `/api/paymentRazor/orders/${orderId}/vendor-payment-release/status`,
+  );
+  return response.data;
+};
+
 export const getOrderHistory = async (id) => {
   const response = await axiosInstance.get(`/api/orders/${id}/history`);
   return response.data;
