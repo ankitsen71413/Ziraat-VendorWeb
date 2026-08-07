@@ -13,6 +13,7 @@ import {
   User,
   PieChart,
   LineChart,
+  BadgePercent,
 } from "lucide-react";
 
 import MenuItem from "../../dashboard/components/MenuItem";
@@ -60,9 +61,7 @@ export default function VendorMenu() {
           description="Quick access to support and settings"
           // icon={<Dashboard fontSize="medium" />}
         />
-
-        {/* ================= ACCOUNT ================= */}
-        <section>
+        {/* <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
             Account
           </p>
@@ -73,10 +72,10 @@ export default function VendorMenu() {
               path="/change-password"
             />
           </div>
-        </section>
+        </section> */}
 
         {/* ================= STORE ================= */}
-        <section>
+        {/* <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
             Store
           </p>
@@ -93,7 +92,7 @@ export default function VendorMenu() {
               path="/vendor/notifications"
             />
           </div>
-        </section>
+        </section> */}
 
         {/* ================= Total Orders ================= */}
         <section>
@@ -111,7 +110,7 @@ export default function VendorMenu() {
           </div>
         </section>
         {/* ================= PAYMENTS ================= */}
-        <section>
+        {/* <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
             Payments
           </p>
@@ -127,10 +126,10 @@ export default function VendorMenu() {
               path="/vendor/reports"
             />
           </div>
-        </section>
+        </section> */}
 
         {/* ================= SUPPORT ================= */}
-        <section>
+        {/* <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
             Support
           </p>
@@ -141,10 +140,10 @@ export default function VendorMenu() {
               path="/vendor/help"
             />
           </div>
-        </section>
+        </section> */}
 
         {/* ================= ABOUT & MORE ================= */}
-        <section>
+        {/* <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
             About & More
           </p>
@@ -155,7 +154,7 @@ export default function VendorMenu() {
               label="Terms & Conditions"
               path="/terms"
             />
-            {/* <MenuItem icon={FileText} label="Analytics" path="/dashboard" /> */}
+            
             <MenuItem
               icon={ShieldCheck}
               label="Privacy Policy"
@@ -163,7 +162,7 @@ export default function VendorMenu() {
             />
             <MenuItem icon={LineChart} label="Analytics" path="/dashboard" />
           </div>
-        </section>
+        </section> */}
 
         {/* ================= DANGER ZONE ================= */}
         <section>
@@ -176,6 +175,11 @@ export default function VendorMenu() {
               icon={User} // or any profile icon you have
               label="My Account"
               path="/supplier-profile" // link to profile page
+            />
+            <MenuItem
+              icon={BadgePercent} // or any profile icon you have
+              label="Offers"
+              path="/vendor-offers" // link to offers page
             />
 
             {/* Change Password */}

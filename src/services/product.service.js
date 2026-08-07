@@ -19,6 +19,13 @@ export const getAllProducts = async (payload) => {
   return data;
 };
 
+/* ================= ALL ADMIN PRODUCTS ================= */
+/* ================= SEARCH PRODUCTS (STOREFRONT) ================= */
+
+export const searchProducts = async (params) => {
+  const { data } = await axiosInstance.get("/search", { params });
+  return data;
+};
 /* ================= VENDOR PRODUCTS ================= */
 
 export const getAllVendorProducts = async ({ vendorId, payload }) => {

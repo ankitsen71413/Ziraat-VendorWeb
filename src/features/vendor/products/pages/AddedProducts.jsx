@@ -46,11 +46,16 @@ export default function AddedProducts() {
   const {
     products,
     search: adminSearch,
+    brand: adminBrand,
+    category: adminCategory,
     sortBy: adminSortBy,
-    reverse: adminReverse,
     setSearch: setAdminSearch,
+    setBrand: setAdminBrand,
+    setCategory: setAdminCategory,
     setSortBy: setAdminSortBy,
-    setReverse: setAdminReverse,
+    brands: adminBrands,
+    categories: adminCategories,
+    sortOptions: adminSortOptions,
     isFetching: isAdminFetching,
   } = useAdminProducts();
 
@@ -231,28 +236,44 @@ export default function AddedProducts() {
               <ProductFilters
                 search={adminSearch}
                 onSearch={setAdminSearch}
+                brand={adminBrand}
+                onBrandChange={setAdminBrand}
+                category={adminCategory}
+                onCategoryChange={setAdminCategory}
                 sortBy={adminSortBy}
                 onSortChange={setAdminSortBy}
-                reverse={adminReverse}
-                onReverseToggle={() => setAdminReverse(!adminReverse)}
-                isFetching={isAdminFetching}
-                nameSortKey="Name"
+                brands={adminBrands}
+                categories={adminCategories}
+                sortOptions={adminSortOptions}
               />
             </div>
 
             <div className="flex-1 mt-2 max-h-[50vh] md:max-h-[410px] overflow-y-auto space-y-2 pr-1 no-scrollbar">
-              {products.map((product) => (
-                <div
-                  key={product.id}
-                  className="group rounded-xl border border-[var(--color-gray)] bg-[var(--color-white)] hover:bg-gray-50 hover:shadow-sm active:scale-[0.99] transition"
-                >
-                  <ProductSearchItem
-                    product={product}
-                    onSelect={openAddForm}
-                    disabled={vendorAssignedProductIds.has(product.id)}
-                  />
+              {isAdminFetching ? (
+                <div className="flex items-center justify-center py-32">
+                  <Spinner />
                 </div>
-              ))}
+              ) : products.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-32">
+                  <h3 className="text-lg font-semibold">No products found</h3>
+                  <p className="text-sm text-[var(--color-black)] mt-2">
+                    Try adjusting your search, brand, or category filters
+                  </p>
+                </div>
+              ) : (
+                products.map((product) => (
+                  <div
+                    key={product.id}
+                    className="group rounded-xl border border-[var(--color-gray)] bg-[var(--color-white)] hover:bg-gray-50 hover:shadow-sm active:scale-[0.99] transition"
+                  >
+                    <ProductSearchItem
+                      product={product}
+                      onSelect={openAddForm}
+                      disabled={vendorAssignedProductIds.has(product.id)}
+                    />
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </Modal>

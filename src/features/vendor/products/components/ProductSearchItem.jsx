@@ -25,6 +25,16 @@ const ProductSearchItem = ({ product, onSelect, disabled, isFetching }) => {
       )}
     >
       <div className="flex items-start gap-3">
+        <img
+          src={
+            product.thumbnailUrl ||
+            "https://res.cloudinary.com/rpnmfe7p/image/upload/no-image.png"
+          }
+          alt={product.name}
+          className="w-12 h-12 rounded-lg object-cover border border-[var(--color-gray)] shrink-0"
+          loading="lazy"
+        />
+
         <div className="flex flex-col">
           <span className="font-medium  text-[var(--color-black)] leading-tight">
             {product.name}

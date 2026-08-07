@@ -6,6 +6,7 @@ import {
   addVendorProduct,
   quickSearchProducts,
   getAllVendorProducts,
+  searchProducts,
 } from "@/services/product.service";
 
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
@@ -21,6 +22,15 @@ export const useQuickSearchProducts = (name) => {
   });
 };
 
+export const useSearchProductsQuery = (params, options = {}) => {
+  return useQuery({
+    queryKey: ["SearchProducts", params],
+    queryFn: () => searchProducts(params),
+    keepPreviousData: true,
+    retry: false,
+    ...options,
+  });
+};
 /* ================= ALL PRODUCTS (CATALOG) ================= */
 
 export const useAllProductsQuery = (payload) => {
@@ -105,8 +115,6 @@ export const useAddVendorProductMutation = () => {
 //   });
 // };
 
-
-
 export const useUpdateProductMutation = () => {
   const queryClient = useQueryClient();
 
@@ -138,7 +146,6 @@ export const useUpdateProductMutation = () => {
 //     },
 //   });
 // };
-
 
 /* ================= DELETE PRODUCT ================= */
 
