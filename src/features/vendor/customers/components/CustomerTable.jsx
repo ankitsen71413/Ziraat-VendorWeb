@@ -8,26 +8,18 @@ import {
   Mail,
   Phone,
   Cake,
-  Link2,
-  CalendarDays,
+  MapPin,
+  Landmark,
+  Map,
+  Milestone,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { useGetCustomerProfile } from "../hooks/usecustomerhooks";
 import Modal from "@/components/shared/Modal";
-
-const formatDate = (iso) => {
-  if (!iso) return "—";
-  const d = new Date(iso);
-  return (
-    d.toLocaleDateString("en-IN", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }) +
-    ` • ${d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`
-  );
-};
+import {
+  useGetCustomerAddress,
+  useGetCustomerProfile,
+} from "../hooks/usecustomerhooks";
 
 const Skeleton = ({ className = "" }) => (
   <div
@@ -85,21 +77,16 @@ const SectionTitle = ({ title, accent = "primary" }) => {
   );
 };
 
-const StatItem = ({ label, value, last }) => (
-  <div
-    className={`flex-1 text-center py-3 ${!last ? "border-r border-[var(--color-border)]" : ""}`}
-  >
-    <div className="text-[16px] font-bold text-[var(--color-black)] capitalize">
-      {value ?? "—"}
-    </div>
-    <div className="text-[10px] text-[var(--color-muted-text)] uppercase tracking-wide mt-0.5">
-      {label}
-    </div>
-  </div>
-);
-
 const CustomerProfileContent = ({ customerId }) => {
   const { data: user, isLoading, isError } = useGetCustomerProfile(customerId);
+
+  // Address is fetched by the profile's own `id` (NOT customerId / coreUserId)
+  const profileId = user?.id;
+  const {
+    data: address,
+    isLoading: isLoadingAddress,
+    isError: isAddressError,
+  } = useGetCustomerAddress(profileId);
 
   if (isError) {
     return (
@@ -120,11 +107,6 @@ const CustomerProfileContent = ({ customerId }) => {
             <Skeleton className="w-[76px] h-[76px] rounded-full" />
             <Skeleton className="w-40 h-5 mt-1" />
             <Skeleton className="w-24 h-3.5" />
-            <div className="flex gap-2">
-              <Skeleton className="w-20 h-6 rounded-full" />
-              <Skeleton className="w-28 h-6 rounded-full" />
-            </div>
-            <Skeleton className="w-64 h-12 rounded-2xl" />
           </div>
         </div>
       ) : (
@@ -162,44 +144,9 @@ const CustomerProfileContent = ({ customerId }) => {
             <h3 className="text-[20px] font-bold text-[var(--color-black)] mt-3 leading-tight">
               {user.fullName}
             </h3>
-            <p className="text-[12px] text-[var(--color-muted-text)] mt-0.5">
-              Customer Profile
+            <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
+              {user.email || "—"}
             </p>
-
-            <div className="flex flex-wrap justify-center gap-2 mt-3">
-              <span
-                className="px-3 py-1.5 rounded-full text-[11px] font-semibold border"
-                style={{
-                  background: "#eef5e9",
-                  borderColor: "#b5d6a0",
-                  color: "#2d6b06",
-                }}
-              >
-                #USR-{String(user.id).padStart(5, "0")}
-              </span>
-              <span
-                className="px-3 py-1.5 rounded-full text-[11px] font-medium border"
-                style={{
-                  background: "#fdf0e8",
-                  borderColor: "#e8bfa0",
-                  color: "#7a3d10",
-                }}
-              >
-                Core ID :{" "}
-                <span className="font-semibold" style={{ color: "#c7611f" }}>
-                  {user.coreUserId}
-                </span>
-              </span>
-            </div>
-
-            <div
-              className="flex items-stretch mt-4 w-full max-w-[300px] rounded-2xl overflow-hidden border border-[var(--color-border)]"
-              style={{ background: "#f9fafb" }}
-            >
-              <StatItem label="Age" value={user.age} />
-              <StatItem label="Gender" value={user.gender} />
-              <StatItem label="User ID" value={`#${user.id}`} last />
-            </div>
           </div>
         </div>
       )}
@@ -249,24 +196,46 @@ const CustomerProfileContent = ({ customerId }) => {
       </div>
 
       <div className="pb-2">
-        <SectionTitle title="Account Information" accent="secondary" />
+        <SectionTitle title="Address" accent="secondary" />
         <div className="grid grid-cols-1 gap-3">
-          {isLoading ? (
-            Array.from({ length: 2 }).map((_, i) => (
+          {isLoading || isLoadingAddress ? (
+            Array.from({ length: 4 }).map((_, i) => (
               <InfoCardSkeleton key={i} />
             ))
+          ) : isAddressError || !address ? (
+            <p className="text-sm text-[var(--color-muted-text)]">
+              No address found for this customer.
+            </p>
           ) : (
             <>
               <InfoCard
-                icon={<Link2 size={16} />}
-                label="Core User ID"
-                value={user.coreUserId}
+                icon={<MapPin size={16} />}
+                label="Village"
+                value={address.village || "—"}
                 accent="secondary"
               />
               <InfoCard
-                icon={<CalendarDays size={16} />}
-                label="Registered On"
-                value={formatDate(user.createdOn)}
+                icon={<Milestone size={16} />}
+                label="Tehsil"
+                value={address.tehsil || "—"}
+                accent="secondary"
+              />
+              <InfoCard
+                icon={<Landmark size={16} />}
+                label="District"
+                value={address.district || "—"}
+                accent="secondary"
+              />
+              <InfoCard
+                icon={<Map size={16} />}
+                label="State"
+                value={address.state || "—"}
+                accent="secondary"
+              />
+              <InfoCard
+                icon={<MapPin size={16} />}
+                label="Pincode"
+                value={address.pincode || "—"}
                 accent="secondary"
               />
             </>

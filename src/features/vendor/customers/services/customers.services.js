@@ -117,6 +117,12 @@ export const getCustomerProfile = async (userId) => {
   return response.data;
 };
 
+export const getCustomerAddress = async (profileId) => {
+  const response = await axiosInstance.get(
+    `/api/core/address/by-profile/${profileId}`,
+  );
+  return response.data;
+};
 export const updateCustomerBalance = async (vendorId, payload) => {
   const response = await axiosInstance.post(
     `/api/vendors/${vendorId}/customers/updateCustomerBalance`,
