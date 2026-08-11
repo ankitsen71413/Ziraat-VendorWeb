@@ -84,13 +84,13 @@ export default function ProductTable({
                   <SortHeader label="MFG Date" sortKey="ManufacturingDate" />
                 </th>
 
-                <th className="px-6 py-4 text-left">
+                {/* <th className="px-6 py-4 text-left">
                   <SortHeader label="MRP" sortKey="MaximumRetailPrice" />
                 </th>
 
                 <th className="px-6 py-4 text-left">
                   <SortHeader label="Sale Price" sortKey="discountPrice" />
-                </th>
+                </th> */}
 
                 <th className="px-6 py-4 text-left">
                   <SortHeader label="Stock" sortKey="StockQuantity" />
@@ -126,7 +126,13 @@ export default function ProductTable({
                     key={p.id}
                     className="border-b hover:bg-[var(--color-gray)]/40 transition cursor-pointer"
                   >
-                    <td className="px-6 py-4 text-sm">{p.productName}</td>
+                    <td
+                      className="px-6 py-4 text-sm font-medium hover:underline"
+                      style={{ color: "var(--color-primary)" }}
+                      onClick={() => handleView(p)}
+                    >
+                      {p.productName}
+                    </td>
 
                     <td className="px-6 py-4 font-semibold text-sm">
                       {p.batchNumber}
@@ -136,11 +142,11 @@ export default function ProductTable({
                       {new Date(p.manufacturingDate).toLocaleDateString()}
                     </td>
 
-                    <td className="px-6 py-4 text-sm">
+                    {/* <td className="px-6 py-4 text-sm">
                       ₹{p.maximumRetailPrice}
                     </td>
 
-                    <td className="px-10 py-4 text-sm">₹{p.discountPrice}</td>
+                    <td className="px-10 py-4 text-sm">₹{p.discountPrice}</td> */}
 
                     <td className="px-6 py-4 text-sm">{p.stockQuantity}</td>
 

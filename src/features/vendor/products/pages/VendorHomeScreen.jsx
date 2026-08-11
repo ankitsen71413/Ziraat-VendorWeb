@@ -14,12 +14,17 @@ import { useVendorDashboard } from "@/hooks/HomeHooks/useHomeData";
 const inr = (amount) =>
   `₹${Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-// Short label for Y-axis ticks
+// Short label — used for Y-axis ticks AND any stat that should read in
+// K / L / Cr instead of the full rupee amount (e.g. Total Agro Revenue).
 const shortInr = (value) => {
-  if (value >= 10000000) return `₹${(value / 10000000).toFixed(1)}Cr`;
-  if (value >= 100000) return `₹${(value / 100000).toFixed(1)}L`;
-  if (value >= 1000) return `₹${(value / 1000).toFixed(1)}K`;
-  return `₹${value}`;
+  const num = Number(value) || 0;
+  const sign = num < 0 ? "-" : "";
+  const abs = Math.abs(num);
+
+  if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
+  if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)} L`;
+  if (abs >= 1000) return `${sign}₹${(abs / 1000).toFixed(2)} K`;
+  return `${sign}₹${abs.toFixed(2)}`;
 };
 
 export default function VendorDashboard() {
@@ -48,7 +53,7 @@ export default function VendorDashboard() {
   const stats = [
     {
       label: "Total Agro Revenue",
-      value: inr(data.totalAgroRevenue),
+      value: shortInr(data.totalAgroRevenue),
       icon: TrendingUp,
       color: "var(--color-primary)",
     },
