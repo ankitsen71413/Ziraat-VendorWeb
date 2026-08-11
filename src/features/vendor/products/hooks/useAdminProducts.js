@@ -65,7 +65,7 @@
 // }
 
 import {
-  useAllProductsQuery,
+  useSearchProductsQuery,
   useAllVendorProductsQuery,
 } from "@/hooks/useProductsQuery";
 import { useMemo, useState } from "react";
@@ -74,37 +74,30 @@ import { useAuth } from "@/providers/AuthContext";
 
 export function useAdminProducts(enabled = true) {
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState("Name");
-  const [reverse, setReverse] = useState(true);
+  const [brand, setBrand] = useState("");
+  const [category, setCategory] = useState("");
+  const [sortBy, setSortBy] = useState("");
   const { vendorId } = useAuth();
 
   const debouncedSearch = useDebounce(search);
 
-  const payload = useMemo(
-    () => ({
-      pagination: {
-        start: 0,
-        number: 1000, // ✅ fetch all matching products in one call
-      },
-      search: {
-        predicateObject: {
-          Name: debouncedSearch || null,
-          IsPublished: true,
-        },
-      },
-      sort: {
-        predicate: sortBy || "",
-        reverse,
-      },
-    }),
-    [debouncedSearch, sortBy, reverse],
-  );
+  const params = useMemo(() => {
+    const raw = {
+      query: debouncedSearch || undefined,
+      brand: brand || undefined,
+      category: category || undefined,
+      page: 1,
+      sort: sortBy || undefined,
+    };
+    return Object.fromEntries(
+      Object.entries(raw).filter(([, v]) => v !== undefined && v !== ""),
+    );
+  }, [debouncedSearch, brand, category, sortBy]);
 
-  const { data, isFetching, isError } = useAllProductsQuery(payload, {
+  const { data, isFetching, isError } = useSearchProductsQuery(params, {
     enabled,
   });
 
-  // ✅ fixed: correct two-argument call signature (vendorId, payload)
   const { data: vendorProducts } = useAllVendorProductsQuery(vendorId, {
     pagination: { start: 0, number: 1000 },
   });
@@ -115,14 +108,19 @@ export function useAdminProducts(enabled = true) {
   );
 
   return {
-    products: data?.items || [],
+    products: data?.products || [],
     assignedProductIds,
     search,
+    brand,
+    category,
     sortBy,
-    reverse,
     setSearch,
+    setBrand,
+    setCategory,
     setSortBy,
-    setReverse,
+    brands: data?.filterOption?.brands || [],
+    categories: data?.filterOption?.categories || [],
+    sortOptions: data?.availableSortOptions || [],
     isFetching,
     isError,
   };

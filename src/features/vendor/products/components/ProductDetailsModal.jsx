@@ -23,12 +23,8 @@ export default function ProductDetailsModal({ open, product, onClose }) {
     <span
       className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium"
       style={{
-        background: value
-          ? "rgba(45,107,6,0.1)"
-          : "rgba(244,67,54,0.1)",
-        color: value
-          ? "var(--color-primary)"
-          : "var(--color-error)",
+        background: value ? "rgba(45,107,6,0.1)" : "rgba(244,67,54,0.1)",
+        color: value ? "var(--color-primary)" : "var(--color-error)",
         border: "1px solid var(--color-border)",
       }}
     >
@@ -37,9 +33,7 @@ export default function ProductDetailsModal({ open, product, onClose }) {
           width: "6px",
           height: "6px",
           borderRadius: "999px",
-          background: value
-            ? "var(--color-primary)"
-            : "var(--color-error)",
+          background: value ? "var(--color-primary)" : "var(--color-error)",
         }}
       />
       {value ? "Active" : "Inactive"}
@@ -53,9 +47,7 @@ export default function ProductDetailsModal({ open, product, onClose }) {
       style={{
         borderColor: "var(--color-border)",
         background:
-          index % 2 === 0
-            ? "var(--color-white)"
-            : "var(--color-muted)",
+          index % 2 === 0 ? "var(--color-white)" : "var(--color-muted)",
       }}
     >
       {/* label */}
@@ -63,7 +55,6 @@ export default function ProductDetailsModal({ open, product, onClose }) {
         style={{
           fontSize: "12px",
           fontWeight: 500,
-      
         }}
       >
         {label}
@@ -75,7 +66,6 @@ export default function ProductDetailsModal({ open, product, onClose }) {
           fontSize: "14px",
           fontWeight: 500,
           color: "var(--color-black)",
-        
         }}
       >
         {value ?? "—"}
@@ -116,9 +106,7 @@ export default function ProductDetailsModal({ open, product, onClose }) {
           <ChevronDown
             size={16}
             style={{
-              transform: isCollapsed
-                ? "rotate(-90deg)"
-                : "rotate(0deg)",
+              transform: isCollapsed ? "rotate(-90deg)" : "rotate(0deg)",
               transition: "0.2s",
               color: "var(--color-secondary)",
             }}
@@ -133,20 +121,33 @@ export default function ProductDetailsModal({ open, product, onClose }) {
   return (
     <Modal open={open} onClose={onClose} title="Product Details">
       <div className="flex flex-col max-h-[75vh]">
-
         {/* SCROLL AREA */}
         <div className="overflow-y-auto flex-1 space-y-4 pr-1">
-
           {/* BASIC */}
-          <Section title="Basic Details" icon={<Package size={16} />} sectionKey="basic">
+          <Section
+            title="Basic Details"
+            icon={<Package size={16} />}
+            sectionKey="basic"
+          >
             <Row index={0} label="Product Name" value={product.productName} />
-            <Row index={1} label="Batch Number" value={product.batchNumber} mono />
+            <Row
+              index={1}
+              label="Batch Number"
+              value={product.batchNumber}
+              mono
+            />
             <Row
               index={2}
               label="Manufacturing Date"
-              value={new Date(product.manufacturingDate).toLocaleDateString("en-IN")}
+              value={new Date(product.manufacturingDate).toLocaleDateString(
+                "en-IN",
+              )}
             />
-            <Row index={3} label="MRP" value={`₹ ${product.maximumRetailPrice}`} />
+            <Row
+              index={3}
+              label="MRP"
+              value={`₹ ${product.maximumRetailPrice}`}
+            />
             <Row
               index={4}
               label="Stock"
@@ -160,24 +161,30 @@ export default function ProductDetailsModal({ open, product, onClose }) {
           </Section>
 
           {/* PRICING */}
-          <Section title="Pricing Details" icon={<IndianRupee size={16} />} sectionKey="pricing">
+          <Section
+            title="Pricing Details"
+            icon={<IndianRupee size={16} />}
+            sectionKey="pricing"
+          >
             <Row index={0} label="Tax Rate" value={`${product.taxRate}%`} />
-            <Row index={1} label="Assigned Price" value={`₹ ${product.assignedPrice}`} />
-            <Row index={2} label="Original Price" value={`₹ ${product.originalPrice}`} />
+            <Row
+              index={1}
+              label="Assigned Price"
+              value={`₹ ${product.assignedPrice}`}
+            />
+            {/* <Row index={2} label="Original Price" value={`₹ ${product.originalPrice}`} /> */}
             <Row
               index={3}
               label="Discount Price"
-              value={
-                <span>
-                  ₹ {product.discountPrice}
-                </span>
-              }
+              value={<span>₹ {product.discountPrice}</span>}
             />
             <Row
               index={4}
               label="Net Sale Price"
               value={
-                <span style={{ color: "var(--color-primary)", fontWeight: 600 }}>
+                <span
+                  style={{ color: "var(--color-primary)", fontWeight: 600 }}
+                >
                   ₹ {product.netSalePriceForZiraat}
                 </span>
               }
@@ -194,37 +201,40 @@ export default function ProductDetailsModal({ open, product, onClose }) {
           </Section>
 
           {/* CREDIT */}
-         <Section
-  title="Credit Details"
-  icon={<CreditCard size={16} />}
-  sectionKey="credit"
->
-  <Row
-    index={0}
-    label="Credit %"
-    value={
-      product.isAvailableForCreditBuyers
-        ? `${product.creditSaleHikePercentage}%`
-       : "N/A"
-    }
-  />
+          <Section
+            title="Credit Details"
+            icon={<CreditCard size={16} />}
+            sectionKey="credit"
+          >
+            <Row
+              index={0}
+              label="Credit %"
+              value={
+                product.isAvailableForCreditBuyers
+                  ? `${product.creditSaleHikePercentage}%`
+                  : "N/A"
+              }
+            />
 
-  <Row
-    index={1}
-    label="Available for Credit"
-    value={<Badge value={product.isAvailableForCreditBuyers} />}
-  />
-</Section>
+            <Row
+              index={1}
+              label="Available for Credit"
+              value={<Badge value={product.isAvailableForCreditBuyers} />}
+            />
+          </Section>
 
           {/* META */}
-          <Section title="Additional Info" icon={<Calendar size={16} />} sectionKey="meta">
+          <Section
+            title="Additional Info"
+            icon={<Calendar size={16} />}
+            sectionKey="meta"
+          >
             <Row
               index={0}
               label="Created On"
               value={new Date(product.createdOn).toLocaleDateString("en-IN")}
             />
           </Section>
-
         </div>
       </div>
     </Modal>

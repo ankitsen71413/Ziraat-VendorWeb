@@ -53,6 +53,8 @@ import CashOnlySales from "@/features/dashboard/farmer-dashboard/pages/CashOnlyS
 import LoyaltyOffers from "@/features/dashboard/farmer-dashboard/pages/LoyaltyOffers";
 import VendorCustomerRoute from "@/layouts/VendorCustomerRoute";
 import AllCustomerOrders from "@/features/vendor/customers/customerorders/AllCustomerOrders";
+import VendorOffers from "@/features/auth/pages/VendorOffers/Pages/VendorOffers";
+import VendorOfferUsage from "@/features/auth/pages/VendorOffers/Pages/OfferUsage";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -86,6 +88,8 @@ const VendorRoutes = [
         path="/customer-order-details/:id"
         element={<CustomerOrderDetails />}
       />
+      <Route path="/vendor-offers" element={<VendorOffers />} />
+      <Route path="/offer-usage" element={<VendorOfferUsage />} />
       <Route path="/editBussiness-screen" element={<EditBusinessScreen />} />
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
@@ -108,25 +112,19 @@ const VendorRoutes = [
         <Route path="resources" element={<FeeManagement />} />
         <Route path="alerts" element={<ReportAnalystic />} />
         <Route path="offers" element={<OffersPromotion />} />
-      <Route
-  path="offers/seasonal-discounts"
-  element={<SeasonalDiscounts />}
-/>
+        <Route
+          path="offers/seasonal-discounts"
+          element={<SeasonalDiscounts />}
+        />
 
-<Route
-  path="offers/volume-based-schemes"
-  element={<VolumeBasedSchemes />}
-/>
+        <Route
+          path="offers/volume-based-schemes"
+          element={<VolumeBasedSchemes />}
+        />
 
-<Route
-  path="offers/cash-only-sales"
-  element={<CashOnlySales />}
-/>
+        <Route path="offers/cash-only-sales" element={<CashOnlySales />} />
 
-<Route
-  path="offers/loyalty-offers"
-  element={<LoyaltyOffers />}
-/>
+        <Route path="offers/loyalty-offers" element={<LoyaltyOffers />} />
         <Route
           path="vendor-financialdashboard"
           element={<FinancialDashboard />}
