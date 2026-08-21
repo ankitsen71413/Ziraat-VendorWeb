@@ -21,6 +21,7 @@ import {
 } from "./hooks/usecustomerhooks";
 import { useProfileQuery } from "@/hooks/useFarmerProfileMutations";
 import SectionHeader from "../dashboard/components/SectionHeader";
+import Spinner from "@/components/ui/Spinner";
 
 const Customers = () => {
   const vendorId = localStorage.getItem("vendor_id");
@@ -374,7 +375,7 @@ const Customers = () => {
       {/* TABLE */}
       {isLoadingCustomers ? (
         <div className="flex items-center justify-center py-16 text-[var(--color-muted-text)] text-sm">
-          Loading customers...
+          <Spinner />
         </div>
       ) : (
         <CustomerTable

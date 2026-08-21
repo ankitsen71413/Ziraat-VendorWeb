@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "../components/Card";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { usesalesManagement } from "@/hooks/HomeHooks/AnalyticsHoooks/useSalesManagement";
+import Spinner from "@/components/ui/Spinner";
 
 const inr = (amount) =>
   `₹${Number(amount).toLocaleString("en-IN", {
@@ -25,7 +26,7 @@ const SalesManagement = () => {
     return (
       <ContentWrapper>
         <div className="min-h-screen flex items-center justify-center text-[var(--color-black)]">
-          Loading sales data...
+          <Spinner />
         </div>
       </ContentWrapper>
     );

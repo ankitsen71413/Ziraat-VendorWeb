@@ -10,6 +10,7 @@ import {
 import { ShoppingCart, Package, Truck, TrendingUp } from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useVendorDashboard } from "@/hooks/HomeHooks/useHomeData";
+import Spinner from "@/components/ui/Spinner";
 
 const inr = (amount) =>
   `₹${Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -34,7 +35,7 @@ export default function VendorDashboard() {
     return (
       <ContentWrapper>
         <div className="min-h-screen flex items-center justify-center text-[var(--color-black)]">
-          Loading dashboard...
+          <Spinner />
         </div>
       </ContentWrapper>
     );

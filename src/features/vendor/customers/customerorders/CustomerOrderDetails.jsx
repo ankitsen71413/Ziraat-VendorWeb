@@ -37,6 +37,27 @@ const formatPayment = (str) => {
   return str.replace(/([A-Z])/g, " $1").trim();
 };
 
+// Extracts just the variation value ("10KG", "5KG", etc.) from an order
+// item's `variationName`, which the API returns as the full
+// "ProductName - Value" string (e.g. "ALANTO ® - 10KG"). This strips the
+// leading product name and separator so only the variation value is shown,
+// without the product name.
+const getVariationLabel = (item) => {
+  const variationName = item?.variationName;
+  if (!variationName) return null;
+
+  const productName = item?.productName;
+  if (productName && variationName.startsWith(productName)) {
+    const rest = variationName
+      .slice(productName.length)
+      .replace(/^[\s\-–—:|]+/, "")
+      .trim();
+    return rest || null;
+  }
+
+  return variationName;
+};
+
 const statusColor = (s) => {
   const map = {
     Complete: {
@@ -295,59 +316,74 @@ const InvoiceTemplate = React.forwardRef(({ order }, ref) => {
           </tr>
         </thead>
         <tbody>
-          {order.orderItems.map((item, i) => (
-            <tr
-              key={item.id}
-              style={{
-                background: i % 2 === 0 ? "#fff" : "#fafafa",
-                borderBottom: "1px solid #f0f0f0",
-              }}
-            >
-              <td style={{ padding: "12px", fontWeight: 500, color: "#111" }}>
-                {item.productName}
-              </td>
-              <td
-                style={{ padding: "12px", textAlign: "right", color: "#555" }}
-              >
-                ₹{item.productPrice?.toFixed(2) ?? "0.00"}
-              </td>
-              <td
-                style={{ padding: "12px", textAlign: "right", color: "#555" }}
-              >
-                {item.quantity}
-              </td>
-              <td
+          {order.orderItems.map((item, i) => {
+            const variationLabel = getVariationLabel(item);
+            return (
+              <tr
+                key={item.id}
                 style={{
-                  padding: "12px",
-                  textAlign: "right",
-                  color: "#e65100",
+                  background: i % 2 === 0 ? "#fff" : "#fafafa",
+                  borderBottom: "1px solid #f0f0f0",
                 }}
               >
-                −₹{item.discountAmount?.toFixed(2) ?? "0.00"}
-              </td>
-              <td
-                style={{ padding: "12px", textAlign: "right", color: "#555" }}
-              >
-                ₹{item.taxAmount?.toFixed(2) ?? "0.00"}
-                {item.taxPercent > 0 && (
-                  <span style={{ fontSize: 11, color: "#aaa" }}>
-                    {" "}
-                    ({item.taxPercent}%)
-                  </span>
-                )}
-              </td>
-              <td
-                style={{
-                  padding: "12px",
-                  textAlign: "right",
-                  fontWeight: 700,
-                  color: "#2d6b06",
-                }}
-              >
-                ₹{item.rowTotal?.toFixed(2) ?? "0.00"}
-              </td>
-            </tr>
-          ))}
+                <td style={{ padding: "12px", fontWeight: 500, color: "#111" }}>
+                  {item.productName}
+                  {variationLabel && (
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: "#888",
+                        fontWeight: 400,
+                        marginTop: 2,
+                      }}
+                    >
+                      {variationLabel}
+                    </div>
+                  )}
+                </td>
+                <td
+                  style={{ padding: "12px", textAlign: "right", color: "#555" }}
+                >
+                  ₹{item.productPrice?.toFixed(2) ?? "0.00"}
+                </td>
+                <td
+                  style={{ padding: "12px", textAlign: "right", color: "#555" }}
+                >
+                  {item.quantity}
+                </td>
+                <td
+                  style={{
+                    padding: "12px",
+                    textAlign: "right",
+                    color: "#e65100",
+                  }}
+                >
+                  −₹{item.discountAmount?.toFixed(2) ?? "0.00"}
+                </td>
+                <td
+                  style={{ padding: "12px", textAlign: "right", color: "#555" }}
+                >
+                  ₹{item.taxAmount?.toFixed(2) ?? "0.00"}
+                  {item.taxPercent > 0 && (
+                    <span style={{ fontSize: 11, color: "#aaa" }}>
+                      {" "}
+                      ({item.taxPercent}%)
+                    </span>
+                  )}
+                </td>
+                <td
+                  style={{
+                    padding: "12px",
+                    textAlign: "right",
+                    fontWeight: 700,
+                    color: "#2d6b06",
+                  }}
+                >
+                  ₹{item.rowTotal?.toFixed(2) ?? "0.00"}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
 
@@ -705,94 +741,102 @@ const CustomerOrderDetails = () => {
                 </h2>
               </div>
 
-              {order.orderItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="p-5 border-b border-[var(--color-border)] last:border-b-0"
-                >
-                  <div className="flex flex-col md:flex-row gap-5">
-                    <div className="w-full md:w-[170px] flex-shrink-0">
-                      <div className="border border-[var(--color-border)] rounded-xl overflow-hidden bg-[var(--color-muted)]">
-                        {item.productImage ? (
-                          <img
-                            src={item.productImage}
-                            alt={item.productName}
-                            className="w-full h-[170px] object-cover"
-                          />
-                        ) : (
-                          <div className="w-full h-[170px] flex items-center justify-center text-[var(--color-muted-text)] text-[12px]">
-                            No image
-                          </div>
+              {order.orderItems.map((item) => {
+                const variationLabel = getVariationLabel(item);
+                return (
+                  <div
+                    key={item.id}
+                    className="p-5 border-b border-[var(--color-border)] last:border-b-0"
+                  >
+                    <div className="flex flex-col md:flex-row gap-5">
+                      <div className="w-full md:w-[170px] flex-shrink-0">
+                        <div className="border border-[var(--color-border)] rounded-xl overflow-hidden bg-[var(--color-muted)]">
+                          {item.productImage ? (
+                            <img
+                              src={item.productImage}
+                              alt={item.productName}
+                              className="w-full h-[170px] object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-[170px] flex items-center justify-center text-[var(--color-muted-text)] text-[12px]">
+                              No image
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex-1">
+                        <h2 className="text-[18px] font-semibold text-[var(--color-black)] leading-snug">
+                          {item.productName}
+                        </h2>
+                        {variationLabel && (
+                          <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
+                            {variationLabel}
+                          </p>
                         )}
-                      </div>
-                    </div>
 
-                    <div className="flex-1">
-                      <h2 className="text-[18px] font-semibold text-[var(--color-black)] leading-snug">
-                        {item.productName}
-                      </h2>
+                        <div className="mt-4 space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[13px] text-[var(--color-muted-text)]">
+                              Price
+                            </span>
+                            <span className="text-[14px] font-medium text-[var(--color-black)]">
+                              ₹{item.productPrice?.toFixed(2) ?? "0.00"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[13px] text-[var(--color-muted-text)]">
+                              Quantity
+                            </span>
+                            <span className="text-[14px] font-medium text-[var(--color-black)]">
+                              {item.quantity}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[13px] text-[var(--color-muted-text)]">
+                              Discount
+                            </span>
+                            <span className="text-[14px] font-medium text-[var(--color-secondary)]">
+                              −₹{item.discountAmount?.toFixed(2) ?? "0.00"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-[13px] text-[var(--color-muted-text)]">
+                              Tax
+                              {item.taxPercent > 0
+                                ? ` (${item.taxPercent}%)`
+                                : ""}
+                            </span>
+                            <span className="text-[14px] font-medium text-[var(--color-black)]">
+                              ₹{item.taxAmount?.toFixed(2) ?? "0.00"}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-3">
+                            <span className="text-[13px] font-semibold text-[var(--color-black)]">
+                              Row Total
+                            </span>
+                            <span className="text-[14px] font-bold text-[var(--color-primary)]">
+                              ₹{item.rowTotal?.toFixed(2) ?? "0.00"}
+                            </span>
+                          </div>
+                        </div>
 
-                      <div className="mt-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[13px] text-[var(--color-muted-text)]">
-                            Price
-                          </span>
-                          <span className="text-[14px] font-medium text-[var(--color-black)]">
-                            ₹{item.productPrice?.toFixed(2) ?? "0.00"}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[13px] text-[var(--color-muted-text)]">
-                            Quantity
-                          </span>
-                          <span className="text-[14px] font-medium text-[var(--color-black)]">
-                            {item.quantity}
+                        <div className="mt-5 flex items-center gap-2">
+                          <span
+                            className={`w-2.5 h-2.5 rounded-full ${sc.dot}`}
+                          />
+                          <span className="text-[13px] font-medium text-[var(--color-black)]">
+                            {order.orderStatusString}
                           </span>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[13px] text-[var(--color-muted-text)]">
-                            Discount
-                          </span>
-                          <span className="text-[14px] font-medium text-[var(--color-secondary)]">
-                            −₹{item.discountAmount?.toFixed(2) ?? "0.00"}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[13px] text-[var(--color-muted-text)]">
-                            Tax
-                            {item.taxPercent > 0
-                              ? ` (${item.taxPercent}%)`
-                              : ""}
-                          </span>
-                          <span className="text-[14px] font-medium text-[var(--color-black)]">
-                            ₹{item.taxAmount?.toFixed(2) ?? "0.00"}
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-3">
-                          <span className="text-[13px] font-semibold text-[var(--color-black)]">
-                            Row Total
-                          </span>
-                          <span className="text-[14px] font-bold text-[var(--color-primary)]">
-                            ₹{item.rowTotal?.toFixed(2) ?? "0.00"}
-                          </span>
-                        </div>
+                        <p className="text-[12px] text-[var(--color-muted-text)] mt-1">
+                          Ordered on {formatDate(order.createdOn)}
+                        </p>
                       </div>
-
-                      <div className="mt-5 flex items-center gap-2">
-                        <span
-                          className={`w-2.5 h-2.5 rounded-full ${sc.dot}`}
-                        />
-                        <span className="text-[13px] font-medium text-[var(--color-black)]">
-                          {order.orderStatusString}
-                        </span>
-                      </div>
-                      <p className="text-[12px] text-[var(--color-muted-text)] mt-1">
-                        Ordered on {formatDate(order.createdOn)}
-                      </p>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* SHIPPING + PAYMENT */}
