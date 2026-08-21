@@ -2,6 +2,7 @@ import React from "react";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useCreditManagement } from "@/hooks/HomeHooks/AnalyticsHoooks/useCreditManagement"; // adjust path
+import Spinner from "@/components/ui/Spinner";
 
 const inr = (amount) =>
   `₹${Number(amount).toLocaleString("en-IN", {
@@ -25,7 +26,7 @@ export default function CreditManagement() {
     return (
       <ContentWrapper>
         <div className="min-h-screen flex items-center justify-center text-[var(--color-black)]">
-          Loading credit data...
+          <Spinner />
         </div>
       </ContentWrapper>
     );

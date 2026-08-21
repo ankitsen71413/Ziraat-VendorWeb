@@ -2,6 +2,7 @@ import React from "react";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useVendorReports } from "@/hooks/HomeHooks/AnalyticsHoooks/useReportsMangement";
+import Spinner from "@/components/ui/Spinner";
 
 export default function ReportAnalytic() {
   const { data, isLoading, isError } = useVendorReports();
@@ -9,7 +10,7 @@ export default function ReportAnalytic() {
   if (isLoading)
     return (
       <ContentWrapper>
-        <p className="p-6 text-sm">Loading...</p>
+        <Spinner />
       </ContentWrapper>
     );
   if (isError)

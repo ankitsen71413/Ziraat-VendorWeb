@@ -671,6 +671,18 @@ const InvoiceTemplate = React.forwardRef(({ order }, ref) => {
             >
               <td style={{ padding: "12px", fontWeight: 500, color: "#111" }}>
                 {item.productName}
+                {item.variationName && (
+                  <div
+                    style={{
+                      fontSize: 11,
+                      color: "#999",
+                      fontWeight: 400,
+                      marginTop: 2,
+                    }}
+                  >
+                    {item.variationName}
+                  </div>
+                )}
               </td>
               <td
                 style={{ padding: "12px", textAlign: "right", color: "#555" }}
@@ -1143,6 +1155,45 @@ export default function SingleOrderDetails() {
 
   const total = `₹${order.orderTotal?.toFixed(2) || "0.00"}`;
 
+  // Variation name to surface in the Order Summary card. Orders can
+  // technically contain multiple items with different variations, so this
+  // shows the first item's variation and, if there's more than one distinct
+  // variation across items, appends a "+N more" hint instead of guessing.
+  const variationNames = Array.from(
+    new Set(
+      (order.orderItems || [])
+        .map((item) => item.variationName)
+        .filter(Boolean),
+    ),
+  );
+  const variationDisplay =
+    variationNames.length === 0
+      ? null
+      : variationNames.length === 1
+        ? variationNames[0]
+        : `${variationNames[0]} +${variationNames.length - 1} more`;
+
+  // Detects placeholder emails where the backend has stuffed a phone number
+  // in as the local part (e.g. "7889456916@example.com") because the
+  // customer never provided a real email.
+  const isPhoneLikeEmail = (email) => {
+    if (!email) return true;
+    const localPart = email.split("@")[0];
+    const digitsOnly = localPart.replace(/[\s\-()+.]/g, "");
+    return /^\d{7,}$/.test(digitsOnly);
+  };
+
+  // ...later, inside your JSX:
+  <InfoRow
+    icon={User}
+    label="Customer Email"
+    value={
+      isPhoneLikeEmail(order.customerEmail)
+        ? "No email available"
+        : order.customerEmail
+    }
+  />;
+
   return (
     <>
       <FormProvider {...methods}>
@@ -1256,6 +1307,11 @@ export default function SingleOrderDetails() {
                       value={order.paymentMethod}
                     />
                     <InfoRow
+                      icon={Box}
+                      label="Variation"
+                      value={variationDisplay}
+                    />
+                    <InfoRow
                       icon={BadgeDollarSign}
                       label="Order Total"
                       value={total}
@@ -1288,6 +1344,16 @@ export default function SingleOrderDetails() {
                       icon={User}
                       label="Customer Name"
                       value={order.customerName}
+                    />
+
+                    <InfoRow
+                      icon={User}
+                      label="Customer Email"
+                      value={
+                        isPhoneLikeEmail(order.customerEmail)
+                          ? "No email available"
+                          : order.customerEmail
+                      }
                     />
                     <InfoRow
                       icon={Receipt}

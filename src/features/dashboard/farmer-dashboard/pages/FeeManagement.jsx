@@ -3,6 +3,7 @@ import { Wallet, CreditCard, Receipt, Calendar } from "lucide-react";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useVendorFees } from "@/hooks/HomeHooks/AnalyticsHoooks/useFeeManagement";
+import Spinner from "@/components/ui/Spinner";
 
 export default function FeeManagement() {
   const { data, isLoading, isError } = useVendorFees();
@@ -10,7 +11,7 @@ export default function FeeManagement() {
   if (isLoading)
     return (
       <ContentWrapper>
-        <p className="p-6 text-sm">Loading...</p>
+        <Spinner />
       </ContentWrapper>
     );
   if (isError)

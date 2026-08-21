@@ -103,7 +103,7 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
           <span>Help Center</span>
         </Link> */}
 
-        {/* <div className="h-[1px] bg-slate-100 my-1" /> */}
+        {/*  + */}
 
         {/* VENDOR SECTION */}
         <div className="px-4 pt-3 pb-1">
