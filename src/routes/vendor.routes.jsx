@@ -55,6 +55,7 @@ import VendorCustomerRoute from "@/layouts/VendorCustomerRoute";
 import AllCustomerOrders from "@/features/vendor/customers/customerorders/AllCustomerOrders";
 import VendorOffers from "@/features/auth/pages/VendorOffers/Pages/VendorOffers";
 import VendorOfferUsage from "@/features/auth/pages/VendorOffers/Pages/OfferUsage";
+import OrderNotifications from "@/features/notifications/pages/OrderNotifications";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -97,6 +98,8 @@ const VendorRoutes = [
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
       <Route path="/change-password" element={<ChangePassword />} />
       <Route path="/my-orders" element={<MyOrders />} />
+      <Route path="/order-notification" element={<OrderNotifications />} />
+
       <Route
         path="/single-order-details/:id"
         element={<SingleOrderDetails />}

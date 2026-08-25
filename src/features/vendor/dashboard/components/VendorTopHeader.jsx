@@ -245,7 +245,7 @@ export default function VendorTopHeader() {
 
           <div className="flex items-center gap-3">
             <button className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition">
-              <Bell size={22} />
+              <Bell size={22} onClick={() => navigate("/order-notification")} />
             </button>
 
             <div ref={dropdownRef} className="relative">
