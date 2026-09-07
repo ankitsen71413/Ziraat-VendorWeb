@@ -9,25 +9,28 @@ import {
 // ─────────────────────────────────────────
 export const notificationKeys = {
   all: ["notifications"],
-  token: () => ["notifications", "token"],
+  token: (userId) => ["notifications", "token", userId],
 };
 
 // ─────────────────────────────────────────
 // Hook — Get Notification Token
-// Fetches the registered device token for push notifications
+// (Not used by the admin/send reminder flow — kept for other use cases.)
 // ─────────────────────────────────────────
-export const useGetNotificationToken = () => {
+export const useGetNotificationToken = (userId, options = {}) => {
   return useQuery({
-    queryKey: notificationKeys.token(),
-    queryFn: getNotificationToken,
+    queryKey: notificationKeys.token(userId),
+    queryFn: () => getNotificationToken(userId),
     staleTime: 1000 * 60 * 10, // 10 minutes
     retry: 2,
+    ...options,
+    enabled: !!userId && (options.enabled ?? true),
   });
 };
 
 // ─────────────────────────────────────────
 // Hook — Send Notification
-// Sends a push notification with the provided payload
+// Exposes mutateAsync so callers can await the real response body
+// (this endpoint returns { sent: number }, not { success: boolean }).
 // ─────────────────────────────────────────
 export const useSendNotification = () => {
   const queryClient = useQueryClient();
@@ -35,7 +38,6 @@ export const useSendNotification = () => {
   return useMutation({
     mutationFn: (notificationData) => sendNotification(notificationData),
     onSuccess: () => {
-      // Invalidate notification-related queries after a successful send
       queryClient.invalidateQueries({ queryKey: notificationKeys.all });
     },
     onError: (error) => {

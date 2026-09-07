@@ -45,13 +45,7 @@ axiosInstance.interceptors.response.use(
     // Avoid redirect loop if we're already on /login
     const isAlreadyOnLogin = window.location.pathname === "/login";
 
-    const shouldRedirect =
-      status === 401 || // token missing/expired/invalid
-      !error?.response; // ⬅️ uncomment logic below if you want ANY failed call (incl. network errors, 500s, etc.) to redirect too
-
-    // If you truly want EVERY failed API call (any status, any error) to redirect,
-    // replace the line above with:
-    // const shouldRedirect = true;
+    const shouldRedirect = status === 401; // only redirect on 401
 
     if (shouldRedirect && !isAlreadyOnLogin) {
       removeItemFromLocalStorage("vendor_token");

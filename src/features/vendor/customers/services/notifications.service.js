@@ -1,13 +1,11 @@
-import notificationInstance from "@/api/client/notificationInstance";
-import { getItemFromLocalStorage } from "@/utils/localStorage";
+import axiosInstance from "@/api/client/axiosInstance";
 
 // ─────────────────────────────────────────
 // Get Notification Token
-// Fetches the device token for the current user using userId from localStorage
+// Fetches the registered device token for a specific userId (customerId)
 // ─────────────────────────────────────────
-export const getNotificationToken = async () => {
-  const userId = getItemFromLocalStorage("user_id");
-  const response = await notificationInstance.get(`/api/devices`, {
+export const getNotificationToken = async (userId) => {
+  const response = await axiosInstance.get(`/api/notifications/devices`, {
     params: { userId },
   });
   return response.data;
@@ -15,11 +13,11 @@ export const getNotificationToken = async () => {
 
 // ─────────────────────────────────────────
 // Send Notification
-// Sends a push notification with the provided payload
+// Sends an admin push notification to the given user(s)
 // ─────────────────────────────────────────
 export const sendNotification = async (notificationData) => {
-  const response = await notificationInstance.post(
-    "/api/notifications/send-notification",
+  const response = await axiosInstance.post(
+    "/api/notifications/admin/send",
     notificationData,
   );
   return response.data;

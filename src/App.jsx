@@ -14,6 +14,7 @@ import UserRoutes from "./routes/user.routes";
 import VendorRoutes from "./routes/vendor.routes";
 import useScrollToTop from "./hooks/useScrollToTop";
 import CookieBanner from "./consent/cookieBanner";
+import { NotificationsProvider } from "./providers/NotificationProvider";
 
 function App() {
   useScrollToTop();
@@ -26,18 +27,20 @@ function App() {
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <Suspense fallback={<Spinner />}>
-        <Routes>
-          {user.role === "user" && UserRoutes}
-          {user.role === "vendor" && VendorRoutes}
-        </Routes>
-      </Suspense>
-      <CookieBanner />
-      <ToastContainer
-        autoClose={2000}
-        transition={Slide}
-        style={{ zIndex: 99999 }}
-      />
+      <NotificationsProvider>
+        <Suspense fallback={<Spinner />}>
+          <Routes>
+            {user.role === "user" && UserRoutes}
+            {user.role === "vendor" && VendorRoutes}
+          </Routes>
+        </Suspense>
+        <CookieBanner />
+        <ToastContainer
+          autoClose={2000}
+          transition={Slide}
+          style={{ zIndex: 99999 }}
+        />
+      </NotificationsProvider>
     </GoogleOAuthProvider>
   );
 }
