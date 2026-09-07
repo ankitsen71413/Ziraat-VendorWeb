@@ -10,9 +10,23 @@ import {
 import { ShoppingCart, Package, Truck, TrendingUp } from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useVendorDashboard } from "@/hooks/HomeHooks/useHomeData";
+import Spinner from "@/components/ui/Spinner";
 
 const inr = (amount) =>
   `₹${Number(amount).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+// Short label — used for Y-axis ticks AND any stat that should read in
+// K / L / Cr instead of the full rupee amount (e.g. Total Agro Revenue).
+const shortInr = (value) => {
+  const num = Number(value) || 0;
+  const sign = num < 0 ? "-" : "";
+  const abs = Math.abs(num);
+
+  if (abs >= 10000000) return `${sign}₹${(abs / 10000000).toFixed(2)} Cr`;
+  if (abs >= 100000) return `${sign}₹${(abs / 100000).toFixed(2)} L`;
+  if (abs >= 1000) return `${sign}₹${(abs / 1000).toFixed(2)} K`;
+  return `${sign}₹${abs.toFixed(2)}`;
+};
 
 export default function VendorDashboard() {
   const { data, isLoading, isError } = useVendorDashboard();
@@ -21,7 +35,7 @@ export default function VendorDashboard() {
     return (
       <ContentWrapper>
         <div className="min-h-screen flex items-center justify-center text-[var(--color-black)]">
-          Loading dashboard...
+          <Spinner />
         </div>
       </ContentWrapper>
     );
@@ -40,7 +54,7 @@ export default function VendorDashboard() {
   const stats = [
     {
       label: "Total Agro Revenue",
-      value: inr(data.totalAgroRevenue),
+      value: shortInr(data.totalAgroRevenue),
       icon: TrendingUp,
       color: "var(--color-primary)",
     },
@@ -174,13 +188,11 @@ export default function VendorDashboard() {
             <p className="text-sm text-[var(--color-gray-dark)] mb-4">
               Revenue from products
             </p>
-            <div className="h-64">
+            <div className="h-64" style={{ outline: "none" }} tabIndex={-1}>
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={monthlyData}>
+                <LineChart data={monthlyData} style={{ outline: "none" }}>
                   <XAxis dataKey="month" />
-                  <YAxis
-                    tickFormatter={(v) => `₹${v.toLocaleString("en-IN")}`}
-                  />
+                  <YAxis tickFormatter={shortInr} width={70} />
                   <Tooltip formatter={(v) => [inr(v), "Revenue"]} />
                   <Line
                     type="monotone"
@@ -194,7 +206,7 @@ export default function VendorDashboard() {
             </div>
           </div>
 
-          {/* Low Stock — fixed: productName & stock instead of name & qty */}
+          {/* Low Stock */}
           <div className="bg-white rounded-xl p-6 border border-[var(--color-gray)] shadow-sm">
             <h2 className="text-lg font-semibold mb-4">Low Stock – Products</h2>
             {lowStock.length === 0 ? (

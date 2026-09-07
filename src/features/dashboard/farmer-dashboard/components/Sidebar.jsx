@@ -1,13 +1,14 @@
 import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  Storefront,
+  // Storefront,
   Inventory2,
   PointOfSale,
   CreditScore,
   Percent,
   Analytics,
   LocalOffer,
+  Storefront,
 } from "@mui/icons-material";
 import useIsMobile from "@/hooks/useInMobile";
 
@@ -30,13 +31,13 @@ export default function Sidebar({ collapsed, activeView, setActiveView }) {
 
   /* ===================== NAV ITEMS ===================== */
   const sidebarNavItems = [
-    { key: "vendors", label: "Vendor Onboarding", icon: <Storefront /> },
+    // { key: "vendors", label: "Vendor Onboarding", icon: <Storefront /> },
     { key: "product", label: "Product Management", icon: <Inventory2 /> },
     { key: "sales", label: "Sales Management", icon: <PointOfSale /> },
     { key: "credit", label: "Credit Management", icon: <CreditScore /> },
     { key: "fees", label: "Platform Fees", icon: <Percent /> },
     { key: "analytics", label: "Analytics", icon: <Analytics /> },
-    { key: "offers", label: "Offers", icon: <LocalOffer /> },
+    // { key: "offers", label: "Offers", icon: <LocalOffer /> },
   ];
 
   /* ===================== TOOLTIP ===================== */

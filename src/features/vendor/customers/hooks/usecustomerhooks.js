@@ -7,6 +7,7 @@ import {
   deleteSettlement,
   getAllCustomers,
   getAllSettlements,
+  getCustomerAddress,
   getcustomerCreditOrders,
   getCustomerDetails,
   getCustomerOrders,
@@ -247,6 +248,13 @@ export const useGetCustomerProfile = (userId) => {
   });
 };
 
+export const useGetCustomerAddress = (profileId) => {
+  return useQuery({
+    queryKey: ["customer-address", profileId],
+    queryFn: () => getCustomerAddress(profileId),
+    enabled: !!profileId,
+  });
+};
 export const useUpdateCustomerBalance = (options = {}) => {
   return useMutation({
     mutationFn: ({ vendorId, payload }) =>

@@ -1,13 +1,38 @@
 import React from "react";
-import reportsAnalytics from "@/data/reportsAnalytics.json";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { useVendorReports } from "@/hooks/HomeHooks/AnalyticsHoooks/useReportsMangement";
+import Spinner from "@/components/ui/Spinner";
 
-export default function ReportAnalystic() {
+export default function ReportAnalytic() {
+  const { data, isLoading, isError } = useVendorReports();
+
+  if (isLoading)
+    return (
+      <ContentWrapper>
+        <Spinner />
+      </ContentWrapper>
+    );
+  if (isError)
+    return (
+      <ContentWrapper>
+        <p className="p-6 text-sm text-[var(--color-error)]">
+          Failed to load reports.
+        </p>
+      </ContentWrapper>
+    );
+
+  const {
+    salesReport,
+    creditAgeing,
+    taxReport,
+    productPerformance,
+    deliveryPerformance,
+  } = data;
+
   return (
     <ContentWrapper>
       <div className="pt-3 pb-6 sm:pt-4 sm:pb-8 space-y-6 sm:space-y-8">
-
         <VendorDashboardHeader
           title="Reports & Analytics Dashboard"
           description="Comprehensive reports on sales, credit ageing, tax, product performance, and delivery metrics"
@@ -15,44 +40,47 @@ export default function ReportAnalystic() {
 
         {/* ANALYTICS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-
           {/* SALES REPORT */}
-          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
-            <h2 className="text-base sm:text-lg font-semibold">
-              Sales Report
-            </h2>
+          <div
+            className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3"
+          >
+            <h2 className="text-base sm:text-lg font-semibold">Sales Report</h2>
 
             <div className="flex justify-between text-xs sm:text-sm">
               <span>Total Sales</span>
               <span className="font-semibold text-[var(--color-primary)]">
-                {reportsAnalytics.salesReport.summary.totalSales}
+                ₹{salesReport.totalSales.toFixed(2)}
               </span>
             </div>
 
             <div className="flex justify-between text-xs sm:text-sm">
               <span>Total Orders</span>
-              <span className="font-semibold">
-                {reportsAnalytics.salesReport.summary.totalOrders}
-              </span>
+              <span className="font-semibold">{salesReport.totalOrders}</span>
             </div>
 
             <div className="flex justify-between text-xs sm:text-sm">
               <span>Regions Covered</span>
               <span className="font-semibold">
-                {reportsAnalytics.salesReport.summary.regionsCovered}
+                {salesReport.regionsCovered}
               </span>
             </div>
           </div>
 
           {/* CREDIT AGEING */}
-          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
+          <div
+            className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3"
+          >
             <h2 className="text-base sm:text-lg font-semibold">
               Credit Ageing
             </h2>
 
-            {reportsAnalytics.creditAgeingReport.map((item) => (
+            {[
+              { range: "0–30 Days", amount: creditAgeing.days0To30 },
+              { range: "31–60 Days", amount: creditAgeing.days31To60 },
+              { range: "61–90 Days", amount: creditAgeing.days61To90 },
+            ].map((item) => (
               <div
                 key={item.range}
                 className="flex justify-between items-center
@@ -61,15 +89,17 @@ export default function ReportAnalystic() {
               >
                 <span>{item.range}</span>
                 <span className="font-semibold text-[var(--color-secondary)]">
-                  {item.outstandingAmount}
+                  ₹{item.amount.toFixed(2)}
                 </span>
               </div>
             ))}
           </div>
 
           {/* TAX REPORT */}
-          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                          rounded-xl p-4 sm:p-5 shadow-sm space-y-3 sm:space-y-4">
+          <div
+            className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-3 sm:space-y-4"
+          >
             <h2 className="text-base sm:text-lg font-semibold">
               Tax Report (GST)
             </h2>
@@ -78,58 +108,58 @@ export default function ReportAnalystic() {
               <div>
                 <p>Taxable Amount</p>
                 <p className="font-semibold text-[var(--color-primary)]">
-                  {reportsAnalytics.taxReport.taxableAmount}
+                  ₹{taxReport.taxableAmount.toFixed(2)}
                 </p>
               </div>
 
               <div>
                 <p>Total GST</p>
                 <p className="font-semibold text-[var(--color-secondary)]">
-                  {reportsAnalytics.taxReport.gstSummary.totalGst}
+                  ₹{taxReport.totalGst.toFixed(2)}
                 </p>
               </div>
 
               <div>
                 <p>CGST</p>
-                <p className="font-semibold">
-                  {reportsAnalytics.taxReport.gstSummary.cgst}
-                </p>
+                <p className="font-semibold">₹{taxReport.cgst.toFixed(2)}</p>
               </div>
 
               <div>
                 <p>SGST</p>
-                <p className="font-semibold">
-                  {reportsAnalytics.taxReport.gstSummary.sgst}
-                </p>
+                <p className="font-semibold">₹{taxReport.sgst.toFixed(2)}</p>
               </div>
             </div>
           </div>
 
           {/* PRODUCT PERFORMANCE */}
-          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3">
+          <div
+            className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3"
+          >
             <h2 className="text-base sm:text-lg font-semibold">
               Product Performance
             </h2>
 
-            {reportsAnalytics.productPerformance.map((item) => (
+            {productPerformance.map((item) => (
               <div
-                key={item.productId}
+                key={item.productName}
                 className="flex justify-between
                            border-b border-[var(--color-gray)]
                            pb-2 last:border-b-0 text-xs sm:text-sm"
               >
                 <span>{item.productName}</span>
                 <span className="font-semibold text-[var(--color-primary)]">
-                  {item.revenue}
+                  ₹{item.revenue.toFixed(2)}
                 </span>
               </div>
             ))}
           </div>
 
           {/* DELIVERY PERFORMANCE */}
-          <div className="bg-[var(--color-white)] border border-[var(--color-gray)]
-                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3 md:col-span-2">
+          <div
+            className="bg-[var(--color-white)] border border-[var(--color-gray)]
+                          rounded-xl p-4 sm:p-5 shadow-sm space-y-2 sm:space-y-3 md:col-span-2"
+          >
             <h2 className="text-base sm:text-lg font-semibold">
               Delivery Performance
             </h2>
@@ -137,35 +167,33 @@ export default function ReportAnalystic() {
             <div className="flex justify-between text-xs sm:text-sm">
               <span>Total Deliveries</span>
               <span className="font-semibold">
-                {reportsAnalytics.deliveryPerformance.totalDeliveries}
+                {deliveryPerformance.totalDeliveries}
               </span>
             </div>
 
             <div className="flex justify-between text-xs sm:text-sm">
               <span>On-time</span>
               <span className="font-semibold text-[var(--color-primary)]">
-                {reportsAnalytics.deliveryPerformance.onTimeDeliveries}
+                {deliveryPerformance.onTime}
               </span>
             </div>
 
             <div className="flex justify-between text-xs sm:text-sm">
               <span>Delayed</span>
               <span className="font-semibold text-[var(--color-error)]">
-                {reportsAnalytics.deliveryPerformance.delayedDeliveries}
+                {deliveryPerformance.delayed}
               </span>
             </div>
 
             <div className="flex justify-between text-xs sm:text-sm">
               <span>Avg Delivery Time</span>
               <span className="font-semibold">
-                {reportsAnalytics.deliveryPerformance.averageDeliveryTimeDays}
+                {deliveryPerformance.averageDeliveryTimeDays} days
               </span>
             </div>
           </div>
-
         </div>
       </div>
     </ContentWrapper>
   );
 }
-

@@ -46,16 +46,18 @@ export default function AddedProducts() {
   const {
     products,
     search: adminSearch,
+    brand: adminBrand,
+    category: adminCategory,
     sortBy: adminSortBy,
-    reverse: adminReverse,
     setSearch: setAdminSearch,
+    setBrand: setAdminBrand,
+    setCategory: setAdminCategory,
     setSortBy: setAdminSortBy,
-    setReverse: setAdminReverse,
+    brands: adminBrands,
+    categories: adminCategories,
+    sortOptions: adminSortOptions,
     isFetching: isAdminFetching,
   } = useAdminProducts();
-
-  console.log(products, "productsghjkhghjk....");
-
 
   /* ---------------- VENDOR PRODUCTS ---------------- */
   const {
@@ -68,7 +70,7 @@ export default function AddedProducts() {
     setSortBy: setVendorSortBy,
     setReverse: setVendorReverse,
     isFetching,
-    isSearching, // loader only for search
+    isSearching,
     page,
     setPage,
     totalPages,
@@ -100,11 +102,8 @@ export default function AddedProducts() {
   };
 
   const confirmDeleteProduct = async () => {
-    console.log("confirm to delete");
-
     if (!productToDelete) return;
     setDeleting(true);
-
     try {
       await deleteProduct({ vendorId, id: productToDelete.id });
       toast.success("Product deleted successfully");
@@ -145,45 +144,44 @@ export default function AddedProducts() {
     setProductToDelete(product);
     setDeleteOpen(true);
   };
+
   return (
     <ContentWrapper>
       <div className="min-h-screen flex flex-col bg-[var(--color-white)]">
-        <SectionHeader
-          title="Products"
-          description="Manage, add, and update your products"
-        />
+        {/* HEADER ROW — SectionHeader left, SearchBar right, same horizontal line */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
+          <div className="shrink-0">
+            <SectionHeader
+              title="Products"
+              description="Manage, add, and update your products"
+            />
+          </div>
 
-        <div className="w-full flex items-center justify-end">
-          <ProductSearch
-            search={vendorSearch}
-            onSearch={setVendorSearch}
-            sortBy={vendorSortBy}
-            onSortChange={setVendorSortBy}
-            reverse={vendorReverse}
-            onReverseToggle={() => setVendorReverse(!vendorReverse)}
-            isFetching={isSearching} // only show loader during search
-            nameSortKey="ProductName"
-          />
+          <div className="lg:ml-auto">
+            <ProductSearch
+              search={vendorSearch}
+              onSearch={setVendorSearch}
+              sortBy={vendorSortBy}
+              onSortChange={setVendorSortBy}
+              reverse={vendorReverse}
+              onReverseToggle={() => setVendorReverse(!vendorReverse)}
+              isFetching={isSearching}
+              nameSortKey="ProductName"
+            />
+          </div>
         </div>
 
         {/* ---------------- CONTENT ---------------- */}
         {isFetching ? (
-          <>
-            {/* Keep table mounted */}
-            <ProductTable
-              products={vendorProducts}
-              sortBy={vendorSortBy}
-              setSortBy={setVendorSortBy}
-              reverse={vendorReverse}
-              setReverse={setVendorReverse}
-              onEdit={openUpdateForm}
-              onRemove={openDeleteModal}
-            />
-
-            {/* <div className="flex justify-center py-6">
-              <Spinner />
-            </div> */}
-          </>
+          <ProductTable
+            products={vendorProducts}
+            sortBy={vendorSortBy}
+            setSortBy={setVendorSortBy}
+            reverse={vendorReverse}
+            setReverse={setVendorReverse}
+            onEdit={openUpdateForm}
+            onRemove={openDeleteModal}
+          />
         ) : vendorProducts.length === 0 && !isVendorSearchActive ? (
           <VendorNoProducts onAddProduct={() => setFiltersOpen(true)} />
         ) : vendorProducts.length === 0 && isVendorSearchActive ? (
@@ -217,60 +215,69 @@ export default function AddedProducts() {
         <button
           onClick={() => setFiltersOpen(true)}
           className="
-                fixed bottom-20 right-4 lg:right-12
-                w-12 h-12
-                flex items-center justify-center
-                bg-[var(--color-primary)]
-                text-[var(--color-white)]
-                rounded-full
-                shadow-xl
-                z-50
-                active:scale-95
-                transition
-              "
+            fixed bottom-20 right-4 lg:right-12
+            w-12 h-12
+            flex items-center justify-center
+            bg-[var(--color-primary)]
+            text-[var(--color-white)]
+            rounded-full
+            shadow-xl
+            z-50
+            active:scale-95
+            transition
+          "
         >
           <Plus size={26} />
         </button>
+
         <Modal open={filtersOpen} onClose={closeFilters} title="Select Product">
           <div className="flex flex-col h-full">
             <div className="sticky top-0 z-30 bg-[var(--color-white)] pb-3 border-b border-[var(--color-gray)]">
               <ProductFilters
                 search={adminSearch}
                 onSearch={setAdminSearch}
+                brand={adminBrand}
+                onBrandChange={setAdminBrand}
+                category={adminCategory}
+                onCategoryChange={setAdminCategory}
                 sortBy={adminSortBy}
                 onSortChange={setAdminSortBy}
-                reverse={adminReverse}
-                onReverseToggle={() => setAdminReverse(!adminReverse)}
-                isFetching={isAdminFetching}
-                nameSortKey="Name"
+                brands={adminBrands}
+                categories={adminCategories}
+                sortOptions={adminSortOptions}
               />
             </div>
 
             <div className="flex-1 mt-2 max-h-[50vh] md:max-h-[410px] overflow-y-auto space-y-2 pr-1 no-scrollbar">
-              {products.map((product) => (
-                <div
-                  key={product.id}
-                  className="group rounded-xl border border-[var(--color-gray)] bg-[var(--color-white)] hover:bg-gray-50 hover:shadow-sm active:scale-[0.99] transition"
-                >
-                  <ProductSearchItem
-                    product={product}
-                    onSelect={openAddForm}
-                    disabled={vendorAssignedProductIds.has(product.id)}
-                  />
+              {isAdminFetching ? (
+                <div className="flex items-center justify-center py-32">
+                  <Spinner />
                 </div>
-              ))}
+              ) : products.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-32">
+                  <h3 className="text-lg font-semibold">No products found</h3>
+                  <p className="text-sm text-[var(--color-black)] mt-2">
+                    Try adjusting your search, brand, or category filters
+                  </p>
+                </div>
+              ) : (
+                products.map((product) => (
+                  <div
+                    key={product.id}
+                    className="group rounded-xl border border-[var(--color-gray)] bg-[var(--color-white)] hover:bg-gray-50 hover:shadow-sm active:scale-[0.99] transition"
+                  >
+                    <ProductSearchItem
+                      product={product}
+                      onSelect={openAddForm}
+                      disabled={vendorAssignedProductIds.has(product.id)}
+                    />
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </Modal>
 
-        {/* <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
-          {selectedProduct && (
-            <AddProductForm
-              initialData={selectedProduct}
-              onSubmit={assignVendorProduct}
-            />
-          )}
-        </Modal> */}
         <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
           {selectedProduct && (
             <ProductForm
@@ -281,6 +288,7 @@ export default function AddedProducts() {
             />
           )}
         </Modal>
+
         <Modal
           open={updateOpen}
           onClose={closeUpdateForm}
@@ -295,19 +303,6 @@ export default function AddedProducts() {
             />
           )}
         </Modal>
-
-        {/* <Modal
-          open={updateOpen}
-          onClose={closeUpdateForm}
-          title="Update Product"
-        >
-          {selectedProduct && (
-            <UpdateProductForm
-              initialData={selectedProduct}
-              onSubmit={updateVendorProduct}
-            />
-          )}
-        </Modal> */}
 
         <ConfirmDeleteModal
           open={deleteOpen}

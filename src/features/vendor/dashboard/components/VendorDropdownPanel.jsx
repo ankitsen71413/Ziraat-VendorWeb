@@ -31,6 +31,7 @@ import {
   ListOrdered,
   RefreshCcw,
   Repeat,
+  BadgePercent,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -93,16 +94,16 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
     >
       <div className="flex flex-col py-2">
         {/* HELP CENTER - High priority positioning */}
-        <Link
+        {/* <Link
           to="/help-center"
           onClick={onClose}
           className="flex items-center gap-3 px-4 py-3 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors"
         >
           <HelpCircle size={18} className="text-slate-500" />
           <span>Help Center</span>
-        </Link>
+        </Link> */}
 
-        <div className="h-[1px] bg-slate-100 my-1" />
+        {/*  + */}
 
         {/* VENDOR SECTION */}
         <div className="px-4 pt-3 pb-1">
@@ -155,6 +156,14 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
             >
               <Package size={18} className="text-slate-500" />
               <span>My Orders</span>
+            </Link>
+            <Link
+              to="/vendor-offers"
+              onClick={onClose}
+              className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            >
+              <BadgePercent size={18} className="text-slate-500" />
+              <span>Offers</span>
             </Link>
             <Link
               to="/change-password"

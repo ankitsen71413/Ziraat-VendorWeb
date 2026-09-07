@@ -5,6 +5,9 @@ import {
   getOrderHistory,
   getorderstatuses,
   getVendorOrderDetails,
+  getVendorPaymentReleaseStatus,
+  getVendorRazorpayPaymentStatus,
+  releaseVendorPayment,
   updateVendorOrderStatus,
 } from "../services/getAllVendorOrders.services";
 
@@ -43,6 +46,40 @@ export const useUpdateVendorOrderStatus = (options = {}) => {
 
       // ← call the onSuccess passed from the component (for local history update)
       options.onSuccess?.(data, variables, context);
+    },
+    ...options,
+  });
+};
+
+export const useReleaseVendorPayment = () => {
+  return useMutation({
+    mutationFn: ({ orderId, force = true }) =>
+      releaseVendorPayment(orderId, force),
+    onSuccess: (data) => {
+      // e.g. toast.success("Vendor payment released");
+    },
+    onError: (error) => {
+      // e.g. toast.error(error?.response?.data?.message || "Failed to release payment");
+    },
+  });
+};
+
+export const useGetVendorPaymentReleaseStatus = (orderId) => {
+  return useQuery({
+    queryKey: ["vendor-payment-release-status", orderId],
+    queryFn: () => getVendorPaymentReleaseStatus(orderId),
+    enabled: !!orderId,
+  });
+};
+
+export const useGetVendorRazorpayPaymentStatus = (orderId, options = {}) => {
+  return useQuery({
+    queryKey: ["vendor-razorpay-payment-status", orderId],
+    queryFn: () => getVendorRazorpayPaymentStatus(orderId),
+    enabled: Boolean(orderId),
+    refetchInterval: (data) => {
+      const status = data?.status;
+      return status === "Pending" || status === "Processing" ? 5000 : false;
     },
     ...options,
   });

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Bell, X, Send } from "lucide-react";
 import { FormProvider } from "react-hook-form";
 import { toast } from "react-toastify";
@@ -17,6 +17,24 @@ const RemindSettlementModal = ({
 }) => {
   const [sent, setSent] = useState(false);
   const [isPending, setIsPending] = useState(false);
+
+  // ── Keep the timer + latest onClose in refs so a re-render/remount
+  //    can't silently lose the pending close ──
+  const closeTimerRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    // Cleanup any pending timer if the component unmounts
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   const remainingAmount = Number(remaining);
 
@@ -59,22 +77,29 @@ const RemindSettlementModal = ({
         title: data.title,
         body: data.message,
         data: {
-          type: "settlement_reminder",
-          orderId: "ORD-2026",
           remainingAmount: String(finalAmount),
         },
       });
 
-      if (!result || !result?.success) {
-        toast.error(result?.message || "Failed to send reminder");
+      console.log("[RemindSettlementModal] onSendReminder result:", result);
+
+      if (!result?.success) {
+        // Parent already showed the specific failure toast. Don't toast again.
         return;
       }
 
+      // Parent already toasted "Reminder sent successfully" —
+      // this just drives the modal's UI state (checkmark + auto-close).
       setSent(true);
-      toast.success("Reminder sent successfully");
-      setTimeout(() => {
+
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+
+      closeTimerRef.current = setTimeout(() => {
+        console.log("[RemindSettlementModal] timer fired, closing");
         setSent(false);
-        onClose();
+        onCloseRef.current?.();
       }, 1800);
     } catch (error) {
       const backendError =
@@ -88,6 +113,9 @@ const RemindSettlementModal = ({
   };
 
   const handleClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+    }
     setSent(false);
     onClose();
   };

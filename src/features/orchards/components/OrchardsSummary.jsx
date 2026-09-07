@@ -7,7 +7,7 @@ function OrchardsSummary({ orchards }) {
   const totalOrchards = orchards?.length;
   const totalAcres = orchards?.reduce((acc, o) => acc + o.totalLand, 0);
   const totalTrees = orchards?.reduce((acc, o) => acc + (o.totalTrees || 0), 0);
-  const fruitTypes = Array.from(new Set(orchards?.map((o) => o.type))).length;
+  const fruitTypes = Array.from(new Set(orchards?.map((o) => o.type))).length;19
 
   const statusCounts = orchards?.reduce(
     (acc, o) => {
@@ -34,8 +34,7 @@ function OrchardsSummary({ orchards }) {
       label: "Planned",
       value: statusCounts?.planned,
     },
-  ];
-
+  ]; 
   return (
     <div className="px-4 sm:px-6 py-4 border rounded-lg my-6 bg-[var(--color-white)] ">
    

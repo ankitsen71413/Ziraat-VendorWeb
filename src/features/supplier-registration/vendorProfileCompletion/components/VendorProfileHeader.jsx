@@ -93,6 +93,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
   };
 
   const handleProfilePicChange = async (e) => {
+    console.log("handleProfilePicChange fired", e.target.files);
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -106,7 +107,14 @@ export default function VendorProfileHeader({ data, onEdit }) {
         FileCategory: "profile",
       });
 
-      const fileUrl = uploadRes?.data?.fileUrl;
+      // uploadRes is now the raw Cloudinary URL string itself
+      const fileUrl =
+        typeof uploadRes === "string"
+          ? uploadRes
+          : uploadRes?.data && typeof uploadRes.data === "string"
+            ? uploadRes.data
+            : uploadRes?.fileUrl || uploadRes?.url || uploadRes?.data?.fileUrl;
+
       if (!fileUrl) throw new Error("Upload failed");
 
       await updateProfile({

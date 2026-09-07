@@ -60,6 +60,15 @@ const shortAmount = (n) => {
   return `₹${Number(n).toLocaleString("en-IN")}`;
 };
 
+// Shrink font size based on character length of the displayed value
+const getValueFontSize = (displayValue, baseSize) => {
+  const len = String(displayValue).length;
+  if (len <= 5) return baseSize;
+  if (len <= 7) return Math.max(baseSize - 4, 12);
+  if (len <= 9) return Math.max(baseSize - 6, 11);
+  return Math.max(baseSize - 8, 10);
+};
+
 const OrdersSummary = ({ orders = [], isLoading = false }) => {
   const [hoveredStat, setHoveredStat] = useState(null);
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
@@ -106,6 +115,8 @@ const OrdersSummary = ({ orders = [], isLoading = false }) => {
     return "repeat(6, 1fr)";
   };
 
+  const baseSize = screenWidth < 480 ? 18 : screenWidth < 768 ? 22 : 26;
+
   return (
     <div
       style={{
@@ -124,6 +135,13 @@ const OrdersSummary = ({ orders = [], isLoading = false }) => {
       >
         {statConfig.map(({ key, label, icon: Icon, color, bg }) => {
           const val = statValues[key];
+          const displayValue = isLoading
+            ? "—"
+            : key === "revenue"
+              ? shortAmount(val)
+              : val;
+          const fontSize = getValueFontSize(displayValue, baseSize);
+
           return (
             <div
               key={key}
@@ -177,20 +195,15 @@ const OrdersSummary = ({ orders = [], isLoading = false }) => {
                   </div>
                   <div
                     style={{
-                      fontSize:
-                        screenWidth < 480 ? 18 : screenWidth < 768 ? 22 : 26,
+                      fontSize,
                       fontWeight: 600,
                       color,
                       letterSpacing: "-0.04em",
                       lineHeight: 1,
-                      wordBreak: "break-word",
+                      whiteSpace: "nowrap",
                     }}
                   >
-                    {isLoading
-                      ? "—"
-                      : key === "revenue"
-                        ? shortAmount(val)
-                        : val}
+                    {displayValue}
                   </div>
                 </div>
                 <div

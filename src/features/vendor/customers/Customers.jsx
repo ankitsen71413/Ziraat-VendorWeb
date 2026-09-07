@@ -20,6 +20,8 @@ import {
   useUpdateCustomerBalance,
 } from "./hooks/usecustomerhooks";
 import { useProfileQuery } from "@/hooks/useFarmerProfileMutations";
+import SectionHeader from "../dashboard/components/SectionHeader";
+import Spinner from "@/components/ui/Spinner";
 
 const Customers = () => {
   const vendorId = localStorage.getItem("vendor_id");
@@ -126,8 +128,12 @@ const Customers = () => {
           editMaxCreditAmount: "",
         });
       },
-      onError: () => {
-        toast.error("Failed to add customer");
+      onError: (error) => {
+        const message =
+          error?.response?.data?.error ||
+          error?.response?.data?.message ||
+          "Failed to add customer";
+        toast.error(message);
       },
     });
 
@@ -139,8 +145,14 @@ const Customers = () => {
         setShowDeleteModal(false);
         setDeleteId(null);
       },
-      onError: () => {
-        toast.error("Failed to delete customer");
+      onError: (error) => {
+        const message =
+          error?.response?.data?.error ||
+          error?.response?.data?.message ||
+          "Failed to delete customer";
+        toast.error(message);
+        setShowDeleteModal(false);
+        setDeleteId(null);
       },
     });
 
@@ -290,14 +302,10 @@ const Customers = () => {
       {/* HEADER */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
         {/* Title block */}
-        <div>
-          <h2 className="text-[22px] font-bold text-[var(--color-black)]">
-            Credit Customers
-          </h2>
-          <p className="text-[13px] text-[var(--color-muted-text)] mt-1">
-            Manage and track your credit customer records
-          </p>
-        </div>
+        <SectionHeader
+          title="  Credit Customers"
+          description="Manage and track your credit customer records"
+        />
 
         {/* Search + Button row — side-by-side on ALL screen sizes */}
         <div className="flex flex-row items-center gap-3">
@@ -357,7 +365,6 @@ const Customers = () => {
             "
           >
             <UserPlus size={18} strokeWidth={2.2} />
-            {/* Hide label text on very small screens, show icon only */}
             <span className="hidden xs:inline sm:inline whitespace-nowrap">
               Add Customer
             </span>
@@ -368,7 +375,7 @@ const Customers = () => {
       {/* TABLE */}
       {isLoadingCustomers ? (
         <div className="flex items-center justify-center py-16 text-[var(--color-muted-text)] text-sm">
-          Loading customers...
+          <Spinner />
         </div>
       ) : (
         <CustomerTable
