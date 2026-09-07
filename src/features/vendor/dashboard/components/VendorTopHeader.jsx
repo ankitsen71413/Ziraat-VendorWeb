@@ -155,6 +155,7 @@ import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useAuth } from "@/providers/AuthContext";
 import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
+import { useVendorNotifications } from "@/providers/NotificationProvider";
 
 function useVendorLinks() {
   const { allowed } = useVendorProfileCompletion();
@@ -187,6 +188,7 @@ export default function VendorTopHeader() {
   const navigate = useNavigate();
   const { userId } = useAuth();
   const { data: userProfileData } = useProfileQuery(userId);
+  const { unreadCount } = useVendorNotifications();
 
   const vendorLinks = useVendorLinks();
 
@@ -244,8 +246,16 @@ export default function VendorTopHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <button className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition">
+            <button
+              onClick={() => navigate("/order-notification")}
+              className="relative p-2 rounded-full hover:bg-[var(--color-black-hover)] transition"
+            >
               <Bell size={22} />
+              {unreadCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[var(--color-error)] px-1 text-[10px] font-bold text-white">
+                  {unreadCount > 99 ? "99+" : unreadCount}
+                </span>
+              )}
             </button>
 
             <div ref={dropdownRef} className="relative">

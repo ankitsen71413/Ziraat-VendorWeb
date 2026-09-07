@@ -5,10 +5,7 @@ import CustomerSettlements from "../components/components/CustomerSettlements";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-import {
-  useGetNotificationToken,
-  useSendNotification,
-} from "../hooks/usenotificationhooks";
+import { useSendNotification } from "../hooks/usenotificationhooks";
 import {
   useGetAllSettlements,
   useAddSettlement,
@@ -45,9 +42,8 @@ const CustomerOrders = () => {
   const remainingAmount = settlementSummary?.remainingAmount ?? 0;
   const totalOrders = settlementSummary?.totalOrders ?? 0;
 
-  // ── Notification hooks ─────────────────────────────────────
-  const { refetch: fetchToken } = useGetNotificationToken({ enabled: false });
-  const { mutate: sendNotification } = useSendNotification();
+  // ── Notification hook — mutateAsync so we can read the real response ──
+  const { mutateAsync: sendNotificationAsync } = useSendNotification();
 
   // ── Add settlement handler ─────────────────────────────────
   const handleAddSettlement = (formData) => {
@@ -93,45 +89,49 @@ const CustomerOrders = () => {
   };
 
   // ── Send reminder notification ─────────────────────────────
+  // This endpoint returns { sent: <count> } with 202, not { success: true }.
+  // Success = the request resolved (didn't throw) AND sent >= 1.
   const handleSendReminder = async (payload) => {
-    try {
-      const { data: tokenData } = await fetchToken();
-      const token = tokenData?.tokens?.[0]?.token;
+    if (!customerId) {
+      toast.error("No customer selected.");
+      return { success: false };
+    }
 
-      if (!token) {
-        toast.error("No notification token found for this customer.");
-        return;
+    try {
+      const vendorId = Number(localStorage.getItem("vendor_id"));
+      const balance = Number(payload?.data?.remainingAmount);
+
+      const response = await sendNotificationAsync({
+        // ── Fields sourced from the UI ──
+        userIds: [Number(customerId)],
+        title: payload.title,
+        message: payload.body,
+        customerId: Number(customerId),
+        balance,
+        // ── Not present on the UI — left empty/default ──
+        alertType: "",
+        targetApp: "",
+        orderId: 0,
+        vendorId: vendorId || 0,
+        dueDate: null,
+        severity: 0,
+      });
+
+      const sentCount = Number(response?.sent ?? 0);
+
+      if (sentCount < 1) {
+        toast.error("Reminder could not be delivered to this customer.");
+        return { success: false };
       }
 
-      const remaining = Number(payload?.data?.remainingAmount);
-      const message = `You have a pending payment of ₹${remaining.toLocaleString(
-        "en-IN",
-      )} for Order #ORD-2026. Kindly clear the dues at the earliest.`;
-
-      sendNotification(
-        {
-          token,
-          notification: { title: "Payment Reminder", body: message },
-          title: "Payment Reminder",
-          body: message,
-          data: {
-            type: "settlement_reminder",
-            orderId: "ORD-2026",
-            remainingAmount: String(remaining),
-          },
-        },
-        {
-          onSuccess: () => toast.success("Reminder sent successfully"),
-          onError: (error) => {
-            toast.error(
-              error?.response?.data?.message ||
-                "Failed to send reminder notification",
-            );
-          },
-        },
-      );
+      toast.success("Reminder sent successfully");
+      return { success: true };
     } catch (error) {
-      toast.error("Something went wrong while sending reminder.");
+      toast.error(
+        error?.response?.data?.message ||
+          "Failed to send reminder notification",
+      );
+      return { success: false };
     }
   };
 
@@ -196,15 +196,6 @@ const CustomerOrders = () => {
             isLoading={settlementsLoading}
           />
         </div>
-
-        {/* Settlement History */}
-        {/* <div className="mb-4 md:mb-5 overflow-hidden">
-          <SettlementHistory
-            settlements={settlements}
-            orderTotal={totalAmount}
-            isLoading={settlementsLoading}
-          />
-        </div> */}
 
         {/* Orders Table */}
         <div id="customer-orders-table" className="w-full overflow-hidden">

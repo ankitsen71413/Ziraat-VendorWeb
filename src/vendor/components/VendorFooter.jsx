@@ -1,6 +1,8 @@
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import { useNavigate } from "react-router-dom";
 
 const VendorFooter = () => {
+  const navigate = useNavigate();
   return (
     <footer
       className="w-full"
@@ -42,15 +44,27 @@ const VendorFooter = () => {
               style={{ color: "var(--color-black)" }}
               aria-label="Footer navigation"
             >
-              <a href="/terms" className="hover:underline">
+              <button
+                type="button"
+                onClick={() => navigate("/terms")}
+                className="hover:underline"
+              >
                 Terms
-              </a>
-              <a href="/privacy" className="hover:underline">
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/privacy")}
+                className="hover:underline"
+              >
                 Privacy
-              </a>
-              <a href="/faq" className="hover:underline">
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate("/faq")}
+                className="hover:underline"
+              >
                 FAQs
-              </a>
+              </button>
             </nav>
           </div>
         </ContentWrapper>

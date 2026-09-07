@@ -143,8 +143,9 @@ const CustomerSettlements = ({
     setTimeout(() => setShowToast(false), 2800);
   };
 
+  // ── Must return the result so the modal can read { success } and close itself ──
   const handleReminder = async (payload) => {
-    await onSendReminder?.(payload);
+    return await onSendReminder?.(payload);
   };
 
   return (
@@ -179,20 +180,6 @@ const CustomerSettlements = ({
           {/* Right Buttons */}
           <div className="w-full lg:w-auto flex flex-col lg:flex-row gap-3 shrink-0 lg:items-center">
             <div className="flex items-center gap-3 overflow-x-auto pb-1 lg:pb-0 lg:overflow-visible scrollbar-hide">
-              {/* <button
-                onClick={() =>
-                  document
-                    .getElementById("customer-orders-table")
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                }
-                className="h-10 sm:h-11 min-w-max px-4 flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-white)] text-[var(--color-black)]"
-              >
-                <ShoppingBag size={16} />
-                <span className="text-[12px] sm:text-[13px] font-medium whitespace-nowrap">
-                  View Credit Orders
-                </span>
-              </button> */}
-
               {/* ── View History Button ── */}
               <button
                 onClick={() => setShowHistory(true)}
