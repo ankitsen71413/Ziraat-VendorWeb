@@ -63,7 +63,7 @@ function useIsMobile(breakpoint = 640) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function normalizeOrder(o) {
-  const rawTotalString = o.totalString ?? o.orderTotalString ?? null;
+  const rawTotalString = o.orderTotal ?? o.orderTotal ?? null;
   const fixedTotalString = rawTotalString
     ? "₹" + rawTotalString.replace(/^\$/, "")
     : null;
