@@ -79,7 +79,7 @@ export default function VendorOffersForm({
         isActive: initialData.isActive ?? true,
         productIds:
           initialData.productIds ||
-          initialData.products?.map((p) => p.productId ?? p.id) ||
+          initialData.products?.map((p) => p.id) ||
           [],
       });
     } else if (mode === "add") {
@@ -89,14 +89,13 @@ export default function VendorOffersForm({
 
   const handleFormSubmit = (formData) => {
     const id = getValues("id");
-    const { apply, startDate, endDate, productIds, ...rest } = formData;
 
     // ── Require at least one product when discount applies "by percent" ──
     // Only enforced when creating a new offer, not when updating an existing one.
     if (
       mode === "add" &&
-      apply === "by_percent" &&
-      (!productIds || productIds.length === 0)
+      formData.apply === "by_percent" &&
+      (!formData.productIds || formData.productIds.length === 0)
     ) {
       toast.error(
         "Please select the products upon which you want to apply this.",
@@ -104,15 +103,36 @@ export default function VendorOffersForm({
       return;
     }
 
-    onSubmit({
-      ...rest,
-      productIds,
-      ruleToApply: apply,
-      startOn: startDate ? new Date(startDate).toISOString() : null,
-      endOn: endDate ? new Date(endDate).toISOString() : null,
-      id: id || initialData?.id,
+    // ── Build products array in the exact shape the API expects ──
+    // isPublished is always sent as true, statically, for every product.
+    const products = selectedProducts.map((p) => ({
+      id: p.id,
+      name: p.name,
+      isPublished: true,
+    }));
+
+    // ── Final payload — same flat shape for both POST and PUT ──
+    const payload = {
+      id: id || initialData?.id || 0,
+      name: formData.name,
+      description: formData.description,
+      isActive: formData.isActive,
+      startOn: formData.startDate
+        ? new Date(formData.startDate).toISOString()
+        : null,
+      endOn: formData.endDate ? new Date(formData.endDate).toISOString() : null,
       isCouponRequired: true, // always sent as true on both add and update
-    });
+      couponCode: formData.couponCode,
+      ruleToApply: formData.apply,
+      discountAmount: Number(formData.discountAmount) || 0,
+      maxDiscountAmount: Number(formData.maxDiscountAmount) || 0,
+      discountStep: 0, // no form field for this yet — defaulted statically
+      usageLimitPerCoupon: Number(formData.usageLimitPerCoupon) || 0,
+      usageLimitPerCustomer: Number(formData.usageLimitPerCustomer) || 0,
+      products, // [{ id, name, isPublished: true }]
+    };
+
+    onSubmit(payload);
   };
 
   return (
