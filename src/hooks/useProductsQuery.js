@@ -7,6 +7,7 @@ import {
   quickSearchProducts,
   getAllVendorProducts,
   searchProducts,
+  getTaxRates,
 } from "@/services/product.service";
 
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
@@ -168,5 +169,15 @@ export const useDeleteProductMutation = () => {
         queryKey: ["AllProducts"],
       });
     },
+  });
+};
+
+/* ================= TAX RATES ================= */
+
+export const useTaxRatesQuery = () => {
+  return useQuery({
+    queryKey: ["TaxRates"],
+    queryFn: getTaxRates,
+    staleTime: 5 * 60 * 1000, // tax rates rarely change; avoid refetching on every render
   });
 };

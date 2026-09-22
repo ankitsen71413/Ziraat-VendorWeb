@@ -77,3 +77,10 @@ export const deleteProduct = async ({ vendorId, id }) => {
   );
   return data;
 };
+
+/* ================= TAX RATES ================= */
+
+export const getTaxRates = async () => {
+  const { data } = await axiosInstance.get("/api/tax-rates");
+  return data;
+};

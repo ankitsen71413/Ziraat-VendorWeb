@@ -8,6 +8,7 @@ import { productSchema } from "../schema/product-form.schema";
 import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
 import { CheckSquare, Square, Layers } from "lucide-react";
 import { BreakdownRow } from "../components/BreakdownRow";
+import { useTaxRatesQuery } from "@/hooks/useProductsQuery";
 
 // Blocks '.', ',', 'e', 'E', '+', '-' at the keystroke level (defense layer 1,
 // works only if the underlying input forwards onKeyDown)
@@ -20,14 +21,6 @@ const blockDecimalKeys = (e) => {
 // Strips anything non-digit (defense layer 2, works only if onChange is forwarded)
 const sanitizeWholeNumber = (value) =>
   String(value ?? "").replace(/[^\d]/g, "");
-
-const taxOptions = [
-  { label: "0%", value: 0 },
-  { label: "5%", value: 5 },
-  { label: "12%", value: 12 },
-  { label: "18%", value: 18 },
-  { label: "28%", value: 28 },
-];
 
 const creditOptions = [
   { value: true, label: "Yes" },
@@ -50,6 +43,17 @@ export default function ProductForm({
     getValues,
     formState: { errors, isSubmitting },
   } = methods;
+
+  /* ---------------- TAX RATES (from API) ---------------- */
+  const { data: taxRatesData, isLoading: taxRatesLoading } = useTaxRatesQuery();
+
+  const taxOptions = useMemo(() => {
+    if (!Array.isArray(taxRatesData)) return [];
+    return taxRatesData.map((t) => ({
+      value: t.rate,
+      label: `${t.tagClassName} (${t.rate}%)`,
+    }));
+  }, [taxRatesData]);
 
   /* ---------------- VARIATIONS (from product.options) ---------------- */
   // Admin catalog search returns `options`; the vendor's own product list
@@ -535,6 +539,7 @@ export default function ProductForm({
                       name={`variations.${openIndex}.taxRate`}
                       label="Tax Rate"
                       options={taxOptions}
+                      isLoading={taxRatesLoading}
                       error={errors.variations?.[openIndex]?.taxRate}
                     />
                     <FormPhoneInput
@@ -694,6 +699,7 @@ export default function ProductForm({
                   name="taxRate"
                   label="Tax Rate"
                   options={taxOptions}
+                  isLoading={taxRatesLoading}
                   error={errors.taxRate}
                 />
                 <FormPhoneInput
