@@ -1,7 +1,7 @@
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import VendorDashboardHeader from "@/components/shared/VendorDashboardHeader";
 import { useVendorNotifications } from "@/providers/NotificationProvider";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Bell,
@@ -127,6 +127,36 @@ const OrderNotifications = () => {
 
   const navigate = useNavigate();
 
+  // ── ON-VIEW AUTO-CLEAR ──────────────────────────────────────────────
+  // The moment this page mounts, we snapshot whatever the provider
+  // currently has (so the user still sees what they came here to see),
+  // then immediately purge the underlying store (localStorage) so read
+  // notifications don't sit there forever piling up. All rendering below
+  // reads from this local snapshot, not the live `notifications` array,
+  // so the screen doesn't go blank the instant storage is cleared.
+  const [displayNotifications, setDisplayNotifications] = useState([]);
+  const hasSnapshotted = useRef(false);
+
+  useEffect(() => {
+    if (hasSnapshotted.current) return;
+    hasSnapshotted.current = true;
+
+    setDisplayNotifications(notifications);
+    markAllAsRead?.();
+
+    // Purge the store now that we've taken our snapshot — this is what
+    // stops read notifications from accumulating in localStorage.
+    if (clearAllNotifications) {
+      clearAllNotifications();
+    } else if (deleteNotifications) {
+      const ids = notifications.map((n, i) => getId(n, i));
+      if (ids.length) deleteNotifications(ids);
+    } else if (deleteNotification) {
+      notifications.forEach((n, i) => deleteNotification(getId(n, i)));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Local fallback so delete works visually even if the provider
   // doesn't yet expose delete methods.
   const [hiddenIds, setHiddenIds] = useState(() => new Set());
@@ -134,16 +164,12 @@ const OrderNotifications = () => {
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
 
-  useEffect(() => {
-    markAllAsRead?.();
-  }, []);
-
   const visibleNotifications = useMemo(
     () =>
-      notifications
+      displayNotifications
         .map((n, i) => ({ n, id: getId(n, i) }))
         .filter(({ id }) => !hiddenIds.has(id)),
-    [notifications, hiddenIds],
+    [displayNotifications, hiddenIds],
   );
 
   const allSelected =
