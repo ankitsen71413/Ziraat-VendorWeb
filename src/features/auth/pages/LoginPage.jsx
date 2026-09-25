@@ -96,31 +96,30 @@ const LoginPage = () => {
       }
 
       /**
-       * 🏪 VENDOR LOGIN
+       * 🔒 ROLE CHECK — only allow users who have the "vendor" role in
+       * (must be a vendor to log in here; customer-only accounts are rejected)
        */
-      if (loginRes.vendorId !== null) {
-        // remove user session first
-        logoutUser();
+      const roles = loginRes.roles || [];
+      const isVendor = roles.includes("vendor") && loginRes.vendorId !== null;
 
-        setVendorToken(loginRes.token);
-        setVendorId(loginRes.vendorId);
-        setUserId(loginRes.user);
-        setRoleMode("vendor");
-
-        toast.success("Vendor logged in successfully");
-        navigate("/");
+      if (!isVendor) {
+        toast.error("Invalid credentials");
         return;
       }
 
       /**
-       * 👨‍🌾 USER LOGIN
+       * 🏪 VENDOR LOGIN
        */
-      setUserToken(loginRes.token);
-      setUserId(loginRes.user);
-      setRoleMode("user");
+      // remove user session first
+      logoutUser();
 
-      toast.success("Logged in Successfully");
-      navigate("/bussiness-screen");
+      setVendorToken(loginRes.token);
+      setVendorId(loginRes.vendorId);
+      setUserId(loginRes.user);
+      setRoleMode("vendor");
+
+      toast.success("Vendor logged in successfully");
+      navigate("/");
     } catch (error) {
       const backendError =
         error?.response?.data?.[0]?.description ||
