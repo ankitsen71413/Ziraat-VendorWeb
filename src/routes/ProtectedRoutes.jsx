@@ -63,7 +63,7 @@ const SupplierProfilePage = lazy(
 const SingleBookedPlace = lazy(
   () => import("@/features/bookings/pages/SingleBookedPlace"),
 );
-const NotFoundPage = lazy(() => import("@/features/errors/NotFoundPage"));
+const NotFoundPage = lazy(() => import("@/features/FAQ/errors/NotFoundPage"));
 const FarmerProfilePage = lazy(
   () => import("@/features/farmers/pages/FarmerProfilePage"),
 );

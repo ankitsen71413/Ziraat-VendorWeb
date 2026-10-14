@@ -4,7 +4,7 @@ import PublicRoute from "@/components/shared/PublicRoute";
 import PublicLayout from "@/layouts/PublicLayout";
 import VendorLayout from "@/layouts/VendorLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
-import NotFoundPage from "@/features/errors/NotFoundPage";
+import NotFoundPage from "@/features/FAQ/errors/NotFoundPage";
 import LoginPage from "@/features/auth/pages/LoginPage";
 import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
 import BusinessScreen from "@/features/supplier-registration/screens/BusinessScreen";
@@ -56,6 +56,7 @@ import AllCustomerOrders from "@/features/vendor/customers/customerorders/AllCus
 import VendorOffers from "@/features/auth/pages/VendorOffers/Pages/VendorOffers";
 import VendorOfferUsage from "@/features/auth/pages/VendorOffers/Pages/OfferUsage";
 import OrderNotifications from "@/features/notifications/pages/OrderNotifications";
+import DeleteAccountPage from "@/features/deleteaccount/pages/DeleteAccountPage";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -65,6 +66,7 @@ const VendorRoutes = [
       <Route path="/sign-up/otp" element={<OtpScreen />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/verify-otp" element={<VerifyOtpPage />} />
+      <Route path="/delete-account" element={<DeleteAccountPage />} />
     </Route>
   </Route>,
   <Route element={<BusinessRoute />} key="business">
