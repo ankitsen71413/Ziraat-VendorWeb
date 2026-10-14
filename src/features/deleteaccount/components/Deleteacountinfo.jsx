@@ -13,9 +13,8 @@ const DeleteAccountInfo = () => (
       Delete your account
     </h1>
     <p className="mb-6 max-w-[52ch] text-[17px] text-slate-600 md:mb-8">
-      Use this page to permanently delete your account and the data linked to
-      it. Enter the details of the account you want to remove, then confirm with
-      your password.
+      Please enter the account you want to remove , then confirm with your
+      password.
     </p>
 
     <h2 className="mb-3 text-[17px] font-semibold text-slate-900">
