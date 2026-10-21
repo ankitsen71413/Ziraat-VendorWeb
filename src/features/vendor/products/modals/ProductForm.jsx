@@ -196,10 +196,12 @@ export default function ProductForm({
   const isActive = useWatch({ control, name: "isActive" });
   const watchedVariations = useWatch({ control, name: "variations" }) || [];
 
-  // Shared batch info — filled once, on whichever size the vendor opens first.
+  // Shared batch info — entered once for all sizes.
   const batchNumberVal = useWatch({ control, name: "batchNumber" });
   const manufacturingDateVal = useWatch({ control, name: "manufacturingDate" });
-  const batchInfoFilled = !!batchNumberVal && !!manufacturingDateVal;
+  const expiryDateVal = useWatch({ control, name: "expiryDate" });
+  const batchInfoFilled =
+    !!batchNumberVal && !!manufacturingDateVal && !!expiryDateVal;
 
   /* ---------------- WHOLE-NUMBER ENFORCEMENT (form-state level) ----------------
      Watches RHF field values directly and strips any non-digit character the
@@ -360,6 +362,7 @@ export default function ProductForm({
         id: id || initialData?.id,
         batchNumber: formData.batchNumber,
         manufacturingDate: formData.manufacturingDate,
+        expiryDate: formData.expiryDate,
         maximumRetailPrice: Number(base?.maximumRetailPrice) || 0,
         assignedPrice: Number(base?.assignedPrice) || 0,
         discountPrice: Number(base?.assignedPrice) || 0,
@@ -386,6 +389,7 @@ export default function ProductForm({
 
     const payload = {
       ...formData,
+      expiryDate: formData.expiryDate,
       originalPrice: formData.maximumRetailPrice,
       discountPrice: formData.assignedPrice,
       id: id || initialData?.id,
@@ -487,10 +491,8 @@ export default function ProductForm({
                     {variationFields[openIndex].value}
                   </span>
 
-                  {/* Batch No. & Manufacturing Date — shared across all sizes.
-                      Shown once, on whichever size is filled in first; hidden
-                      for every other size after that. */}
-                  {!batchInfoFilled ? (
+                  {/* Shared batch/date fields stay editable while updating. */}
+                  {mode === "edit" || !batchInfoFilled ? (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <FormPhoneInput
                         name="batchNumber"
@@ -505,13 +507,20 @@ export default function ProductForm({
                         label="Manufacturing Date"
                         error={errors.manufacturingDate?.message}
                       />
+                      <FormDateInput
+                        control={control}
+                        name="expiryDate"
+                        label="Expiry Date"
+                        min={manufacturingDateVal || undefined}
+                        error={errors.expiryDate?.message}
+                      />
                     </div>
                   ) : (
                     <p
                       className="text-xs"
                       style={{ color: "var(--color-muted-text)" }}
                     >
-                      Batch {batchNumberVal} · Mfg {manufacturingDateVal}
+                      Batch {batchNumberVal} · Mfg {manufacturingDateVal} · Exp {expiryDateVal}
                     </p>
                   )}
 
@@ -675,6 +684,13 @@ export default function ProductForm({
                   name="manufacturingDate"
                   label="Manufacturing Date"
                   error={errors.manufacturingDate?.message}
+                />
+                <FormDateInput
+                  control={control}
+                  name="expiryDate"
+                  label="Expiry Date"
+                  min={manufacturingDateVal || undefined}
+                  error={errors.expiryDate?.message}
                 />
               </div>
 

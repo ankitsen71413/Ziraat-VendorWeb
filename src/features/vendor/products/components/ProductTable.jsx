@@ -83,6 +83,10 @@ export default function ProductTable({
                   <SortHeader label="MFG Date" sortKey="ManufacturingDate" />
                 </th>
 
+                <th className="px-6 py-4 text-left">
+                  <SortHeader label="Expiry Date" sortKey="ExpiryDate" />
+                </th>
+
                 {/* <th className="px-6 py-4 text-left">
                   <SortHeader label="MRP" sortKey="MaximumRetailPrice" />
                 </th>
@@ -124,6 +128,12 @@ export default function ProductTable({
 
                   <td className="px-6 py-4 text-sm">
                     {new Date(p.manufacturingDate).toLocaleDateString()}
+                  </td>
+
+                  <td className="px-6 py-4 text-sm">
+                    {p.expiryDate
+                      ? new Date(p.expiryDate).toLocaleDateString()
+                      : "—"}
                   </td>
 
                   {/* <td className="px-6 py-4 text-sm">

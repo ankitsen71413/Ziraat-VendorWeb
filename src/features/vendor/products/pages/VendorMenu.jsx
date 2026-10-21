@@ -14,6 +14,7 @@ import {
   PieChart,
   LineChart,
   BadgePercent,
+  AlertTriangle,
 } from "lucide-react";
 
 import MenuItem from "../../dashboard/components/MenuItem";
@@ -93,6 +94,20 @@ export default function VendorMenu() {
             />
           </div>
         </section> */}
+
+        {/* ================= PRODUCTS ================= */}
+        <section>
+          <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
+            Products
+          </p>
+          <div className="space-y-1">
+            <MenuItem
+              icon={AlertTriangle}
+              label="Expired Products"
+              path="/expired-products"
+            />
+          </div>
+        </section>
 
         {/* ================= Total Orders ================= */}
         <section>

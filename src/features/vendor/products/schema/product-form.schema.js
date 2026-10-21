@@ -99,6 +99,7 @@ export const productSchema = z
     // Shared across all sizes for a variant product — entered once.
     batchNumber: z.string().min(1, "Required Field"),
     manufacturingDate: z.string().min(1, "Required Field"),
+    expiryDate: z.string().min(1, "Required Field"),
 
     // Only used for plain (non-variant) products — optional here,
     // required conditionally below.
@@ -115,6 +116,18 @@ export const productSchema = z
     variations: z.array(variationSchema).optional(),
   })
   .superRefine((data, ctx) => {
+    if (
+      data.manufacturingDate &&
+      data.expiryDate &&
+      data.expiryDate < data.manufacturingDate
+    ) {
+      ctx.addIssue({
+        path: ["expiryDate"],
+        code: "custom",
+        message: "Expiry date must be on or after manufacturing date",
+      });
+    }
+
     const hasVariations =
       Array.isArray(data.variations) && data.variations.length > 0;
 

@@ -12,6 +12,7 @@ import {
 import {
   Info,
   User,
+  AlertTriangle,
   HelpCircle,
   UserCheck,
   LogOut,
@@ -156,6 +157,14 @@ const VendorDropdownPanel = ({ open, onClose, isSupplierLoggedIn }) => {
             >
               <Package size={18} className="text-slate-500" />
               <span>My Orders</span>
+            </Link>
+            <Link
+              to="/expired-products"
+              onClick={onClose}
+              className="flex items-center gap-3 px-4 py-3 text-sm text-slate-700 hover:bg-slate-50 transition-colors"
+            >
+              <AlertTriangle size={18} className="text-slate-500" />
+              <span>Expired Products</span>
             </Link>
             <Link
               to="/vendor-offers"

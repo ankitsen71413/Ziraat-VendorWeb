@@ -57,6 +57,7 @@ import VendorOffers from "@/features/auth/pages/VendorOffers/Pages/VendorOffers"
 import VendorOfferUsage from "@/features/auth/pages/VendorOffers/Pages/OfferUsage";
 import OrderNotifications from "@/features/notifications/pages/OrderNotifications";
 import DeleteAccountPage from "@/features/deleteaccount/pages/DeleteAccountPage";
+import ExpiredProducts from "@/features/vendor/products/pages/ExpiredProducts";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -80,6 +81,7 @@ const VendorRoutes = [
       <Route path="/analytics" element={<VendorHomeScreen />} />
       {/* <Route path="vendor-products" element={<Products />} /> */}
       <Route path="/products" element={<VendorProductRoute />} />
+      <Route path="/expired-products" element={<ExpiredProducts />} />
       <Route path="/customers" element={<VendorCustomerRoute />} />
       <Route path="/customer-orders" element={<CustomerOrders />} />
       <Route path="/customer-details" element={<CustomerDetaitls />} />

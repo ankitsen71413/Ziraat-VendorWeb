@@ -203,6 +203,15 @@ export default function ProductDetailsModal({ open, product, onClose }) {
             </p>
           </div>
           <div>
+            <p style={{ color: "var(--color-muted-text)" }}>Expiry Date</p>
+            <p
+              className="font-semibold"
+              style={{ color: "var(--color-black)" }}
+            >
+              {formatDate(product.expiryDate)}
+            </p>
+          </div>
+          <div>
             <p style={{ color: "var(--color-muted-text)" }}>
               {hasVariations ? "Total Stock" : "Stock"}
             </p>
