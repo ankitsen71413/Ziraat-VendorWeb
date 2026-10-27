@@ -4,7 +4,6 @@ import {
   Menu,
   Home,
   BarChart,
-  UserCog,
   Contact,
 } from "lucide-react";
 import { useVendorProfileCompletion } from "@/hooks/useVendorProfileCompletion";
@@ -19,24 +18,26 @@ export default function MobileVendorTabs() {
     { label: "Home", icon: Home, path: "/" },
     { label: "Products", icon: Package2Icon, path: "/products" },
 
-    //  Profile NOT completed → show Analytics
+    // Show customer management for vendors with a completed profile.
     allowed && {
       label: "customers",
       icon: Contact,
       path: "/customers",
     },
 
-    //  Profile completed → show Profile
+    // Show Analytics for vendors with a completed profile.
     allowed && {
-      label: "Profile",
-      icon: UserCog,
-      path: "/supplier-profile",
+      label: "Analytics",
+      icon: BarChart,
+      path: "/dashboard",
     },
 
     { label: "Menu", icon: Menu, path: "/menu" },
   ].filter(Boolean); // remove false entries
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) =>
+    location.pathname === path ||
+    (path === "/dashboard" && location.pathname.startsWith("/dashboard/"));
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 md:hidden ">

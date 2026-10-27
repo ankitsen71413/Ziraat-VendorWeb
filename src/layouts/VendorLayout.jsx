@@ -43,15 +43,18 @@ function MobileTopBar() {
             )}
           </button>
 
-          <div
-            className="flex items-center justify-center w-9 h-9 rounded-full text-xs font-semibold"
+          <button
+            type="button"
+            onClick={() => navigate("/supplier-profile")}
+            aria-label="Open vendor profile"
+            className="flex items-center justify-center w-9 h-9 rounded-full text-xs font-semibold cursor-pointer"
             style={{
               backgroundColor: "var(--color-secondary)",
               color: "var(--color-white)",
             }}
           >
             {userInitial}
-          </div>
+          </button>
         </div>
       </div>
     </header>

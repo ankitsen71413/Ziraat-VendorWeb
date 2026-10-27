@@ -158,26 +158,14 @@ export default function VendorMenu() {
         </section> */}
 
         {/* ================= ABOUT & MORE ================= */}
-        {/* <section>
+        <section>
           <p className="px-2 pb-2 text-xs font-semibold text-black/60 uppercase">
             About & More
           </p>
           <div className="space-y-1">
             <MenuItem icon={Info} label="About Us" path="/about-us" />
-            <MenuItem
-              icon={FileText}
-              label="Terms & Conditions"
-              path="/terms"
-            />
-            
-            <MenuItem
-              icon={ShieldCheck}
-              label="Privacy Policy"
-              path="/privacy"
-            />
-            <MenuItem icon={LineChart} label="Analytics" path="/dashboard" />
           </div>
-        </section> */}
+        </section>
 
         {/* ================= DANGER ZONE ================= */}
         <section>
