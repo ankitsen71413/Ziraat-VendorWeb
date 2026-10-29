@@ -5,6 +5,8 @@ const coercedBoolean = z
   .union([z.boolean(), z.enum(["true", "false"])])
   .transform((val) => val === true || val === "true");
 
+const isEmptyValue = (v) => v === undefined || v === null || v === "";
+
 const variationSchema = z
   .object({
     id: z.union([z.string(), z.number()]).optional(),
@@ -79,15 +81,20 @@ const variationSchema = z
       data.isAvailableForCreditBuyers === true ||
       data.isAvailableForCreditBuyers === "true";
 
-    if (
-      creditAvail &&
-      (!data.creditSaleHikePercentage ||
-        Number(data.creditSaleHikePercentage) <= 0)
-    ) {
+    const hike = data.creditSaleHikePercentage;
+
+    // 0 is allowed; only empty, non-numeric or negative values are rejected
+    if (creditAvail && (isEmptyValue(hike) || Number.isNaN(Number(hike)))) {
       ctx.addIssue({
         path: ["creditSaleHikePercentage"],
         code: "custom",
-        message: "Credit Hike % is required and must be greater than 0",
+        message: "Credit Hike % is required",
+      });
+    } else if (!isEmptyValue(hike) && Number(hike) < 0) {
+      ctx.addIssue({
+        path: ["creditSaleHikePercentage"],
+        code: "custom",
+        message: "Credit Hike % cannot be negative",
       });
     }
   });
@@ -109,7 +116,13 @@ export const productSchema = z
     stockQuantity: z.union([z.string(), z.number()]).optional(),
 
     isAvailableForCreditBuyers: coercedBoolean.optional(),
-    creditSaleHikePercentage: z.coerce.number().min(0).optional(),
+
+    // Empty input stays "empty" (instead of silently becoming 0),
+    // so a real 0 is accepted but a blank or negative value is not.
+    creditSaleHikePercentage: z.preprocess(
+      (v) => (v === "" || v === null ? undefined : v),
+      z.coerce.number().min(0, "Credit Hike % cannot be negative").optional(),
+    ),
 
     isActive: coercedBoolean.default(true),
 
@@ -180,14 +193,17 @@ export const productSchema = z
         });
       }
 
+      // 0 is allowed; only a missing value is rejected here
+      // (negative values are already rejected by the field's min(0))
       if (
         data.isAvailableForCreditBuyers === true &&
-        (!data.creditSaleHikePercentage || data.creditSaleHikePercentage <= 0)
+        (data.creditSaleHikePercentage === undefined ||
+          Number.isNaN(data.creditSaleHikePercentage))
       ) {
         ctx.addIssue({
           path: ["creditSaleHikePercentage"],
           code: "custom",
-          message: "Credit Hike % is required and must be greater than 0",
+          message: "Credit Hike % is required",
         });
       }
     } else {

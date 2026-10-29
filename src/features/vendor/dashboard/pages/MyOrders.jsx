@@ -5,37 +5,46 @@ import { PackageSearch, ChevronLeft, ChevronRight } from "lucide-react";
 import { useGetAllVendorOrders } from "../hooks/useAllVerdorOrders.hooks";
 
 const PAGE_SIZE = 10;
+// Large page size used only to fetch every order once for the summary totals
+const STATS_FETCH_SIZE = 10000;
+
+const buildPayload = (start, number) => ({
+  pagination: {
+    start,
+    totalItemCount: 0,
+    number,
+  },
+
+  search: {
+    predicateObject: {
+      additionalProp1: [""],
+      additionalProp2: [""],
+      additionalProp3: [""],
+    },
+  },
+
+  sort: {
+    predicate: "",
+    reverse: true,
+  },
+});
 
 export default function MyOrders() {
   const vendorId = localStorage.getItem("vendor_id");
 
   const [currentPage, setCurrentPage] = useState(1);
 
+  // Paginated payload (table)
   const payload = useMemo(
-    () => ({
-      pagination: {
-        start: (currentPage - 1) * PAGE_SIZE,
-        totalItemCount: 0,
-        number: PAGE_SIZE,
-      },
-
-      search: {
-        predicateObject: {
-          additionalProp1: [""],
-          additionalProp2: [""],
-          additionalProp3: [""],
-        },
-      },
-
-      sort: {
-        predicate: "",
-        reverse: true,
-      },
-    }),
+    () => buildPayload((currentPage - 1) * PAGE_SIZE, PAGE_SIZE),
     [currentPage],
   );
 
+  // Payload that always fetches all orders (summary stats), independent of page
+  const statsPayload = useMemo(() => buildPayload(0, STATS_FETCH_SIZE), []);
+
   const { data, isLoading, isError } = useGetAllVendorOrders(payload);
+  const { data: statsData } = useGetAllVendorOrders(statsPayload);
 
   const orders =
     data?.items?.map((item) => ({
@@ -48,6 +57,23 @@ export default function MyOrders() {
     })) || [];
 
   const totalPages = data?.numberOfPages || 1;
+
+  // Summary stats across ALL pages
+  const totalOrders = statsData?.totalRecord ?? data?.totalRecord ?? 0;
+
+  const totalRevenue = (statsData?.items || []).reduce(
+    (sum, item) => sum + (Number(item.orderTotal) || 0),
+    0,
+  );
+
+  const totalCompleted = (statsData?.items || []).filter(
+    (item) => item.orderStatus === "Complete",
+  ).length;
+
+  const formattedRevenue = totalRevenue.toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 
   const handlePrev = () => {
     setCurrentPage((prev) => Math.max(prev - 1, 1));
@@ -82,11 +108,39 @@ export default function MyOrders() {
           </div>
         </div>
 
+        {/* Summary stats - always for all orders, regardless of current page */}
+        {/* <div className="grid grid-cols-1 gap-4 pb-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] p-4">
+            <p className="text-sm text-[var(--color-muted-text)]">
+              Total Orders
+            </p>
+            <p className="mt-1 text-2xl font-bold text-[var(--color-black)]">
+              {totalOrders}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] p-4">
+            <p className="text-sm text-[var(--color-muted-text)]">Revenue</p>
+            <p className="mt-1 text-2xl font-bold text-[var(--color-black)]">
+              {formattedRevenue}
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] p-4">
+            <p className="text-sm text-[var(--color-muted-text)]">
+              Total Completed
+            </p>
+            <p className="mt-1 text-2xl font-bold text-[var(--color-black)]">
+              {totalCompleted}
+            </p>
+          </div>
+        </div> */}
+
         <OrdersTable orders={orders} isLoading={isLoading} isError={isError} />
 
         {/* Pagination - outside the table */}
         {!isLoading && !isError && totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2 py-4">
+          <div className="flex items-center justify-center gap-4 py-4">
             <button
               onClick={handlePrev}
               disabled={currentPage === 1}
@@ -95,19 +149,9 @@ export default function MyOrders() {
               <ChevronLeft size={18} />
             </button>
 
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                onClick={() => setCurrentPage(page)}
-                className={`flex h-9 w-9 items-center justify-center rounded-lg text-sm font-medium ${
-                  page === currentPage
-                    ? "bg-[var(--color-primary)] text-[var(--color-white)]"
-                    : "text-[var(--color-black)] hover:bg-[var(--color-gray)]/30"
-                }`}
-              >
-                {page}
-              </button>
-            ))}
+            <span className="text-sm font-medium text-[var(--color-black)]">
+              Page {currentPage} of {totalPages}
+            </span>
 
             <button
               onClick={handleNext}

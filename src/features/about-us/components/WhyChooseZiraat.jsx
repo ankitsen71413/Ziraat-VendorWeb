@@ -8,6 +8,7 @@ import {
   Factory,
 } from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
+import appQR from "../../../../public/assets/images/appQR.jpeg";
 
 const reasons = [
   {
@@ -109,6 +110,30 @@ export default function WhyChooseZiraat() {
               </div>
             );
           })}
+        </div>
+
+        {/* User App QR */}
+        <div className="mt-12 flex flex-col items-center gap-6 rounded-2xl border border-[var(--color-gray)] bg-[var(--color-white)] p-6 text-center sm:flex-row sm:justify-center sm:gap-10 sm:text-left">
+          <div className="shrink-0 rounded-2xl border border-[var(--color-gray)] bg-white p-3">
+            <img
+              src={appQR}
+              alt="Scan to open the Ziraat user app"
+              className="h-36 w-36 object-contain sm:h-44 sm:w-44"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="max-w-md">
+            <h3 className="text-lg font-semibold text-[var(--color-black)]">
+              Shop on the{" "}
+              <span className="text-[var(--color-secondary)]">Ziraat</span> App
+            </h3>
+            <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+              Scan this QR code with your phone to open our user app and buy
+              certified agri products directly, with clear dosage and safety
+              information on every product.
+            </p>
+          </div>
         </div>
       </section>
     </ContentWrapper>
