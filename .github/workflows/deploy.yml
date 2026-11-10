@@ -3,8 +3,8 @@ name: Deploy to SmarterASP.NET
 on:
   push:
     branches:
-      - QA # <-- only pushes to this branch trigger deployment
-  workflow_dispatch: # optional: lets you run it manually from the Actions tab
+      - QA # only pushes to the QA branch trigger deployment
+  workflow_dispatch: # lets you run it manually from the Actions tab
 
 jobs:
   deploy:
@@ -14,16 +14,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
-          dotnet-version: "8.0.x" # change to your project's version
+          node-version: "20"
+          cache: npm
 
-      - name: Restore dependencies
-        run: dotnet restore
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Publish
-        run: dotnet publish -c Release -o ./publish
+      - name: Build
+        run: npm run build
+        env:
+          CI: false # stops the build from failing on warnings
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -33,5 +36,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          local-dir: ./publish/
-          server-dir: /site1/ # check your remote folder, see note below
+          local-dir: ./dist/ # use ./build/ if you use Create React App
+          server-dir: /site1/ # check your remote folder with FileZilla
