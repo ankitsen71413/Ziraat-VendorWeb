@@ -3,7 +3,7 @@ name: Deploy to SmarterASP.NET
 on:
   push:
     branches:
-      - Qa # <-- only pushes to this branch trigger deployment
+      - QA # <-- only pushes to this branch trigger deployment
   workflow_dispatch: # optional: lets you run it manually from the Actions tab
 
 jobs:
