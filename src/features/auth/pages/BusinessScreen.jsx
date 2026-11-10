@@ -16,7 +16,7 @@ import { toast } from "react-toastify";
 import { useAuth } from "@/providers/AuthContext";
 import FormActions from "../vendorProfileCompletion/components/FormActions";
 import { useNavigate } from "react-router-dom";
-import ReloginPopup from "@/features/vendor/components/ReloginPopup";
+import ReloginPopup from "@/features/vendor/components/ReLoginPopup";
 
 export default function BusinessScreen() {
   const { logoutUser, userId } = useAuth();
