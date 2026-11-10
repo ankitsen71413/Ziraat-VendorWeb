@@ -520,7 +520,8 @@ export default function ProductForm({
                       className="text-xs"
                       style={{ color: "var(--color-muted-text)" }}
                     >
-                      Batch {batchNumberVal} · Mfg {manufacturingDateVal} · Exp {expiryDateVal}
+                      Batch {batchNumberVal} · Mfg {manufacturingDateVal} · Exp{" "}
+                      {expiryDateVal}
                     </p>
                   )}
 
