@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import FormField from "@/features/deleteaccount/components/FormField";
+import FormField from "@/features/deleteaccount/components/Formfield";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

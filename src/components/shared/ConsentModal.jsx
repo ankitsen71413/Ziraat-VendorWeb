@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { CheckSquare, Square, FileText } from "lucide-react";
 import ModalWrapper from "@/components/shared/Modal";
-import consentData from "@/features/farmer-registration/data/consentdata.json";
+import consentData from "@/features/farmer-registration/data/consentData.json";
 import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
 
 export default function ConsentModal({

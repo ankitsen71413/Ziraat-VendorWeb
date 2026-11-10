@@ -1,7 +1,7 @@
 import React from "react";
 import useDeleteAccount from "../hooks/usedeleteaccount";
 import DeleteAccountInfo from "../components/Deleteacountinfo";
-import DeleteAccountForm from "../components/DeleteAccountForm";
+import DeleteAccountForm from "../components/Deleteaccountform";
 import DeleteAccountSuccess from "../components/Deleteaccountsuccess";
 
 const DeleteAccountPage = () => {
