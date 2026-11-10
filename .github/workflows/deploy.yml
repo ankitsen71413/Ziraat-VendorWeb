@@ -27,7 +27,6 @@ jobs:
         run: npm run build
         env:
           CI: false
-
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -36,5 +35,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          local-dir: ./public_html/ # matches outDir in vite.config.js
-          server-dir: /site1/ # your site folder on SmarterASP
+          local-dir: ./public_html/
+          server-dir: /ZiraatVendorApp/
