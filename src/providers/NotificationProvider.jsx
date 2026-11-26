@@ -7,8 +7,8 @@ import React, {
 } from "react";
 import * as signalR from "@microsoft/signalr";
 import { getItemFromLocalStorage } from "@/utils/localStorage";
+import { API_BASE_URL } from "@/api/config/apiBaseUrl";
 
-const API_BASE_URL = import.meta.env.VITE_ZIRAAT_BASE_URL?.replace(/\/+$/, "");
 const HUB_URL = `${API_BASE_URL}/signalr`;
 
 const MAX_STORED_NOTIFICATIONS = 50;

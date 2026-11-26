@@ -1,12 +1,13 @@
 import axios from "axios";
 import { USE_MOCK_API } from "@/api/config/apiMode";
+import { API_BASE_URL } from "@/api/config/apiBaseUrl";
 import {
   getItemFromLocalStorage,
   removeItemFromLocalStorage,
 } from "@/utils/localStorage";
 
 const axiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_ZIRAAT_BASE_URL,
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

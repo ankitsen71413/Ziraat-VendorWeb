@@ -1,107 +1,103 @@
-# Airbnb Clone
+# Ziraat Vendor Portal
 
-## Overview
+Ziraat Vendor Portal is the web application vendors use to manage their work on the Ziraat agriculture platform. It brings vendor onboarding, product operations, customer and order workflows, business reporting, and support tools together in one responsive interface.
 
-This project is a full-stack web application developed as a clone of Airbnb using the MERN stack (MongoDB, Express.js, React.js, Node.js). It aims to replicate the core functionality of Airbnb, allowing users to search for accommodations, view details, make bookings, and manage their listings.
-
-## Getting Started
-
-1. **Clone the Repository:**
-
-   ```bash
-   git clone https://github.com/rahul4019/airbnb-clone.git
-
-   ```
-
-2. **Install dependencies:**
-
-   Navigate to client directory and install frontend dependencies using yarn
-
-   ```
-   yarn install
-   ```
-
-   Similary navigate to api folder and install backend dependencies
-
-   ```
-   yarn install
-   ```
-
-3. **ENV variables:**
-
-   - create .env file in the client folder and add these variables
-
-     #### VITE_BASE_URL= http://localhost:4000
-
-     #### VITE_GOOGLE_CLIENT_ID= your google client id
-
-   - create .env file in the api folder and add these variables
-
-     #### PORT= 4000
-
-     #### DB_URL= your db url
-
-     #### JWT_SECRET= your secret (string)
-
-     #### JWT_EXPIRY= 20d
-
-     #### COOKIE_TIME= 7
-
-     #### SESSION_SECRET= your secret session (string)
-
-     #### CLOUDINARY_NAME= your secret session
-
-     #### CLOUDINARY_API_KEY= your cloudinary key
-
-     #### CLOUDINARY_API_SECRET= your cloudinary api secret
-
-     #### CLIENT_URL= http://localhost:5173
-
-4. **Run project:**
-   - Open terminal, navigate to client directory and run below command to start frontend
-   ```
-       yarn run dev
-   ```
-   - Open another terminal, navigate to api directory and run this command to start backend server
-   ```
-       yarn start
-   ```
+This repository contains the frontend application. The backend API is configured separately and is not included here.
 
 ## Features
 
-- **User Authentication:** Users can sign up, log in, and log out securely. Passwords are hashed for security.
-- **Google Login:** Users can sign up and log in using their gmail.
+- Vendor registration, profile completion, and account settings
+- Product catalog and inventory management, including expired products
+- Customer, order, and settlement workflows
+- Sales, product, fee, credit, and report dashboards
+- Notifications, help center, and support resources
+- Responsive layouts for desktop and mobile screens
+- Supporting agriculture and marketplace experiences for users
 
-  (client/public/assets/auth.png)
+## Technology
 
-- **Search Listings:** Users can search for accommodations.
+- React 18 and Vite
+- React Router for application routes
+- Axios for API communication
+- TanStack Query for server state and data fetching
+- Material UI, Tailwind CSS, and Radix UI components
+- Vite PWA plugin for progressive web app support
 
-  (client/public/assets/search.png)
+## Requirements
 
-- **View Listings:** Users can view detailed information about each accommodation, including photos, descriptions, amenities.
+- Node.js 20.19+ or 22.12+
+- npm
+- Access to the Ziraat backend API for live data
 
-  (client/public/assets/view.png)
+## Getting started
 
-- **Make Bookings:** Authenticated users can book accommodations for specific dates.
+Run these commands from the project root:
 
-   (client/public/assets/book.png)
+```bash
+npm ci
+```
 
-- **Manage Listings:** Hosts can create, edit, and delete their listings.
+Create a `.env.local` (or `.env`) file in the project root and configure the frontend environment variables:
 
-  (client/public/assets/manage.png)
+```dotenv
+# Required: base URL of the Ziraat backend API
+VITE_BASE_URL=http://localhost:4000
 
-- **Responsive Design:** The application is designed to be responsive and work seamlessly across different devices.
+# Notification API; use the backend URL if notifications share the same service
+VITE_NOTIFICATION_INSTANCE_URL=http://localhost:4000
 
-  (client/public/assets/hero.png)
+# API mode toggle: true for mock mode, false for live backend requests
+VITE_USE_MOCK_API=false
 
-## Technologies Used
+# Optional integrations
+VITE_GOOGLE_CLIENT_ID=
+VITE_WEATHER_BASE_URL=
+VITE_WEATHER_API_KEY=
+VITE_DEFAULT_ROLE=user
+```
 
-- **MongoDB:** NoSQL database for storing user data, listings.
-- **Express.js:** Web application framework for building the backend server.
-- **React.js:** JavaScript library for building the user interface.
-- **Node.js:** JavaScript runtime environment for executing server-side code.
-- **Tailwind CSS:** A utility-first CSS framework
-- **Shadcn:** UI library for styling based on Tailwind CSS
-- **JWT:** JSON Web Tokens for secure user authentication.
-- **Cloudinary:** Cloud-based image management for storing and serving images.
-- **Google Cloud:** For gmail based authentication
+Use the URLs and credentials supplied for your development environment. Vite loads environment variables when it starts, so restart the dev server after changing `.env.local`.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Vite serves the app at `http://localhost:5173` by default.
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_BASE_URL` | Base URL used for requests to the Ziraat backend and its SignalR notification hub. |
+| `VITE_NOTIFICATION_INSTANCE_URL` | Base URL for notification API requests. It can point to the same backend service. |
+| `VITE_USE_MOCK_API` | Set to `true` to enable mock API handling; otherwise, requests use the configured services. |
+| `VITE_GOOGLE_CLIENT_ID` | Google OAuth client ID used by the sign-in provider. |
+| `VITE_WEATHER_BASE_URL` | Base URL for the weather service. |
+| `VITE_WEATHER_API_KEY` | API key for the weather service. |
+| `VITE_DEFAULT_ROLE` | Default application role when one is not supplied; defaults to `user`. |
+
+Values exposed through `VITE_` are available to client-side code. Do not put private backend credentials or other server-side secrets in these variables.
+
+For compatibility with existing environments, `VITE_ZIRAAT_BASE_URL` is still accepted when `VITE_BASE_URL` is not set. New environments should use `VITE_BASE_URL`.
+
+## Available commands
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server. |
+| `npm run build` | Create a production build in `public_html/`. |
+| `npm run preview` | Serve the production build locally for review. |
+
+## Project structure
+
+- `src/features/` — vendor, customer, account, and agriculture feature areas
+- `src/api/` — API clients and request configuration
+- `src/services/` — service functions for application data
+- `src/routes/` — user and vendor route definitions
+- `public/` — static assets and public data files
+
+## Backend and deployment
+
+The frontend expects a separately running Ziraat backend for live API data. Set `VITE_BASE_URL` to the backend's reachable URL before starting the development server or building the application. The production build is written to `public_html/`; deploy that directory to a static web host configured to serve the application entry point for client-side routes.
