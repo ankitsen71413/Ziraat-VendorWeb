@@ -26,7 +26,7 @@ export const getProfileSection = async (userId) =>
 export const login = async (credentials) => {
   const { data } = await axiosInstance.post(
     "/api/core/account/login",
-    credentials,
+    { role: "vendor", ...credentials },
     { headers: { "Content-Type": "application/json" } }
   );
   return data;
@@ -34,7 +34,10 @@ export const login = async (credentials) => {
 // -----------------------User Profile-----------------------------
 
 export const saveProfileSection = async (data) => {
-  const response = await axiosInstance.post("/api/core/userProfile", data);
+  const response = await axiosInstance.post("/api/core/userProfile", {
+    role: "vendor",
+    ...data,
+  });
   return response.data;
 };
 
@@ -275,7 +278,7 @@ export const getVendorVerification = async (vendorId) =>
 export const userExists = async (user) => {
   const { data } = await axiosInstance.post(
     `/api/core/userProfile/CheckExistingEmailandPhoneNumber/`,
-    user
+    { role: "vendor", ...user }
   );
   return data;
 };
