@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { Route } from "react-router-dom";
 import ProtectedRoute from "@/components/shared/ProtectedRoute";
 import PublicRoute from "@/components/shared/PublicRoute";
@@ -15,6 +16,9 @@ import OperationsScreen from "@/features/supplier-registration/screens/Operation
 import SupportScreen from "@/features/supplier-registration/screens/SupportScreen";
 import FinancialScreen from "@/features/supplier-registration/screens/FinancialScreen";
 import BankAccountScreen from "@/features/supplier-registration/screens/BankAccountScreen";
+const CoverageAreaScreen = lazy(
+  () => import("@/features/supplier-registration/screens/CoverageAreaScreen"),
+);
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import SalesManagement from "@/features/dashboard/farmer-dashboard/pages/SalesManagement";
 import CreditManagement from "@/features/dashboard/farmer-dashboard/pages/CreditManagement";
@@ -56,6 +60,7 @@ import AllCustomerOrders from "@/features/vendor/customers/customerorders/AllCus
 import VendorOffers from "@/features/auth/pages/VendorOffers/Pages/VendorOffers";
 import VendorOfferUsage from "@/features/auth/pages/VendorOffers/Pages/OfferUsage";
 import OrderNotifications from "@/features/notifications/pages/OrderNotifications";
+import VendorMessages from "@/features/vendor/messages/pages/VendorMessages";
 import DeleteAccountPage from "@/features/deleteaccount/pages/DeleteAccountPage";
 import ExpiredProducts from "@/features/vendor/products/pages/ExpiredProducts";
 
@@ -99,6 +104,7 @@ const VendorRoutes = [
       <Route path="vendor-customer-list" element={<VendorCustomerList />} />
       <Route path="/menu" element={<VendorMenu />} />
       <Route path="/about-us" element={<AboutUs />} />
+      <Route path="/messages" element={<VendorMessages />} />
       <Route path="/vendor/help" element={<VendorHelpCenter />} />
       <Route path="/change-password" element={<ChangePassword />} />
       <Route path="/my-orders" element={<MyOrders />} />
@@ -139,6 +145,7 @@ const VendorRoutes = [
         <Route path="user-management" element={<UserManagementPanel />} />
       </Route>
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
+      <Route path="/supplier-coverage-area" element={<CoverageAreaScreen />} />
       <Route path="/license-screen" element={<LicenseScreen />} />
       <Route path="/profile-screen" element={<EditProfileScreen />} />
       <Route path="/product-screen" element={<ProductsScreen />} />

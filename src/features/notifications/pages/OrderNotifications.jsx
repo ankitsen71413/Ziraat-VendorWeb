@@ -16,6 +16,7 @@ import {
   CheckSquare,
   Square,
   ListChecks,
+  MessageSquare,
 } from "lucide-react";
 
 // ─────────────────────────────────────────
@@ -75,6 +76,22 @@ const alertVisuals = {
   settlement_reminder: {
     icon: CircleDollarSign,
     accent: "var(--color-secondary)",
+  },
+  "admin-message": {
+    icon: MessageSquare,
+    accent: "var(--color-primary)",
+  },
+  "verification-approved": {
+    icon: PackageCheck,
+    accent: "var(--color-primary)",
+  },
+  "verification-rejected": {
+    icon: AlertTriangle,
+    accent: "var(--color-error)",
+  },
+  "license-expiry": {
+    icon: AlertTriangle,
+    accent: "var(--color-error)",
   },
 };
 

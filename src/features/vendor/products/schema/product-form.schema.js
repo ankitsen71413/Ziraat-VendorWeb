@@ -11,6 +11,11 @@ const variationSchema = z
   .object({
     id: z.union([z.string(), z.number()]).optional(),
     value: z.string().min(1, "Required Field"),
+    name: z.string().optional(),
+    normalizedName: z.string().optional(),
+    sku: z.string().optional(),
+    gtin: z.string().optional(),
+    optionCombinations: z.array(z.any()).optional(),
     maximumRetailPrice: z.union([z.string(), z.number()]).optional(),
     assignedPrice: z.union([z.string(), z.number()]).optional(),
     taxRate: z.union([z.string(), z.number()]).optional(),

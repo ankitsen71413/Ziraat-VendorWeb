@@ -2,6 +2,16 @@ import { useEffect, useState } from "react";
 import { QueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import axiosInstance from "@/api/client/axiosInstance";
+import { API_BASE_URL } from "@/api/config/apiBaseUrl";
+
+const resolveFileUrl = (url) => {
+  if (!url) return "#";
+  if (/^https?:\/\//i.test(url)) return url;
+  const base = (API_BASE_URL || "").replace(/\/+$/, "");
+  const path = url.startsWith("/") ? url : `/${url}`;
+  return `${base}${path}`;
+};
 
 import Spinner from "@/components/ui/Spinner";
 
@@ -109,6 +119,57 @@ export default function VendorProfileScreen() {
 
   const [deleteSection, setDeleteSection] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [verificationStatus, setVerificationStatus] = useState("Inactive");
+  const [rejectionReason, setRejectionReason] = useState("");
+  const [isSubmittingVerification, setIsSubmittingVerification] = useState(false);
+
+  const refreshVerificationStatus = () => {
+    axiosInstance
+      .get("/api/vendors/verification-status")
+      .then((res) => {
+        if (res?.data?.status) {
+          setVerificationStatus(res.data.status);
+          setRejectionReason(res.data.rejectionReason || "");
+        }
+      })
+      .catch(() => {});
+  };
+
+  useEffect(() => {
+    let active = true;
+    axiosInstance
+      .get("/api/vendors/verification-status")
+      .then((res) => {
+        if (active && res?.data?.status) {
+          setVerificationStatus(res.data.status);
+          setRejectionReason(res.data.rejectionReason || "");
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [userId]);
+
+  const handleSubmitForVerification = async () => {
+    try {
+      setIsSubmittingVerification(true);
+      const res = await axiosInstance.post("/api/vendors/submit-verification");
+      if (res?.data?.status) {
+        setVerificationStatus(res.data.status);
+      } else {
+        setVerificationStatus("UnderVerification");
+      }
+      setRejectionReason("");
+      toast.success("Profile submitted for verification!");
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.error || "Failed to submit for verification.",
+      );
+    } finally {
+      setIsSubmittingVerification(false);
+    }
+  };
 
   // const { data: userProfileData } = useProfileQuery(userId);
 
@@ -272,6 +333,7 @@ export default function VendorProfileScreen() {
       toast.success(config.success);
 
       setDeleteSection(null);
+      refreshVerificationStatus();
     } catch (error) {
       console.error("Delete failed:", error);
       toast.error("Failed to delete item");
@@ -515,7 +577,8 @@ export default function VendorProfileScreen() {
           <VendorProfileHeader
             data={userProfileData}
             onEdit={() => navigate("/profile-screen")}
-            onProfilePicUploaded={handleProfilePicUploaded}
+            onProfilePicUploaded={refreshVerificationStatus}
+            isVerified={verificationStatus === "Active"}
           />
         </div>
 
@@ -531,6 +594,11 @@ export default function VendorProfileScreen() {
               "Financial",
               "Support",
             ].filter((s) => !missingSections.includes(s.toLowerCase()))}
+            verificationStatus={verificationStatus}
+            rejectionReason={rejectionReason}
+            onSubmitForVerification={handleSubmitForVerification}
+            isSubmittingVerification={isSubmittingVerification}
+            onSetCoverageArea={() => navigate("/supplier-coverage-area")}
           />
         </div>
       </div>
@@ -851,7 +919,7 @@ export default function VendorProfileScreen() {
                       <div className="flex flex-col gap-2">
                         {license?.licenseDocument?.fileUrl && (
                           <a
-                            href={license.licenseDocument.fileUrl}
+                            href={resolveFileUrl(license.licenseDocument.fileUrl)}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-primary)] hover:underline"
@@ -866,7 +934,7 @@ export default function VendorProfileScreen() {
                             {license.additionalDocuments.map((doc, index) => (
                               <a
                                 key={index}
-                                href={doc.fileUrl}
+                                href={resolveFileUrl(doc.fileUrl)}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="inline-flex items-center gap-2 text-[11px] text-[var(--color-secondary)] hover:underline"

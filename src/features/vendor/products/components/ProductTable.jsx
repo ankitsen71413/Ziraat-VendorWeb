@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Pencil, ArrowUpDown, Trash2, ArrowRight } from "lucide-react";
+import { Fragment, useState } from "react";
+import { Pencil, ArrowUpDown, Trash2, ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 
 import ProductDetailsModal from "./ProductDetailsModal";
 import Spinner from "@/components/ui/Spinner";
@@ -16,6 +16,11 @@ export default function ProductTable({
 }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [open, setOpen] = useState(false);
+  const [expandedIds, setExpandedIds] = useState({});
+
+  const toggleExpand = (id) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   // ================= SORT =================
   const handleSort = (key) => {
@@ -109,78 +114,137 @@ export default function ProductTable({
 
             {/* BODY */}
             <tbody>
-              {products.map((p) => (
-                <tr
-                  key={p.id}
-                  className="border-b hover:bg-[var(--color-gray)]/40 transition cursor-pointer"
-                >
-                  <td
-                    className="px-6 py-4 text-sm font-medium hover:underline"
-                    style={{ color: "var(--color-primary)" }}
-                    onClick={() => handleView(p)}
-                  >
-                    {p.productName}
-                  </td>
+              {products.map((p) => {
+                const hasVariations = Array.isArray(p.variations) && p.variations.length > 0;
+                const isExpanded = !!expandedIds[p.id];
 
-                  <td className="px-6 py-4 font-semibold text-sm">
-                    {p.batchNumber}
-                  </td>
+                return (
+                  <Fragment key={p.id}>
+                    <tr className="border-b hover:bg-[var(--color-gray)]/40 transition cursor-pointer">
+                      <td className="px-6 py-4 text-sm font-medium">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="hover:underline"
+                            style={{ color: "var(--color-primary)" }}
+                            onClick={() => handleView(p)}
+                          >
+                            {p.productName}
+                          </span>
+                          {hasVariations && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleExpand(p.id);
+                              }}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary-light)] transition"
+                            >
+                              {isExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                              {isExpanded ? "Hide Variants" : `Open Variants (${p.variations.length})`}
+                            </button>
+                          )}
+                        </div>
+                      </td>
 
-                  <td className="px-6 py-4 text-sm">
-                    {new Date(p.manufacturingDate).toLocaleDateString()}
-                  </td>
+                      <td className="px-6 py-4 font-semibold text-sm">
+                        {p.batchNumber}
+                      </td>
 
-                  <td className="px-6 py-4 text-sm">
-                    {p.expiryDate
-                      ? new Date(p.expiryDate).toLocaleDateString()
-                      : "—"}
-                  </td>
+                      <td className="px-6 py-4 text-sm">
+                        {new Date(p.manufacturingDate).toLocaleDateString()}
+                      </td>
 
-                  {/* <td className="px-6 py-4 text-sm">
-                    ₹{p.maximumRetailPrice}
-                  </td>
+                      <td className="px-6 py-4 text-sm">
+                        {p.expiryDate
+                          ? new Date(p.expiryDate).toLocaleDateString()
+                          : "—"}
+                      </td>
 
-                  <td className="px-10 py-4 text-sm">₹{p.discountPrice}</td> */}
+                      {/* <td className="px-6 py-4 text-sm">
+                        ₹{p.maximumRetailPrice}
+                      </td>
 
-                  <td className="px-6 py-4 text-sm">{p.stockQuantity}</td>
+                      <td className="px-10 py-4 text-sm">₹{p.discountPrice}</td> */}
 
-                  <td className="px-6 py-4 text-center text-sm">
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                        p.isActive
-                          ? "bg-green-100 text-[var(--color-primary)]"
-                          : "bg-red-100 text-[var(--color-error)]"
-                      }`}
-                    >
-                      {p.isActive ? "Active" : "Inactive"}
-                    </span>
-                  </td>
+                      <td className="px-6 py-4 text-sm">{p.stockQuantity}</td>
 
-                  {/* ACTIONS */}
-                  <td className="px-6 py-4 text-right">
-                    <div className="flex justify-end items-center gap-2">
-                      <button onClick={() => onEdit(p)}>
-                        <Pencil size={16} />
-                      </button>
+                      <td className="px-6 py-4 text-center text-sm">
+                        <span
+                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                            p.isActive
+                              ? "bg-green-100 text-[var(--color-primary)]"
+                              : "bg-red-100 text-[var(--color-error)]"
+                          }`}
+                        >
+                          {p.isActive ? "Active" : "Inactive"}
+                        </span>
+                      </td>
 
-                      <button
-                        onClick={() => onRemove(p)}
-                        className="text-[var(--color-error)]"
-                      >
-                        <Trash2 size={16} />
-                      </button>
+                      {/* ACTIONS */}
+                      <td className="px-6 py-4 text-right">
+                        <div className="flex justify-end items-center gap-2">
+                          <button onClick={() => onEdit(p)}>
+                            <Pencil size={16} />
+                          </button>
 
-                      {/* VIEW BUTTON */}
-                      <button
-                        onClick={() => handleView(p)}
-                        className="flex items-center justify-center text-[var(--color-primary)]"
-                      >
-                        <ArrowRight size={16} />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                          <button
+                            onClick={() => onRemove(p)}
+                            className="text-[var(--color-error)]"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+
+                          {/* VIEW BUTTON */}
+                          <button
+                            onClick={() => handleView(p)}
+                            className="flex items-center justify-center text-[var(--color-primary)]"
+                          >
+                            <ArrowRight size={16} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    {hasVariations && isExpanded &&
+                      p.variations.map((v, idx) => (
+                        <tr
+                          key={`${p.id}-var-${v.id ?? idx}`}
+                          className="border-b bg-[var(--color-gray)]/20 text-xs"
+                        >
+                          <td className="pl-12 pr-6 py-2.5 font-medium text-[var(--color-black)]">
+                            ↳ {v.name || v.value || v.optionName || `Variant ${idx + 1}`}
+                          </td>
+                          <td className="px-6 py-2.5 text-[var(--color-black)]/70">
+                            {p.batchNumber || "—"}
+                          </td>
+                          <td className="px-6 py-2.5 text-[var(--color-black)]/70">
+                            MRP: {v.maximumRetailPrice != null ? `₹${v.maximumRetailPrice}` : "—"}
+                          </td>
+                          <td className="px-6 py-2.5 text-[var(--color-black)]/70">
+                            Sale: {v.assignedPrice != null ? `₹${v.assignedPrice}` : "—"}
+                          </td>
+                          <td className="px-6 py-2.5 font-medium">
+                            {v.stockQuantity ?? 0}
+                          </td>
+                          <td className="px-6 py-2.5 text-center">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-green-100 text-[var(--color-primary)]">
+                              Variant
+                            </span>
+                          </td>
+                          <td className="px-6 py-2.5 text-right">
+                            <button
+                              type="button"
+                              onClick={() => onEdit(p)}
+                              className="text-[var(--color-primary)] hover:underline text-xs"
+                            >
+                              Edit
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>

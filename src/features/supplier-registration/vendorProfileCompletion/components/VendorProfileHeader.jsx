@@ -19,7 +19,7 @@ import { useUpdateProfileMutation } from "../../hooks/vendorQueryHooks";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
 import useIsMobile from "@/hooks/useInMobile";
 
-export default function VendorProfileHeader({ data, onEdit }) {
+export default function VendorProfileHeader({ data, onEdit, onProfilePicUploaded, isVerified = false }) {
   const fileInputRef = useRef(null);
 
   const isMobile = useIsMobile(1024);
@@ -87,6 +87,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
       });
       toast.success("Profile picture removed");
       setIsDeleteModalOpen(false);
+      if (onProfilePicUploaded) onProfilePicUploaded();
     } catch (err) {
       toast.error("Failed to remove picture");
     }
@@ -124,6 +125,7 @@ export default function VendorProfileHeader({ data, onEdit }) {
       });
 
       toast.success("Profile picture updated");
+      if (onProfilePicUploaded) onProfilePicUploaded();
     } catch (err) {
       toast.error("Failed to update picture");
     } finally {
@@ -252,7 +254,9 @@ export default function VendorProfileHeader({ data, onEdit }) {
             {name || "N/A"}
           </h2>
 
-          <CheckCircle2Icon className="h-5 w-5 md:h-6 md:w-6 text-blue-500 flex-shrink-0" />
+          {isVerified && (
+            <CheckCircle2Icon className="h-5 w-5 md:h-6 md:w-6 text-blue-500 flex-shrink-0" />
+          )}
         </div>
 
         {/* Divider */}

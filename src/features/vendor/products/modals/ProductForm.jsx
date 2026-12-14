@@ -55,15 +55,18 @@ export default function ProductForm({
     }));
   }, [taxRatesData]);
 
-  /* ---------------- VARIATIONS (from product.options) ---------------- */
-  // Admin catalog search returns `options`; the vendor's own product list
-  // (edit mode) returns the same data under `availableOptions` instead —
-  // check both so size detection works for both add and edit.
-  const variantOption = useMemo(
-    () =>
-      (initialData?.options ?? initialData?.availableOptions)?.find(
-        (o) => o.values?.length > 0,
-      ),
+  /* ---------------- VARIATIONS (from Admin product.variations) ---------------- */
+  const getVariantLabel = (v) =>
+    v?.name ||
+    v?.normalizedName ||
+    (Array.isArray(v?.optionCombinations) && v.optionCombinations.length > 0
+      ? v.optionCombinations.map((c) => c.value).join(" ")
+      : "") ||
+    v?.value ||
+    "Variant";
+
+  const productVariations = useMemo(
+    () => (Array.isArray(initialData?.variations) ? initialData.variations : []),
     [initialData],
   );
 
@@ -74,9 +77,8 @@ export default function ProductForm({
 
   // Only ONE variant chip open at a time — accordion style.
   // Closing a chip does NOT clear its values; it just hides the inputs.
-  // Defaults to the first size so the form arrives already open.
   const [openVariantValue, setOpenVariantValue] = useState(
-    variantOption?.values?.[0]?.display ?? null,
+    productVariations.length > 0 ? getVariantLabel(productVariations[0]) : null,
   );
 
   const toggleVariant = (valueKey) => {
@@ -101,28 +103,35 @@ export default function ProductForm({
         variations: [],
       });
 
-      // Auto-generate one fixed row per available option value —
-      // vendor only fills in the details for the sizes they carry.
-      if (variantOption?.values?.length) {
-        replace(
-          variantOption.values.map((v, i) => ({
-            id: 0,
-            value: v.display,
-            maximumRetailPrice: "",
-            assignedPrice: "",
-            taxRate: "",
-            stockQuantity: "",
-            isAvailableForCreditBuyers: true,
-            creditSaleHikePercentage: "",
-            sortIndex: i,
-          })),
-        );
-        // Keep the first size open by default instead of collapsing everything.
-        setOpenVariantValue(variantOption.values[0].display);
+      if (productVariations.length > 0) {
+        const mapped = productVariations.map((v, i) => ({
+          id: 0,
+          value: getVariantLabel(v),
+          name: v.name || getVariantLabel(v),
+          normalizedName:
+            v.normalizedName ||
+            getVariantLabel(v).toLowerCase().replace(/\s+/g, "-"),
+          sku: v.sku || "",
+          gtin: v.gtin || "",
+          optionCombinations: Array.isArray(v.optionCombinations)
+            ? v.optionCombinations
+            : [],
+          maximumRetailPrice: "",
+          assignedPrice: "",
+          taxRate: "",
+          stockQuantity: "",
+          isAvailableForCreditBuyers: true,
+          creditSaleHikePercentage: "",
+          sortIndex: i,
+        }));
+        replace(mapped);
+        setOpenVariantValue(mapped[0].value);
+      } else {
+        setOpenVariantValue(null);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, initialData, variantOption, reset]);
+  }, [mode, initialData, productVariations, reset]);
 
   useEffect(() => {
     if (initialData && mode === "edit") {
@@ -158,40 +167,33 @@ export default function ProductForm({
         }
       });
 
-      // Build fixed rows from the option's values, prefilling pricing/stock
-      // from any matching existing variation.
-      if (variantOption?.values?.length) {
-        const existing = Array.isArray(initialData.variations)
-          ? initialData.variations
-          : [];
-
-        replace(
-          variantOption.values.map((v, i) => {
-            const match = existing.find(
-              (ev) => ev.optionCombinations?.[0]?.value === v.display,
-            );
-
-            return {
-              id: match?.id || 0,
-              value: v.display,
-              maximumRetailPrice: match?.maximumRetailPrice ?? "",
-              assignedPrice: match?.assignedPrice ?? "",
-              taxRate: match?.taxRate ?? "",
-              stockQuantity: match?.stockQuantity ?? "",
-              isAvailableForCreditBuyers:
-                match?.isAvailableForCreditBuyers ?? true,
-              creditSaleHikePercentage: match?.creditSaleHikePercentage ?? "",
-              sortIndex: i,
-            };
-          }),
-        );
-
-        // Keep the first size open by default instead of collapsing everything.
-        setOpenVariantValue(variantOption.values[0].display);
+      if (productVariations.length > 0) {
+        const mapped = productVariations.map((ev, i) => ({
+          id: ev.id || 0,
+          value: getVariantLabel(ev),
+          name: ev.name || getVariantLabel(ev),
+          normalizedName:
+            ev.normalizedName ||
+            getVariantLabel(ev).toLowerCase().replace(/\s+/g, "-"),
+          sku: ev.sku || "",
+          gtin: ev.gtin || "",
+          optionCombinations: Array.isArray(ev.optionCombinations)
+            ? ev.optionCombinations
+            : [],
+          maximumRetailPrice: ev.maximumRetailPrice ?? "",
+          assignedPrice: ev.assignedPrice ?? "",
+          taxRate: ev.taxRate ?? "",
+          stockQuantity: ev.stockQuantity ?? "",
+          isAvailableForCreditBuyers: ev.isAvailableForCreditBuyers ?? true,
+          creditSaleHikePercentage: ev.creditSaleHikePercentage ?? "",
+          sortIndex: ev.sortIndex ?? i,
+        }));
+        replace(mapped);
+        setOpenVariantValue(mapped[0].value);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialData, mode, variantOption, setValue]);
+  }, [initialData, mode, productVariations, setValue]);
 
   const isActive = useWatch({ control, name: "isActive" });
   const watchedVariations = useWatch({ control, name: "variations" }) || [];
@@ -308,7 +310,7 @@ export default function ProductForm({
       (v) => v.stockQuantity !== "" && v.stockQuantity !== undefined,
     );
 
-    if (variantOption && touchedVariations.length > 0) {
+    if (productVariations.length > 0 && touchedVariations.length > 0) {
       const builtVariations = touchedVariations.map((v, i) => {
         const rowSale = Number(v.assignedPrice) || 0;
         const rowTax = Number(v.taxRate) || 0;
@@ -322,10 +324,11 @@ export default function ProductForm({
 
         return {
           id: v.id || 0,
-          name: `${initialData?.name ?? initialData?.productName ?? ""} - ${v.value}`.trim(),
-          normalizedName: v.value.toLowerCase().replace(/\s+/g, "-"),
-          sku: "",
-          gtin: "",
+          name: v.name || v.value,
+          normalizedName:
+            v.normalizedName || v.value.toLowerCase().replace(/\s+/g, "-"),
+          sku: v.sku || "",
+          gtin: v.gtin || "",
           maximumRetailPrice: Number(v.maximumRetailPrice) || 0,
           assignedPrice: rowSale,
           discountPrice: rowSale,
@@ -338,15 +341,10 @@ export default function ProductForm({
           isAvailableForCreditBuyers: rowCreditAvail,
           stockQuantity: Number(v.stockQuantity) || 0,
           isActive: formData.isActive ?? true,
-          sortIndex: i,
-          optionCombinations: [
-            {
-              optionId: variantOption.id,
-              optionName: variantOption.name,
-              value: v.value,
-              sortIndex: 0,
-            },
-          ],
+          sortIndex: v.sortIndex ?? i,
+          optionCombinations: Array.isArray(v.optionCombinations)
+            ? v.optionCombinations
+            : [],
         };
       });
 
@@ -401,6 +399,15 @@ export default function ProductForm({
     onSubmit(payload);
   };
 
+  const handleFormInvalid = (formErrors) => {
+    if (Array.isArray(formErrors?.variations)) {
+      const firstErrIdx = formErrors.variations.findIndex(Boolean);
+      if (firstErrIdx !== -1 && variationFields[firstErrIdx]) {
+        setOpenVariantValue(variationFields[firstErrIdx].value);
+      }
+    }
+  };
+
   return (
     <div className="h-[75vh] overflow-y-auto py-2 bg-[var(--color-white)] rounded-xl pr-2">
       <div className="space-y-2">
@@ -417,8 +424,8 @@ export default function ProductForm({
           </div>
         )}
         <FormProvider {...methods}>
-          {/* ── VARIATIONS AT TOP (e.g. Size → KG) ── */}
-          {variantOption && variationFields.length > 0 && (
+          {/* ── VARIATIONS AT TOP (Admin-created variants) ── */}
+          {productVariations.length > 0 && variationFields.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <Layers size={16} style={{ color: "var(--color-primary)" }} />
@@ -426,7 +433,7 @@ export default function ProductForm({
                   className="text-sm font-semibold"
                   style={{ color: "var(--color-black)" }}
                 >
-                  Choose {variantOption.name}
+                  Select Variant
                 </h3>
               </div>
 
@@ -434,7 +441,7 @@ export default function ProductForm({
                 className="text-xs"
                 style={{ color: "var(--color-muted-text)" }}
               >
-                Tap a size to add its pricing and stock
+                Tap a variant to add its pricing and stock
               </p>
 
               {/* Chip row — one small toggle button per size */}
@@ -670,7 +677,7 @@ export default function ProductForm({
           )}
 
           {/* ── PLAIN PRODUCT FIELDS (only when there are no size/weight options) ── */}
-          {!variantOption && (
+          {productVariations.length === 0 && (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <FormPhoneInput
@@ -866,7 +873,7 @@ export default function ProductForm({
             onCancel={onClose}
             disabled={isSubmitting || isLoading}
             loading={isSubmitting || isLoading}
-            onSubmit={handleSubmit(handleFormSubmit)}
+            onSubmit={handleSubmit(handleFormSubmit, handleFormInvalid)}
           />
         </FormProvider>
       </div>

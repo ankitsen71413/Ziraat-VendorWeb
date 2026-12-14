@@ -471,6 +471,13 @@ const onSubmit = async (values) => {
        ✅ MAIN LICENSE FILE
     ============================ */
 
+    const extractUploadedUrl = (res) =>
+      typeof res === "string"
+        ? res
+        : res?.data && typeof res.data === "string"
+          ? res.data
+          : res?.fileUrl || res?.url || res?.data?.fileUrl || "";
+
     let licenseFileUrl =
       lic?.licenseDocument?.fileUrl ||
       lic?.licenseDocument?.url ||
@@ -493,8 +500,10 @@ const onSubmit = async (values) => {
           FileCategory: "documents",
         });
 
-      licenseFileUrl =
-        res?.data?.fileUrl || "";
+      licenseFileUrl = extractUploadedUrl(res);
+      if (!licenseFileUrl) {
+        throw new Error("Failed to upload licence document.");
+      }
     }
 
     /* ============================
@@ -543,8 +552,10 @@ const onSubmit = async (values) => {
               FileCategory: "documents",
             });
 
-          fileUrl =
-            res?.data?.fileUrl || "";
+          fileUrl = extractUploadedUrl(res);
+          if (!fileUrl) {
+            throw new Error("Failed to upload supporting document.");
+          }
         }
 
         additionalDocuments.push({

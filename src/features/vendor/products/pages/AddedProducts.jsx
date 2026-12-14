@@ -25,6 +25,7 @@ import {
 import { useVendorProducts } from "../hooks/useVendorProducts";
 import { useAdminProducts } from "../hooks/useAdminProducts";
 import { useAuth } from "@/providers/AuthContext";
+import { getProductById } from "@/services/product.service";
 import ProductForm from "../modals/ProductForm";
 
 export default function AddedProducts() {
@@ -119,9 +120,14 @@ export default function AddedProducts() {
   /* ---------------- UI HELPERS ---------------- */
   const closeFilters = () => setFiltersOpen(false);
 
-  const openAddForm = (product) => {
+  const openAddForm = async (product) => {
     setFiltersOpen(false);
-    setSelectedProduct(product);
+    try {
+      const fullProduct = await getProductById(product.id);
+      setSelectedProduct(fullProduct ? { ...product, ...fullProduct } : product);
+    } catch {
+      setSelectedProduct(product);
+    }
     setAddOpen(true);
   };
 

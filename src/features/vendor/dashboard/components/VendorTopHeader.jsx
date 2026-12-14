@@ -148,7 +148,7 @@
 // }
 
 import { NavLink, useNavigate } from "react-router-dom";
-import { Package, Bell, Menu, Home, Info, BarChart, User2 } from "lucide-react";
+import { Package, Bell, Menu, Home, Info, BarChart, User2, MessageSquare } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import VendorDropdownPanel from "./VendorDropdownPanel";
 import ContentWrapper from "@/components/shared/ContentWrapper";
@@ -176,6 +176,7 @@ function useVendorLinks() {
           icon: <BarChart size={16} />,
         },
         { name: "About", path: "/about-us", icon: <Info size={16} /> },
+        { name: "Messages", path: "/messages", icon: <MessageSquare size={16} /> },
       ].filter(Boolean),
     [allowed], // ✅ fixed: allowed is now a dependency
   );

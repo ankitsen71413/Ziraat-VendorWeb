@@ -25,6 +25,9 @@ import FinancialDashboard from "@/features/dashboard/farmer-dashboard/pages/Fina
 import ProductManagement from "@/features/dashboard/farmer-dashboard/pages/ProductManagement";
 import VendorOnboarding from "@/features/dashboard/farmer-dashboard/pages/VenderOnboarding";
 import VendorProfileScreen from "@/features/supplier-registration/vendorProfileCompletion/VendorProfileScreen";
+const CoverageAreaScreen = lazy(
+  () => import("@/features/supplier-registration/screens/CoverageAreaScreen"),
+);
 
 const IndexPage = lazy(() => import("@/features/IndexPage"));
 const CompanyDetails = lazy(
@@ -125,6 +128,7 @@ export default [
       <Route path="/talk-with-expert" element={<TalkWithExpert />} />
       <Route path="/cart" element={<CartPage />} />
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
+      <Route path="/supplier-coverage-area" element={<CoverageAreaScreen />} />
 
       {/* <Route path="/bussiness-screen" element={<BusinessScreen />} /> */}
 
