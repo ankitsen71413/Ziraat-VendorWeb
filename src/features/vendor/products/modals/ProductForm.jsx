@@ -6,7 +6,7 @@ import FormDateInput from "@/components/shared/custom-inputs/FormDateInput";
 import SingleSelectInput from "@/components/shared/form/inputs/SingleSelectInput";
 import { productSchema } from "../schema/product-form.schema";
 import FormActions from "@/features/supplier-registration/vendorProfileCompletion/components/FormActions";
-import { CheckSquare, Square, Layers } from "lucide-react";
+import { CheckSquare, Square, Layers, Plus, X } from "lucide-react";
 import { BreakdownRow } from "../components/BreakdownRow";
 import { useTaxRatesQuery } from "@/hooks/useProductsQuery";
 
@@ -70,24 +70,45 @@ export default function ProductForm({
     [initialData],
   );
 
-  const { fields: variationFields, replace } = useFieldArray({
+  const {
+    fields: variationFields,
+    replace,
+    append,
+    remove,
+  } = useFieldArray({
     control,
     name: "variations",
   });
 
-  // Only ONE variant chip open at a time — accordion style.
-  // Closing a chip does NOT clear its values; it just hides the inputs.
-  const [openVariantValue, setOpenVariantValue] = useState(
-    productVariations.length > 0 ? getVariantLabel(productVariations[0]) : null,
-  );
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
+  const openIndex =
+    variationFields.length > 0
+      ? Math.min(activeTabIndex, variationFields.length - 1)
+      : -1;
 
-  const toggleVariant = (valueKey) => {
-    setOpenVariantValue((prev) => (prev === valueKey ? null : valueKey));
+  const buildVariationRow = (v, index, existing = null) => {
+    const label = getVariantLabel(v);
+    return {
+      id: existing?.id ?? v?.id ?? 0,
+      value: label,
+      name: v?.name || label,
+      normalizedName:
+        v?.normalizedName || label.toLowerCase().replace(/\s+/g, "-"),
+      sku: v?.sku || "",
+      gtin: v?.gtin || "",
+      optionCombinations: Array.isArray(v?.optionCombinations)
+        ? v.optionCombinations
+        : [],
+      maximumRetailPrice: existing?.maximumRetailPrice ?? "",
+      assignedPrice: existing?.assignedPrice ?? "",
+      taxRate: existing?.taxRate ?? "",
+      stockQuantity: existing?.stockQuantity ?? "",
+      isAvailableForCreditBuyers:
+        existing?.isAvailableForCreditBuyers ?? true,
+      creditSaleHikePercentage: existing?.creditSaleHikePercentage ?? "",
+      sortIndex: v?.sortIndex ?? index,
+    };
   };
-
-  const openIndex = variationFields.findIndex(
-    (f) => f.value === openVariantValue,
-  );
 
   /* ---------------- INITIAL DATA MAPPING ---------------- */
 
@@ -104,30 +125,11 @@ export default function ProductForm({
       });
 
       if (productVariations.length > 0) {
-        const mapped = productVariations.map((v, i) => ({
-          id: 0,
-          value: getVariantLabel(v),
-          name: v.name || getVariantLabel(v),
-          normalizedName:
-            v.normalizedName ||
-            getVariantLabel(v).toLowerCase().replace(/\s+/g, "-"),
-          sku: v.sku || "",
-          gtin: v.gtin || "",
-          optionCombinations: Array.isArray(v.optionCombinations)
-            ? v.optionCombinations
-            : [],
-          maximumRetailPrice: "",
-          assignedPrice: "",
-          taxRate: "",
-          stockQuantity: "",
-          isAvailableForCreditBuyers: true,
-          creditSaleHikePercentage: "",
-          sortIndex: i,
-        }));
-        replace(mapped);
-        setOpenVariantValue(mapped[0].value);
+        const firstTab = buildVariationRow(productVariations[0], 0);
+        replace([firstTab]);
+        setActiveTabIndex(0);
       } else {
-        setOpenVariantValue(null);
+        setActiveTabIndex(0);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -168,28 +170,11 @@ export default function ProductForm({
       });
 
       if (productVariations.length > 0) {
-        const mapped = productVariations.map((ev, i) => ({
-          id: ev.id || 0,
-          value: getVariantLabel(ev),
-          name: ev.name || getVariantLabel(ev),
-          normalizedName:
-            ev.normalizedName ||
-            getVariantLabel(ev).toLowerCase().replace(/\s+/g, "-"),
-          sku: ev.sku || "",
-          gtin: ev.gtin || "",
-          optionCombinations: Array.isArray(ev.optionCombinations)
-            ? ev.optionCombinations
-            : [],
-          maximumRetailPrice: ev.maximumRetailPrice ?? "",
-          assignedPrice: ev.assignedPrice ?? "",
-          taxRate: ev.taxRate ?? "",
-          stockQuantity: ev.stockQuantity ?? "",
-          isAvailableForCreditBuyers: ev.isAvailableForCreditBuyers ?? true,
-          creditSaleHikePercentage: ev.creditSaleHikePercentage ?? "",
-          sortIndex: ev.sortIndex ?? i,
-        }));
+        const mapped = productVariations.map((ev, i) =>
+          buildVariationRow(ev, i, ev),
+        );
         replace(mapped);
-        setOpenVariantValue(mapped[0].value);
+        setActiveTabIndex(0);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -399,11 +384,53 @@ export default function ProductForm({
     onSubmit(payload);
   };
 
+  const selectedVariantLabels = watchedVariations.map((v) => v?.value).filter(Boolean);
+
+  const handleAddMoreVariant = () => {
+    const nextVariant = productVariations.find(
+      (pv) => !selectedVariantLabels.includes(getVariantLabel(pv)),
+    );
+    if (!nextVariant) return;
+    const nextIdx = variationFields.length;
+    append(buildVariationRow(nextVariant, nextIdx));
+    setActiveTabIndex(nextIdx);
+  };
+
+  const handleRemoveVariantTab = (idx) => {
+    if (variationFields.length <= 1) return;
+    remove(idx);
+    setActiveTabIndex((prev) => {
+      if (prev > idx) return prev - 1;
+      if (prev === idx) return Math.max(0, idx - 1);
+      return prev;
+    });
+  };
+
+  const handleSelectVariantForTab = (tabIdx, chosenLabel) => {
+    const found = productVariations.find(
+      (pv) => getVariantLabel(pv) === chosenLabel,
+    );
+    if (!found) return;
+    setValue(`variations.${tabIdx}.value`, chosenLabel);
+    setValue(`variations.${tabIdx}.name`, found.name || chosenLabel);
+    setValue(
+      `variations.${tabIdx}.normalizedName`,
+      found.normalizedName || chosenLabel.toLowerCase().replace(/\s+/g, "-"),
+    );
+    setValue(`variations.${tabIdx}.sku`, found.sku || "");
+    setValue(`variations.${tabIdx}.gtin`, found.gtin || "");
+    setValue(
+      `variations.${tabIdx}.optionCombinations`,
+      Array.isArray(found.optionCombinations) ? found.optionCombinations : [],
+    );
+    setValue(`variations.${tabIdx}.sortIndex`, found.sortIndex ?? tabIdx);
+  };
+
   const handleFormInvalid = (formErrors) => {
     if (Array.isArray(formErrors?.variations)) {
       const firstErrIdx = formErrors.variations.findIndex(Boolean);
       if (firstErrIdx !== -1 && variationFields[firstErrIdx]) {
-        setOpenVariantValue(variationFields[firstErrIdx].value);
+        setActiveTabIndex(firstErrIdx);
       }
     }
   };
@@ -424,39 +451,56 @@ export default function ProductForm({
           </div>
         )}
         <FormProvider {...methods}>
-          {/* ── VARIATIONS AT TOP (Admin-created variants) ── */}
+          {/* ── VARIATIONS AT TOP (Variant Tabs + Add More Variant) ── */}
           {productVariations.length > 0 && variationFields.length > 0 && (
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <Layers size={16} style={{ color: "var(--color-primary)" }} />
-                <h3
-                  className="text-sm font-semibold"
-                  style={{ color: "var(--color-black)" }}
-                >
-                  Select Variant
-                </h3>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Layers size={16} style={{ color: "var(--color-primary)" }} />
+                  <h3
+                    className="text-sm font-semibold"
+                    style={{ color: "var(--color-black)" }}
+                  >
+                    Product Variants ({variationFields.length}/{productVariations.length})
+                  </h3>
+                </div>
+
+                {variationFields.length < productVariations.length && (
+                  <button
+                    type="button"
+                    onClick={handleAddMoreVariant}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer"
+                    style={{
+                      backgroundColor: "var(--color-primary)",
+                      borderColor: "var(--color-primary)",
+                      color: "var(--color-white)",
+                    }}
+                  >
+                    <Plus size={14} />
+                    <span>Add More Variant</span>
+                  </button>
+                )}
               </div>
 
               <p
                 className="text-xs"
                 style={{ color: "var(--color-muted-text)" }}
               >
-                Tap a variant to add its pricing and stock
+                Choose a variant and enter its pricing &amp; stock. Click &ldquo;Add More Variant&rdquo; to configure additional variants and save all together.
               </p>
 
-              {/* Chip row — one small toggle button per size */}
+              {/* Variant Tabs */}
               <div className="flex flex-wrap gap-2">
                 {variationFields.map((field, index) => {
-                  const isOpen = openVariantValue === field.value;
+                  const isOpen = openIndex === index;
+                  const tabLabel = watchedVariations[index]?.value || field.value;
                   const rowQty = watchedVariations[index]?.stockQuantity;
                   const hasQty = rowQty !== "" && rowQty !== undefined;
 
                   return (
-                    <button
+                    <div
                       key={field.id}
-                      type="button"
-                      onClick={() => toggleVariant(field.value)}
-                      className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors"
+                      className="inline-flex items-center rounded-full border transition-colors overflow-hidden"
                       style={
                         isOpen
                           ? {
@@ -475,28 +519,87 @@ export default function ProductForm({
                             }
                       }
                     >
-                      {field.value}
-                      {hasQty && <span className="opacity-80">· {rowQty}</span>}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTabIndex(index)}
+                        className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 cursor-pointer"
+                      >
+                        <span>
+                          Variant {index + 1}: {tabLabel}
+                        </span>
+                        {hasQty && <span className="opacity-80">· {rowQty}</span>}
+                      </button>
+                      {variationFields.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveVariantTab(index)}
+                          title="Remove variant tab"
+                          className="pr-2.5 pl-1 py-1.5 opacity-80 hover:opacity-100 cursor-pointer"
+                        >
+                          <X size={12} />
+                        </button>
+                      )}
+                    </div>
                   );
                 })}
               </div>
 
-              {/* Only the currently open chip's inputs render */}
+              {/* Active Variant Tab Content */}
               {openIndex !== -1 && (
                 <div
                   className="rounded-xl border p-4 space-y-4"
                   style={{ borderColor: "var(--color-border)" }}
                 >
-                  <span
-                    className="inline-block text-xs font-semibold px-2 py-1 rounded-full"
-                    style={{
-                      backgroundColor: "var(--color-primary-light)",
-                      color: "var(--color-primary)",
-                    }}
-                  >
-                    {variationFields[openIndex].value}
-                  </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="w-full sm:w-1/2">
+                      <label
+                        className="block text-xs font-semibold mb-1.5"
+                        style={{ color: "var(--color-black)" }}
+                      >
+                        Choose Variant <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        value={
+                          watchedVariations[openIndex]?.value ||
+                          variationFields[openIndex].value
+                        }
+                        onChange={(e) =>
+                          handleSelectVariantForTab(openIndex, e.target.value)
+                        }
+                        className="w-full rounded-lg border px-3 py-2 text-sm bg-white"
+                        style={{
+                          borderColor: "var(--color-border)",
+                          color: "var(--color-black)",
+                        }}
+                      >
+                        {productVariations.map((pv) => {
+                          const label = getVariantLabel(pv);
+                          const usedElsewhere = watchedVariations.some(
+                            (wv, i) => i !== openIndex && wv?.value === label,
+                          );
+                          return (
+                            <option
+                              key={label}
+                              value={label}
+                              disabled={usedElsewhere}
+                            >
+                              {label}
+                              {usedElsewhere ? " (already added)" : ""}
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+                    <span
+                      className="inline-block self-start sm:self-end text-xs font-semibold px-2.5 py-1.5 rounded-full"
+                      style={{
+                        backgroundColor: "var(--color-primary-light)",
+                        color: "var(--color-primary)",
+                      }}
+                    >
+                      Tab {openIndex + 1} of {variationFields.length}
+                    </span>
+                  </div>
 
                   {/* Shared batch/date fields stay editable while updating. */}
                   {mode === "edit" || !batchInfoFilled ? (
