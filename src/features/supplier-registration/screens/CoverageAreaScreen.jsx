@@ -61,6 +61,14 @@ export default function CoverageAreaScreen() {
   const [togglingId, setTogglingId] = useState(null);
   const [pointToDelete, setPointToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [needsReverification, setNeedsReverification] = useState(false);
+
+  const notifyReverification = () => {
+    setNeedsReverification(true);
+    toast.info(
+      "Coverage area updated. Please submit your profile for verification again."
+    );
+  };
 
   // Search bar state
   const [searchQuery, setSearchQuery] = useState("");
@@ -323,6 +331,7 @@ export default function CoverageAreaScreen() {
           );
         }
         toast.success(res?.message || "Coverage point updated.");
+        notifyReverification();
       } else if (tempMarkerPosition) {
         const address =
           pendingAddress?.trim() ||
@@ -341,6 +350,7 @@ export default function CoverageAreaScreen() {
           setPoints((prev) => [...prev, res.data]);
         }
         toast.success(res?.message || "Coverage point added.");
+        notifyReverification();
       }
 
       handleModalCancel();
@@ -376,6 +386,7 @@ export default function CoverageAreaScreen() {
             ? "Coverage point activated."
             : "Coverage point deactivated.")
       );
+      notifyReverification();
     } catch (err) {
       toast.error(
         err?.response?.data?.message || "Failed to update point status."
@@ -395,6 +406,7 @@ export default function CoverageAreaScreen() {
         setHoveredPointId(null);
       }
       toast.success("Coverage point deleted.");
+      notifyReverification();
       setPointToDelete(null);
     } catch (err) {
       toast.error(
@@ -426,6 +438,24 @@ export default function CoverageAreaScreen() {
             <span>Back to Profile</span>
           </button>
         </div>
+
+        {/* Re-verification Notice */}
+        {needsReverification && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <span>
+              <strong>Verification required:</strong> Because you edited your
+              coverage area, your profile must be submitted for verification
+              again before it becomes active.
+            </span>
+            <button
+              type="button"
+              onClick={() => navigate("/supplier-profile")}
+              className="shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 cursor-pointer"
+            >
+              Go to Profile &amp; Verify
+            </button>
+          </div>
+        )}
 
         {/* Main Card */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-8 space-y-6">

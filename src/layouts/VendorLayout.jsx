@@ -7,6 +7,7 @@ import VendorFooter from "@/vendor/components/VendorFooter";
 import { useAuth } from "@/providers/AuthContext";
 import { useProfileQuery } from "@/features/supplier-registration/hooks/vendorQueryHooks";
 import { useVendorNotifications } from "@/providers/NotificationProvider";
+import OnboardingPaymentModal from "@/components/shared/OnboardingPaymentModal";
 
 function MobileTopBar() {
   const navigate = useNavigate();
@@ -73,6 +74,7 @@ export default function VendorLayout() {
         <main className="flex-1 mt-4">
           <Outlet />
         </main>
+        <OnboardingPaymentModal />
         <footer>{!isMobile && <VendorFooter />}</footer>
         {isMobile && <div className="mt-24"></div>}
         {isMobile && <MobileVendorTabs />}

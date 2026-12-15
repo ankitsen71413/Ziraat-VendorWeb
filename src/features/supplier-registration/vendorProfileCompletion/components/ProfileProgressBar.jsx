@@ -32,6 +32,7 @@ export default function VendorProfileProgressBar({
   const isComplete = progress === 100;
 
   const isVerified = verificationStatus === "Active";
+  const isUnpaid = verificationStatus === "Unpaid";
   const isUnderVerification = verificationStatus === "UnderVerification";
   const isRejected = verificationStatus === "Rejected";
   const isDisabled = verificationStatus === "Disabled";
@@ -44,6 +45,10 @@ export default function VendorProfileProgressBar({
   if (isVerified) {
     statusTitle = "Profile Verified";
     statusSubtitle = "Your shop is verified and active.";
+  } else if (isUnpaid) {
+    statusTitle = "Onboarding Fee Required";
+    statusSubtitle =
+      "Your profile is approved. Pay the one-time ₹4,999 onboarding fee to activate your shop.";
   } else if (isUnderVerification) {
     statusTitle = "Under Verification";
     statusSubtitle = "Your profile has been submitted and is under admin review.";
@@ -84,7 +89,7 @@ export default function VendorProfileProgressBar({
               <h2 className="text-lg md:text-2xl font-bold text-slate-900 leading-tight">
                 {statusTitle}
               </h2>
-              {!isVerified && !isUnderVerification && !isDisabled && (
+              {!isVerified && !isUnpaid && !isUnderVerification && !isDisabled && (
                 <button
                   type="button"
                   onClick={handleSubmitClick}
@@ -249,13 +254,32 @@ export default function VendorProfileProgressBar({
                   .toLowerCase()
                   .replace(/_/g, " ")
                   .replace(/\b\w/g, (c) => c.toUpperCase());
+                const isCoverage = section.toLowerCase() === "coverage";
                 return (
                   <li
                     key={section}
-                    className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"
+                    className="flex items-center justify-between gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"
                   >
-                    <XCircle className="h-4 w-4 shrink-0" />
-                    <span>{label} Details</span>
+                    <span className="flex items-center gap-2">
+                      <XCircle className="h-4 w-4 shrink-0" />
+                      <span>
+                        {isCoverage
+                          ? "Coverage Area (Set your coverage area first)"
+                          : `${label} Details`}
+                      </span>
+                    </span>
+                    {isCoverage && onSetCoverageArea && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowIncompleteModal(false);
+                          onSetCoverageArea();
+                        }}
+                        className="shrink-0 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+                      >
+                        Set Now
+                      </button>
+                    )}
                   </li>
                 );
               })}

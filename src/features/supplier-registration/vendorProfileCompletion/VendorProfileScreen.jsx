@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import axiosInstance from "@/api/client/axiosInstance";
 import { API_BASE_URL } from "@/api/config/apiBaseUrl";
+import { getVendorCoveragePoints } from "../services/vendorCoverageService";
 
 const resolveFileUrl = (url) => {
   if (!url) return "#";
@@ -279,6 +280,19 @@ export default function VendorProfileScreen() {
   const { data: supportData, isLoading: supportLoading } =
     useVendorSupportQuery(userId);
 
+  const { data: coverageResponse } = useQuery({
+    queryKey: ["vendor-coverage-points", userId],
+    queryFn: getVendorCoveragePoints,
+    enabled: Boolean(userId),
+  });
+
+  const coverageList = Array.isArray(coverageResponse)
+    ? coverageResponse
+    : coverageResponse?.items;
+
+  const hasCoverageArea =
+    Array.isArray(coverageList) && coverageList.length > 0;
+
   const { progress, missingSections } = useProfileProgress({
     business: profileData,
     licence: licenseData,
@@ -286,6 +300,7 @@ export default function VendorProfileScreen() {
     operations: operationsData,
     financial: financialData,
     support: supportData,
+    coverage: hasCoverageArea,
   });
 
   useEffect(() => {
@@ -593,6 +608,7 @@ export default function VendorProfileScreen() {
               "Operations",
               "Financial",
               "Support",
+              "Coverage",
             ].filter((s) => !missingSections.includes(s.toLowerCase()))}
             verificationStatus={verificationStatus}
             rejectionReason={rejectionReason}

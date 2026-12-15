@@ -63,6 +63,7 @@ import OrderNotifications from "@/features/notifications/pages/OrderNotification
 import VendorMessages from "@/features/vendor/messages/pages/VendorMessages";
 import DeleteAccountPage from "@/features/deleteaccount/pages/DeleteAccountPage";
 import ExpiredProducts from "@/features/vendor/products/pages/ExpiredProducts";
+import OnboardingPaymentPage from "@/features/vendor/onboarding/pages/OnboardingPaymentPage";
 
 const VendorRoutes = [
   <Route element={<PublicRoute />} key="public">
@@ -145,6 +146,7 @@ const VendorRoutes = [
         <Route path="user-management" element={<UserManagementPanel />} />
       </Route>
       <Route path="/supplier-profile" element={<VendorProfileScreen />} />
+      <Route path="/onboarding-payment" element={<OnboardingPaymentPage />} />
       <Route path="/supplier-coverage-area" element={<CoverageAreaScreen />} />
       <Route path="/license-screen" element={<LicenseScreen />} />
       <Route path="/profile-screen" element={<EditProfileScreen />} />
