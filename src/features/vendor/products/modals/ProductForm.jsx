@@ -65,10 +65,17 @@ export default function ProductForm({
     v?.value ||
     "Variant";
 
-  const productVariations = useMemo(
+  const savedVariations = useMemo(
     () => (Array.isArray(initialData?.variations) ? initialData.variations : []),
     [initialData],
   );
+
+  const productVariations = useMemo(() => {
+    const catalog = Array.isArray(initialData?.catalogVariations) && initialData.catalogVariations.length > 0
+      ? initialData.catalogVariations
+      : savedVariations;
+    return catalog;
+  }, [initialData, savedVariations]);
 
   const {
     fields: variationFields,
@@ -169,10 +176,14 @@ export default function ProductForm({
         }
       });
 
-      if (productVariations.length > 0) {
-        const mapped = productVariations.map((ev, i) =>
-          buildVariationRow(ev, i, ev),
-        );
+      if (savedVariations.length > 0) {
+        const mapped = savedVariations.map((ev, i) => {
+          const evLabel = getVariantLabel(ev);
+          const matchedCatalog = productVariations.find(
+            (cv) => getVariantLabel(cv) === evLabel || (ev.sku && cv.sku === ev.sku),
+          );
+          return buildVariationRow(matchedCatalog || ev, i, ev);
+        });
         replace(mapped);
         setActiveTabIndex(0);
       }

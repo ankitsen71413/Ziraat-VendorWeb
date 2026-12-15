@@ -136,8 +136,28 @@ export default function AddedProducts() {
     setSelectedProduct(null);
   };
 
-  const openUpdateForm = (product) => {
-    setSelectedProduct(product);
+  const openUpdateForm = async (product) => {
+    setFiltersOpen(false);
+    const catalogProductId = product?.productId || product?.id;
+    if (catalogProductId) {
+      try {
+        const fullProduct = await getProductById(catalogProductId);
+        setSelectedProduct({
+          ...product,
+          catalogVariations: fullProduct?.variations || product.variations || [],
+        });
+      } catch {
+        setSelectedProduct({
+          ...product,
+          catalogVariations: product.variations || [],
+        });
+      }
+    } else {
+      setSelectedProduct({
+        ...product,
+        catalogVariations: product?.variations || [],
+      });
+    }
     setUpdateOpen(true);
   };
 
