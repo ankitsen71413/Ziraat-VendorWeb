@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { FormProvider } from "react-hook-form";
+import { FormProvider, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import { useZodForm } from "@/features/supplier-registration/hooks/useZodForm";
 
 import {
   forgotPasswordSchema,
@@ -17,25 +17,34 @@ import {
   useSendOtpMutation,
   useVerifyOtpMutation,
 } from "./hooks/useForgotPassword";
-import SuccessPopup from "./components/SuccessPopup";
 import ReloginPopup from "../vendor/components/ReLoginPopup";
 
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
+  const stepRef = useRef(0);
+  stepRef.current = step;
+  const [submittedPhone, setSubmittedPhone] = useState("");
   const { mutateAsync: sendOtp, isPending: sendingOtp } = useSendOtpMutation();
   const { mutateAsync: verifyOtp, isPending: verifyingOtp } =
     useVerifyOtpMutation();
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const methods = useZodForm(
-    step === 0 ? forgotPasswordSchema : verifyOtpSchema,
-  );
+  const methods = useForm({
+    resolver: (values, context, options) => {
+      const activeSchema =
+        stepRef.current === 0 ? forgotPasswordSchema : verifyOtpSchema;
+      return zodResolver(activeSchema)(values, context, options);
+    },
+    mode: "onSubmit",
+    reValidateMode: "onChange",
+  });
 
   const {
     handleSubmit,
     watch,
     setValue,
+    clearErrors,
     formState: { errors, isSubmitting },
   } = methods;
 
@@ -67,7 +76,12 @@ const ForgotPasswordPage = () => {
 
   const handleResend = async () => {
     try {
-      const phoneNumber = watch("phoneNumber");
+      const phoneNumber = submittedPhone || watch("phoneNumber");
+      if (!phoneNumber) {
+        toast.error("Phone number is missing. Please go back and enter it again.");
+        setStep(0);
+        return;
+      }
 
       await sendOtp({ phoneNumber });
 
@@ -76,24 +90,41 @@ const ForgotPasswordPage = () => {
       setTimeLeft(60);
       setExpired(false);
       setValue("otp", "");
+      clearErrors("otp");
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Failed to resend OTP");
+      toast.error(
+        error?.response?.data?.error ||
+          error?.response?.data?.message ||
+          "Failed to resend OTP",
+      );
     }
   };
   const onSubmit = async (data) => {
-    console.log(data, "data in forget passwrod phone no.");
-
     try {
       if (step === 0) {
+        const phone = data.phoneNumber;
         await sendOtp({
-          phoneNumber: data.phoneNumber,
+          phoneNumber: phone,
         });
 
+        setSubmittedPhone(phone);
+        setTimeLeft(60);
+        setExpired(false);
+        setValue("otp", "");
+        setValue("newPassword", "");
+        setValue("confirmPassword", "");
+        clearErrors();
         toast.success("OTP sent to your phone");
         setStep(1);
       } else {
+        const phone = submittedPhone || watch("phoneNumber");
+        if (!phone) {
+          toast.error("Phone number is missing. Please go back and try again.");
+          setStep(0);
+          return;
+        }
         await verifyOtp({
-          phoneNumber: watch("phoneNumber"),
+          phoneNumber: phone,
           otp: data.otp,
           newPassword: data.newPassword,
           confirmPassword: data.confirmPassword,
@@ -101,11 +132,9 @@ const ForgotPasswordPage = () => {
         setShowSuccess(true);
       }
     } catch (error) {
-      console.log(error, "error....");
-
       toast.error(
-        error?.response?.data?.message ||
-          error?.response?.data?.error ||
+        error?.response?.data?.error ||
+          error?.response?.data?.message ||
           "Something went wrong",
       );
     }
@@ -136,6 +165,7 @@ const ForgotPasswordPage = () => {
 
             {step === 1 && (
               <VerifyOtpStep
+                phoneNumber={submittedPhone}
                 errors={errors}
                 otp={otp}
                 inputsRef={inputsRef}

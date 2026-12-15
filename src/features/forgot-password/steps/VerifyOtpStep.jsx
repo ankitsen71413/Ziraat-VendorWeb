@@ -5,6 +5,7 @@ import FormOtpInput from "@/components/shared/custom-inputs/FormOtpInput";
 import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 
 const VerifyOtpStep = ({
+  phoneNumber: propPhoneNumber,
   otp,
   errors,
   expired,
@@ -16,7 +17,7 @@ const VerifyOtpStep = ({
 }) => {
   const { watch } = useFormContext();
 
-  const phoneNumber = watch("phoneNumber");
+  const phoneNumber = propPhoneNumber || watch("phoneNumber");
 
   return (
     <div className="w-full max-w-md mx-auto bg-[var(--color-white)]">

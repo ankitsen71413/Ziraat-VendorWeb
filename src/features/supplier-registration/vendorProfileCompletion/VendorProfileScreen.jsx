@@ -293,14 +293,59 @@ export default function VendorProfileScreen() {
   const hasCoverageArea =
     Array.isArray(coverageList) && coverageList.length > 0;
 
+  const hasNonEmptyText = (val) =>
+    typeof val === "string" ? val.trim().length > 0 : Boolean(val);
+
+  const isBusinessComplete = Boolean(
+    profileData &&
+      hasNonEmptyText(profileData.shopName) &&
+      hasNonEmptyText(profileData.ownerName) &&
+      hasNonEmptyText(profileData.village) &&
+      hasNonEmptyText(profileData.tehsil) &&
+      hasNonEmptyText(profileData.district) &&
+      hasNonEmptyText(profileData.state) &&
+      hasNonEmptyText(profileData.pincode),
+  );
+
+  const isLicenceComplete = Boolean(
+    licenseData &&
+      (hasNonEmptyText(licenseData.gstNumber) ||
+        hasNonEmptyText(licenseData.panNumber) ||
+        (Array.isArray(licenseData.licenses) &&
+          licenseData.licenses.some(
+            (l) =>
+              hasNonEmptyText(l?.licenseType) &&
+              hasNonEmptyText(l?.licenseNumber),
+          ))),
+  );
+
+  const isOperationsComplete = Boolean(
+    operationsData && Number(operationsData.yearsInBusiness) > 0,
+  );
+
+  const isFinancialComplete = Boolean(
+    financialData &&
+      (financialData.upiAvailable ||
+        financialData.creditFacility ||
+        financialData.sellingViaZiraat ||
+        (Array.isArray(financialData.bankDetails) &&
+          financialData.bankDetails.length > 0) ||
+        financialData.id > 0),
+  );
+
+  const isSupportComplete = Boolean(
+    supportData &&
+      Number(supportData.deliveryRange) > 0 &&
+      hasNonEmptyText(supportData.afterSalesService),
+  );
+
   const { progress, missingSections } = useProfileProgress({
-    business: profileData,
-    licence: licenseData,
+    business: isBusinessComplete,
+    licence: isLicenceComplete,
     products: productsData,
-    operations: operationsData,
-    financial: financialData,
-    support: supportData,
-    coverage: hasCoverageArea,
+    operations: isOperationsComplete,
+    financial: isFinancialComplete,
+    support: isSupportComplete,
   });
 
   useEffect(() => {
@@ -608,7 +653,6 @@ export default function VendorProfileScreen() {
               "Operations",
               "Financial",
               "Support",
-              "Coverage",
             ].filter((s) => !missingSections.includes(s.toLowerCase()))}
             verificationStatus={verificationStatus}
             rejectionReason={rejectionReason}

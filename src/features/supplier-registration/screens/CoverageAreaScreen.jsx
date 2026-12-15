@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import {
@@ -32,9 +32,11 @@ import { formatCoordinates } from "../utils/coverageUtils";
 export default function CoverageAreaScreen() {
   const navigate = useNavigate();
 
+  const [savedPoints, setSavedPoints] = useState([]);
   const [points, setPoints] = useState([]);
   const [isLoadingInitial, setIsLoadingInitial] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [isSavingAll, setIsSavingAll] = useState(false);
 
   // Map viewport & temporary search highlight (does not create a coverage point)
   const [viewportCenter, setViewportCenter] = useState([30.6425, 76.8173]);
@@ -61,14 +63,6 @@ export default function CoverageAreaScreen() {
   const [togglingId, setTogglingId] = useState(null);
   const [pointToDelete, setPointToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [needsReverification, setNeedsReverification] = useState(false);
-
-  const notifyReverification = () => {
-    setNeedsReverification(true);
-    toast.info(
-      "Coverage area updated. Please submit your profile for verification again."
-    );
-  };
 
   // Search bar state
   const [searchQuery, setSearchQuery] = useState("");
@@ -91,6 +85,7 @@ export default function CoverageAreaScreen() {
         const res = await getVendorCoveragePoints();
         if (!active) return;
         const items = Array.isArray(res?.items) ? res.items : [];
+        setSavedPoints(items);
         setPoints(items);
         if (items.length > 0) {
           setViewportCenter([
@@ -299,7 +294,7 @@ export default function CoverageAreaScreen() {
     setSelectionMode("idle");
   };
 
-  const handleModalApply = async ({
+  const handleModalApply = ({
     productDeliveryRadiusKm,
     serviceCoverageRadiusKm,
   }) => {
@@ -315,45 +310,155 @@ export default function CoverageAreaScreen() {
           editingPoint.originAddress ||
           formatCoordinates(coords[0], coords[1]);
 
-        const res = await updateVendorCoveragePoint(editingPoint.id, {
-          originLatitude: Number(coords[0].toFixed(7)),
-          originLongitude: Number(coords[1].toFixed(7)),
-          originAddress: address,
-          productDeliveryRadiusKm,
-          serviceCoverageRadiusKm,
-          isActive: editingPoint.isActive,
-        });
-
-        const updated = res?.data;
-        if (updated) {
-          setPoints((prev) =>
-            prev.map((p) => (p.id === editingPoint.id ? updated : p))
-          );
-        }
-        toast.success(res?.message || "Coverage point updated.");
-        notifyReverification();
+        setPoints((prev) =>
+          prev.map((p) =>
+            p.id === editingPoint.id
+              ? {
+                  ...p,
+                  originLatitude: Number(coords[0].toFixed(7)),
+                  originLongitude: Number(coords[1].toFixed(7)),
+                  originAddress: address,
+                  productDeliveryRadiusKm,
+                  serviceCoverageRadiusKm,
+                }
+              : p
+          )
+        );
       } else if (tempMarkerPosition) {
         const address =
           pendingAddress?.trim() ||
           formatCoordinates(tempMarkerPosition[0], tempMarkerPosition[1]);
 
-        const res = await createVendorCoveragePoint({
+        const draftPoint = {
+          id: `draft-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          isDraftNew: true,
           originLatitude: Number(tempMarkerPosition[0].toFixed(7)),
           originLongitude: Number(tempMarkerPosition[1].toFixed(7)),
           originAddress: address,
           productDeliveryRadiusKm,
           serviceCoverageRadiusKm,
           isActive: true,
-        });
+        };
 
-        if (res?.data) {
-          setPoints((prev) => [...prev, res.data]);
-        }
-        toast.success(res?.message || "Coverage point added.");
-        notifyReverification();
+        setPoints((prev) => [...prev, draftPoint]);
       }
 
       handleModalCancel();
+    } finally {
+      setIsSubmittingModal(false);
+    }
+  };
+
+  const handleToggleStatus = (point) => {
+    const nextActive = point.isActive === false;
+    setPoints((prev) =>
+      prev.map((p) => (p.id === point.id ? { ...p, isActive: nextActive } : p))
+    );
+  };
+
+  const handleConfirmDelete = () => {
+    if (!pointToDelete) return;
+    setPoints((prev) => prev.filter((p) => p.id !== pointToDelete.id));
+    if (hoveredPointId === pointToDelete.id) {
+      setHoveredPointId(null);
+    }
+    setPointToDelete(null);
+  };
+
+  const hasUnsavedChanges = useMemo(() => {
+    if (points.length !== savedPoints.length) return true;
+    const savedById = new Map(savedPoints.map((p) => [p.id, p]));
+    for (const pt of points) {
+      if (pt.isDraftNew) return true;
+      const orig = savedById.get(pt.id);
+      if (!orig) return true;
+      if (
+        Number(pt.originLatitude) !== Number(orig.originLatitude) ||
+        Number(pt.originLongitude) !== Number(orig.originLongitude) ||
+        (pt.originAddress || "") !== (orig.originAddress || "") ||
+        Number(pt.productDeliveryRadiusKm) !== Number(orig.productDeliveryRadiusKm) ||
+        Number(pt.serviceCoverageRadiusKm) !== Number(orig.serviceCoverageRadiusKm) ||
+        (pt.isActive !== false) !== (orig.isActive !== false)
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }, [points, savedPoints]);
+
+  const handleCancelAll = () => {
+    setPoints(savedPoints.map((p) => ({ ...p })));
+    handleModalCancel();
+    setHoveredPointId(null);
+    setPointToDelete(null);
+    toast.info("Unsaved coverage changes discarded.");
+  };
+
+  const handleSaveAll = async () => {
+    if (!hasUnsavedChanges || isSavingAll) return;
+    setIsSavingAll(true);
+    try {
+      const currentIds = new Set(
+        points.filter((p) => !p.isDraftNew).map((p) => p.id)
+      );
+      const savedById = new Map(savedPoints.map((p) => [p.id, p]));
+
+      // 1. Delete removed points
+      for (const orig of savedPoints) {
+        if (!currentIds.has(orig.id)) {
+          await deleteVendorCoveragePoint(orig.id);
+        }
+      }
+
+      // 2. Create new draft points
+      for (const pt of points) {
+        if (pt.isDraftNew) {
+          await createVendorCoveragePoint({
+            originLatitude: Number(Number(pt.originLatitude).toFixed(7)),
+            originLongitude: Number(Number(pt.originLongitude).toFixed(7)),
+            originAddress: pt.originAddress,
+            productDeliveryRadiusKm: Number(pt.productDeliveryRadiusKm),
+            serviceCoverageRadiusKm: Number(pt.serviceCoverageRadiusKm),
+            isActive: pt.isActive !== false,
+          });
+        }
+      }
+
+      // 3. Update modified existing points & status toggles
+      for (const pt of points) {
+        if (pt.isDraftNew) continue;
+        const orig = savedById.get(pt.id);
+        if (!orig) continue;
+
+        const fieldsChanged =
+          Number(pt.originLatitude) !== Number(orig.originLatitude) ||
+          Number(pt.originLongitude) !== Number(orig.originLongitude) ||
+          (pt.originAddress || "") !== (orig.originAddress || "") ||
+          Number(pt.productDeliveryRadiusKm) !== Number(orig.productDeliveryRadiusKm) ||
+          Number(pt.serviceCoverageRadiusKm) !== Number(orig.serviceCoverageRadiusKm);
+
+        const statusChanged =
+          (pt.isActive !== false) !== (orig.isActive !== false);
+
+        if (fieldsChanged) {
+          await updateVendorCoveragePoint(pt.id, {
+            originLatitude: Number(Number(pt.originLatitude).toFixed(7)),
+            originLongitude: Number(Number(pt.originLongitude).toFixed(7)),
+            originAddress: pt.originAddress,
+            productDeliveryRadiusKm: Number(pt.productDeliveryRadiusKm),
+            serviceCoverageRadiusKm: Number(pt.serviceCoverageRadiusKm),
+            isActive: pt.isActive !== false,
+          });
+        } else if (statusChanged) {
+          await toggleVendorCoveragePointStatus(pt.id, pt.isActive !== false);
+        }
+      }
+
+      const fresh = await getVendorCoveragePoints();
+      const freshItems = Array.isArray(fresh?.items) ? fresh.items : [];
+      setSavedPoints(freshItems);
+      setPoints(freshItems);
+      toast.success("Coverage area changes saved.");
     } catch (err) {
       const status = err?.response?.status;
       const serverMsg =
@@ -362,58 +467,11 @@ export default function CoverageAreaScreen() {
         err?.message;
       toast.error(
         serverMsg
-          ? `Failed to save coverage point${status ? ` (${status})` : ""}: ${serverMsg}`
-          : "Failed to save coverage point."
+          ? `Failed to save coverage changes${status ? ` (${status})` : ""}: ${serverMsg}`
+          : "Failed to save coverage changes."
       );
     } finally {
-      setIsSubmittingModal(false);
-    }
-  };
-
-  const handleToggleStatus = async (point) => {
-    setTogglingId(point.id);
-    try {
-      const nextActive = point.isActive === false;
-      const res = await toggleVendorCoveragePointStatus(point.id, nextActive);
-      if (res?.data) {
-        setPoints((prev) =>
-          prev.map((p) => (p.id === point.id ? res.data : p))
-        );
-      }
-      toast.success(
-        res?.message ||
-          (nextActive
-            ? "Coverage point activated."
-            : "Coverage point deactivated.")
-      );
-      notifyReverification();
-    } catch (err) {
-      toast.error(
-        err?.response?.data?.message || "Failed to update point status."
-      );
-    } finally {
-      setTogglingId(null);
-    }
-  };
-
-  const handleConfirmDelete = async () => {
-    if (!pointToDelete) return;
-    setIsDeleting(true);
-    try {
-      await deleteVendorCoveragePoint(pointToDelete.id);
-      setPoints((prev) => prev.filter((p) => p.id !== pointToDelete.id));
-      if (hoveredPointId === pointToDelete.id) {
-        setHoveredPointId(null);
-      }
-      toast.success("Coverage point deleted.");
-      notifyReverification();
-      setPointToDelete(null);
-    } catch (err) {
-      toast.error(
-        err?.response?.data?.message || "Failed to delete coverage point."
-      );
-    } finally {
-      setIsDeleting(false);
+      setIsSavingAll(false);
     }
   };
 
@@ -438,24 +496,6 @@ export default function CoverageAreaScreen() {
             <span>Back to Profile</span>
           </button>
         </div>
-
-        {/* Re-verification Notice */}
-        {needsReverification && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-            <span>
-              <strong>Verification required:</strong> Because you edited your
-              coverage area, your profile must be submitted for verification
-              again before it becomes active.
-            </span>
-            <button
-              type="button"
-              onClick={() => navigate("/supplier-profile")}
-              className="shrink-0 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700 cursor-pointer"
-            >
-              Go to Profile &amp; Verify
-            </button>
-          </div>
-        )}
 
         {/* Main Card */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 md:p-8 space-y-6">
@@ -732,6 +772,36 @@ export default function CoverageAreaScreen() {
                 get started.
               </div>
             )}
+          </div>
+
+          {/* Bottom-Right Cancel / Save Actions */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <div>
+              {hasUnsavedChanges && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800">
+                  Unsaved changes — click Save to persist
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-3 ml-auto">
+              <button
+                type="button"
+                onClick={handleCancelAll}
+                disabled={!hasUnsavedChanges || isSavingAll}
+                className="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveAll}
+                disabled={!hasUnsavedChanges || isSavingAll}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+              >
+                {isSavingAll && <Loader2 className="w-4 h-4 animate-spin" />}
+                <span>{isSavingAll ? "Saving..." : "Save"}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
