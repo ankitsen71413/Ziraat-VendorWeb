@@ -71,6 +71,8 @@ export default function AddedProducts() {
     setSortBy: setVendorSortBy,
     setReverse: setVendorReverse,
     isFetching,
+    isError,
+    error,
     isSearching,
     page,
     setPage,
@@ -208,6 +210,19 @@ export default function AddedProducts() {
             onEdit={openUpdateForm}
             onRemove={openDeleteModal}
           />
+        ) : isError ? (
+          <div className="flex flex-col items-center justify-center py-24">
+            <h3 className="text-lg font-semibold text-red-600">
+              Failed to load products
+            </h3>
+            <p className="text-sm text-[var(--color-black)] mt-2">
+              {error?.response?.data?.error ||
+                error?.response?.data?.message ||
+                error?.message ||
+                "Please refresh the page or check the backend connection."}
+              {error?.response?.status ? ` (HTTP ${error.response.status})` : ""}
+            </p>
+          </div>
         ) : vendorProducts.length === 0 && !isVendorSearchActive ? (
           <VendorNoProducts onAddProduct={() => setFiltersOpen(true)} />
         ) : vendorProducts.length === 0 && isVendorSearchActive ? (

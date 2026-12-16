@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { Clock, ShieldAlert } from "lucide-react";
@@ -11,7 +12,7 @@ import { useAuth } from "@/providers/AuthContext";
 
 export default function VendorProductRoute() {
   const navigate = useNavigate();
-  const { userId } = useAuth();
+  const { userId, vendorId, setVendorId } = useAuth();
   const { isLoading, allowed, status } = useVendorProfileCompletion();
 
   const { data: verificationData, isLoading: verificationLoading } = useQuery({
@@ -24,6 +25,12 @@ export default function VendorProductRoute() {
     refetchOnWindowFocus: true,
     staleTime: 15000,
   });
+
+  useEffect(() => {
+    if (verificationData?.vendorId && Number(vendorId) !== Number(verificationData.vendorId)) {
+      setVendorId(verificationData.vendorId);
+    }
+  }, [verificationData?.vendorId, vendorId, setVendorId]);
 
   if (isLoading || !status || verificationLoading) {
     return (
@@ -115,10 +122,14 @@ export default function VendorProductRoute() {
     );
   }
 
-  const isActiveVendor =
-    normalizedStatus === "active" && verificationData?.isActive !== false;
+  const isDisabledVendor =
+    normalizedStatus === "disabled" ||
+    (normalizedStatus === "active" && verificationData?.isActive === false);
 
-  return allowed && isActiveVendor ? (
+  const canAccessProducts =
+    isDisabledVendor || (allowed && normalizedStatus === "active");
+
+  return canAccessProducts ? (
     <AddedProducts />
   ) : (
     <ProfileGatePage

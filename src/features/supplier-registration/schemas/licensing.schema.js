@@ -53,6 +53,11 @@ const fileSchema = z
    LICENSE OBJECT SCHEMA
 ===================================================== */
 
+const getTodayDateString = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
+
 const licenseObjectSchema = z
   .object({
     /* ---------- TYPE ---------- */
@@ -83,18 +88,28 @@ const licenseObjectSchema = z
      CONDITIONAL VALIDATION
   ===================================================== */
   .superRefine((data, ctx) => {
-    /* ---------- DATE VALIDATION ---------- */
-    if (data.startDate && data.expiryDate) {
-      const start = new Date(data.startDate);
-      const expiry = new Date(data.expiryDate);
+    const todayStr = getTodayDateString();
 
-      if (start >= expiry) {
-        ctx.addIssue({
-          path: ["expiryDate"],
-          code: "custom",
-          message: "Expiry date must be after start date",
-        });
-      }
+    if (data.startDate && data.startDate > todayStr) {
+      ctx.addIssue({
+        path: ["startDate"],
+        code: "custom",
+        message: "Start date cannot be after today",
+      });
+    }
+
+    if (data.expiryDate && data.expiryDate < todayStr) {
+      ctx.addIssue({
+        path: ["expiryDate"],
+        code: "custom",
+        message: "Expiry date cannot be before today",
+      });
+    } else if (data.startDate && data.expiryDate && data.expiryDate <= data.startDate) {
+      ctx.addIssue({
+        path: ["expiryDate"],
+        code: "custom",
+        message: "Expiry date must be after start date",
+      });
     }
 
     /* ---------- FUTURE RULES (OPTIONAL) ---------- */

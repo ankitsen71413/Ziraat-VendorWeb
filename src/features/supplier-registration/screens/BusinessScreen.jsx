@@ -78,7 +78,7 @@ export default function BusinessScreen() {
 
   const handleConfirmRelogin = () => {
     setShowReloginPopup(false);
-    logoutUser();
+    logoutAll();
     navigate("/login");
   };
 

@@ -100,7 +100,7 @@ const LoginPage = () => {
        * (must be a vendor to log in here; customer-only accounts are rejected)
        */
       const roles = loginRes.roles || [];
-      const isVendor = roles.includes("vendor") && loginRes.vendorId !== null;
+      const isVendor = roles.includes("vendor");
 
       if (!isVendor) {
         toast.error("Invalid credentials");
@@ -114,9 +114,15 @@ const LoginPage = () => {
       logoutUser();
 
       setVendorToken(loginRes.token);
-      setVendorId(loginRes.vendorId);
+      setVendorId(loginRes.vendorId ?? null);
       setUserId(loginRes.user);
       setRoleMode("vendor");
+
+      if (!loginRes.vendorId) {
+        toast.info("Please complete your business details to continue.");
+        navigate("/bussiness-screen", { replace: true });
+        return;
+      }
 
       toast.success("Vendor logged in successfully");
       navigate("/");

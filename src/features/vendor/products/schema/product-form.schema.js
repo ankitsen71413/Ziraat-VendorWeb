@@ -7,6 +7,58 @@ const coercedBoolean = z
 
 const isEmptyValue = (v) => v === undefined || v === null || v === "";
 
+const getTodayDateString = () => {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+};
+
+const validateBatchAndDates = (data, ctx) => {
+  if (!data.batchNumber || !String(data.batchNumber).trim()) {
+    ctx.addIssue({
+      path: ["batchNumber"],
+      code: "custom",
+      message: "Required Field",
+    });
+  }
+
+  if (!data.manufacturingDate) {
+    ctx.addIssue({
+      path: ["manufacturingDate"],
+      code: "custom",
+      message: "Required Field",
+    });
+  }
+
+  if (!data.expiryDate) {
+    ctx.addIssue({
+      path: ["expiryDate"],
+      code: "custom",
+      message: "Required Field",
+    });
+  } else {
+    const todayStr = getTodayDateString();
+    if (data.expiryDate < todayStr) {
+      ctx.addIssue({
+        path: ["expiryDate"],
+        code: "custom",
+        message: "Expiry date cannot be before today",
+      });
+    } else if (
+      data.manufacturingDate &&
+      data.expiryDate < data.manufacturingDate
+    ) {
+      ctx.addIssue({
+        path: ["expiryDate"],
+        code: "custom",
+        message: "Expiry date must be on or after manufacturing date",
+      });
+    }
+  }
+};
+
 const variationSchema = z
   .object({
     id: z.union([z.string(), z.number()]).optional(),
@@ -16,6 +68,9 @@ const variationSchema = z
     sku: z.string().optional(),
     gtin: z.string().optional(),
     optionCombinations: z.array(z.any()).optional(),
+    batchNumber: z.string().optional(),
+    manufacturingDate: z.string().optional(),
+    expiryDate: z.string().optional(),
     maximumRetailPrice: z.union([z.string(), z.number()]).optional(),
     assignedPrice: z.union([z.string(), z.number()]).optional(),
     taxRate: z.union([z.string(), z.number()]).optional(),
@@ -28,12 +83,17 @@ const variationSchema = z
   })
   .superRefine((data, ctx) => {
     const touched = [
+      data.batchNumber,
+      data.manufacturingDate,
+      data.expiryDate,
       data.maximumRetailPrice,
       data.assignedPrice,
       data.stockQuantity,
     ].some((v) => v !== undefined && v !== null && v !== "");
 
     if (!touched) return; // vendor never opened/filled this size — fine, skip it
+
+    validateBatchAndDates(data, ctx);
 
     const mrp = Number(data.maximumRetailPrice);
     if (!mrp || mrp < 1) {
@@ -108,13 +168,11 @@ export const productSchema = z
   .object({
     productId: z.union([z.string(), z.number()]).optional(),
 
-    // Shared across all sizes for a variant product — entered once.
-    batchNumber: z.string().min(1, "Required Field"),
-    manufacturingDate: z.string().min(1, "Required Field"),
-    expiryDate: z.string().min(1, "Required Field"),
-
     // Only used for plain (non-variant) products — optional here,
     // required conditionally below.
+    batchNumber: z.string().optional(),
+    manufacturingDate: z.string().optional(),
+    expiryDate: z.string().optional(),
     maximumRetailPrice: z.union([z.string(), z.number()]).optional(),
     assignedPrice: z.union([z.string(), z.number()]).optional(),
     taxRate: z.union([z.string(), z.number()]).optional(),
@@ -134,23 +192,12 @@ export const productSchema = z
     variations: z.array(variationSchema).optional(),
   })
   .superRefine((data, ctx) => {
-    if (
-      data.manufacturingDate &&
-      data.expiryDate &&
-      data.expiryDate < data.manufacturingDate
-    ) {
-      ctx.addIssue({
-        path: ["expiryDate"],
-        code: "custom",
-        message: "Expiry date must be on or after manufacturing date",
-      });
-    }
-
     const hasVariations =
       Array.isArray(data.variations) && data.variations.length > 0;
 
     if (!hasVariations) {
       // Plain product — same rules as the original single-price flow.
+      validateBatchAndDates(data, ctx);
       const mrp = Number(data.maximumRetailPrice);
       if (!mrp || mrp < 1) {
         ctx.addIssue({

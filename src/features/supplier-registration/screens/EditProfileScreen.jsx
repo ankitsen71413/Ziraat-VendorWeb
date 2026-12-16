@@ -36,8 +36,10 @@ export default function EditProfileScreen() {
   useEffect(() => {
     if (!data) return;
     setValue("fullName", data.fullName);
-    if (!data.email.endsWith("@ziraat.codestrix.com")) {
+    if (data.email && !/(?:@|\.)cod(?:e?s?)trix\.com$/i.test(data.email)) {
       setValue("email", data.email);
+    } else {
+      setValue("email", "");
     }
 
     setValue("age", data.age ? String(data.age) : "");
@@ -55,7 +57,7 @@ export default function EditProfileScreen() {
       const payload = {
         id: data.id,
         fullName: val.fullName,
-        email: val.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
+        email: val.email?.trim() || "",
         phone: val.phone,
         age: val.age,
         gender: val.gender,

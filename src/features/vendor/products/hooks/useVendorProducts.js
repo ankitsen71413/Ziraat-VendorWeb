@@ -123,7 +123,7 @@ export function useVendorProducts() {
 
   /* ---------------- QUERY ---------------- */
 
-  const { data, isFetching, isError } = useAllVendorProductsQuery(
+  const { data, isFetching, isError, error } = useAllVendorProductsQuery(
     vendorId,
     payload,
   );
@@ -164,6 +164,7 @@ export function useVendorProducts() {
     setReverse,
     isFetching,
     isError,
+    error,
     page,
     setPage,
     totalPages: data?.numberOfPages,

@@ -1,5 +1,8 @@
-import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import { Bell } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Outlet, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { AlertTriangle, Bell, X } from "lucide-react";
+import axiosInstance from "@/api/client/axiosInstance";
 import MobileVendorTabs from "@/features/vendor/dashboard/components/MobileVendorTabs";
 import VendorTopHeader from "@/features/vendor/dashboard/components/VendorTopHeader";
 import useIsMobile from "@/hooks/useInMobile";
@@ -64,12 +67,59 @@ function MobileTopBar() {
 
 export default function VendorLayout() {
   const isMobile = useIsMobile();
+  const { userId } = useAuth();
+  const location = useLocation();
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+
+  const { data: verificationData } = useQuery({
+    queryKey: ["vendor-verification-status", userId],
+    queryFn: async () => {
+      const res = await axiosInstance.get("/api/vendors/verification-status");
+      return res.data;
+    },
+    enabled: Boolean(userId),
+    refetchOnWindowFocus: true,
+    staleTime: 15000,
+  });
+
+  const vendorStatus = String(verificationData?.status || "").toLowerCase();
+  const isDisabled =
+    vendorStatus === "disabled" ||
+    (vendorStatus === "active" && verificationData?.isActive === false);
+
+  useEffect(() => {
+    setBannerDismissed(false);
+  }, [location.pathname, location.search]);
 
   return (
     <div className="min-h-screen flex bg-[var(--color-black-hover)]/20">
       <div className="flex-1 flex flex-col">
         {!isMobile && <VendorTopHeader />}
         {isMobile && <MobileTopBar />}
+
+        {isDisabled && !bannerDismissed && (
+          <div
+            role="alert"
+            className="w-full bg-red-600 text-white border-b border-red-700 px-4 py-2.5 shadow-sm"
+          >
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 text-xs sm:text-sm">
+              <div className="flex items-center gap-2.5">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-white" />
+                <span>
+                  <strong>Account Disabled:</strong> Your vendor profile is currently disabled. You can still update your profile and manage products here, but your products are not visible to growers.
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBannerDismissed(true)}
+                aria-label="Close disabled notification"
+                className="p-1 rounded-md hover:bg-red-700/80 transition cursor-pointer shrink-0"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        )}
 
         <main className="flex-1 mt-4">
           <Outlet />

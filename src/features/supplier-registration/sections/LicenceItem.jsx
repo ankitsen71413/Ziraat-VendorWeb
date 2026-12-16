@@ -62,6 +62,13 @@ export default function LicenseItem({ index, errors }) {
   const licenseErrors =
     errors?.licenses?.[index] || {};
 
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  const minExpiryDate =
+    licenseData?.startDate && licenseData.startDate > todayStr
+      ? licenseData.startDate
+      : todayStr;
+
   return (
 
     <div className="space-y-6 md:space-y-8">
@@ -87,15 +94,19 @@ export default function LicenseItem({ index, errors }) {
         />
 
         <FormDateInput
+          control={control}
           name={`licenses.${index}.startDate`}
           label="Licence Start Date"
-          errors={licenseErrors?.startDate?.message}
+          max={todayStr}
+          error={licenseErrors?.startDate?.message}
         />
 
         <FormDateInput
+          control={control}
           name={`licenses.${index}.expiryDate`}
           label="Licence Expiry Date"
-          errors={licenseErrors?.expiryDate?.message}
+          min={minExpiryDate}
+          error={licenseErrors?.expiryDate?.message}
         />
 
         <div className="sm:col-span-2 lg:col-span-1">

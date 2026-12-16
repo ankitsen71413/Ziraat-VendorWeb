@@ -16,7 +16,7 @@ function VariationBreakdown({ variation }) {
         backgroundColor: "var(--color-muted)",
       }}
     >
-      <div className="flex items-center justify-between pb-3">
+      <div className="flex items-center justify-between pb-2">
         <span
           className="text-xs font-semibold px-2 py-1 rounded-full"
           style={{
@@ -32,6 +32,18 @@ function VariationBreakdown({ variation }) {
         >
           Stock: {variation.stockQuantity}
         </span>
+      </div>
+
+      <div
+        className="flex flex-wrap gap-x-4 gap-y-1 text-xs pb-3 mb-2 border-b"
+        style={{
+          borderColor: "var(--color-border)",
+          color: "var(--color-muted-text)",
+        }}
+      >
+        <span>Batch: <strong style={{ color: "var(--color-black)" }}>{variation.batchNumber || "—"}</strong></span>
+        <span>MFG: <strong style={{ color: "var(--color-black)" }}>{formatDate(variation.manufacturingDate)}</strong></span>
+        <span>Expiry: <strong style={{ color: "var(--color-black)" }}>{formatDate(variation.expiryDate)}</strong></span>
       </div>
 
       <BreakdownRow label="M.R.P" value={money(variation.maximumRetailPrice)} />
@@ -182,35 +194,39 @@ export default function ProductDetailsModal({ open, product, onClose }) {
     <Modal open={open} onClose={onClose} title={product.productName}>
       <div className="space-y-5">
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <p style={{ color: "var(--color-muted-text)" }}>Batch No.</p>
-            <p
-              className="font-semibold"
-              style={{ color: "var(--color-black)" }}
-            >
-              {product.batchNumber || "—"}
-            </p>
-          </div>
-          <div>
-            <p style={{ color: "var(--color-muted-text)" }}>
-              Manufacturing Date
-            </p>
-            <p
-              className="font-semibold"
-              style={{ color: "var(--color-black)" }}
-            >
-              {formatDate(product.manufacturingDate)}
-            </p>
-          </div>
-          <div>
-            <p style={{ color: "var(--color-muted-text)" }}>Expiry Date</p>
-            <p
-              className="font-semibold"
-              style={{ color: "var(--color-black)" }}
-            >
-              {formatDate(product.expiryDate)}
-            </p>
-          </div>
+          {!hasVariations && (
+            <>
+              <div>
+                <p style={{ color: "var(--color-muted-text)" }}>Batch No.</p>
+                <p
+                  className="font-semibold"
+                  style={{ color: "var(--color-black)" }}
+                >
+                  {product.batchNumber || "—"}
+                </p>
+              </div>
+              <div>
+                <p style={{ color: "var(--color-muted-text)" }}>
+                  Manufacturing Date
+                </p>
+                <p
+                  className="font-semibold"
+                  style={{ color: "var(--color-black)" }}
+                >
+                  {formatDate(product.manufacturingDate)}
+                </p>
+              </div>
+              <div>
+                <p style={{ color: "var(--color-muted-text)" }}>Expiry Date</p>
+                <p
+                  className="font-semibold"
+                  style={{ color: "var(--color-black)" }}
+                >
+                  {formatDate(product.expiryDate)}
+                </p>
+              </div>
+            </>
+          )}
           <div>
             <p style={{ color: "var(--color-muted-text)" }}>
               {hasVariations ? "Total Stock" : "Stock"}

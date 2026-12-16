@@ -1,12 +1,24 @@
 import { Navigate, Outlet } from "react-router-dom";
+import Spinner from "@/components/ui/Spinner";
+import { useSessionValidation } from "@/hooks/useSessionValidation";
 
 const BusinessRoute = () => {
-  const userToken = localStorage.getItem("user_token");
-  const vendorToken = localStorage.getItem("vendor_token");
+  const { checking, valid, vendorToken, userToken, vendorId } =
+    useSessionValidation();
 
-  if (vendorToken) return <Navigate to="/" replace />;
+  if (checking) {
+    return (
+      <div className="flex justify-center items-center min-h-[60vh]">
+        <Spinner />
+      </div>
+    );
+  }
 
-  if (userToken) return <Outlet />;
+  if (!valid) return <Navigate to="/login" replace />;
+
+  if (vendorToken && vendorId) return <Navigate to="/" replace />;
+
+  if (vendorToken || userToken) return <Outlet />;
 
   return <Navigate to="/login" replace />;
 };

@@ -147,17 +147,23 @@ export default function ProductTable({
                       </td>
 
                       <td className="px-6 py-4 font-semibold text-sm">
-                        {p.batchNumber}
+                        {hasVariations ? "—" : p.batchNumber || "—"}
                       </td>
 
                       <td className="px-6 py-4 text-sm">
-                        {new Date(p.manufacturingDate).toLocaleDateString()}
+                        {hasVariations
+                          ? "—"
+                          : p.manufacturingDate
+                            ? new Date(p.manufacturingDate).toLocaleDateString()
+                            : "—"}
                       </td>
 
                       <td className="px-6 py-4 text-sm">
-                        {p.expiryDate
-                          ? new Date(p.expiryDate).toLocaleDateString()
-                          : "—"}
+                        {hasVariations
+                          ? "—"
+                          : p.expiryDate
+                            ? new Date(p.expiryDate).toLocaleDateString()
+                            : "—"}
                       </td>
 
                       {/* <td className="px-6 py-4 text-sm">
@@ -212,16 +218,23 @@ export default function ProductTable({
                           className="border-b bg-[var(--color-gray)]/20 text-xs"
                         >
                           <td className="pl-12 pr-6 py-2.5 font-medium text-[var(--color-black)]">
-                            ↳ {v.name || v.value || v.optionName || `Variant ${idx + 1}`}
+                            <div>↳ {v.name || v.value || v.optionName || `Variant ${idx + 1}`}</div>
+                            <div className="text-[11px] text-[var(--color-black)]/60 font-normal">
+                              MRP: {v.maximumRetailPrice != null ? `₹${v.maximumRetailPrice}` : "—"} · Sale: {v.assignedPrice != null ? `₹${v.assignedPrice}` : "—"}
+                            </div>
                           </td>
                           <td className="px-6 py-2.5 text-[var(--color-black)]/70">
-                            {p.batchNumber || "—"}
+                            {v.batchNumber || "—"}
                           </td>
                           <td className="px-6 py-2.5 text-[var(--color-black)]/70">
-                            MRP: {v.maximumRetailPrice != null ? `₹${v.maximumRetailPrice}` : "—"}
+                            {v.manufacturingDate
+                              ? new Date(v.manufacturingDate).toLocaleDateString()
+                              : "—"}
                           </td>
                           <td className="px-6 py-2.5 text-[var(--color-black)]/70">
-                            Sale: {v.assignedPrice != null ? `₹${v.assignedPrice}` : "—"}
+                            {v.expiryDate
+                              ? new Date(v.expiryDate).toLocaleDateString()
+                              : "—"}
                           </td>
                           <td className="px-6 py-2.5 font-medium">
                             {v.stockQuantity ?? 0}

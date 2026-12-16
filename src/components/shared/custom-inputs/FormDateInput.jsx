@@ -7,6 +7,7 @@ export default function FormDatePicker({
   optional = false,
   error,
   min,
+  max,
 }) {
   return (
     <Controller
@@ -34,6 +35,7 @@ export default function FormDatePicker({
               onKeyDown={(e) => e.preventDefault()}
               onPaste={(e) => e.preventDefault()}
               min={min}
+              max={max}
               className={`
     w-full
     min-h-[52px]

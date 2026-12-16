@@ -106,6 +106,13 @@ export default function ProductForm({
       optionCombinations: Array.isArray(v?.optionCombinations)
         ? v.optionCombinations
         : [],
+      batchNumber: existing?.batchNumber ?? (existing ? initialData?.batchNumber ?? "" : ""),
+      manufacturingDate: (existing?.manufacturingDate ?? (existing ? initialData?.manufacturingDate : null))
+        ? new Date(existing?.manufacturingDate ?? initialData?.manufacturingDate).toISOString().split("T")[0]
+        : "",
+      expiryDate: (existing?.expiryDate ?? (existing ? initialData?.expiryDate : null))
+        ? new Date(existing?.expiryDate ?? initialData?.expiryDate).toISOString().split("T")[0]
+        : "",
       maximumRetailPrice: existing?.maximumRetailPrice ?? "",
       assignedPrice: existing?.assignedPrice ?? "",
       taxRate: existing?.taxRate ?? "",
@@ -194,12 +201,14 @@ export default function ProductForm({
   const isActive = useWatch({ control, name: "isActive" });
   const watchedVariations = useWatch({ control, name: "variations" }) || [];
 
-  // Shared batch info — entered once for all sizes.
-  const batchNumberVal = useWatch({ control, name: "batchNumber" });
+  // Used for plain (non-variant) product date validation min bound.
   const manufacturingDateVal = useWatch({ control, name: "manufacturingDate" });
-  const expiryDateVal = useWatch({ control, name: "expiryDate" });
-  const batchInfoFilled =
-    !!batchNumberVal && !!manufacturingDateVal && !!expiryDateVal;
+  const todayStr = useMemo(() => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  }, []);
+  const getMinExpiryDate = (mfgDate) =>
+    mfgDate && mfgDate > todayStr ? mfgDate : todayStr;
 
   /* ---------------- WHOLE-NUMBER ENFORCEMENT (form-state level) ----------------
      Watches RHF field values directly and strips any non-digit character the
@@ -325,6 +334,9 @@ export default function ProductForm({
             v.normalizedName || v.value.toLowerCase().replace(/\s+/g, "-"),
           sku: v.sku || "",
           gtin: v.gtin || "",
+          batchNumber: v.batchNumber || "",
+          manufacturingDate: v.manufacturingDate || null,
+          expiryDate: v.expiryDate || null,
           maximumRetailPrice: Number(v.maximumRetailPrice) || 0,
           assignedPrice: rowSale,
           discountPrice: rowSale,
@@ -354,9 +366,9 @@ export default function ProductForm({
       const payload = {
         productId: formData.productId,
         id: id || initialData?.id,
-        batchNumber: formData.batchNumber,
-        manufacturingDate: formData.manufacturingDate,
-        expiryDate: formData.expiryDate,
+        batchNumber: base?.batchNumber || "",
+        manufacturingDate: base?.manufacturingDate || null,
+        expiryDate: base?.expiryDate || null,
         maximumRetailPrice: Number(base?.maximumRetailPrice) || 0,
         assignedPrice: Number(base?.assignedPrice) || 0,
         discountPrice: Number(base?.assignedPrice) || 0,
@@ -558,6 +570,7 @@ export default function ProductForm({
               {/* Active Variant Tab Content */}
               {openIndex !== -1 && (
                 <div
+                  key={openIndex}
                   className="rounded-xl border p-4 space-y-4"
                   style={{ borderColor: "var(--color-border)" }}
                 >
@@ -612,39 +625,29 @@ export default function ProductForm({
                     </span>
                   </div>
 
-                  {/* Shared batch/date fields stay editable while updating. */}
-                  {mode === "edit" || !batchInfoFilled ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <FormPhoneInput
-                        name="batchNumber"
-                        label="Batch No."
-                        type="batchNo"
-                        required
-                        errors={errors.batchNumber}
-                      />
-                      <FormDateInput
-                        control={control}
-                        name="manufacturingDate"
-                        label="Manufacturing Date"
-                        error={errors.manufacturingDate?.message}
-                      />
-                      <FormDateInput
-                        control={control}
-                        name="expiryDate"
-                        label="Expiry Date"
-                        min={manufacturingDateVal || undefined}
-                        error={errors.expiryDate?.message}
-                      />
-                    </div>
-                  ) : (
-                    <p
-                      className="text-xs"
-                      style={{ color: "var(--color-muted-text)" }}
-                    >
-                      Batch {batchNumberVal} · Mfg {manufacturingDateVal} · Exp{" "}
-                      {expiryDateVal}
-                    </p>
-                  )}
+                  {/* Per-variant batch & date fields — independent for each variant */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormPhoneInput
+                      name={`variations.${openIndex}.batchNumber`}
+                      label="Batch No."
+                      type="batchNo"
+                      required
+                      errors={errors.variations?.[openIndex]?.batchNumber}
+                    />
+                    <FormDateInput
+                      control={control}
+                      name={`variations.${openIndex}.manufacturingDate`}
+                      label="Manufacturing Date"
+                      error={errors.variations?.[openIndex]?.manufacturingDate?.message}
+                    />
+                    <FormDateInput
+                      control={control}
+                      name={`variations.${openIndex}.expiryDate`}
+                      label="Expiry Date"
+                      min={getMinExpiryDate(watchedVariations[openIndex]?.manufacturingDate)}
+                      error={errors.variations?.[openIndex]?.expiryDate?.message}
+                    />
+                  </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormPhoneInput
@@ -811,7 +814,7 @@ export default function ProductForm({
                   control={control}
                   name="expiryDate"
                   label="Expiry Date"
-                  min={manufacturingDateVal || undefined}
+                  min={getMinExpiryDate(manufacturingDateVal)}
                   error={errors.expiryDate?.message}
                 />
               </div>

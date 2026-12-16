@@ -32,17 +32,6 @@ export default function SignUp() {
   useEffect(() => {
     if (location.state?.profileData) {
       const data = { ...location.state.profileData };
-
-      // check if email is auto-generated
-      if (data.email?.endsWith("@ziraat.codestrix.com")) {
-        const phoneFromEmail = data.email.split("@")[0];
-
-        // optional safety check: ensure matches phone
-        if (phoneFromEmail === data.phone) {
-          data.email = ""; // remove prefill email
-        }
-      }
-
       reset(data);
     }
   }, [location.state, reset]);
@@ -63,7 +52,7 @@ export default function SignUp() {
     
     const normalizedData = {
       ...data,
-      email: data.email?.trim() || `${data.phone}@ziraat.codestrix.com`,
+      email: data.email?.trim() || "",
     };
 
     try {

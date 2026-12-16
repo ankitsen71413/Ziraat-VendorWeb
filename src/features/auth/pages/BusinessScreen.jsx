@@ -19,7 +19,7 @@ import { useNavigate } from "react-router-dom";
 import ReloginPopup from "@/features/vendor/components/ReLoginPopup";
 
 export default function BusinessScreen() {
-  const { logoutUser, userId } = useAuth();
+  const { logoutUser, logoutVendor, userId } = useAuth();
 
   const { data } = useVendorProfileQuery(userId);
   const { mutateAsync: save, isPending: isSaving } = useVendorProfileMutation();
@@ -70,6 +70,7 @@ export default function BusinessScreen() {
   const handleConfirmRelogin = () => {
     setShowReloginPopup(false);
     logoutUser();
+    logoutVendor();
     navigate("/login");
   };
 
@@ -92,7 +93,11 @@ export default function BusinessScreen() {
             <div className="w-full sm:w-auto">
               <FormActions
                 cancelLabel="Cancel"
-                onCancel={() => navigate("/login")}
+                onCancel={() => {
+                  logoutUser();
+                  logoutVendor();
+                  navigate("/login");
+                }}
                 submitLabel={data ? "Update Profile" : "Save & Continue"}
                 disabled={isSaving || isUpdating}
                 loading={isSaving || isUpdating}
