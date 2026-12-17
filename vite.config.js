@@ -76,4 +76,8 @@ export default defineConfig({
     port: 5173,
     https: false,
   },
+
+  preview: {
+    allowedHosts: true,
+  },
 });
