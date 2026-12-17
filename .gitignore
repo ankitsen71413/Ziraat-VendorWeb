@@ -8,9 +8,6 @@
 /.pnp
 .pnp.js
 
-# Build output
-/public_html
-
 # Next.js
 /.next/
 /out/
