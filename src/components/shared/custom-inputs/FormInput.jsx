@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TextField, InputAdornment, IconButton } from "@mui/material";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { Controller, useFormContext } from "react-hook-form";
 import { SX } from "@/utils/muiSx";
 

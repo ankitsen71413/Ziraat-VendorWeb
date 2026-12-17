@@ -5,7 +5,7 @@ import { useWishlist } from "@/providers/WishListProvider";
 import { useCartList } from "@/providers/CartListProvider";
 import useIsMobile from "@/hooks/useInMobile";
 import DropdownPanel from "./DropDownPanel";
-import { AccountCircle } from "@mui/icons-material";
+import AccountCircle from "@mui/icons-material/AccountCircle";
 import SidebarMobile from "./SidebarMobile";
 import { getItemFromLocalStorage } from "@/utils/localStorage";
 

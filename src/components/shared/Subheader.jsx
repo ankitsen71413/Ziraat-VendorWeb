@@ -1,5 +1,6 @@
 
-import { AccountCircle, Menu } from "@mui/icons-material";
+import AccountCircle from "@mui/icons-material/AccountCircle";
+import Menu from "@mui/icons-material/Menu";
 import { Globe, LeafIcon, SearchIcon } from "lucide-react";
 import React, { useState } from "react";
 

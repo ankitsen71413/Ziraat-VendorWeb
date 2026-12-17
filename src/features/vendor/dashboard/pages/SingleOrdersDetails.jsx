@@ -30,7 +30,7 @@ import { useReactToPrint } from "react-to-print";
 import OrderTotalAction from "../components/OrderTotalAction";
 import OrderInfoSection from "../components/OrderInfoSection";
 import ContentWrapper from "@/components/shared/ContentWrapper";
-import { ShoppingBagOutlined } from "@mui/icons-material";
+import ShoppingBagOutlined from "@mui/icons-material/ShoppingBagOutlined";
 
 import {
   useGetVendorOrderDetails,

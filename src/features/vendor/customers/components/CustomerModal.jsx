@@ -4,7 +4,7 @@ import { Phone, Search, User, User2Icon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import FormNumberInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import Modal from "@/components/shared/Modal";
-import { People } from "@mui/icons-material";
+import People from "@mui/icons-material/People";
 
 const CustomerModal = ({
   showForm,

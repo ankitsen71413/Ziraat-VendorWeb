@@ -1,6 +1,6 @@
 import useIsMobile from "@/hooks/useInMobile";
 import { removeItemFromLocalStorage } from "@/utils/localStorage";
-import { HandshakeOutlined } from "@mui/icons-material";
+import HandshakeOutlined from "@mui/icons-material/HandshakeOutlined";
 import {
   Info,
   User,

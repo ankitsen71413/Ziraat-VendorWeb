@@ -3,7 +3,7 @@ import FormLayout from "@/components/shared/FormLayout";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
 import FormSection from "@/features/auth/components/FormSection";
 import CustomButton from "@/components/ui/CustomButton";
-import { GpsFixed } from "@mui/icons-material";
+import GpsFixed from "@mui/icons-material/GpsFixed";
 import { getCurrentLocation } from "@/utils/getCurrentLocation";
 import SelectField from "@/components/shared/custom-inputs/SelectField";
 import { useFormContext } from "react-hook-form";

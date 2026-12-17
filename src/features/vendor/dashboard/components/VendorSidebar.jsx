@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { Package, Users, Settings, HelpCircle } from "lucide-react";
-import { Dashboard } from "@mui/icons-material";
+import Dashboard from "@mui/icons-material/Dashboard";
 
 const links = [
   { name: "Products", path: "/", icon: <Package size={18} /> },

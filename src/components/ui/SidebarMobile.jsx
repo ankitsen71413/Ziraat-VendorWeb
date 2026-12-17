@@ -15,7 +15,7 @@ import { toast } from "react-toastify";
 
 import useIsMobile from "@/hooks/useInMobile";
 import { NAVBAR_TABS, SIDEBAR_TABS } from "@/constants/navTabs";
-import { HandshakeOutlined } from "@mui/icons-material";
+import HandshakeOutlined from "@mui/icons-material/HandshakeOutlined";
 
 const SidebarMobile = ({ open, onClose, isSupplierLoggedIn }) => {
   const navigate = useNavigate();

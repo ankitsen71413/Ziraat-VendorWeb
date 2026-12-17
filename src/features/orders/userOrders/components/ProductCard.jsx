@@ -9,7 +9,7 @@ import {
   StarHalf,
 } from "lucide-react";
 import ReviewSection from "./UserOrdersReviewSection";
-import { ChevronRightTwoTone } from "@mui/icons-material";
+import ChevronRightTwoTone from "@mui/icons-material/ChevronRightTwoTone";
 
 export default function ProductCard({ product, order, navigate }) {
 

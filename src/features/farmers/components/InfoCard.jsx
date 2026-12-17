@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import CustomButton from "@/components/ui/CustomButton";
-import { Style } from "@mui/icons-material";
+import Style from "@mui/icons-material/Style";
 import { Phone } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 

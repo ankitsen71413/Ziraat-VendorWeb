@@ -21,7 +21,7 @@ import MenuItem from "../../dashboard/components/MenuItem";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import { useAuth } from "@/providers/AuthContext";
 import SectionHeader from "../../dashboard/components/SectionHeader";
-import { Dashboard } from "@mui/icons-material";
+import Dashboard from "@mui/icons-material/Dashboard";
 import { useNavigate } from "react-router-dom";
 import { useLogoutMutation } from "@/features/auth/hooks/useAuthQuery";
 import { toast } from "react-toastify";

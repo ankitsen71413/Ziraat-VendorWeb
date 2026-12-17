@@ -1,15 +1,13 @@
 import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  // Storefront,
-  Inventory2,
-  PointOfSale,
-  CreditScore,
-  Percent,
-  Analytics,
-  LocalOffer,
-  Storefront,
-} from "@mui/icons-material";
+// import Storefront from "@mui/icons-material/Storefront";
+import Inventory2 from "@mui/icons-material/Inventory2";
+import PointOfSale from "@mui/icons-material/PointOfSale";
+import CreditScore from "@mui/icons-material/CreditScore";
+import Percent from "@mui/icons-material/Percent";
+import Analytics from "@mui/icons-material/Analytics";
+import LocalOffer from "@mui/icons-material/LocalOffer";
+import Storefront from "@mui/icons-material/Storefront";
 import useIsMobile from "@/hooks/useInMobile";
 
 export default function Sidebar({ collapsed, activeView, setActiveView }) {

@@ -1,6 +1,6 @@
 import React from "react";
 import { Trees, Apple, Sprout, CalendarCheck2, Layers } from "lucide-react";
-import { Landscape } from "@mui/icons-material";
+import Landscape from "@mui/icons-material/Landscape";
 
 function OrchardsSummary({ orchards }) {
  

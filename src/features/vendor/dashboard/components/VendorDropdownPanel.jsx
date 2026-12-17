@@ -2,13 +2,11 @@ import { useLogoutMutation } from "@/features/auth/hooks/useAuthQuery";
 import useIsMobile from "@/hooks/useInMobile";
 import { useAuth } from "@/providers/AuthContext";
 import { removeItemFromLocalStorage } from "@/utils/localStorage";
-import {
-  ChangeCircle,
-  Dashboard,
-  DashboardCustomize,
-  DashboardSharp,
-  HandshakeOutlined,
-} from "@mui/icons-material";
+import ChangeCircle from "@mui/icons-material/ChangeCircle";
+import Dashboard from "@mui/icons-material/Dashboard";
+import DashboardCustomize from "@mui/icons-material/DashboardCustomize";
+import DashboardSharp from "@mui/icons-material/DashboardSharp";
+import HandshakeOutlined from "@mui/icons-material/HandshakeOutlined";
 import {
   Info,
   User,

@@ -8,7 +8,7 @@ import {
   User2,
   Droplet,
 } from "lucide-react";
-import { Landscape } from "@mui/icons-material";
+import Landscape from "@mui/icons-material/Landscape";
 import ContentWrapper from "@/components/shared/ContentWrapper";
 import MapBox from "@/components/ui/MapBox";
 import useIsMobile from "@/hooks/useInMobile";

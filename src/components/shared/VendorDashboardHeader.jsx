@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowBack } from "@mui/icons-material";
+import ArrowBack from "@mui/icons-material/ArrowBack";
 import { useNavigate } from "react-router-dom";
 
 const VendorDashboardHeader = ({ title = "Back", description, onBack }) => {

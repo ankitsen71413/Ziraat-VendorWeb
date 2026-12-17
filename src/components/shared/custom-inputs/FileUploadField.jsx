@@ -7,7 +7,7 @@ import {
   IconButton,
 } from "@mui/material";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
-import { Close } from "@mui/icons-material";
+import Close from "@mui/icons-material/Close";
 import RequiredLabel from "@/components/ui/RequiredLabel";
 
 const FileUploadField = ({
