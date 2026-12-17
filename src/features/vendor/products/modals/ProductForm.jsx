@@ -96,7 +96,7 @@ export default function ProductForm({
   const buildVariationRow = (v, index, existing = null) => {
     const label = getVariantLabel(v);
     return {
-      id: existing?.id ?? v?.id ?? 0,
+      id: existing?.id ?? 0,
       value: label,
       name: v?.name || label,
       normalizedName:
