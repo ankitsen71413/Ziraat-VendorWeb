@@ -26,6 +26,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
+      workbox: {
+        mode: "development",
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      },
 
       manifest: {
         name: "Ziraat",
@@ -69,6 +76,11 @@ export default defineConfig({
 
   build: {
     outDir: "public_html",
+    sourcemap: false,
+    reportCompressedSize: false,
+    rollupOptions: {
+      maxParallelFileOps: 2,
+    },
   },
 
   server: {

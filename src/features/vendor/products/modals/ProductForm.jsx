@@ -65,6 +65,18 @@ export default function ProductForm({
     v?.value ||
     "Variant";
 
+  const getVariantSignature = (v) => {
+    const combos = Array.isArray(v?.optionCombinations)
+      ? v.optionCombinations
+      : [];
+    const normalized = combos
+      .filter((c) => c?.optionId && c?.value)
+      .map((c) => `${c.optionId}:${String(c.value).trim().toLowerCase()}`)
+      .sort()
+      .join("|");
+    return normalized || getVariantLabel(v).trim().toLowerCase();
+  };
+
   const savedVariations = useMemo(
     () => (Array.isArray(initialData?.variations) ? initialData.variations : []),
     [initialData],
@@ -185,10 +197,11 @@ export default function ProductForm({
 
       if (savedVariations.length > 0) {
         const mapped = savedVariations.map((ev, i) => {
+          const evSig = getVariantSignature(ev);
           const evLabel = getVariantLabel(ev);
-          const matchedCatalog = productVariations.find(
-            (cv) => getVariantLabel(cv) === evLabel || (ev.sku && cv.sku === ev.sku),
-          );
+          const matchedCatalog =
+            productVariations.find((cv) => getVariantSignature(cv) === evSig) ||
+            productVariations.find((cv) => getVariantLabel(cv) === evLabel);
           return buildVariationRow(matchedCatalog || ev, i, ev);
         });
         replace(mapped);
@@ -407,11 +420,12 @@ export default function ProductForm({
     onSubmit(payload);
   };
 
-  const selectedVariantLabels = watchedVariations.map((v) => v?.value).filter(Boolean);
-
   const handleAddMoreVariant = () => {
+    const usedSignatures = new Set(
+      watchedVariations.map((v) => getVariantSignature(v)).filter(Boolean),
+    );
     const nextVariant = productVariations.find(
-      (pv) => !selectedVariantLabels.includes(getVariantLabel(pv)),
+      (pv) => !usedSignatures.has(getVariantSignature(pv)),
     );
     if (!nextVariant) return;
     const nextIdx = variationFields.length;
@@ -598,12 +612,15 @@ export default function ProductForm({
                       >
                         {productVariations.map((pv) => {
                           const label = getVariantLabel(pv);
+                          const pvSig = getVariantSignature(pv);
                           const usedElsewhere = watchedVariations.some(
-                            (wv, i) => i !== openIndex && wv?.value === label,
+                            (wv, i) =>
+                              i !== openIndex &&
+                              getVariantSignature(wv) === pvSig,
                           );
                           return (
                             <option
-                              key={label}
+                              key={pvSig || label}
                               value={label}
                               disabled={usedElsewhere}
                             >
