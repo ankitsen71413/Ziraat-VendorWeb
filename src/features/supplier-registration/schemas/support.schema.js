@@ -41,7 +41,7 @@ export const supportServicesSchema = z
     fieldStaffCount: z.string().optional(),
 
     afterSalesService: z.string().min(1, "Required Field"),
-    deliveryRange: z.string().min(1, "Required Field"),
+    // deliveryRange: z.string().min(1, "Required Field"),
 
     computerAvailable: z.enum(["yes", "no"]).transform((val) => val === "yes"),
 

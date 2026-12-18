@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useFormContext, useWatch } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 
 import ChipInput from "@/components/shared/form/inputs/ChipInput";
 import FormInput from "@/components/shared/custom-inputs/FormInput";
@@ -9,18 +8,18 @@ import FormPhoneInput from "@/components/shared/custom-inputs/FormPhoneInput";
 import CreatableMultiSelectInput from "@/components/shared/custom-inputs/CreatableMultiSelectInput";
 
 export default function OperationalSection({ control, errors }) {
-  const { setValue } = useFormContext();
+  // const { setValue } = useFormContext();
 
-  const deliveryServiceAvailable = useWatch({
-    control,
-    name: "deliveryServiceAvailable",
-  });
+  // const deliveryServiceAvailable = useWatch({
+  //   control,
+  //   name: "deliveryServiceAvailable",
+  // });
 
-  useEffect(() => {
-    if (deliveryServiceAvailable === "no") {
-      setValue("serviceArea", []);
-    }
-  }, [deliveryServiceAvailable, setValue]);
+  // useEffect(() => {
+  //   if (deliveryServiceAvailable === "no") {
+  //     setValue("serviceArea", []);
+  //   }
+  // }, [deliveryServiceAvailable, setValue]);
 
   return (
     <section
@@ -128,7 +127,7 @@ export default function OperationalSection({ control, errors }) {
             error={errors?.deliveryServiceAvailable}
           />
         </div>
-        {deliveryServiceAvailable === "yes" && (
+        {/* {deliveryServiceAvailable === "yes" && (
           <div className="col-span-1">
             <CreatableMultiSelectInput
               control={control}
@@ -139,7 +138,7 @@ export default function OperationalSection({ control, errors }) {
               required
             />
           </div>
-        )}
+        )} */}
         <div />
       </div>
     </section>

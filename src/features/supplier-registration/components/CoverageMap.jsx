@@ -14,7 +14,7 @@ import "leaflet/dist/leaflet.css";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Loader2, LocateFixed } from "lucide-react";
 import {
   hasGoogleMapsKey,
   isGoogleMapsAvailable,
@@ -40,6 +40,13 @@ const tempMarkerIcon = L.divIcon({
   html: `<div style="width:20px;height:20px;border-radius:9999px;background:#f59e0b;border:3px solid #ffffff;box-shadow:0 0 0 4px rgba(245,158,11,0.35);"></div>`,
   iconSize: [20, 20],
   iconAnchor: [10, 10],
+});
+
+const currentLocationIcon = L.divIcon({
+  className: "",
+  html: `<div style="width:18px;height:18px;border-radius:9999px;background:#2563eb;border:3px solid #ffffff;box-shadow:0 0 0 6px rgba(37,99,235,0.28);"></div>`,
+  iconSize: [18, 18],
+  iconAnchor: [9, 9],
 });
 
 function escapeHtml(text) {
@@ -79,6 +86,10 @@ function GoogleCoverageMap({
   hoveredPointId,
   onHoverPoint,
   searchedArea,
+  currentLocation,
+  isCurrentLocationInCoverage,
+  onAddCurrentLocation,
+  onOpenCoverageTips,
   isClickable,
   tempMarkerPosition,
   editingPointId,
@@ -97,6 +108,9 @@ function GoogleCoverageMap({
     onMapClickPosition,
     onHoverPoint,
     onMarkerDragEnd,
+    onAddCurrentLocation,
+    onOpenCoverageTips,
+    isCurrentLocationInCoverage,
     editingPointId,
   });
 
@@ -105,6 +119,9 @@ function GoogleCoverageMap({
     onMapClickPosition,
     onHoverPoint,
     onMarkerDragEnd,
+    onAddCurrentLocation,
+    onOpenCoverageTips,
+    isCurrentLocationInCoverage,
     editingPointId,
   };
 
@@ -369,10 +386,93 @@ function GoogleCoverageMap({
       });
       overlaysRef.current.push(tempMarker);
     }
+
+    // Current user location blue circle & marker with hover/click "Add this point"
+    if (
+      currentLocation &&
+      Number.isFinite(Number(currentLocation.lat)) &&
+      Number.isFinite(Number(currentLocation.lng))
+    ) {
+      const curLat = Number(currentLocation.lat);
+      const curLng = Number(currentLocation.lng);
+
+      const accuracyCircle = new gmaps.Circle({
+        map,
+        center: { lat: curLat, lng: curLng },
+        radius: 350,
+        clickable: false,
+        strokeColor: "#2563eb",
+        strokeOpacity: 0.55,
+        strokeWeight: 1.5,
+        fillColor: "#3b82f6",
+        fillOpacity: 0.16,
+        zIndex: 1050,
+      });
+      overlaysRef.current.push(accuracyCircle);
+
+      const currentMarker = new gmaps.Marker({
+        map,
+        position: { lat: curLat, lng: curLng },
+        icon: {
+          path: gmaps.SymbolPath.CIRCLE,
+          scale: 8,
+          fillColor: "#2563eb",
+          fillOpacity: 1,
+          strokeColor: "#ffffff",
+          strokeWeight: 3,
+        },
+        zIndex: 1150,
+        title: "Your Current Location",
+      });
+
+      const openCurrentLocationInfo = () => {
+        const inCoverage = callbacksRef.current.isCurrentLocationInCoverage;
+        const actionHtml = inCoverage
+          ? `<div style="color:#b45309;font-weight:600;margin-bottom:8px;">Already in a coverage radius</div>
+             <button type="button" id="gm-current-location-tips-btn" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;width:100%;">
+               Tips to add this point
+             </button>`
+          : `<button type="button" id="gm-add-current-location-btn" style="background:#059669;color:#ffffff;border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;width:100%;">
+               Add this point
+             </button>`;
+
+        const html = `<div style="font-size:12px;line-height:1.5;min-width:185px;">
+          <div style="font-weight:700;color:#0f172a;">Your Current Location</div>
+          <div style="color:#475569;margin-bottom:6px;">${curLat.toFixed(5)}, ${curLng.toFixed(5)}</div>
+          ${actionHtml}
+        </div>`;
+        infoWindowRef.current?.setContent(html);
+        infoWindowRef.current?.open(map, currentMarker);
+
+        gmaps.event.addListenerOnce(infoWindowRef.current, "domready", () => {
+          const addBtn = document.getElementById("gm-add-current-location-btn");
+          if (addBtn) {
+            addBtn.onclick = () => {
+              infoWindowRef.current?.close();
+              callbacksRef.current.onAddCurrentLocation?.(curLat, curLng);
+            };
+          }
+          const tipsBtn = document.getElementById("gm-current-location-tips-btn");
+          if (tipsBtn) {
+            tipsBtn.onclick = () => {
+              infoWindowRef.current?.close();
+              callbacksRef.current.onOpenCoverageTips?.();
+            };
+          }
+        });
+      };
+
+      currentMarker.addListener("mouseover", openCurrentLocationInfo);
+      currentMarker.addListener("click", openCurrentLocationInfo);
+
+      overlaysRef.current.push(currentMarker);
+    }
   }, [
     points,
     hoveredPointId,
     searchedArea,
+    currentLocation,
+    isCurrentLocationInCoverage,
     tempMarkerPosition,
     editingPointId,
   ]);
@@ -389,6 +489,12 @@ export default function CoverageMap({
   hoveredPointId = null,
   onHoverPoint,
   searchedArea = null,
+  currentLocation = null,
+  isCurrentLocationInCoverage = false,
+  isLocatingUser = false,
+  onLocateMe,
+  onAddCurrentLocation,
+  onOpenCoverageTips,
   selectionMode = "idle",
   tempMarkerPosition = null,
   editingPointId = null,
@@ -486,6 +592,10 @@ export default function CoverageMap({
             hoveredPointId={hoveredPointId}
             onHoverPoint={onHoverPoint}
             searchedArea={searchedArea}
+            currentLocation={currentLocation}
+            isCurrentLocationInCoverage={isCurrentLocationInCoverage}
+            onAddCurrentLocation={onAddCurrentLocation}
+            onOpenCoverageTips={onOpenCoverageTips}
             isClickable={isClickable}
             tempMarkerPosition={tempMarkerPosition}
             editingPointId={editingPointId}
@@ -639,13 +749,121 @@ export default function CoverageMap({
             {tempMarkerPosition && (
               <Marker position={tempMarkerPosition} icon={tempMarkerIcon} />
             )}
+
+            {/* Current user location blue circle & marker */}
+            {currentLocation &&
+              Number.isFinite(Number(currentLocation.lat)) &&
+              Number.isFinite(Number(currentLocation.lng)) && (
+                <Fragment>
+                  <Circle
+                    center={[
+                      Number(currentLocation.lat),
+                      Number(currentLocation.lng),
+                    ]}
+                    radius={350}
+                    interactive={false}
+                    pathOptions={{
+                      color: "#2563eb",
+                      fillColor: "#3b82f6",
+                      fillOpacity: 0.16,
+                      weight: 1.5,
+                    }}
+                  />
+                  <Marker
+                    position={[
+                      Number(currentLocation.lat),
+                      Number(currentLocation.lng),
+                    ]}
+                    icon={currentLocationIcon}
+                    zIndexOffset={1150}
+                    eventHandlers={{
+                      mouseover: (e) => e.target.openPopup(),
+                    }}
+                  >
+                    <Popup>
+                      <div className="text-xs space-y-2 min-w-[175px]">
+                        <div>
+                          <p className="font-bold text-slate-900">
+                            Your Current Location
+                          </p>
+                          <p className="text-slate-500">
+                            {Number(currentLocation.lat).toFixed(5)},{" "}
+                            {Number(currentLocation.lng).toFixed(5)}
+                          </p>
+                        </div>
+                        {isCurrentLocationInCoverage ? (
+                          <div className="space-y-2">
+                            <p className="font-semibold text-amber-700">
+                              Already in a coverage radius
+                            </p>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenCoverageTips?.();
+                              }}
+                              className="w-full rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-semibold py-1.5 px-2.5 text-xs cursor-pointer"
+                            >
+                              Tips to add this point
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onAddCurrentLocation?.(
+                                Number(currentLocation.lat),
+                                Number(currentLocation.lng)
+                              );
+                            }}
+                            className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-1.5 px-2.5 text-xs cursor-pointer"
+                          >
+                            Add this point
+                          </button>
+                        )}
+                      </div>
+                    </Popup>
+                  </Marker>
+                </Fragment>
+              )}
           </MapContainer>
+        )}
+
+        {/* Loading indicator & Bottom-Right Locate Current Location Button */}
+        {isLocatingUser && (
+          <div className="pointer-events-none absolute top-3 left-3 z-[500] inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-md border border-slate-200">
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-blue-600" />
+            <span>Detecting your location...</span>
+          </div>
+        )}
+
+        {onLocateMe && (
+          <button
+            type="button"
+            onClick={onLocateMe}
+            disabled={isLocatingUser}
+            title="Center map on your current location"
+            aria-label="Locate current location"
+            className="absolute bottom-4 right-4 z-[500] inline-flex items-center gap-2 rounded-xl bg-white hover:bg-slate-50 active:bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800 shadow-lg border border-slate-200 transition cursor-pointer disabled:opacity-75"
+          >
+            {isLocatingUser ? (
+              <Loader2 className="w-4 h-4 animate-spin text-blue-600" />
+            ) : (
+              <LocateFixed className="w-4 h-4 text-blue-600" />
+            )}
+            <span>{isLocatingUser ? "Locating..." : "My Location"}</span>
+          </button>
         )}
       </div>
 
       {/* Coverage Legend */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-xs text-slate-700">
         <div className="flex flex-wrap items-center gap-5">
+          <div className="flex items-center gap-2">
+            <span className="inline-block w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shadow-[0_0_0_2px_rgba(37,99,235,0.35)]" />
+            <span className="font-medium">Your Location</span>
+          </div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-3.5 h-3.5 rounded-full bg-blue-500/30 border-2 border-blue-600" />
             <span className="font-medium">Product Delivery Coverage</span>

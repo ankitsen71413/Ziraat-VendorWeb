@@ -32,7 +32,7 @@ export const OPERATIONAL_DETAILS_FIELDS = [
   "yearsInBusiness",
   "distributorTieUps",
   "deliveryService",
-  "serviceArea",
+  // "serviceArea",
   "averageMonthlySales",
 ];
 
@@ -48,7 +48,7 @@ export const SUPPORT_SERVICES_FIELDS = [
   "fieldStaffAvailable",
   "fieldStaffCount",
   "afterSalesService",
-  "deliveryRange",
+  // "deliveryRange",
   "computerAvailable",
   "vehicleAvailable",
 ];

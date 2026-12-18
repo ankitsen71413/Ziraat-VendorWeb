@@ -93,13 +93,13 @@ export default function SupportSection({ control, errors }) {
             type="pincode"
           />
 
-          <FormPhoneInput
+          {/* <FormPhoneInput
             name="deliveryRange"
             label="Delivery Range (Sq. KMs)"
             type="pincode"
             errors={errors?.deliveryRange?.message}
             required={true}
-          />
+          /> */}
         </div>
       </section>
 

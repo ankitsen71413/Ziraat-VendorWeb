@@ -54,7 +54,7 @@ export default function OperationsScreen() {
 
     // Prefill as string arrays
     setValue("companyTieups", data.companyTieups?.map((x) => x.name) ?? []);
-    setValue("serviceArea", data.serviceAreas?.map((x) => x.placeName) ?? []);
+    // setValue("serviceArea", data.serviceAreas?.map((x) => x.placeName) ?? []);
   }, [data, setValue]);
 
   const onSubmit = async (val) => {
@@ -62,7 +62,8 @@ export default function OperationsScreen() {
       supplierProfileId: userId,
       yearsInBusiness: +val.yearsInBusiness,
       deliveryServiceAvailable: val.deliveryServiceAvailable === "yes",
-      serviceArea: val.deliveryServiceAvailable ? val.serviceArea : [],
+      // serviceArea: val.deliveryServiceAvailable ? val.serviceArea : [],
+      serviceArea: [],
       avgMonthlySalesVolume: +val.avgMonthlySalesVolume,
       companyTieups: val.companyTieups ?? [],
     };

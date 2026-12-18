@@ -27,7 +27,11 @@ import {
   toggleVendorCoveragePointStatus,
   updateVendorCoveragePoint,
 } from "../services/vendorCoverageService";
-import { formatCoordinates } from "../utils/coverageUtils";
+import {
+  formatCoordinates,
+  isWithinProductDelivery,
+  isWithinServiceCoverage,
+} from "../utils/coverageUtils";
 
 export default function CoverageAreaScreen() {
   const navigate = useNavigate();
@@ -42,6 +46,9 @@ export default function CoverageAreaScreen() {
   const [viewportCenter, setViewportCenter] = useState([30.6425, 76.8173]);
   const [viewportZoom, setViewportZoom] = useState(11);
   const [searchedArea, setSearchedArea] = useState(null);
+  const [currentLocation, setCurrentLocation] = useState(null);
+  const [isLocatingUser, setIsLocatingUser] = useState(false);
+  const hasSavedPointsRef = useRef(false);
 
   // Two-way hover sync between table rows and map circles
   const [hoveredPointId, setHoveredPointId] = useState(null);
@@ -63,6 +70,7 @@ export default function CoverageAreaScreen() {
   const [togglingId, setTogglingId] = useState(null);
   const [pointToDelete, setPointToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isCoverageTipsModalOpen, setIsCoverageTipsModalOpen] = useState(false);
 
   // Search bar state
   const [searchQuery, setSearchQuery] = useState("");
@@ -88,6 +96,7 @@ export default function CoverageAreaScreen() {
         setSavedPoints(items);
         setPoints(items);
         if (items.length > 0) {
+          hasSavedPointsRef.current = true;
           setViewportCenter([
             Number(items[0].originLatitude),
             Number(items[0].originLongitude),
@@ -110,6 +119,54 @@ export default function CoverageAreaScreen() {
       active = false;
     };
   }, []);
+
+  const locateUser = useCallback((options = { centerOnSuccess: false, showErrorToast: false }) => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      if (options.showErrorToast) {
+        toast.error("Geolocation is not supported by your browser.");
+      }
+      return;
+    }
+
+    setIsLocatingUser(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        setCurrentLocation({ lat, lng });
+        setIsLocatingUser(false);
+        if (options.centerOnSuccess || !hasSavedPointsRef.current) {
+          setViewportCenter([lat, lng]);
+          setViewportZoom(13);
+        }
+      },
+      (err) => {
+        setIsLocatingUser(false);
+        if (options.showErrorToast) {
+          const msg =
+            err?.code === 1
+              ? "Location permission denied. Please allow location access in your browser."
+              : "Could not detect your current location.";
+          toast.error(msg);
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  }, []);
+
+  // Detect browser geolocation on page load
+  useEffect(() => {
+    locateUser({ centerOnSuccess: false, showErrorToast: false });
+  }, [locateUser]);
+
+  const handleLocateButtonClick = useCallback(() => {
+    if (currentLocation) {
+      setViewportCenter([currentLocation.lat, currentLocation.lng]);
+      setViewportZoom(13);
+      return;
+    }
+    locateUser({ centerOnSuccess: true, showErrorToast: true });
+  }, [currentLocation, locateUser]);
 
   // Close search dropdown when clicking outside
   useEffect(() => {
@@ -217,6 +274,22 @@ export default function CoverageAreaScreen() {
     setPendingAddress("");
     setSelectionMode("add");
   };
+
+  const handleAddCurrentLocationPoint = useCallback(
+    async (lat, lng) => {
+      setEditingPoint(null);
+      setEditDraftCoords(null);
+      setEditDraftAddress("");
+      setSelectionMode("idle");
+      setSearchedArea(null);
+      setTempMarkerPosition([lat, lng]);
+      setPendingAddress("");
+      setIsModalOpen(true);
+      const resolved = await resolveAddressForCoords(lat, lng);
+      if (resolved) setPendingAddress(resolved);
+    },
+    [resolveAddressForCoords]
+  );
 
   const handleCancelSelectionMode = () => {
     setSelectionMode("idle");
@@ -364,6 +437,30 @@ export default function CoverageAreaScreen() {
     }
     setPointToDelete(null);
   };
+
+  const isCurrentLocationInCoverage = useMemo(() => {
+    if (!currentLocation || !Array.isArray(points) || points.length === 0) {
+      return false;
+    }
+    return points.some((pt) => {
+      const origin = {
+        lat: Number(pt.originLatitude),
+        lng: Number(pt.originLongitude),
+      };
+      return (
+        isWithinProductDelivery(
+          origin,
+          currentLocation,
+          Number(pt.productDeliveryRadiusKm)
+        ) ||
+        isWithinServiceCoverage(
+          origin,
+          currentLocation,
+          Number(pt.serviceCoverageRadiusKm)
+        )
+      );
+    });
+  }, [currentLocation, points]);
 
   const hasUnsavedChanges = useMemo(() => {
     if (points.length !== savedPoints.length) return true;
@@ -637,6 +734,12 @@ export default function CoverageAreaScreen() {
               hoveredPointId={hoveredPointId}
               onHoverPoint={setHoveredPointId}
               searchedArea={searchedArea}
+              currentLocation={currentLocation}
+              isCurrentLocationInCoverage={isCurrentLocationInCoverage}
+              isLocatingUser={isLocatingUser}
+              onLocateMe={handleLocateButtonClick}
+              onAddCurrentLocation={handleAddCurrentLocationPoint}
+              onOpenCoverageTips={() => setIsCoverageTipsModalOpen(true)}
               selectionMode={selectionMode}
               tempMarkerPosition={tempMarkerPosition}
               editingPointId={editingPoint?.id ?? null}
@@ -824,17 +927,86 @@ export default function CoverageAreaScreen() {
 
       {/* Delete Confirmation Modal */}
       <ConfirmDeleteModal
-        isOpen={Boolean(pointToDelete)}
+        visible={Boolean(pointToDelete)}
         title="Delete Coverage Point"
-        message={
+        description={
           pointToDelete
             ? `Are you sure you want to delete the coverage point for "${pointToDelete.originAddress}"?`
             : ""
         }
         loading={isDeleting}
-        onClose={() => setPointToDelete(null)}
+        onCancel={() => setPointToDelete(null)}
         onConfirm={handleConfirmDelete}
       />
+
+      {/* Tips Modal when current location is already inside a coverage radius */}
+      {isCoverageTipsModalOpen && (
+        <div
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 p-4"
+          onClick={() => setIsCoverageTipsModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl bg-white shadow-xl border border-slate-200 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-lg bg-amber-50 text-amber-600">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <h3 className="text-base md:text-lg font-bold text-slate-900">
+                  Tips to Add Current Location
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsCoverageTipsModalOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                aria-label="Close"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="px-6 py-5 space-y-4 text-sm text-slate-700">
+              <p className="text-slate-600">
+                Your current location already falls inside an existing coverage
+                radius. To add it as its own coverage point, you can:
+              </p>
+              <ol className="list-decimal pl-5 space-y-2.5">
+                <li>
+                  <strong className="text-slate-900">
+                    Add another nearby point outside the coverage area
+                  </strong>{" "}
+                  — select a nearby location on the map that lies outside your
+                  current coverage circles.
+                </li>
+                <li>
+                  <strong className="text-slate-900">
+                    Remove the point that covers your current location
+                  </strong>{" "}
+                  — delete the existing coverage point in the table below that
+                  covers your current location.
+                </li>
+              </ol>
+              <p className="text-xs text-slate-500 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                Doing either of these actions will let you add your current
+                location as a coverage area point.
+              </p>
+            </div>
+
+            <div className="flex justify-end px-6 py-3.5 border-t border-slate-100 bg-slate-50/70">
+              <button
+                type="button"
+                onClick={() => setIsCoverageTipsModalOpen(false)}
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer"
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </ContentWrapper>
   );
 }

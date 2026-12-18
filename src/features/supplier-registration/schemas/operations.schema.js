@@ -21,18 +21,18 @@ export const operationalDetailsSchema = z
     //   .number()
     //   .min(1, "Required Field"),
 
-    serviceArea: z.array(z.string()).optional(),
+    // serviceArea: z.array(z.string()).optional(),
     companyTieups: z.array(z.string()).optional(),
-  })
-  .superRefine((data, ctx) => {
-    if (data.deliveryServiceAvailable === "yes") {
-      if (!data.serviceArea || data.serviceArea.length === 0) {
-        ctx.addIssue({
-          path: ["serviceArea"],
-          code: "custom",
-          message:
-            "Service Area is required when delivery service is available",
-        });
-      }
-    }
   });
+  // .superRefine((data, ctx) => {
+  //   if (data.deliveryServiceAvailable === "yes") {
+  //     if (!data.serviceArea || data.serviceArea.length === 0) {
+  //       ctx.addIssue({
+  //         path: ["serviceArea"],
+  //         code: "custom",
+  //         message:
+  //           "Service Area is required when delivery service is available",
+  //       });
+  //     }
+  //   }
+  // });

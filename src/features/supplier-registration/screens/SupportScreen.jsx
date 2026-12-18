@@ -43,7 +43,7 @@ export default function SupportScreen() {
     setValue("fieldStaffAvailable", data.fieldStaffAvailable ? "yes" : "no");
     setValue("fieldStaffCount", data.fieldStaffCount?.toString() ?? "");
     setValue("afterSalesService", data.afterSalesService ?? "");
-    setValue("deliveryRange", String(data.deliveryRange ?? ""));
+    // setValue("deliveryRange", String(data.deliveryRange ?? ""));
     setValue("computerAvailable", data.computerAvailable ? "yes" : "no");
     setValue("vehicleAvailable", data.vehicleAvailable ? "yes" : "no");
   }, [data, setValue]);
@@ -56,7 +56,8 @@ export default function SupportScreen() {
       fieldStaffCount: values.fieldStaffAvailable
         ? Number(values.fieldStaffCount)
         : null,
-      deliveryRange: Number(values.deliveryRange),
+      // deliveryRange: Number(values.deliveryRange),
+      deliveryRange: null,
     };
 
     try {

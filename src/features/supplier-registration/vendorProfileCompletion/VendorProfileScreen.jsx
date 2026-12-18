@@ -335,7 +335,7 @@ export default function VendorProfileScreen() {
 
   const isSupportComplete = Boolean(
     supportData &&
-      Number(supportData.deliveryRange) > 0 &&
+      // Number(supportData.deliveryRange) > 0 &&
       hasNonEmptyText(supportData.afterSalesService),
   );
 
@@ -1136,15 +1136,15 @@ export default function VendorProfileScreen() {
                       <HeartHandshake size={16} color="var(--color-white)" />
                     ),
                   },
-                  {
-                    title: "Service Areas",
-                    value: operationsData?.serviceAreas?.length
-                      ? operationsData?.serviceAreas
-                          .map((b) => b.placeName)
-                          .join(", ")
-                      : "N/A",
-                    icon: <MapPinIcon size={16} color="var(--color-white)" />,
-                  },
+                  // {
+                  //   title: "Service Areas",
+                  //   value: operationsData?.serviceAreas?.length
+                  //     ? operationsData?.serviceAreas
+                  //         .map((b) => b.placeName)
+                  //         .join(", ")
+                  //     : "N/A",
+                  //   icon: <MapPinIcon size={16} color="var(--color-white)" />,
+                  // },
                 ]
               : []
           }
@@ -1293,13 +1293,13 @@ export default function VendorProfileScreen() {
                       : "No after-sales support",
                     icon: <Headphones size={22} color="var(--color-white)" />,
                   },
-                  {
-                    title: "Delivery Coverage",
-                    value: supportData?.deliveryRange
-                      ? `Available within ${supportData.deliveryRange} kms`
-                      : "N/A",
-                    icon: <Truck size={22} color="var(--color-white)" />,
-                  },
+                  // {
+                  //   title: "Delivery Coverage",
+                  //   value: supportData?.deliveryRange
+                  //     ? `Available within ${supportData.deliveryRange} kms`
+                  //     : "N/A",
+                  //   icon: <Truck size={22} color="var(--color-white)" />,
+                  // },
                   {
                     title: "Field Staff Availability",
                     value: supportData?.fieldStaffCount
