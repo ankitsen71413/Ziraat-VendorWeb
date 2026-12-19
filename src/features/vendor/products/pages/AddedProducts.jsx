@@ -37,9 +37,13 @@ export default function AddedProducts() {
   const [productToDelete, setProductToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isAddDetailsLoading, setIsAddDetailsLoading] = useState(false);
+  const [isEditDetailsLoading, setIsEditDetailsLoading] = useState(false);
 
-  const { mutateAsync: addVendorProduct } = useAddVendorProductMutation();
-  const { mutateAsync: updateProduct } = useUpdateProductMutation();
+  const { mutateAsync: addVendorProduct, isPending: isAddingProduct } =
+    useAddVendorProductMutation();
+  const { mutateAsync: updateProduct, isPending: isUpdatingProduct } =
+    useUpdateProductMutation();
   const { mutateAsync: deleteProduct } = useDeleteProductMutation();
   const { vendorId } = useAuth();
 
@@ -124,22 +128,31 @@ export default function AddedProducts() {
 
   const openAddForm = async (product) => {
     setFiltersOpen(false);
+    setSelectedProduct(null);
+    setIsAddDetailsLoading(true);
+    setAddOpen(true);
     try {
       const fullProduct = await getProductById(product.id);
       setSelectedProduct(fullProduct ? { ...product, ...fullProduct } : product);
     } catch {
       setSelectedProduct(product);
+    } finally {
+      setIsAddDetailsLoading(false);
     }
-    setAddOpen(true);
   };
 
   const closeAddForm = () => {
+    if (isAddingProduct) return;
     setAddOpen(false);
+    setIsAddDetailsLoading(false);
     setSelectedProduct(null);
   };
 
   const openUpdateForm = async (product) => {
     setFiltersOpen(false);
+    setSelectedProduct(null);
+    setIsEditDetailsLoading(true);
+    setUpdateOpen(true);
     const catalogProductId = product?.productId || product?.id;
     if (catalogProductId) {
       try {
@@ -153,18 +166,22 @@ export default function AddedProducts() {
           ...product,
           catalogVariations: product.variations || [],
         });
+      } finally {
+        setIsEditDetailsLoading(false);
       }
     } else {
       setSelectedProduct({
         ...product,
         catalogVariations: product?.variations || [],
       });
+      setIsEditDetailsLoading(false);
     }
-    setUpdateOpen(true);
   };
 
   const closeUpdateForm = () => {
+    if (isUpdatingProduct) return;
     setUpdateOpen(false);
+    setIsEditDetailsLoading(false);
     setSelectedProduct(null);
   };
 
@@ -209,6 +226,7 @@ export default function AddedProducts() {
             setReverse={setVendorReverse}
             onEdit={openUpdateForm}
             onRemove={openDeleteModal}
+            isLoading={true}
           />
         ) : isError ? (
           <div className="flex flex-col items-center justify-center py-24">
@@ -320,13 +338,23 @@ export default function AddedProducts() {
         </Modal>
 
         <Modal open={addOpen} onClose={closeAddForm} title="Add Product">
-          {selectedProduct && (
-            <ProductForm
-              mode="add"
-              initialData={selectedProduct}
-              onSubmit={assignVendorProduct}
-              onClose={closeAddForm}
-            />
+          {isAddDetailsLoading ? (
+            <div className="flex flex-col items-center justify-center py-20 gap-3">
+              <Spinner />
+              <span className="text-sm text-slate-500">
+                Loading product details...
+              </span>
+            </div>
+          ) : (
+            selectedProduct && (
+              <ProductForm
+                mode="add"
+                initialData={selectedProduct}
+                onSubmit={assignVendorProduct}
+                onClose={closeAddForm}
+                isLoading={isAddingProduct}
+              />
+            )
           )}
         </Modal>
 
@@ -335,13 +363,23 @@ export default function AddedProducts() {
           onClose={closeUpdateForm}
           title="Update Product"
         >
-          {selectedProduct && (
-            <ProductForm
-              mode="edit"
-              initialData={selectedProduct}
-              onSubmit={updateVendorProduct}
-              onClose={closeUpdateForm}
-            />
+          {isEditDetailsLoading ? (
+            <div className="flex flex-col items-center justify-center py-20 gap-3">
+              <Spinner />
+              <span className="text-sm text-slate-500">
+                Loading product details...
+              </span>
+            </div>
+          ) : (
+            selectedProduct && (
+              <ProductForm
+                mode="edit"
+                initialData={selectedProduct}
+                onSubmit={updateVendorProduct}
+                onClose={closeUpdateForm}
+                isLoading={isUpdatingProduct}
+              />
+            )
           )}
         </Modal>
 

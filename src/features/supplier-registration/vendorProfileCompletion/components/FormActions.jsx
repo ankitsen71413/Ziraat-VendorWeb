@@ -65,14 +65,10 @@ export default function FormActions({
 >
   {loading && (
     <Loader2
-      height={18}
-      width={18}
+      className="animate-spin shrink-0"
+      size={18}
       color="#ffffff"
-      secondaryColor="#ffffff"
-      strokeWidth={4}
-      strokeWidthSecondary={4}
-      visible={true}
-      ariaLabel="loading"
+      aria-label="loading"
     />
   )}
 

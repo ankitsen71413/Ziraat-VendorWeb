@@ -100,6 +100,7 @@ export default function ProductForm({
   });
 
   const [activeTabIndex, setActiveTabIndex] = useState(0);
+  const [viewCreditBreakdown, setViewCreditBreakdown] = useState(false);
   const openIndex =
     variationFields.length > 0
       ? Math.min(activeTabIndex, variationFields.length - 1)
@@ -265,6 +266,10 @@ export default function ProductForm({
   }, [variationQtySignature, setValue]);
 
   /* ---------------- PLAIN PRODUCT BREAKDOWN (no size/weight options) --------- */
+  const maximumRetailPriceVal = useWatch({
+    control,
+    name: "maximumRetailPrice",
+  });
   const salePrice = useWatch({ control, name: "assignedPrice" });
   const taxRate = useWatch({ control, name: "taxRate" });
   const discountPrice = useWatch({ control, name: "discountPrice" });
@@ -274,11 +279,20 @@ export default function ProductForm({
     name: "isAvailableForCreditBuyers",
   });
 
+  const mrp = Number(maximumRetailPriceVal) || 0;
   const sale = Number(salePrice) || 0;
   const tax = Number(taxRate) || 0;
 
   const taxAmount = useMemo(() => (sale * tax) / 100, [sale, tax]);
   const netSalePrice = useMemo(() => sale + taxAmount, [sale, taxAmount]);
+  const mrpDiscountAmount = useMemo(
+    () => (mrp > 0 ? Math.max(0, mrp - netSalePrice) : 0),
+    [mrp, netSalePrice],
+  );
+  const mrpDiscountPercent = useMemo(
+    () => (mrp > 0 ? (mrpDiscountAmount / mrp) * 100 : 0),
+    [mrp, mrpDiscountAmount],
+  );
 
   const discountAmt = useMemo(() => {
     const d = Number(discountPrice) || 0;
@@ -300,12 +314,18 @@ export default function ProductForm({
     [priceAfterDiscount, creditHikeAmt],
   );
 
-  const showCreditFinal = availableForCredit && creditHikeAmt > 0;
+  const showCreditView = Boolean(availableForCredit && viewCreditBreakdown);
+  const activeFinalPrice = showCreditView ? creditorPrice : priceAfterDiscount;
+  const activeDiscountAmount =
+    mrp > 0 ? Math.max(0, mrp - activeFinalPrice) : 0;
+  const activeDiscountPercent =
+    mrp > 0 ? (activeDiscountAmount / mrp) * 100 : 0;
 
   /* ---------------- PER-VARIATION BREAKDOWN (only for the open size) --------- */
   const openVariationData =
     openIndex !== -1 ? watchedVariations[openIndex] : null;
 
+  const vMrp = Number(openVariationData?.maximumRetailPrice) || 0;
   const vSale = Number(openVariationData?.assignedPrice) || 0;
   const vTax = Number(openVariationData?.taxRate) || 0;
   const vTaxAmount = (vSale * vTax) / 100;
@@ -319,9 +339,14 @@ export default function ProductForm({
       100
     : 0;
   const vCreditorPrice = vNetSalePrice + vCreditHikeAmt;
-  const vShowCreditFinal = vCreditAvailable && vCreditHikeAmt > 0;
+  const vShowCreditView = Boolean(vCreditAvailable && viewCreditBreakdown);
+  const vActiveFinalPrice = vShowCreditView ? vCreditorPrice : vNetSalePrice;
+  const vActiveDiscountAmount =
+    vMrp > 0 ? Math.max(0, vMrp - vActiveFinalPrice) : 0;
+  const vActiveDiscountPercent =
+    vMrp > 0 ? (vActiveDiscountAmount / vMrp) * 100 : 0;
 
-  const handleFormSubmit = (formData) => {
+  const handleFormSubmit = async (formData) => {
     const id = getValues("id");
 
     const touchedVariations = (formData.variations || []).filter(
@@ -398,7 +423,7 @@ export default function ProductForm({
         variations: builtVariations,
       };
 
-      onSubmit(payload);
+      await onSubmit(payload);
       return;
     }
 
@@ -417,7 +442,7 @@ export default function ProductForm({
       variations: [],
     };
 
-    onSubmit(payload);
+    await onSubmit(payload);
   };
 
   const handleAddMoreVariant = () => {
@@ -738,12 +763,36 @@ export default function ProductForm({
                       backgroundColor: "var(--color-muted)",
                     }}
                   >
-                    <p
-                      className="text-[10px] font-semibold uppercase tracking-widest pb-3"
-                      style={{ color: "var(--color-muted-text)" }}
-                    >
-                      Price Breakdown — {variationFields[openIndex].value}
-                    </p>
+                    <div className="flex items-center justify-between gap-2 pb-3">
+                      <p
+                        className="text-[10px] font-semibold uppercase tracking-widest"
+                        style={{ color: "var(--color-muted-text)" }}
+                      >
+                        Price Breakdown — {variationFields[openIndex].value}
+                      </p>
+                      {vCreditAvailable && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setViewCreditBreakdown((prev) => !prev)
+                          }
+                          className="text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition cursor-pointer"
+                          style={{
+                            borderColor: "var(--color-primary)",
+                            backgroundColor: viewCreditBreakdown
+                              ? "var(--color-primary)"
+                              : "var(--color-white)",
+                            color: viewCreditBreakdown
+                              ? "var(--color-white)"
+                              : "var(--color-primary)",
+                          }}
+                        >
+                          {viewCreditBreakdown
+                            ? "View for cash buyers"
+                            : "View for credit buyers"}
+                        </button>
+                      )}
+                    </div>
 
                     <BreakdownRow
                       label="Sale Price"
@@ -755,6 +804,14 @@ export default function ProductForm({
                       value={`+ ₹ ${vTaxAmount.toFixed(2)}`}
                       muted
                     />
+
+                    {!vShowCreditView && (
+                      <BreakdownRow
+                        label={`Discount (${Number(vActiveDiscountPercent.toFixed(2))}%)`}
+                        value={`₹ ${vActiveDiscountAmount.toFixed(2)}`}
+                        accent="primary"
+                      />
+                    )}
 
                     <BreakdownRow
                       label={
@@ -773,15 +830,23 @@ export default function ProductForm({
                       bold
                     />
 
-                    {vShowCreditFinal && (
-                      <BreakdownRow
-                        label={`Credit Hike (${
-                          Number(openVariationData?.creditSaleHikePercentage) ||
-                          0
-                        }%)`}
-                        value={`+ ₹ ${vCreditHikeAmt.toFixed(2)}`}
-                        accent="primary"
-                      />
+                    {vShowCreditView && (
+                      <>
+                        <BreakdownRow
+                          label={`Credit Hike (${
+                            Number(
+                              openVariationData?.creditSaleHikePercentage,
+                            ) || 0
+                          }%)`}
+                          value={`+ ₹ ${vCreditHikeAmt.toFixed(2)}`}
+                          accent="primary"
+                        />
+                        <BreakdownRow
+                          label={`Discount (${Number(vActiveDiscountPercent.toFixed(2))}%)`}
+                          value={`₹ ${vActiveDiscountAmount.toFixed(2)}`}
+                          accent="primary"
+                        />
+                      </>
                     )}
 
                     <div
@@ -792,16 +857,13 @@ export default function ProductForm({
                         className="text-sm font-bold"
                         style={{ color: "var(--color-black)" }}
                       >
-                        {vShowCreditFinal ? "Creditor Price" : "Final Price"}
+                        {vShowCreditView ? "Creditor Price" : "Final Price"}
                       </span>
                       <span
                         className="text-base font-bold"
                         style={{ color: "var(--color-primary)" }}
                       >
-                        ₹{" "}
-                        {vShowCreditFinal
-                          ? vCreditorPrice.toFixed(2)
-                          : vNetSalePrice.toFixed(2)}
+                        ₹ {vActiveFinalPrice.toFixed(2)}
                       </span>
                     </div>
                   </div>
@@ -896,12 +958,34 @@ export default function ProductForm({
                   backgroundColor: "var(--color-muted)",
                 }}
               >
-                <p
-                  className="text-[10px] font-semibold uppercase tracking-widest pb-3"
-                  style={{ color: "var(--color-muted-text)" }}
-                >
-                  Price Breakdown
-                </p>
+                <div className="flex items-center justify-between gap-2 pb-3">
+                  <p
+                    className="text-[10px] font-semibold uppercase tracking-widest"
+                    style={{ color: "var(--color-muted-text)" }}
+                  >
+                    Price Breakdown
+                  </p>
+                  {availableForCredit && (
+                    <button
+                      type="button"
+                      onClick={() => setViewCreditBreakdown((prev) => !prev)}
+                      className="text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition cursor-pointer"
+                      style={{
+                        borderColor: "var(--color-primary)",
+                        backgroundColor: viewCreditBreakdown
+                          ? "var(--color-primary)"
+                          : "var(--color-white)",
+                        color: viewCreditBreakdown
+                          ? "var(--color-white)"
+                          : "var(--color-primary)",
+                      }}
+                    >
+                      {viewCreditBreakdown
+                        ? "View for cash buyers"
+                        : "View for credit buyers"}
+                    </button>
+                  )}
+                </div>
 
                 <BreakdownRow
                   label="Sale Price"
@@ -913,6 +997,14 @@ export default function ProductForm({
                   value={`+ ₹ ${taxAmount.toFixed(2)}`}
                   muted
                 />
+
+                {!showCreditView && (
+                  <BreakdownRow
+                    label={`Discount (${Number(activeDiscountPercent.toFixed(2))}%)`}
+                    value={`₹ ${activeDiscountAmount.toFixed(2)}`}
+                    accent="primary"
+                  />
+                )}
 
                 <BreakdownRow
                   label={
@@ -931,12 +1023,19 @@ export default function ProductForm({
                   bold
                 />
 
-                {showCreditFinal && (
-                  <BreakdownRow
-                    label={`Credit Hike (${Number(creditHike) || 0}%)`}
-                    value={`+ ₹ ${creditHikeAmt.toFixed(2)}`}
-                    accent="primary"
-                  />
+                {showCreditView && (
+                  <>
+                    <BreakdownRow
+                      label={`Credit Hike (${Number(creditHike) || 0}%)`}
+                      value={`+ ₹ ${creditHikeAmt.toFixed(2)}`}
+                      accent="primary"
+                    />
+                    <BreakdownRow
+                      label={`Discount (${Number(activeDiscountPercent.toFixed(2))}%)`}
+                      value={`₹ ${activeDiscountAmount.toFixed(2)}`}
+                      accent="primary"
+                    />
+                  </>
                 )}
 
                 <div
@@ -947,16 +1046,13 @@ export default function ProductForm({
                     className="text-sm font-bold"
                     style={{ color: "var(--color-black)" }}
                   >
-                    {showCreditFinal ? "Creditor Price" : "Final Price"}
+                    {showCreditView ? "Creditor Price" : "Final Price"}
                   </span>
                   <span
                     className="text-base font-bold"
                     style={{ color: "var(--color-primary)" }}
                   >
-                    ₹{" "}
-                    {showCreditFinal
-                      ? creditorPrice.toFixed(2)
-                      : priceAfterDiscount.toFixed(2)}
+                    ₹ {activeFinalPrice.toFixed(2)}
                   </span>
                 </div>
               </div>

@@ -78,174 +78,174 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
    */
   workbox.precacheAndRoute([{
     "url": "index.html",
-    "revision": "b6e7729ac896b9727d08c478f44b9edb"
+    "revision": "dfa6aa7226e98af92e97122a00e0ace6"
   }, {
-    "url": "assets/wrench-DOztheOP.js",
+    "url": "assets/wrench-TDygCZAX.js",
     "revision": null
   }, {
     "url": "assets/workbox-window.prod.es5-BBnX5xw4.js",
     "revision": null
   }, {
-    "url": "assets/WishListPage-n3s-EGRI.js",
+    "url": "assets/WishListPage-HBWsYWG9.js",
     "revision": null
   }, {
-    "url": "assets/WeatherPage-BSUAw0Pi.js",
+    "url": "assets/WeatherPage-D6fpAuv5.js",
     "revision": null
   }, {
-    "url": "assets/UserOrdersPage-DnHCrgjT.js",
+    "url": "assets/UserOrdersPage-XWQ9S9bT.js",
     "revision": null
   }, {
-    "url": "assets/useOrderHistoryQuery-z_TphNJH.js",
+    "url": "assets/useOrderHistoryQuery-D9EB3zC1.js",
     "revision": null
   }, {
-    "url": "assets/tree-pine-DH2i0YlT.js",
+    "url": "assets/tree-pine-B_Domr0-.js",
     "revision": null
   }, {
-    "url": "assets/TalkWithExpert-DEvRmV7B.js",
+    "url": "assets/TalkWithExpert-DhZ_awmK.js",
     "revision": null
   }, {
-    "url": "assets/sun-BsRJo9YT.js",
+    "url": "assets/sun-IoiaMOxe.js",
     "revision": null
   }, {
-    "url": "assets/sprout-B2qyQ4ZT.js",
+    "url": "assets/sprout-4nVRPp9f.js",
     "revision": null
   }, {
-    "url": "assets/SprayPage-BAOcjXY2.js",
+    "url": "assets/SprayPage-CYg8o7L2.js",
     "revision": null
   }, {
-    "url": "assets/spray-can-D9vCggv0.js",
+    "url": "assets/spray-can-7oXe30pP.js",
     "revision": null
   }, {
-    "url": "assets/Sitemap-DrJoViA7.js",
+    "url": "assets/Sitemap-CNnhPLAK.js",
     "revision": null
   }, {
-    "url": "assets/SingleOrchardDetails-BlcKI8UU.js",
+    "url": "assets/SingleOrchardDetails-CQ9uPHWO.js",
     "revision": null
   }, {
-    "url": "assets/SingleBookedPlace-P6YJNGtL.js",
+    "url": "assets/SingleBookedPlace-DnD1SIc_.js",
     "revision": null
   }, {
-    "url": "assets/SecondarySearchBar-lLDSunci.js",
+    "url": "assets/SecondarySearchBar-CGxGIwOc.js",
     "revision": null
   }, {
-    "url": "assets/ReviewPopup-DAtjGko-.js",
+    "url": "assets/ReviewPopup-COOl2zzl.js",
     "revision": null
   }, {
-    "url": "assets/QuantitySelector-CkMoCzsY.js",
+    "url": "assets/QuantitySelector-Ck0pqmjn.js",
     "revision": null
   }, {
     "url": "assets/purify.es-CC4Brkr_.js",
     "revision": null
   }, {
-    "url": "assets/PlacesPage-DIGpyiMf.js",
+    "url": "assets/PlacesPage-BnoFjdvH.js",
     "revision": null
   }, {
-    "url": "assets/PlacesFormPage-C3XXjaGR.js",
+    "url": "assets/PlacesFormPage-B_6DRXka.js",
     "revision": null
   }, {
-    "url": "assets/PlacePage-fgqNY5Gp.js",
+    "url": "assets/PlacePage-C4EGwmTd.js",
     "revision": null
   }, {
-    "url": "assets/PlaceGallery-Be0Xqbrz.js",
+    "url": "assets/PlaceGallery-BGf0y33X.js",
     "revision": null
   }, {
-    "url": "assets/orderHistoryPage-BK8U3xRv.js",
+    "url": "assets/orderHistoryPage-DFqqkb6z.js",
     "revision": null
   }, {
-    "url": "assets/OrderDetailsPage-wSf-qDD9.js",
+    "url": "assets/OrderDetailsPage-v40EFK5l.js",
     "revision": null
   }, {
-    "url": "assets/OrchardsPage-FV0yhRWe.js",
+    "url": "assets/OrchardsPage-BPxNyPjm.js",
     "revision": null
   }, {
-    "url": "assets/Notifications-DgpdErwf.js",
+    "url": "assets/Notifications-rlJ9Qrrj.js",
     "revision": null
   }, {
-    "url": "assets/MapBox-c9WltRtK.js",
+    "url": "assets/MapBox-DdJf919v.js",
     "revision": null
   }, {
-    "url": "assets/LogisticManagement-MmJZ8JlH.js",
+    "url": "assets/LogisticManagement-COhJEcFD.js",
     "revision": null
   }, {
-    "url": "assets/leaflet-src-C7Ey8Mlp.js",
+    "url": "assets/leaflet-src-BGJ1YLrX.js",
     "revision": null
   }, {
-    "url": "assets/Landscape-B4Oe8mrb.js",
+    "url": "assets/Landscape-Bg6P8iRk.js",
     "revision": null
   }, {
-    "url": "assets/jspdf.es.min-DTGzPhAd.js",
+    "url": "assets/jspdf.es.min-Bm3qeBY3.js",
     "revision": null
   }, {
-    "url": "assets/index.es-CKJVCiqQ.js",
+    "url": "assets/index.es-SEvDiA4a.js",
     "revision": null
   }, {
     "url": "assets/index-hMGBfvA1.css",
     "revision": null
   }, {
-    "url": "assets/index-Dlb5zh98.js",
+    "url": "assets/index-C0IPBo0C.js",
     "revision": null
   }, {
-    "url": "assets/ImageGalleryModal-CVTbwGvn.js",
+    "url": "assets/ImageGalleryModal-miPCfjIk.js",
     "revision": null
   }, {
     "url": "assets/html2canvas.esm-DXEQVQnt.js",
     "revision": null
   }, {
-    "url": "assets/HelpCenter-0OM863Gu.js",
+    "url": "assets/HelpCenter-DC-Nd-S9.js",
     "revision": null
   }, {
-    "url": "assets/Harvest-BLhfjWvJ.js",
+    "url": "assets/Harvest-8YSO3J-j.js",
     "revision": null
   }, {
-    "url": "assets/googleMapsLoader-CYd1v70p.js",
+    "url": "assets/googleMapsLoader-j2EZ66Fg.js",
     "revision": null
   }, {
-    "url": "assets/FormStepper-CkYiFdYe.js",
+    "url": "assets/FormStepper-Ba9au2M_.js",
     "revision": null
   }, {
-    "url": "assets/FarmerProfilePage-BbNfuS-_.js",
+    "url": "assets/FarmerProfilePage-DuMOnVtn.js",
     "revision": null
   }, {
-    "url": "assets/FarmerProfileCompletion-CtMTHCYP.js",
+    "url": "assets/FarmerProfileCompletion-Dy7a4otz.js",
     "revision": null
   }, {
-    "url": "assets/EmptyState-CGZjT4gV.js",
+    "url": "assets/EmptyState-B4QY_AyM.js",
     "revision": null
   }, {
-    "url": "assets/droplet-szuKUMzt.js",
+    "url": "assets/droplet-BTa6md5P.js",
     "revision": null
   }, {
-    "url": "assets/CustomButton-QZCjsRB4.js",
+    "url": "assets/CustomButton-DAKzDxOe.js",
     "revision": null
   }, {
-    "url": "assets/CropInformation-BwmHQFpD.js",
+    "url": "assets/CropInformation-DR9NIlES.js",
     "revision": null
   }, {
-    "url": "assets/CoverageAreaScreen-DzBuqWjA.js",
+    "url": "assets/CoverageAreaScreen-BXrcnT7N.js",
     "revision": null
   }, {
-    "url": "assets/CompanyDetails-DIrRrCmO.js",
+    "url": "assets/CompanyDetails-B1qFiJpx.js",
     "revision": null
   }, {
-    "url": "assets/cloud-sun-BYIVFtzr.js",
+    "url": "assets/cloud-sun-fRaXmDdS.js",
     "revision": null
   }, {
-    "url": "assets/CartPage-DHPYjgf2.js",
+    "url": "assets/CartPage-B4r50oV2.js",
     "revision": null
   }, {
-    "url": "assets/bug-BHVNPtP2.js",
+    "url": "assets/bug-DMGByKoa.js",
     "revision": null
   }, {
-    "url": "assets/BookingsPage-CxUwrA5C.js",
+    "url": "assets/BookingsPage-Jjedg9Xh.js",
     "revision": null
   }, {
-    "url": "assets/BookingDates-BotYT3Ku.js",
+    "url": "assets/BookingDates-BXYN7OvS.js",
     "revision": null
   }, {
-    "url": "assets/apple-TtoA-eWX.js",
+    "url": "assets/apple-CoELV5Hv.js",
     "revision": null
   }, {
-    "url": "assets/AccountNav-B5ewcjWw.js",
+    "url": "assets/AccountNav-C1jXiGwu.js",
     "revision": null
   }, {
     "url": "manifest.webmanifest",
